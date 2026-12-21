@@ -1,0 +1,1717 @@
+<!-- Incrustar directamente en Carrd (Embed -> Code) — Versión 5 Referencia Completa -->
+<style>
+  #lda-cielo-app {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 8px 0 22px;
+    background: transparent;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #4A3B34;
+    line-height: 1.8;
+    box-sizing: border-box;
+    text-align: left;
+  }
+  #lda-cielo-app *,
+  #lda-cielo-app *::before,
+  #lda-cielo-app *::after {
+    box-sizing: border-box;
+  }
+
+  /* Tarjeta gráfica estilo v1 (sin título ni subtítulo) */
+  #lda-cielo-app .lda-form-card {
+    background: #FFFBF4;
+    border: 1px solid rgba(176, 141, 87, .48);
+    border-radius: 10px;
+    padding: 30px 28px 32px;
+    max-width: 760px;
+    margin: 0 auto;
+    box-shadow: 0 2px 12px rgba(59, 36, 22, .04);
+  }
+  #lda-cielo-app label {
+    display: block;
+    margin: 18px 0 7px;
+    color: #3B2416;
+    font-size: 15px;
+    font-family: Georgia, serif;
+  }
+  #lda-cielo-app label:first-child { margin-top: 0; }
+  #lda-cielo-app input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid rgba(176, 141, 87, .55);
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #3B2416;
+    font-family: Georgia, serif;
+    font-size: 15.5px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  #lda-cielo-app input:focus {
+    outline: none;
+    border-color: #7B1E2B;
+    box-shadow: 0 0 0 2px rgba(123, 30, 43, .12);
+  }
+  #lda-cielo-app .lda-hint {
+    font-size: 13px;
+    color: #6B574C;
+    margin-top: 7px;
+    line-height: 1.5;
+  }
+  #lda-cielo-app .lda-btn {
+    display: inline-block;
+    background: #7B1E2B;
+    color: #FAF4EF;
+    border: 0;
+    border-radius: 999px;
+    padding: 14px 44px;
+    font-family: Georgia, serif;
+    font-size: 15.5px;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background .2s ease, transform .15s ease;
+  }
+  #lda-cielo-app .lda-btn:hover { background: #631621; transform: translateY(-1px); }
+  #lda-cielo-app .lda-btn-sec {
+    display: inline-block;
+    background: transparent;
+    color: #7B1E2B;
+    border: 1px solid #7B1E2B;
+    border-radius: 999px;
+    padding: 9px 22px;
+    font-family: Georgia, serif;
+    font-size: 13.5px;
+    cursor: pointer;
+    margin: 6px 5px 0;
+    transition: background .2s ease;
+  }
+  #lda-cielo-app .lda-btn-sec:hover { background: rgba(123, 30, 43, .08); }
+  #lda-cielo-app .lda-lista-wrap { position: relative; }
+  #lda-cielo-app #lda-lista {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 2px;
+    background: #FFFFFF;
+    z-index: 40;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 8px 22px rgba(59, 36, 22, .12);
+    border: 1px solid rgba(176, 141, 87, .35);
+  }
+  #lda-cielo-app #lda-lista:empty { display: none; border: 0; }
+  #lda-cielo-app #lda-lista button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #FFFFFF;
+    border: 0;
+    border-bottom: 1px solid rgba(176, 141, 87, .24);
+    color: #4A3B34;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    padding: 10px 14px;
+    cursor: pointer;
+  }
+  #lda-cielo-app #lda-lista button:hover { background: #FAF4EF; }
+  #lda-cielo-app .lda-err {
+    color: #7B1E2B;
+    font-size: 13.5px;
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  /* Informe completo */
+  #lda-cielo-app #lda-resultado {
+    display: none;
+    margin: 0 auto;
+    max-width: 760px;
+    background: #FFFBF4;
+    border: 1px solid rgba(176, 141, 87, .42);
+    border-radius: 10px;
+    padding: 28px 28px 26px;
+    box-shadow: 0 2px 12px rgba(59, 36, 22, .04);
+  }
+  #lda-cielo-app #lda-resultado h2 {
+    color: #7B1E2B;
+    font-style: italic;
+    font-weight: normal;
+    font-size: 22px;
+    margin: 38px 0 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(176, 141, 87, .42);
+    line-height: 1.3;
+    scroll-margin-top: 18px;
+  }
+  #lda-cielo-app #lda-resultado h3 {
+    color: #8E4A45;
+    font-weight: normal;
+    font-size: 17.5px;
+    margin: 22px 0 8px;
+    line-height: 1.35;
+  }
+  #lda-cielo-app #lda-resultado p {
+    margin: 0 0 15px;
+    font-size: 15.5px;
+    color: #4A3B34;
+    line-height: 1.8;
+    text-align: justify;
+  }
+  #lda-cielo-app .lda-intro {
+    border-left: 3px solid #7B1E2B;
+    padding: 12px 16px;
+    margin: 2px 0 20px;
+    font-size: 15.5px;
+    color: #3B2416;
+    background: rgba(250, 244, 232, .65);
+    border-radius: 0 6px 6px 0;
+  }
+  #lda-cielo-app .lda-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 14px 0 24px;
+    padding: 12px 14px;
+    border: 1px solid rgba(176, 141, 87, .35);
+    border-radius: 6px;
+    background: rgba(250, 244, 232, .52);
+  }
+  #lda-cielo-app .lda-toc-title {
+    width: 100%;
+    font-size: 12px;
+    color: #7A655A;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+  #lda-cielo-app .lda-toc a {
+    color: #7B1E2B;
+    text-decoration: none;
+    font-size: 12.8px;
+    padding: 4px 10px;
+    border: 1px solid rgba(123, 30, 43, .28);
+    border-radius: 999px;
+    background: #FFFFFF;
+    transition: background .2s ease;
+  }
+  #lda-cielo-app .lda-toc a:hover { background: rgba(123, 30, 43, .08); }
+
+  #lda-cielo-app .lda-svg-box {
+    text-align: center;
+    margin: 18px 0 22px;
+    padding: 16px 10px;
+    border-top: 1px solid rgba(176, 141, 87, .28);
+    border-bottom: 1px solid rgba(176, 141, 87, .28);
+    background: rgba(250, 244, 232, .35);
+  }
+  #lda-cielo-app .lda-svg-caption {
+    font-size: 12.5px;
+    color: #7A655A;
+    font-style: italic;
+    margin-top: 8px;
+  }
+  #lda-cielo-app .lda-hebrew {
+    font-family: "Times New Roman", "Arial", serif;
+    font-size: 21px;
+    color: #7B1E2B;
+    letter-spacing: 2px;
+    direction: rtl;
+    display: inline-block;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  #lda-cielo-app .lda-angel-block {
+    padding: 14px 16px;
+    margin: 16px 0;
+    border-left: 2.5px solid rgba(123, 30, 43, .6);
+    background: rgba(250, 244, 232, .38);
+    border-radius: 0 6px 6px 0;
+  }
+  #lda-cielo-app .lda-angel-meta {
+    font-size: 13px;
+    color: #A05A3C;
+    font-style: italic;
+    margin-bottom: 5px;
+  }
+  #lda-cielo-app .lda-angel-corr {
+    font-size: 13.5px;
+    color: #5A463B;
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px dashed rgba(176, 141, 87, .35);
+  }
+  #lda-cielo-app .lda-planet {
+    padding: 12px 0 14px 16px;
+    margin: 12px 0;
+    border-left: 2px solid rgba(176, 141, 87, .55);
+  }
+  #lda-cielo-app .lda-planet-meta {
+    font-size: 13px;
+    color: #A05A3C;
+    font-style: italic;
+    margin-bottom: 5px;
+  }
+  #lda-cielo-app .lda-table-wrap {
+    overflow-x: auto;
+    margin: 16px 0 20px;
+  }
+  #lda-cielo-app table.lda-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    color: #4A3B34;
+  }
+  #lda-cielo-app table.lda-table th {
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 1.5px solid rgba(176, 141, 87, .6);
+    color: #7B1E2B;
+    font-weight: normal;
+    font-style: italic;
+    background: rgba(176, 141, 87, .09);
+  }
+  #lda-cielo-app table.lda-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(176, 141, 87, .22);
+    vertical-align: top;
+  }
+  #lda-cielo-app .lda-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 10px;
+    margin: 16px 0 20px;
+  }
+  #lda-cielo-app .lda-stat {
+    border: 1px solid rgba(176, 141, 87, .45);
+    border-radius: 6px;
+    padding: 13px 8px;
+    text-align: center;
+    background: #FFFFFF;
+  }
+  #lda-cielo-app .lda-stat .num {
+    display: block;
+    font-size: 18px;
+    color: #7B1E2B;
+    margin-bottom: 3px;
+  }
+  #lda-cielo-app .lda-stat .lbl {
+    font-size: 11px;
+    color: #6B574C;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  #lda-cielo-app .lda-edu-note {
+    background: rgba(176, 141, 87, .09);
+    border-radius: 6px;
+    padding: 13px 16px;
+    margin: 14px 0 18px;
+    font-size: 14.5px;
+    color: #5A463B;
+    border-left: 2px solid rgba(176, 141, 87, .55);
+  }
+  #lda-cielo-app .lda-bars {
+    margin: 16px 0 18px;
+    padding: 14px 16px;
+    border: 1px solid rgba(176, 141, 87, .32);
+    border-radius: 6px;
+    background: rgba(250, 244, 232, .45);
+  }
+  #lda-cielo-app .lda-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;
+    font-size: 13.5px;
+  }
+  #lda-cielo-app .lda-bar-lbl { width: 78px; color: #5A463B; }
+  #lda-cielo-app .lda-bar-track {
+    flex: 1;
+    height: 11px;
+    background: rgba(176, 141, 87, .16);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  #lda-cielo-app .lda-bar-fill {
+    height: 100%;
+    background: #7B1E2B;
+    border-radius: 999px;
+  }
+  #lda-cielo-app .lda-bar-val { width: 38px; text-align: right; color: #7B1E2B; font-size: 12.5px; }
+  #lda-cielo-app .lda-aspect-list {
+    margin: 12px 0 18px;
+    padding: 0;
+    list-style: none;
+  }
+  #lda-cielo-app .lda-aspect-list li {
+    padding: 8px 0 8px 14px;
+    border-left: 2px solid rgba(123, 30, 43, .42);
+    margin: 8px 0;
+    font-size: 14.5px;
+  }
+  #lda-cielo-app .lda-pinaculos,
+  #lda-cielo-app .lda-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 11px;
+    margin: 16px 0 18px;
+  }
+  #lda-cielo-app .lda-pin,
+  #lda-cielo-app .lda-card-mini {
+    border: 1px solid rgba(176, 141, 87, .42);
+    border-radius: 6px;
+    padding: 13px 12px;
+    background: #FFFFFF;
+    text-align: center;
+  }
+  #lda-cielo-app .lda-pin strong,
+  #lda-cielo-app .lda-card-mini strong { display: block; color: #7B1E2B; font-size: 19px; font-weight: normal; }
+  #lda-cielo-app .lda-pin span,
+  #lda-cielo-app .lda-card-mini span { display: block; font-size: 12px; color: #6B574C; margin-top: 3px; line-height: 1.45; }
+  #lda-cielo-app .lda-rune-big {
+    font-size: 46px;
+    color: #7B1E2B;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  #lda-cielo-app .lda-pocket {
+    border: 1.5px solid #B08D57;
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin: 26px 0 18px;
+    background: #FAF4E8;
+  }
+  #lda-cielo-app .lda-pocket-title {
+    color: #7B1E2B;
+    font-style: italic;
+    font-size: 18px;
+    margin: 0 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(176, 141, 87, .45);
+    text-align: center;
+  }
+  #lda-cielo-app .lda-pocket-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 8px 18px;
+    font-size: 13.8px;
+    color: #3B2416;
+  }
+  #lda-cielo-app .lda-journal {
+    background: rgba(250, 244, 232, .65);
+    border: 1px solid rgba(176, 141, 87, .38);
+    border-radius: 6px;
+    padding: 16px 18px;
+    margin: 18px 0;
+  }
+  #lda-cielo-app .lda-journal ol { margin: 8px 0 0 18px; padding: 0; }
+  #lda-cielo-app .lda-journal li { margin-bottom: 10px; font-size: 15px; color: #4A3B34; }
+  #lda-cielo-app .lda-quote {
+    margin: 26px 0 12px;
+    padding: 12px 0 12px 16px;
+    border-left: 3px solid #7B1E2B;
+    font-style: italic;
+    color: #3B2416;
+    font-size: 16.5px;
+    line-height: 1.68;
+  }
+  #lda-cielo-app .lda-actions {
+    text-align: center;
+    margin-top: 26px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(176, 141, 87, .3);
+  }
+  #lda-cielo-app .lda-copy-msg {
+    font-size: 13px;
+    color: #7B1E2B;
+    margin-top: 8px;
+    min-height: 18px;
+  }
+  #lda-cielo-app .lda-foot {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 12.5px;
+    color: #7A655A;
+    font-style: italic;
+  }
+  #lda-cielo-app .lda-foot a { color: #7B1E2B; text-decoration: none; border-bottom: 1px dotted #7B1E2B; }
+  @media (max-width: 560px) {
+    #lda-cielo-app .lda-form-card,
+    #lda-cielo-app #lda-resultado { padding: 20px 16px; }
+  }
+  @media print {
+    #lda-cielo-app .lda-actions,
+    #lda-cielo-app .lda-toc,
+    #lda-cielo-app .lda-form-card { display: none !important; }
+    #lda-cielo-app #lda-resultado { border: 0; box-shadow: none; padding: 0; max-width: 100%; }
+  }
+</style>
+
+<div id="lda-cielo-app">
+  <form id="lda-formulario" class="lda-form-card" autocomplete="off">
+    <label for="lda-fecha">Fecha de nacimiento</label>
+    <input type="date" id="lda-fecha" value="" autocomplete="off" required>
+
+    <label for="lda-hora">Hora de nacimiento</label>
+    <input type="time" id="lda-hora" value="" autocomplete="off" required>
+
+    <label for="lda-lugar">Lugar de nacimiento (escribe tu población)</label>
+    <input id="lda-lugar" value="" autocomplete="off" placeholder="Ej.: Barcelona, España" required>
+    <div class="lda-lista-wrap"><div id="lda-lista"></div></div>
+    <div class="lda-hint">Puedes elegir tu ciudad en la lista desplegable para mayor precisión astronómica.</div>
+
+    <div id="lda-err" class="lda-err"></div>
+    <div style="text-align:center;margin-top:26px">
+      <button type="submit" class="lda-btn">Descubrir mi cielo</button>
+    </div>
+  </form>
+
+  <div id="lda-resultado"></div>
+</div>
+
+<script>
+(() => {
+  const fechaInput = document.getElementById('lda-fecha');
+  const horaInput = document.getElementById('lda-hora');
+  const lugarInput = document.getElementById('lda-lugar');
+  const lista = document.getElementById('lda-lista');
+  fechaInput.value = '';
+  horaInput.value = '';
+  lugarInput.value = '';
+
+  let elegido = null;
+  let timer = null;
+
+  lugarInput.addEventListener('input', () => {
+    elegido = null;
+    clearTimeout(timer);
+    const q = lugarInput.value.trim();
+    if (q.length < 3) { lista.innerHTML = ''; return; }
+    timer = setTimeout(async () => {
+      try {
+        const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=6&accept-language=es&q=' + encodeURIComponent(q));
+        const datos = await r.json();
+        lista.innerHTML = '';
+        datos.forEach(d => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = d.display_name;
+          b.onclick = () => {
+            elegido = { display_name: d.display_name, lat: parseFloat(d.lat), lon: parseFloat(d.lon) };
+            lugarInput.value = d.display_name;
+            lista.innerHTML = '';
+          };
+          lista.appendChild(b);
+        });
+      } catch (err) {
+        lista.innerHTML = '';
+      }
+    }, 420);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!lista.contains(e.target) && e.target !== lugarInput) lista.innerHTML = '';
+  });
+
+  // =========================================================
+  // UTILIDADES ASTRONÓMICAS (Meeus simplificado en JS puro)
+  // =========================================================
+  const DEG = Math.PI / 180;
+  const RAD = 180 / Math.PI;
+  const norm360 = x => ((x % 360) + 360) % 360;
+  const sinD = d => Math.sin(d * DEG);
+  const cosD = d => Math.cos(d * DEG);
+  const tanD = d => Math.tan(d * DEG);
+  const atan2D = (y, x) => Math.atan2(y, x) * RAD;
+
+  function julianDay(year, month, day, utHour) {
+    let y = year, m = month;
+    if (m <= 2) { y -= 1; m += 12; }
+    const A = Math.floor(y / 100);
+    const B = 2 - A + Math.floor(A / 4);
+    return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + day + utHour / 24 + B - 1524.5;
+  }
+
+  function estimateTZOffsetHours(lon, dateObj) {
+    if (lon >= -9.6 && lon <= 4.5 && dateObj.getFullYear() >= 1979) {
+      const m = dateObj.getMonth() + 1;
+      return (m >= 4 && m <= 10) ? 2 : 1;
+    }
+    return Math.round(lon / 15);
+  }
+
+  function sunLongitude(d) {
+    const w = 282.9404 + 4.70935e-5 * d;
+    const e = 0.016709 - 1.151e-9 * d;
+    const M = norm360(356.0470 + 0.9856002585 * d);
+    const E = M + RAD * e * sinD(M) * (1 + e * cosD(M));
+    const x = cosD(E) - e;
+    const y = Math.sqrt(1 - e * e) * sinD(E);
+    return norm360(atan2D(y, x) + w);
+  }
+
+  function moonLongitude(d) {
+    const N = norm360(125.1228 - 0.0529538083 * d);
+    const i = 5.1454;
+    const w = norm360(318.0634 + 0.1643573223 * d);
+    const a = 60.2666;
+    const e = 0.054900;
+    const M = norm360(115.3654 + 13.0649929509 * d);
+    let E = M + RAD * e * sinD(M) * (1 + e * cosD(M));
+    for (let k = 0; k < 2; k++) {
+      E = E - (E - RAD * e * sinD(E) - M) / (1 - e * cosD(E));
+    }
+    const x = a * (cosD(E) - e);
+    const y = a * Math.sqrt(1 - e * e) * sinD(E);
+    const r = Math.sqrt(x * x + y * y);
+    const v = atan2D(y, x);
+    const xh = r * (cosD(N) * cosD(v + w) - sinD(N) * sinD(v + w) * cosD(i));
+    const yh = r * (sinD(N) * cosD(v + w) + cosD(N) * sinD(v + w) * cosD(i));
+    let lon = atan2D(yh, xh);
+    const Ls = sunLongitude(d);
+    const Ms = norm360(356.0470 + 0.9856002585 * d);
+    const Lm = norm360(N + w + M);
+    const D = norm360(Lm - Ls);
+    const F = norm360(Lm - N);
+    lon += -1.274 * sinD(M - 2 * D)
+           + 0.658 * sinD(2 * D)
+           - 0.186 * sinD(Ms)
+           - 0.059 * sinD(2 * M - 2 * D)
+           - 0.057 * sinD(M - 2 * D + Ms)
+           + 0.053 * sinD(M + 2 * D)
+           + 0.046 * sinD(2 * D - Ms)
+           + 0.041 * sinD(M - Ms)
+           - 0.035 * sinD(D)
+           - 0.031 * sinD(M + Ms)
+           - 0.015 * sinD(2 * F - 2 * D);
+    return norm360(lon);
+  }
+
+  function planetGeoLon(name, d) {
+    const elems = {
+      Mercurio: { N: [48.3313, 3.24587e-5], i: [7.0047, 5.00e-8], w: [29.1241, 1.01444e-5], a: 0.387098, e: [0.205635, 5.59e-10], M: [168.6562, 4.0923344368] },
+      Venus:    { N: [76.6799, 2.46590e-5], i: [3.3946, 2.75e-8], w: [54.8910, 1.38374e-5], a: 0.723330, e: [0.006773, -1.302e-9], M: [48.0052, 1.6021302244] },
+      Marte:    { N: [49.5574, 2.11081e-5], i: [1.8497, -1.78e-8], w: [286.5016, 2.92961e-5], a: 1.523688, e: [0.093405, 2.516e-9], M: [18.6021, 0.5240207766] },
+      Júpiter:  { N: [100.4542, 2.76854e-5], i: [1.3030, -1.557e-7], w: [273.8777, 1.64505e-5], a: 5.20256, e: [0.048498, 4.469e-9], M: [19.8950, 0.0830853001] },
+      Saturno:  { N: [113.6634, 2.38980e-5], i: [2.4886, -1.081e-7], w: [339.3939, 2.97661e-5], a: 9.55475, e: [0.055546, -9.499e-9], M: [316.9670, 0.0334442282] },
+      Urano:    { N: [74.0005, 1.3978e-5], i: [0.7733, 1.9e-8], w: [96.6612, 3.0565e-5], a: 19.18171, e: [0.047318, 7.45e-9], M: [142.5905, 0.011725806] },
+      Neptuno:  { N: [131.7806, 3.0173e-5], i: [1.7700, -2.55e-7], w: [272.8461, -6.027e-6], a: 30.05826, e: [0.008606, 2.15e-9], M: [260.2471, 0.005995147] },
+      Plutón:   { N: [110.30347, 0], i: [17.14175, 0], w: [113.76329, 0], a: 39.48168677, e: [0.24880766, 0], M: [14.86205, 0.003964] }
+    };
+    const ws = 282.9404 + 4.70935e-5 * d;
+    const es = 0.016709 - 1.151e-9 * d;
+    const Ms = norm360(356.0470 + 0.9856002585 * d);
+    const Es = Ms + RAD * es * sinD(Ms) * (1 + es * cosD(Ms));
+    const xs = cosD(Es) - es;
+    const ys = Math.sqrt(1 - es * es) * sinD(Es);
+    const rs = Math.sqrt(xs * xs + ys * ys);
+    const vs = atan2D(ys, xs);
+    const sunX = rs * cosD(vs + ws);
+    const sunY = rs * sinD(vs + ws);
+
+    const p = elems[name];
+    const N = norm360(p.N[0] + p.N[1] * d);
+    const inc = p.i[0] + p.i[1] * d;
+    const w = norm360(p.w[0] + p.w[1] * d);
+    const e = p.e[0] + p.e[1] * d;
+    const M = norm360(p.M[0] + p.M[1] * d);
+    let E = M + RAD * e * sinD(M) * (1 + e * cosD(M));
+    for (let k = 0; k < 4; k++) E = E - (E - RAD * e * sinD(E) - M) / (1 - e * cosD(E));
+    const x = p.a * (cosD(E) - e);
+    const y = p.a * Math.sqrt(1 - e * e) * sinD(E);
+    const r = Math.sqrt(x * x + y * y);
+    const v = atan2D(y, x);
+    const xh = r * (cosD(N) * cosD(v + w) - sinD(N) * sinD(v + w) * cosD(inc));
+    const yh = r * (sinD(N) * cosD(v + w) + cosD(N) * sinD(v + w) * cosD(inc));
+    return norm360(atan2D(yh + sunY, xh + sunX));
+  }
+
+  function ascendantLon(jd, lat, lon) {
+    const T = (jd - 2451545.0) / 36525.0;
+    const gmst = 280.46061837 + 360.98564736629 * (jd - 2451545.0) + 0.000387933 * T * T;
+    const lst = norm360(gmst + lon);
+    const eps = 23.4393 - 0.0130 * T;
+    return norm360(atan2D(cosD(lst), -(sinD(lst) * cosD(eps) + tanD(lat) * sinD(eps))));
+  }
+
+  function angDist(a, b) {
+    const d = Math.abs(norm360(a - b));
+    return d > 180 ? 360 - d : d;
+  }
+
+  // =========================================================
+  // ILUSTRACIONES SVG PROPIAS
+  // =========================================================
+  function svgMoonPhase(elongDeg, illum) {
+    const r = 46, cx = 60, cy = 54;
+    const waxing = elongDeg <= 180;
+    const k = Math.cos(elongDeg * DEG);
+    const rx = Math.abs(k) * r;
+    const sweepOuter = waxing ? 1 : 0;
+    const sweepInner = (elongDeg < 90 || (elongDeg > 180 && elongDeg < 270))
+      ? (waxing ? 0 : 1)
+      : (waxing ? 1 : 0);
+    let pathLit = '';
+    if (illum >= 99) {
+      pathLit = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#F6E8C8"/>`;
+    } else if (illum > 1) {
+      pathLit = `<path d="M ${cx} ${cy - r} A ${r} ${r} 0 0 ${sweepOuter} ${cx} ${cy + r} A ${rx} ${r} 0 0 ${sweepInner} ${cx} ${cy - r} Z" fill="#F6E8C8"/>`;
+    }
+    return `
+      <svg viewBox="0 0 120 108" width="118" height="106" role="img" aria-label="Fase lunar natal">
+        <defs>
+          <radialGradient id="ldaMoonBg" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="#3B2B2B"/>
+            <stop offset="100%" stop-color="#221719"/>
+          </radialGradient>
+        </defs>
+        <circle cx="${cx}" cy="${cy}" r="${r + 2}" fill="url(#ldaMoonBg)" stroke="rgba(176,141,87,.7)" stroke-width="1.2"/>
+        ${pathLit}
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(246,232,200,.22)" stroke-width="0.8"/>
+      </svg>`;
+  }
+
+  function svgCelticWheel(activeName) {
+    const cx = 130, cy = 130, rOuter = 94, rInner = 40;
+    const items = [
+      { n: "Yule", a: 270 }, { n: "Imbolc", a: 315 }, { n: "Ostara", a: 0 }, { n: "Beltane", a: 45 },
+      { n: "Litha", a: 90 }, { n: "Lughnasadh", a: 135 }, { n: "Mabon", a: 180 }, { n: "Samhain", a: 225 }
+    ];
+    let spokes = '', labels = '';
+    items.forEach(it => {
+      const rad = it.a * DEG;
+      const x2 = cx + rOuter * Math.cos(rad);
+      const y2 = cy + rOuter * Math.sin(rad);
+      const isAct = it.n === activeName;
+      spokes += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${isAct ? '#7B1E2B' : 'rgba(176,141,87,.45)'}" stroke-width="${isAct ? '2.4' : '1'}"/>`;
+      const lx = cx + (rOuter + 24) * Math.cos(rad);
+      const ly = cy + (rOuter + 20) * Math.sin(rad) + 4;
+      spokes += `<circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="${isAct ? '6.2' : '3.2'}" fill="${isAct ? '#7B1E2B' : '#B08D57'}"/>`;
+      labels += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-family="Georgia,serif" font-size="${isAct ? '11.5' : '9.5'}" font-weight="${isAct ? 'bold' : 'normal'}" fill="${isAct ? '#7B1E2B' : '#6B574C'}">${it.n}</text>`;
+    });
+    return `
+      <svg viewBox="0 0 260 260" width="235" height="235" role="img" aria-label="Rueda del Año celta">
+        <circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="rgba(255,255,255,.35)" stroke="rgba(176,141,87,.7)" stroke-width="1.4"/>
+        <circle cx="${cx}" cy="${cy}" r="${rInner}" fill="#FAF4E8" stroke="rgba(176,141,87,.5)" stroke-width="1"/>
+        ${spokes}
+        ${labels}
+        <text x="${cx}" y="${cy + 3}" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#A05A3C">Rueda celta</text>
+      </svg>`;
+  }
+
+  function svgNatalWheel(planetas, ascLon) {
+    const cx = 140, cy = 140, rOut = 122, rMid = 98, rIn = 68;
+    const glifos = ["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"];
+    const pGlif = {
+      Sol: "☉", Luna: "☽", Ascendente: "AC", Mercurio: "☿", Venus: "♀",
+      Marte: "♂", Júpiter: "♃", Saturno: "♄", Urano: "♅", Neptuno: "♆", Plutón: "♇"
+    };
+    let sectors = '';
+    for (let i = 0; i < 12; i++) {
+      const ang = (180 - (i * 30 - ascLon)) * DEG;
+      const x1 = cx + rMid * Math.cos(ang), y1 = cy + rMid * Math.sin(ang);
+      const x2 = cx + rOut * Math.cos(ang), y2 = cy + rOut * Math.sin(ang);
+      sectors += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(176,141,87,.5)" stroke-width="0.9"/>`;
+      const midA = (180 - (i * 30 + 15 - ascLon)) * DEG;
+      const gx = cx + 110 * Math.cos(midA), gy = cy + 110 * Math.sin(midA) + 4;
+      sectors += `<text x="${gx.toFixed(1)}" y="${gy.toFixed(1)}" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#A05A3C">${glifos[i]}</text>`;
+    }
+    let dots = '';
+    planetas.forEach((p, idx) => {
+      if (p.nombre === 'Ascendente') return;
+      const ang = (180 - (p.lon - ascLon)) * DEG;
+      const rr = rIn + 14 + (idx % 2) * 8;
+      const px = cx + rr * Math.cos(ang), py = cy + rr * Math.sin(ang);
+      dots += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="8.5" fill="#FFFBF4" stroke="#7B1E2B" stroke-width="0.9"/>`;
+      dots += `<text x="${px.toFixed(1)}" y="${(py + 3.5).toFixed(1)}" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" fill="#7B1E2B">${pGlif[p.nombre]}</text>`;
+    });
+    return `
+      <svg viewBox="0 0 280 280" width="258" height="258" role="img" aria-label="Rueda astral simplificada">
+        <circle cx="${cx}" cy="${cy}" r="${rOut}" fill="rgba(255,255,255,.45)" stroke="rgba(176,141,87,.8)" stroke-width="1.3"/>
+        <circle cx="${cx}" cy="${cy}" r="${rMid}" fill="#FAF4E8" stroke="rgba(176,141,87,.6)" stroke-width="1"/>
+        <circle cx="${cx}" cy="${cy}" r="${rIn}" fill="#FFFBF4" stroke="rgba(176,141,87,.45)" stroke-width="0.9"/>
+        <line x1="${cx - rOut}" y1="${cy}" x2="${cx + rOut}" y2="${cy}" stroke="rgba(123,30,43,.38)" stroke-dasharray="3,3" stroke-width="1"/>
+        <text x="${cx - rOut + 12}" y="${cy - 4}" font-family="Georgia,serif" font-size="8.5" fill="#7B1E2B">ASC</text>
+        ${sectors}
+        ${dots}
+        <text x="${cx}" y="${cy + 3}" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#6B574C">Tu cielo natal</text>
+      </svg>`;
+  }
+
+  function svgTreeOfLife(activeSefNames) {
+    const nodes = [
+      { id: "Kéter", x: 110, y: 24 },
+      { id: "Jojmá", x: 162, y: 54 },
+      { id: "Biná", x: 58, y: 54 },
+      { id: "Jésed", x: 162, y: 100 },
+      { id: "Guevurá", x: 58, y: 100 },
+      { id: "Tiféret", x: 110, y: 126 },
+      { id: "Nétzaj", x: 162, y: 162 },
+      { id: "Hod", x: 58, y: 162 },
+      { id: "Yesod", x: 110, y: 192 },
+      { id: "Maljut", x: 110, y: 228 }
+    ];
+    const edges = [
+      [0,1],[0,2],[1,2],[1,3],[2,4],[1,5],[2,5],[3,4],[3,5],[4,5],
+      [3,6],[4,7],[5,6],[5,7],[5,8],[6,7],[6,8],[7,8],[8,9],[6,9],[7,9]
+    ];
+    const isAct = name => activeSefNames.some(s => s.startsWith(name));
+    let lines = edges.map(([a,b]) => `<line x1="${nodes[a].x}" y1="${nodes[a].y}" x2="${nodes[b].x}" y2="${nodes[b].y}" stroke="rgba(176,141,87,.42)" stroke-width="1"/>`).join('');
+    let circles = nodes.map(n => {
+      const act = isAct(n.id);
+      return `<circle cx="${n.x}" cy="${n.y}" r="${act ? 12 : 8.5}" fill="${act ? '#7B1E2B' : '#FFFBF4'}" stroke="${act ? '#7B1E2B' : '#B08D57'}" stroke-width="${act ? '1.6' : '1'}"/>
+              <text x="${n.x}" y="${n.y + (act ? 3.5 : 3)}" text-anchor="middle" font-family="Georgia,serif" font-size="${act ? '6.6' : '5.8'}" fill="${act ? '#FAF4EF' : '#5A463B'}">${n.id}</text>`;
+    }).join('');
+    return `
+      <svg viewBox="0 0 220 250" width="195" height="222" role="img" aria-label="Árbol de la Vida con tus Sefirot">
+        ${lines}
+        ${circles}
+      </svg>`;
+  }
+
+  function svgLifeCycles(ageYears) {
+    const marks = [
+      { y: 12, lbl: "Júpiter 12" },
+      { y: 29.5, lbl: "Saturno 29" },
+      { y: 42, lbl: "Urano 42" },
+      { y: 50, lbl: "Quirón 50" },
+      { y: 59, lbl: "Saturno 59" },
+      { y: 84, lbl: "Urano 84" }
+    ];
+    const maxY = 90;
+    const xPos = yr => 22 + (Math.min(maxY, Math.max(0, yr)) / maxY) * 296;
+    const currX = xPos(ageYears);
+    let mHtml = marks.map((m, i) => {
+      const mx = xPos(m.y);
+      const top = i % 2 === 0 ? 34 : 74;
+      return `<line x1="${mx.toFixed(1)}" y1="48" x2="${mx.toFixed(1)}" y2="58" stroke="#B08D57" stroke-width="1.2"/>
+              <text x="${mx.toFixed(1)}" y="${top}" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#6B574C">${m.lbl}</text>`;
+    }).join('');
+    return `
+      <svg viewBox="0 0 340 88" width="100%" style="max-width:440px" role="img" aria-label="Línea de grandes ciclos planetarios">
+        <line x1="22" y1="53" x2="318" y2="53" stroke="rgba(176,141,87,.65)" stroke-width="2.5" stroke-linecap="round"/>
+        ${mHtml}
+        <circle cx="${currX.toFixed(1)}" cy="53" r="6" fill="#7B1E2B" stroke="#FFFBF4" stroke-width="1.5"/>
+        <text x="${currX.toFixed(1)}" y="20" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="bold" fill="#7B1E2B">Tú (${ageYears.toFixed(1).replace('.', ',')} años)</text>
+      </svg>`;
+  }
+
+  // =========================================================
+  // DATOS SIMBÓLICOS
+  // =========================================================
+  const SIGNOS = [
+    { n: "Aries", e: "Fuego", m: "Cardinal", r: "Marte", desc: "empuje valiente, inicio franco, espontaneidad sincera y un fuego interior que abre camino donde antes no había sendero" },
+    { n: "Tauro", e: "Tierra", m: "Fijo", r: "Venus", desc: "pies firmes, paciencia fértil, constancia serena, lealtad honda y amor por todo lo auténtico, sencillo y palpable" },
+    { n: "Géminis", e: "Aire", m: "Mutable", r: "Mercurio", desc: "mente despierta, curiosidad inagotable, palabra ágil y facilidad natural para tender puentes entre mundos muy distintos" },
+    { n: "Cáncer", e: "Agua", m: "Cardinal", r: "Luna", desc: "ternura protectora, memoria emocional profunda, intuición doméstica y necesidad sagrada de hogar y pertenencia" },
+    { n: "Leo", e: "Fuego", m: "Fijo", r: "Sol", desc: "nobleza solar, calidez generosa, creatividad vibrante y un corazón que late con fuerza para dar luz a los suyos" },
+    { n: "Virgo", e: "Tierra", m: "Mutable", r: "Mercurio", desc: "oficio minucioso, lucidez práctica, espíritu de servicio honesto y capacidad de sanar el desorden con calma" },
+    { n: "Libra", e: "Aire", m: "Cardinal", r: "Venus", desc: "sentido fino de la belleza, amor por la justicia, diálogo amable y búsqueda constante de equilibrio y reciprocidad" },
+    { n: "Escorpio", e: "Agua", m: "Fijo", r: "Plutón (y Marte)", desc: "intensidad emocional, intuición certera para leer lo oculto, entrega profunda y fuerza extraordinaria para renacer" },
+    { n: "Sagitario", e: "Fuego", m: "Mutable", r: "Júpiter", desc: "sed de horizonte, fe abierta en la vida, sinceridad luminosa y vocación natural de explorar, aprender y enseñar" },
+    { n: "Capricornio", e: "Tierra", m: "Cardinal", r: "Saturno", desc: "disciplina serena, visión a largo plazo, resistencia silenciosa y respeto profundo por las cosas bien construidas" },
+    { n: "Acuario", e: "Aire", m: "Fijo", r: "Urano (y Saturno)", desc: "pensamiento libre, originalidad lúcida, conciencia humana amplia y alergia a los moldes estrechos o impuestos" },
+    { n: "Piscis", e: "Agua", m: "Mutable", r: "Neptuno (y Júpiter)", desc: "compasión oceánica, intuición poética, empatía casi física y conexión natural con la música, el arte y lo invisible" }
+  ];
+
+  const ELEMENTOS_INFO = {
+    Fuego: "aporta entusiasmo, coraje, calor humano e impulso vital",
+    Tierra: "aporta raíz firme, sentido práctico, paciencia y constancia",
+    Aire: "aporta curiosidad, diálogo, perspectiva mental y ligereza",
+    Agua: "aporta empatía, memoria emocional, intuición y hondura afectiva"
+  };
+  const MODALIDADES_INFO = {
+    Cardinal: "inicia procesos nuevos y empuja el movimiento",
+    Fijo: "sostiene, protege y profundiza lo que ya echó raíces",
+    Mutable: "adapta, aprende y une etapas distintas con flexibilidad"
+  };
+
+  const DIAS_SEMANA = [
+    { n: "domingo", p: "Sol", arc: "Miguel", desc: "el arcángel de la valentía solar, la claridad de propósito y la protección firme del corazón" },
+    { n: "lunes", p: "Luna", arc: "Gabriel", desc: "el arcángel de la intuición, los sueños fértiles, la palabra que anuncia y la ternura del hogar" },
+    { n: "martes", p: "Marte", arc: "Camael", desc: "el arcángel de la fuerza justa, el coraje sereno y los límites que defienden lo sagrado" },
+    { n: "miércoles", p: "Mercurio", arc: "Rafael", desc: "el gran sanador de la palabra, de los viajes, de la mente despejada y de la escucha compasiva" },
+    { n: "jueves", p: "Júpiter", arc: "Tzadkiel", desc: "el arcángel de la misericordia expansiva, la sabiduría bondadosa y la abundancia compartida" },
+    { n: "viernes", p: "Venus", arc: "Haniel", desc: "el arcángel de la armonía, la belleza natural, el afecto verdadero y la paz en los vínculos" },
+    { n: "sábado", p: "Saturno", arc: "Cassiel", desc: "el arcángel de la paciencia madura, el silencio fértil, la memoria de los ancestros y la ley del tiempo" }
+  ];
+
+  // Horas planetarias (orden caldeo: Saturno, Júpiter, Marte, Sol, Venus, Mercurio, Luna)
+  const CALDEO = [
+    { p: "Saturno", c: "paciencia, disciplina y raíz firme" },
+    { p: "Júpiter", c: "confianza, expansión y sabiduría amable" },
+    { p: "Marte", c: "empuje, valor y defensa de tus límites" },
+    { p: "Sol", c: "vitalidad, claridad y corazón noble" },
+    { p: "Venus", c: "armonía, ternura y amor por la belleza" },
+    { p: "Mercurio", c: "lucidez mental, diálogo y curiosidad" },
+    { p: "Luna", c: "intuición, sensibilidad y cuidado del hogar" }
+  ];
+  const DAY_CALDEO_START = [3, 6, 2, 5, 1, 4, 0]; // dom=Sol(3), lun=Luna(6), mar=Marte(2), mié=Merc(5), jue=Júp(1), vie=Ven(4), sáb=Sat(0)
+  function getPlanetaryHour(dow, hour) {
+    const startIdx = DAY_CALDEO_START[dow];
+    const hoursSinceSunrise = (hour - 6 + 24) % 24;
+    return CALDEO[(startIdx + hoursSinceSunrise) % 7];
+  }
+
+  const LUNAS_MES = [
+    "Luna del Lobo", "Luna de Nieve", "Luna del Gusano", "Luna Rosa",
+    "Luna de las Flores", "Luna de Fresa", "Luna del Ciervo", "Luna del Esturión",
+    "Luna de la Cosecha", "Luna del Cazador", "Luna del Castor", "Luna Fría"
+  ];
+
+  // Los 72 nombres hebreos (Shem HaMeforash) + correspondencias de coro
+  const SEF_CORO = [
+    { coro: "Serafines", arc: "Metatrón", sef: "Kéter (la Corona)", vela: "Blanca o dorada", incienso: "Olíbano (incienso puro)", momento: "Amanecer" },
+    { coro: "Querubines", arc: "Raziel", sef: "Jojmá (la Sabiduría)", vela: "Azul cielo o blanca", incienso: "Mirra y sándalo", momento: "Primera hora de la mañana" },
+    { coro: "Tronos", arc: "Tzaphkiel", sef: "Biná (el Entendimiento)", vela: "Índigo o violeta suave", incienso: "Cedro y lavanda", momento: "Media mañana" },
+    { coro: "Dominaciones", arc: "Tzadkiel", sef: "Jésed (la Misericordia)", vela: "Azul real o púrpura", incienso: "Canela y copal", momento: "Mediodía" },
+    { coro: "Potestades", arc: "Camael", sef: "Guevurá (la Fuerza justa)", vela: "Roja o burdeos", incienso: "Romero y sangre de drago", momento: "Tarde" },
+    { coro: "Virtudes", arc: "Rafael", sef: "Tiféret (la Belleza)", vela: "Amarilla o dorada", incienso: "Jazmín y naranja dulce", momento: "Puesta de sol" },
+    { coro: "Principados", arc: "Haniel", sef: "Nétzaj (la Victoria)", vela: "Verde o rosa suave", incienso: "Rosa y benjuí", momento: "Anochecer" },
+    { coro: "Arcángeles", arc: "Miguel", sef: "Hod (el Esplendor)", vela: "Naranja o ámbar", incienso: "Salvia y laurel", momento: "Noche temprana" },
+    { coro: "Ángeles", arc: "Gabriel", sef: "Yesod (el Fundamento)", vela: "Plata o blanca perlada", incienso: "Azahar y almizcle suave", momento: "Antes de dormir" }
+  ];
+
+  const HEB_72 = [
+    "והו","ילי","סיט","עלם","מהש","ללה","אכא","כהת",
+    "הזי","אלד","לאו","ההע","יזל","מבא","הרי","הקם",
+    "לאו","כלי","לוו","פהל","נלך","ייי","מלה","חהו",
+    "נתה","האא","ירת","שאה","ריי","אום","לכב","ושר",
+    "יחו","להח","כוק","מנד","אני","חעם","רהע","ייז",
+    "ההה","מיכ","וול","ילה","סאל","ערי","עשל","מיה",
+    "והו","דני","החש","עמם","ננא","נית","מבה","פוי",
+    "נמם","ייל","הרח","מצר","ומב","יהה","ענו","מחי",
+    "דמב","מנק","איע","חבו","ראה","יבם","היי","מום"
+  ];
+
+  const ANGELES_RAW = [
+    ["Vehuiah","3:3","voluntad pionera, lucidez para abrir caminos nuevos y coraje creativo","impaciencia, impulsividad o desánimo al chocar con lo lento"],
+    ["Jeliel","22:19","ternura conciliadora, fidelidad afectiva y don para traer paz al hogar","frialdad emocional o deseo de controlar a quien quieres"],
+    ["Sitael","91:2","capacidad de construir obras sólidas, palabra cumplida y nobleza práctica","prometer de más o caer en desconfianza cuando otros fallan"],
+    ["Elemiah","6:4","fuerza interior para reiniciar ciclos y proteger viajes físicos o del alma","angustia mental o aferrarte a etapas ya cerradas"],
+    ["Mahasiah","34:4","armonía profunda, talento para aprender con calma y rectitud bondadosa","exceso de autocomplacencia o evasión de conflictos necesarios"],
+    ["Lelahel","9:11","luz artística, intuición sanadora y capacidad de inspirar belleza alrededor","vanidad, dispersión o buscar aplauso externo"],
+    ["Achaiah","103:8","paciencia sabia y fértil, comprensión profunda de las leyes de la vida y mente metódica que descubre sentido donde otros solo ven retrasos","pereza mental, conformismo o impaciencia ante los procesos lentos de los demás"],
+    ["Cahetel","95:6","gratitud viva, conexión con la tierra fértil y sentido de abundancia natural","desapego de las raíces o sensación injusta de escasez"],
+    ["Haziel","25:6","misericordia sincera, cumplimiento de promesas y don para aliviar penas","rencor callado o prometer sin medir tus fuerzas"],
+    ["Aladiah","33:22","gracia regeneradora, segunda oportunidad y trato dulce que cura heridas","descuido del propio cuerpo o evadir responsabilidades"],
+    ["Lauviah (11)","18:46","serenidad de espíritu, sabiduría serena y protección frente a la envidia","orgullo silencioso o aislamiento cuando te sientes incomprendido"],
+    ["Hahaiah","10:1","refugio interior, sueños lúcidos y discreción protectora","refugiarte demasiado en fantasías o desconfiar de todos"],
+    ["Iezalel","98:4","fidelidad, amistad leal, memoria ágil y capacidad de unir personas distintas","celos, inflexibilidad o apego a viejos desacuerdos"],
+    ["Mebahel","9:9","amor por la verdad, sentido fino de justicia y defensa valiente del débil","rigidez excesiva o sentir que debes juzgarlo todo"],
+    ["Hariel","94:22","claridad mental, discernimiento puro y capacidad de renovar hábitos","dogmatismo o intolerancia hacia ritmos distintos al tuyo"],
+    ["Hakamiah","88:1","lealtad honorable, coraje íntegro y claridad para sostener tu palabra","rebeldía estéril o cargar con batallas que no son tuyas"],
+    ["Lauviah (17)","8:1","inspiración nocturna, profundidad filosófica y talento creativo","melancolía persistente o exceso de exigencia contigo mismo"],
+    ["Caliel","35:24","verdad transparente, mente analítica y justicia sin adornos","crítica severa o sospecha constante"],
+    ["Leuviah","40:1","memoria luminosa, paciencia afectiva y alegría serena en lo cotidiano","melancolía por el pasado o miedo al cambio"],
+    ["Pahaliah","120:1-2","rectitud moral, vocación de servicio y fuerza para vencer tentaciones","juicio duro hacia los errores propios o ajenos"],
+    ["Nelchael","31:14","sed insaciable de conocimiento, orden mental y amor por el estudio","escepticismo seco o exceso de intelectualización"],
+    ["Yeiayel","121:5","fortuna en viajes y negocios honestos, diplomacia y buena presencia","inconstancia o miedo a comprometerte con un proyecto"],
+    ["Melahel","121:8","don natural de sanación, amor por las plantas y valentía serena","descuidar tu energía al dar demasiado sin reponer"],
+    ["Haheuiah","33:18","instinto protector, prudencia práctica y honestidad en los acuerdos","desconfianza excesiva o miedo infundado"],
+    ["Nith-Haiah","9:1","sabiduría espiritual honda, silencio fértil y lectura certera de símbolos","aislamiento o usar el conocimiento para apartarte de la gente"],
+    ["Haaiah","119:145","diplomacia estratégica, amor por la justicia y discreción elegante","ambición fría o exceso de reserva emocional"],
+    ["Yerathel","140:1","expansión luminosa, optimismo justo y don para difundir buenas ideas","terquedad o intolerancia ante opiniones contrarias"],
+    ["Seheiah","71:12","salud resiliente, intuición ante el peligro y sentido común firme","preocupación constante o rigidez preventiva"],
+    ["Reiiel","54:4","liberación interior, lucidez espiritual, búsqueda sincera de verdad y fuerza silenciosa que te saca de ambientes que asfixian","fanatismo, rigidez en las ideas o sentir que siempre debes defenderte"],
+    ["Omael","71:5","fertilidad creativa, paciencia generosa y amor por la naturaleza viva","impaciencia por ver frutos antes de tiempo"],
+    ["Lecabel","71:16","inteligencia brillante, precisión práctica y talento organizativo","exceso de perfección o frialdad cuando solo manda la lógica"],
+    ["Vasariah","33:4","elocuencia amable, clemencia justa y buena memoria para el bien recibido","callar verdades importantes por agradar a todos"],
+    ["Yehuiah","94:11","sentido del deber, capacidad de liderazgo sereno y lealtad firme","exceso de control o desconfianza hacia tu equipo"],
+    ["Lehahiah","131:3","obediencia sabia a los ritmos de la vida, calma bajo presión y diplomacia","sumisión innecesaria o miedo a reclamar tu lugar"],
+    ["Chavakiah","116:1","reconciliación profunda, corazón que anhela la paz real y habilidad para tender puentes y sanar heridas familiares con equidad","callar demasiado por miedo al conflicto o guardar viejos rencores"],
+    ["Menadel","26:8","constancia en el trabajo, arraigo digno y liberación de cargas viejas","sensación de rutina pesada o apego a trabajos que ya no te nutren"],
+    ["Aniel","80:3","valentía para romper círculos viciosos, frescura mental y creatividad","dispersión o empezar demasiadas cosas a la vez"],
+    ["Haamiah","91:9","búsqueda de armonía sagrada, hospitalidad cálida y protección en el hogar","rigidez en rituales o cerrarte a lo espontáneo"],
+    ["Rehael","30:10","sanación profunda de la memoria familiar, respeto mutuo y escucha calma","cargar culpas ajenas o resentimiento guardado"],
+    ["Ieiazel","88:14","consuelo dulce en tiempos difíciles, amor por la lectura y la música","tristeza prolongada o dificultad para pedir ayuda"],
+    ["Hahahel","120:2","entrega auténtica, vocación humanitaria y fuerza serena en la prueba","martirio innecesario o descuidar tus propios límites"],
+    ["Mikael","121:7","orden lúcido, liderazgo ético y protección en caminos importantes","exceso de autoridad o rigidez ante los imprevistos"],
+    ["Veuliah","88:13","prosperidad bien ganada, generosidad protectora y libertad interior","dependencia material o miedo a perder seguridad"],
+    ["Yelahiah","119:108","valentía noble, sentido de justicia y éxito tras el esfuerzo paciente","dureza innecesaria o espíritu excesivamente combativo"],
+    ["Sehaliah","94:18","vitalidad que se levanta tras cada caída, alegría sencilla y renovación","agotamiento por querer hacerlo todo tú solo"],
+    ["Ariel","145:9","intuición fina para descubrir oportunidades ocultas y gratitud práctica","impaciencia por resultados rápidos o incredulidad"],
+    ["Asaliah","92:5","contemplación serena, claridad para unir lo material y lo espiritual","exceso de idealismo sin bajar los pies al suelo"],
+    ["Mihael","98:2","fecundidad en proyectos y afectos, paz en la pareja y presentimientos certeros","celos, desconfianza o miedo a la vulnerabilidad"],
+    ["Vehuel","145:3","elevación de ánimo, generosidad desinteresada y amor por la belleza","orgullo intelectual o distancia emocional"],
+    ["Daniel","103:8","elocuencia cálida, intuición consoladora y facilidad para resolver dudas","indecisión prolongada o querer conformar a todo el mundo"],
+    ["Hahasiah","104:31","vocación de cuidado profundo, sabiduría natural y equilibrio del alma","distracción o sentirte superado por el dolor ajeno"],
+    ["Imamiah","7:17","fuerza para cerrar etapas con dignidad, humildad sabia y libertad interior","aferrarte al orgullo cuando toca pedir perdón o soltar"],
+    ["Nanael","119:75","amor por el estudio tranquilo, introspección fértil y claridad serena","exceso de encierro o dificultad para compartir tus ideas"],
+    ["Nithael","103:19","juventud de espíritu, elegancia serena y estabilidad duradera","temor al paso del tiempo o apego excesivo a las formas"],
+    ["Mebahiah","102:12","lucidez moral, capacidad pedagógica y consuelo práctico","rigidez moral o exceso de seriedad"],
+    ["Poyel","145:14","buena fortuna sencilla, optimismo contagioso y palabra amable","conformismo o postergar decisiones importantes"],
+    ["Nemamiah","115:11","prosperidad honesta, mente despierta y espíritu protector","indecisión o críticas silenciosas"],
+    ["Yeialel","6:3","fortaleza emocional, claridad mental y franqueza directa","rudeza al hablar o encerrarte cuando sientes rabia"],
+    ["Harahel","113:3","riqueza interior, buen criterio con los recursos y amor por aprender","dispersión mental o apego al control económico"],
+    ["Mitzrael","145:17","equilibrio psicológico, lealtad noble y capacidad de reparación","terquedad o resistencia a escuchar consejos"],
+    ["Umabel","113:2","amistad sincera, afinidad con el conocimiento y alegría afectiva","apego excesivo o dependencia de la opinión ajena"],
+    ["Iah-Hel","119:159","amor por la sabiduría simple, armonía en casa y serenidad contemplativa","incomodidad con el ruido del mundo o exceso de reserva"],
+    ["Anauel","100:2","inteligencia práctica, salud robusta y mente abierta para prosperar","exceso de preocupación por lo material"],
+    ["Mehiel","33:18","inspiración viva, imaginación creativa y palabra que abriga","nerviosismo mental o vivir demasiado en la cabeza"],
+    ["Damabiah","90:13","generosidad desbordante, sabiduría emocional y paz profunda","ingenuidad o dar sin poner límites sanos"],
+    ["Manakel","38:21","dulzura serena, sueño reparador y capacidad de transformar hábitos","tendencia a evitar verdades incómodas"],
+    ["Eyael","37:4","consuelo en la vejez o en la pérdida, sabiduría honda y paz de espíritu","melancolía o nostalgia excesiva"],
+    ["Habuhiah","106:1","salud floreciente, amor por la tierra y alegría de compartir frutos","excesos o descuido de tu descanso"],
+    ["Rochel","16:5","restitución justa, hallazgo de lo perdido y sentido claro de la ley","aferrarte a cosas o agravios que ya deben soltarse"],
+    ["Jabamiah","1:1","capacidad alquímica de renovar cualquier situación y calma creadora","desánimo ante los inicios lentos"],
+    ["Haiaiel","109:30","valor protector, discernimiento luminoso y paz tras la tormenta","desconfianza o estar siempre en guardia"],
+    ["Mumiah","116:7","culminación serena de ciclos, plenitud y sabiduría práctica de cierre","miedo a terminar etapas o tristeza por el final"]
+  ];
+
+  function getAngel(num) {
+    const idx = ((num - 1) % 72 + 72) % 72;
+    const g = Math.floor(idx / 8);
+    const a = ANGELES_RAW[idx];
+    return {
+      num: idx + 1,
+      nombre: a[0],
+      hebreo: HEB_72[idx],
+      salmo: a[1],
+      don: a[2],
+      sombra: a[3],
+      coro: SEF_CORO[g].coro,
+      arc: SEF_CORO[g].arc,
+      sef: SEF_CORO[g].sef,
+      vela: SEF_CORO[g].vela,
+      incienso: SEF_CORO[g].incienso,
+      momento: SEF_CORO[g].momento
+    };
+  }
+
+  function getAngelIndices(month, day, hour, minute) {
+    const ref = new Date(2001, month - 1, day);
+    const mar21 = new Date(2001, 2, 21);
+    let diff = Math.floor((ref - mar21) / 86400000);
+    if (diff < 0) diff += 365;
+    const physical = Math.min(72, Math.floor(diff / 5) + 1);
+    const mar20 = new Date(2001, 2, 20);
+    let d2 = Math.floor((ref - mar20) / 86400000);
+    if (d2 < 0) d2 += 365;
+    const emotional = (d2 % 72) + 1;
+    const mental = (Math.floor((hour * 60 + minute) / 20) % 72) + 1;
+    return [physical, emotional, mental];
+  }
+
+  // Rueda celta (sin sección de altar/ritual de Sabbat)
+  const FIESTAS_CELTAS = [
+    { m: 2, d: 1, n: "Imbolc", op: "Lughnasadh", elem: "Tierra y Fuego joven", col: "blanco, plata y verde tierno", simb: "velas blancas, leche y primeros brotes", txt: "la fiesta del despertar silencioso bajo la tierra, cuando se encienden las primeras velas blancas en honor a la luz que regresa tras el corazón del invierno" },
+    { m: 3, d: 21, n: "Ostara", op: "Mabon", elem: "Aire y Tierra", col: "verde pastel, amarillo y lila", simb: "semillas, huevos pintados y flores de primavera", txt: "el equinoccio de primavera, momento sagrado de equilibrio perfecto entre la luz y la sombra donde todo brota con fuerza renovada" },
+    { m: 5, d: 1, n: "Beltane", op: "Samhain", elem: "Fuego vivo", col: "rojo, verde bosque y dorado", simb: "hogueras gemelas, flores silvestres y cintas", txt: "la gran fiesta de fuego de la primavera plena, cuando se encienden las hogueras gemelas de la vitalidad, la fertilidad, el deseo de vivir y la alegría del cuerpo" },
+    { m: 6, d: 21, n: "Litha", op: "Yule", elem: "Fuego solar", col: "dorado, naranja y amarillo", simb: "hierbas aromáticas, girasoles y fuego al aire libre", txt: "el solsticio de verano, la cumbre dorada de la luz solar, tiempo de plenitud, celebración al aire libre y gratitud por la abundancia viva" },
+    { m: 8, d: 1, n: "Lughnasadh", op: "Imbolc", elem: "Tierra madura", col: "ocre, trigo y cobre", simb: "espigas de trigo, pan recién horneado y frutos", txt: "la primera fiesta de la cosecha, cuando el trigo ya maduro se convierte en pan y se honra el fruto del esfuerzo paciente" },
+    { m: 9, d: 22, n: "Mabon", op: "Ostara", elem: "Agua y Tierra", col: "granate, ámbar y marrón", simb: "manzanas, hojas secas y balanzas", txt: "el equinoccio de otoño, pausa serena de gratitud donde el día y la noche vuelven a mirarse de frente antes del recogimiento" },
+    { m: 10, d: 31, n: "Samhain", op: "Beltane", elem: "Agua profunda", col: "negro, burdeos y naranja cálido", simb: "linternas, fotografías de ancestros y granadas", txt: "el Año Nuevo celta, umbral sagrado de silencio, memoria de los ancestros y transformación profunda en la puerta de la oscuridad fértil" },
+    { m: 12, d: 21, n: "Yule", op: "Litha", elem: "Fuego interior", col: "rojo oscuro, verde pino y oro", simb: "tronco de Yule, acebo y velas doradas", txt: "el solsticio de invierno, la noche más larga del año donde renace en silencio la chispa de un sol nuevo que vuelve a crecer" }
+  ];
+
+  function getNearestCeltic(month, day) {
+    const ref = new Date(2026, month - 1, day);
+    let best = null, bestDiff = 999, signed = 0;
+    for (const f of FIESTAS_CELTAS) {
+      for (const y of [2025, 2026, 2027]) {
+        const fd = new Date(y, f.m - 1, f.d);
+        const diff = Math.round((fd - ref) / 86400000);
+        if (Math.abs(diff) < bestDiff) { bestDiff = Math.abs(diff); best = f; signed = diff; }
+      }
+    }
+    return { fiesta: best, diff: bestDiff, before: signed > 0, exact: signed === 0 };
+  }
+
+  // Calendario celta de los 13 árboles (Ogham) — 13 lunas del año
+  const CELTIC_TREES = [
+    { start: [12, 24], end: [1, 20], arbol: "Abedul", ogham: "ᚁ", nombreOgham: "Beth", lema: "nuevos comienzos y purificación", desc: "la primera luz del invierno que despeja lo viejo con humildad y anuncia que un ciclo limpio vuelve a abrirse" },
+    { start: [1, 21], end: [2, 17], arbol: "Serbal", ogham: "ᚂ", nombreOgham: "Luis", lema: "visión despierta y protección", desc: "la lucidez serena que sabe distinguir el ruido de lo verdadero y resguardar el hogar interior" },
+    { start: [2, 18], end: [3, 17], arbol: "Fresno", ogham: "ᚃ", nombreOgham: "Nion", lema: "puente entre mundos y arraigo", desc: "las raíces hondas en la tierra unidas a ramas que escuchan el cielo, señal de conexión e intuición clara" },
+    { start: [3, 18], end: [4, 14], arbol: "Aliso", ogham: "ᚄ", nombreOgham: "Fearn", lema: "coraje firme y resistencia", desc: "la madera que no se pudre bajo el agua, recordatorio de temple y valentía serena ante las pruebas" },
+    { start: [4, 15], end: [5, 12], arbol: "Sauce", ogham: "ᚅ", nombreOgham: "Saille", lema: "intuición lunar y flexibilidad", desc: "la rama que se inclina con la corriente sin quebrarse, símbolo de empatía, escucha y sabiduría emocional" },
+    { start: [5, 13], end: [6, 9], arbol: "Espino", ogham: "ᚆ", nombreOgham: "Huath", lema: "umbral y paciencia sagrada", desc: "la flor blanca que guarda espinas discretas, enseñando que la dulzura verdadera también sabe poner límites" },
+    { start: [6, 10], end: [7, 7], arbol: "Roble", ogham: "ᚇ", nombreOgham: "Duir", lema: "fortaleza noble y puerta abierta", desc: "el gran rey del bosque, símbolo de lealtad inquebrantable, refugio generoso y fuerza que protege sin oprimir" },
+    { start: [7, 8], end: [8, 4], arbol: "Acebo", ogham: "ᚈ", nombreOgham: "Tinne", lema: "equilibrio justo y defensa serena", desc: "el verdor constante en plena prueba, símbolo de rectitud, equilibrio interior y respeto por la verdad" },
+    { start: [8, 5], end: [9, 1], arbol: "Avellano", ogham: "ᚉ", nombreOgham: "Coll", lema: "sabiduría concentrada e ingenio", desc: "la nuez pequeña que guarda alimento denso, símbolo de mente despierta, poesía y escucha profunda" },
+    { start: [9, 2], end: [9, 29], arbol: "Vid", ogham: "ᚊ", nombreOgham: "Muin", lema: "cosecha interior y discernimiento", desc: "el fruto que necesita tiempo para madurar, recordando que las experiencias difíciles también dan sabiduría" },
+    { start: [9, 30], end: [10, 27], arbol: "Hiedra", ogham: "ᚋ", nombreOgham: "Gort", lema: "perseverancia y vínculo fiel", desc: "la planta que trepa con constancia y sigue verde en el frío, símbolo de tenacidad y búsqueda incansable de luz" },
+    { start: [10, 28], end: [11, 24], arbol: "Caña", ogham: "ᚌ", nombreOgham: "Ngetal", lema: "claridad, canto y secreto guardado", desc: "el tallo hueco que convierte el viento en música, invitándote a expresar lo verdadero con armonía y calma" },
+    { start: [11, 25], end: [12, 23], arbol: "Saúco", ogham: "ᚍ", nombreOgham: "Ruis", lema: "cierre sabio y regeneración", desc: "la puerta del final del año, que enseña a despedir con gratitud lo cumplido para renacer con ligereza" }
+  ];
+
+  function getCelticTree(month, day) {
+    const val = month * 100 + day;
+    for (const t of CELTIC_TREES) {
+      const s = t.start[0] * 100 + t.start[1];
+      const e = t.end[0] * 100 + t.end[1];
+      if (s <= e) {
+        if (val >= s && val <= e) return t;
+      } else {
+        if (val >= s || val <= e) return t;
+      }
+    }
+    return CELTIC_TREES[0];
+  }
+
+  // Arcanos Mayores (Tarot evolutivo de nacimiento)
+  const ARCANOS = {
+    1: { n: "I · El Mago", d: "iniciativa creadora, ingenio despierto y capacidad de manifestar ideas con las propias manos" },
+    2: { n: "II · La Sacerdotisa", d: "intuición silenciosa, memoria interior y sabiduría que escucha antes de hablar" },
+    3: { n: "III · La Emperatriz", d: "creatividad fértil, cuidado generoso y talento para hacer crecer la belleza cotidiana" },
+    4: { n: "IV · El Emperador", d: "estructura firme, protección responsable y orden que da seguridad a los suyos" },
+    5: { n: "V · El Sumo Sacerdote", d: "guía ética, amor por la enseñanza y puente entre la tradición y la vida diaria" },
+    6: { n: "VI · Los Enamorados", d: "elección consciente desde el corazón, armonía en los vínculos y autenticidad afectiva" },
+    7: { n: "VII · El Carro", d: "determinación valiente, dirección clara y fuerza para avanzar pese a los vientos contrarios" },
+    8: { n: "VIII · La Justicia", d: "equilibrio sereno, honestidad directa y respeto profundo por lo que es justo" },
+    9: { n: "IX · El Ermitaño", d: "búsqueda interior lúcida, prudencia madura y lámpara propia en medio del ruido" },
+    10: { n: "X · La Rueda de la Fortuna", d: "comprensión de los ciclos, adaptabilidad y confianza ante los giros de la vida" },
+    11: { n: "XI · La Fuerza", d: "dominio amable del impulso, coraje tranquilo y ternura más poderosa que la dureza" },
+    12: { n: "XII · El Colgado", d: "capacidad de mirar desde otro ángulo, pausa fértil y entrega sin rendirse" },
+    13: { n: "XIII · La Muerte (Transformación)", d: "valor para soltar lo que ya cumplió su ciclo y renacer más ligero y verdadero" },
+    14: { n: "XIV · La Templanza", d: "alquimia paciente, sanación suave y don natural para mezclar opuestos en armonía" },
+    15: { n: "XV · El Diablo", d: "reconocimiento honesto del deseo, vitalidad intensa y libertad al romper ataduras viejas" },
+    16: { n: "XVI · La Torre", d: "liberación de estructuras falsas y despertar sincero hacia lo que sí es real" },
+    17: { n: "XVII · La Estrella", d: "esperanza serena, inspiración limpia y confianza silenciosa en tu camino" },
+    18: { n: "XVIII · La Luna", d: "sensibilidad profunda, imaginación fértil e intuición para cruzar zonas de sombra" },
+    19: { n: "XIX · El Sol", d: "claridad vital, alegría sencilla y calor humano que ilumina sin quemar" },
+    20: { n: "XX · El Juicio", d: "llamada interior a despertar, renovación profunda y reconciliación con la propia historia" },
+    21: { n: "XXI · El Mundo", d: "plenitud, integración de aprendizajes y conciencia amplia de formar parte de un todo" },
+    22: { n: "0 · El Loco", d: "espíritu libre, fe abierta en el viaje y frescura para comenzar de nuevo" }
+  };
+  function reduceTarot(n) {
+    let x = n;
+    while (x > 22) x = String(x).split('').reduce((a,b)=>a+Number(b),0);
+    return x === 0 ? 22 : x;
+  }
+
+  // 24 Runas del Futhark antiguo (ciclo solar desde el 29 de junio aprox.)
+  const RUNAS = [
+    ["ᚠ","Fehu","riqueza viva y gratitud","valorar lo que ya tienes antes de buscar más"],
+    ["ᚢ","Uruz","fuerza vital y salud","confiar en tu resistencia sin ignorar tu descanso"],
+    ["ᚦ","Thurisaz","protección y límite claro","actuar con prudencia antes de responder en caliente"],
+    ["ᚨ","Ansuz","palabra sabia e inspiración","escuchar señales discretas y hablar con verdad"],
+    ["ᚱ","Raidho","camino y movimiento justo","honrar el ritmo del viaje y no solo la meta"],
+    ["ᚲ","Kenaz","antorcha interior y oficio","mantener viva la curiosidad creadora"],
+    ["ᚷ","Gebo","intercambio honesto y alianza","dar y recibir en equilibrio"],
+    ["ᚹ","Wunjo","alegría serena y pertenencia","celebrar las pequeñas victorias cotidianas"],
+    ["ᚺ","Hagalaz","sacudida que limpia","ver la crisis como terreno fértil para lo nuevo"],
+    ["ᚾ","Nauthiz","necesidad y temple","transformar la escasez en claridad de prioridades"],
+    ["ᛁ","Isa","pausa y quietud","no forzar respuestas antes de tiempo"],
+    ["ᛃ","Jera","cosecha merecida","respetar los tiempos de siembra y maduración"],
+    ["ᛇ","Eihwaz","raíz y perseverancia","doblarse un poco sin quebrarse nunca"],
+    ["ᛈ","Perthro","misterio y destino abierto","aceptar lo inesperado con calma lúcida"],
+    ["ᛉ","Algiz","amparo y vigilancia serena","cuidar tu energía y tus límites sanos"],
+    ["ᛊ","Sowilo","luz solar y claridad","avanzar con franqueza y confianza en tu luz"],
+    ["ᛏ","Tiwaz","rectitud y coraje noble","defender lo justo sin caer en la dureza"],
+    ["ᛒ","Berkano","nacimiento y cuidado","alimentar proyectos nuevos con ternura constante"],
+    ["ᛖ","Ehwaz","compañerismo y avance","cuidar la lealtad en los equipos que te acompañan"],
+    ["ᛗ","Mannaz","humanidad compartida","reconocerte en el espejo de los demás"],
+    ["ᛚ","Laguz","agua fluida e intuición","dejar que la emoción corra sin estancarse"],
+    ["ᛜ","Ingwaz","semilla guardada","dar forma en silencio antes de mostrar el fruto"],
+    ["ᛞ","Dagaz","amanecer y giro limpio","abrirte a un cambio de mirada sin miedo"],
+    ["ᛟ","Othala","hogar y legado","honrar lo heredado eligiendo qué quieres conservar"]
+  ];
+  function getBirthRune(month, day) {
+    const ref = new Date(2001, month - 1, day);
+    const start = new Date(2001, 5, 29); // 29 junio inicio tradicional moderno del ciclo Fehu
+    let diff = Math.floor((ref - start) / 86400000);
+    if (diff < 0) diff += 365;
+    const idx = Math.floor((diff / 365) * 24) % 24;
+    return RUNAS[idx];
+  }
+
+  // Chakras según elemento dominante y ausente
+  const CHAKRAS_ELEM = {
+    Fuego: { n: "Plexo solar (Manipura)", col: "amarillo dorado", resp: "respiración diafragmática lenta (inhala 4, exhala 4) para templar la energía sin quemarte" },
+    Tierra: { n: "Raíz (Muladhara)", col: "rojo oscuro o terracota", resp: "respiración honda sintiendo la planta de los pies firme en el suelo (inhala 4, sostén 2, exhala 6)" },
+    Aire: { n: "Corazón y Garganta (Anahata / Vishuddha)", col: "verde suave y azul claro", resp: "respiración fluida abriendo el pecho al inhalar y soltando tensión de hombros al exhalar" },
+    Agua: { n: "Sacro (Svadhisthana)", col: "naranja cálido", resp: "respiración suave y ondular, exhalando lento para soltar emociones retenidas" }
+  };
+
+  // Zodiaco chino
+  const CHINO_ANIMALES = [
+    { n: "Rata", ley: "se subió al lomo del Buey para cruzar el río sin agotarse y saltó a la orilla en el último instante, ganándose el primer puesto por astucia e ingenio", comp: "el Dragón y el Mono", sec: "el Buey", reto: "el Caballo", dir: "Norte", est: "invierno" },
+    { n: "Buey", ley: "avanzó sin prisa ni quejas por las aguas bravas cargando con paso firme y constante, ganando el respeto eterno por su nobleza y resistencia", comp: "la Serpiente y el Gallo", sec: "la Rata", reto: "la Cabra", dir: "Nornoreste", est: "fin del invierno" },
+    { n: "Tigre", ley: "se lanzó a cruzar el río luchando cuerpo a cuerpo contra la corriente con pura valentía, llegando majestuoso en tercer lugar como símbolo de coraje protector", comp: "el Caballo y el Perro", sec: "el Cerdo (Jabalí)", reto: "el Mono", dir: "Estenoreste", est: "inicio de primavera" },
+    { n: "Conejo", ley: "cruzó saltando con elegancia de piedra en piedra y apoyándose en troncos flotantes, demostrando que la calma y la gracia también conquistan metas grandes", comp: "la Cabra y el Cerdo (Jabalí)", sec: "el Perro", reto: "el Gallo", dir: "Este", est: "primavera" },
+    { n: "Dragón", ley: "pudo haber llegado primero volando por el cielo, pero se detuvo para traer lluvia a una aldea sedienta y soplar suavemente para ayudar al Conejo", comp: "la Rata y el Mono", sec: "el Gallo", reto: "el Perro", dir: "Estesureste", est: "fin de primavera" },
+    { n: "Serpiente", ley: "se enroscó discretamente junto a la pezuña del Caballo para cruzar sin gastar fuerzas, apareciendo de pronto con una sabiduría silenciosa e imprevista", comp: "el Buey y el Gallo", sec: "el Mono", reto: "el Cerdo (Jabalí)", dir: "Sursureste", est: "inicio de verano" },
+    { n: "Caballo", ley: "galopó con entusiasmo desbordante hacia la orilla, demostrando un corazón libre, generoso y siempre sediento de horizontes abiertos", comp: "el Tigre y el Perro", sec: "la Cabra", reto: "la Rata", dir: "Sur", est: "verano" },
+    { n: "Cabra", ley: "unió fuerzas con el Mono y el Gallo sobre una balsa improvisada, recordando al mundo la fuerza serena de la cooperación y la ternura", comp: "el Conejo y el Cerdo (Jabalí)", sec: "el Caballo", reto: "el Buey", dir: "Sursuroeste", est: "fin de verano" },
+    { n: "Mono", ley: "usó su ingenio ágil y su humor despierto para improvisar soluciones entre las olas, ganando su sitio con chispa y adaptabilidad", comp: "la Rata y el Dragón", sec: "la Serpiente", reto: "el Tigre", dir: "Oestesuroeste", est: "inicio de otoño" },
+    { n: "Gallo", ley: "observó la corriente con ojos atentos y organizó la travesía con precisión, llegando con orgullo y espíritu vigilante", comp: "el Buey y la Serpiente", sec: "el Dragón", reto: "el Conejo", dir: "Oeste", est: "otoño" },
+    { n: "Perro", ley: "se entretuvo jugando y cuidando a los demás en el agua cristalina, demostrando que su lealtad y su corazón bueno siempre valen más que la prisa", comp: "el Tigre y el Caballo", sec: "el Conejo", reto: "el Dragón", dir: "Oestenoroeste", est: "fin de otoño" },
+    { n: "Cerdo (Jabalí)", ley: "se detuvo a comer y descansar tranquilamente antes de cruzar, llegando con una sonrisa noble que honra la abundancia y la bondad sencilla", comp: "el Conejo y la Cabra", sec: "el Tigre", reto: "la Serpiente", dir: "Nornoroeste", est: "inicio de invierno" }
+  ];
+  const CHINO_HORAS = [
+    "la Rata (23:00–01:00)", "el Buey (01:00–03:00)", "el Tigre (03:00–05:00)",
+    "el Conejo (05:00–07:00)", "el Dragón (07:00–09:00)", "la Serpiente (09:00–11:00)",
+    "el Caballo (11:00–13:00)", "la Cabra (13:00–15:00)", "el Mono (15:00–17:00)",
+    "el Gallo (17:00–19:00)", "el Perro (19:00–21:00)", "el Cerdo (21:00–23:00)"
+  ];
+  const CHINO_ELEMS = [
+    { n: "Madera", desc: "aporta crecimiento generoso, creatividad viva, raíces firmes y visión de futuro", consejo: "descansar sin culpa y no exigirte brotar a toda velocidad en cada estación" },
+    { n: "Fuego", desc: "aporta calidez magnética, coraje apasionado, entusiasmo vivo y presencia luminosa", consejo: "bajar el ritmo cuando sientas saturación para proteger tu energía vital" },
+    { n: "Tierra", desc: "aporta estabilidad serena, sentido práctico, fidelidad honda y espíritu protector", consejo: "abrir ventanas al cambio y permitirte pedir ayuda cuando llevas mucho peso" },
+    { n: "Metal", desc: "aporta temple claro, firmeza ética, sentido de justicia y voluntad decidida", consejo: "cuidar la flexibilidad emocional y recordar que la ternura no resta fuerza" },
+    { n: "Agua", desc: "aporta intuición fluida, empatía profunda, escucha calma y capacidad de adaptación", consejo: "poner límites claros para no absorber cargas ni dudas que no son tuyas" }
+  ];
+  function getChineseZodiac(year, month, day, hour) {
+    let zy = year;
+    if (month === 1 || (month === 2 && day <= 4)) zy = year - 1;
+    const animalIdx = ((zy - 4) % 12 + 12) % 12;
+    const elemIdx = Math.floor((((zy - 4) % 10) + 10) % 10 / 2);
+    const yang = ((zy - 4) % 2 === 0);
+    const hIdx = Math.floor(((hour + 1) % 24) / 2);
+    return { animal: CHINO_ANIMALES[animalIdx], elem: CHINO_ELEMS[elemIdx], polaridad: yang ? "Yang" : "Yin", hora: CHINO_HORAS[hIdx] };
+  }
+
+  function reduceKeepMasters(n) {
+    let x = n;
+    while (x > 9 && x !== 11 && x !== 22 && x !== 33) {
+      x = String(x).split('').reduce((a, b) => a + parseInt(b, 10), 0);
+    }
+    return x;
+  }
+
+  const CAMINOS = {
+    1: "el camino del pionero independiente, llamado a abrir senda propia con valentía, iniciativa y autenticidad",
+    2: "el camino del mediador sensible, llamado a tejer puentes, escuchar con alma fina y cultivar la paz verdadera",
+    3: "el camino de la expresión luminosa, llamado a dar voz, belleza, palabra y alegría creadora al mundo",
+    4: "el camino del constructor paciente, llamado a crear cimientos sólidos, orden sereno y refugios duraderos",
+    5: "el camino del espíritu libre, llamado a experimentar, aprender del cambio y vivir con curiosidad despierta",
+    6: "el camino del cuidador amoroso, llamado a sostener el hogar, proteger los vínculos y crear belleza cotidiana",
+    7: "el camino del buscador interior, llamado a estudiar en profundidad, observar en silencio y hallar verdades limpias",
+    8: "el camino del realizador justo, llamado a equilibrar el poder material con la integridad y la generosidad",
+    9: "el camino del alma humanitaria, llamado a cerrar ciclos con compasión y servir al bien común sin apego",
+    11: "el Número Maestro 11, el mensajero intuitivo: nunca se reduce porque vibra como un puente directo entre la lucidez cotidiana y la inspiración espiritual, llamándote a confiar en tus corazonadas y encender claridad alrededor",
+    22: "el Número Maestro 22, el gran constructor de sueños: nunca se reduce porque une la visión más alta con la capacidad práctica de volverla realidad útil y duradera para mucha gente",
+    33: "el Número Maestro 33, el camino de la compasión y del maestro de maestros: nunca se reduce porque reúne la palabra creadora del 3 con el cuidado amoroso del 6, invitándote a sanar con presencia sincera sin olvidar cuidarte a ti mismo"
+  };
+
+  const ANOS_PERS = {
+    1: "un tiempo de comienzos valientes, siembra de proyectos nuevos y recuperación de autonomía para inaugurar el ciclo siguiente",
+    2: "un tiempo de paciencia fértil, escucha fina, alianzas cuidadas y maduración tranquila de lo que acabas de sembrar",
+    3: "un tiempo de expansión creativa, comunicación abierta, reencuentros luminosos y alegría expresada sin miedo",
+    4: "un tiempo de orden práctico, trabajo constante, cimientos firmes y organización paciente de tu vida material",
+    5: "un tiempo de movimiento renovador, cambios de aire, aprendizajes frescos y libertad para soltar lo que ya aprieta",
+    6: "un tiempo centrado en el hogar, la familia, los afectos profundos y el cuidado amoroso de tu espacio cotidiano",
+    7: "un tiempo de introspección fértil, estudio sereno, descanso reparador y escucha limpia de tu voz interior",
+    8: "un tiempo de cosecha merecida, decisiones claras, orden económico y afirmación justa de tu propio valor",
+    9: "un tiempo de cierre sereno de ciclos, balance honesto y liberación de mochilas viejas para hacer espacio a lo nuevo",
+    11: "un Año Maestro 11 (que nunca se reduce): un periodo de despertares claros, intuición agudizada e inspiración profunda donde las señales discretas guían tus pasos",
+    22: "un Año Maestro 22 (que nunca se reduce): un periodo de construcción ambiciosa y real, ideal para aterrizar proyectos grandes con pies firmes",
+    33: "un Año Maestro 33 (que nunca se reduce): un periodo de entrega compasiva, sanación afectiva y enseñanza desde el ejemplo cotidiano"
+  };
+
+  const DON_DIA = {
+    1: "iniciativa natural y capacidad de empezar de cero sin perder tu norte",
+    2: "tacto fino, empatía silenciosa y don para percibir lo que no se dice en voz alta",
+    3: "chispa creativa, cercanía cálida y talento para levantar el ánimo alrededor",
+    4: "método práctico, constancia admirable y mano firme para sostener lo importante",
+    5: "adaptabilidad viva, ingenio despierto y amor sano por la libertad",
+    6: "corazón protector, sentido del hogar y vocación natural de cuidar bien",
+    7: "mirada analítica, intuición serena y gusto por comprender el fondo de las cosas",
+    8: "determinación realista, sentido de justicia y fuerza para organizar recursos",
+    9: "amplitud de miras, nobleza generosa y facilidad para comprender vidas distintas",
+    11: "percepción sutil y sensibilidad especial para captar símbolos y corazonadas",
+    22: "visión amplia unida a un sentido práctico poco común para materializar ideas",
+    33: "presencia sanadora y corazón dispuesto a sostener a otros con ternura"
+  };
+
+  const fmtNum = n => n.toLocaleString('es-ES');
+
+  document.getElementById('lda-formulario').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fVal = fechaInput.value;
+    const hVal = horaInput.value;
+    const lVal = lugarInput.value.trim();
+    const errBox = document.getElementById('lda-err');
+    errBox.textContent = '';
+
+    if (!fVal || !hVal || !lVal) {
+      errBox.textContent = 'Por favor, completa fecha, hora y lugar de nacimiento.';
+      return;
+    }
+
+    const [Y, M, D] = fVal.split('-').map(Number);
+    const [HH, MM] = hVal.split(':').map(Number);
+    const locText = (elegido && elegido.display_name) || lVal;
+    const lat = elegido ? elegido.lat : 41.3851;
+    const lon = elegido ? elegido.lon : 2.1734;
+
+    const birthLocal = new Date(Y, M - 1, D, HH, MM, 0);
+    const tzOffset = estimateTZOffsetHours(lon, birthLocal);
+    const jd = julianDay(Y, M, D, HH + MM / 60 - tzOffset);
+    const dDays = jd - 2451543.5;
+
+    const mesesNombre = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+    const fechaBonita = `${D} de ${mesesNombre[M - 1]} de ${Y}`;
+    const horaBonita = `${String(HH).padStart(2,'0')}:${String(MM).padStart(2,'0')}`;
+    const diaInfo = DIAS_SEMANA[birthLocal.getDay()];
+    const horaPlan = getPlanetaryHour(birthLocal.getDay(), HH);
+
+    // Ángeles natales + Ángel del momento actual
+    const now = new Date();
+    const [n1, n2, n3] = getAngelIndices(M, D, HH, MM);
+    const a1 = getAngel(n1), a2 = getAngel(n2), a3 = getAngel(n3);
+    const [nNow] = getAngelIndices(now.getMonth() + 1, now.getDate(), 12, 0);
+    const aNow = getAngel(nNow);
+
+    // Luna, Triple Diosa y Rueda celta
+    const sunL = sunLongitude(dDays);
+    const moonL = moonLongitude(dDays);
+    const elongation = norm360(moonL - sunL);
+    const illum = Math.round(((1 - cosD(elongation)) / 2) * 100);
+    let faseNombre = "Luna nueva", faseDesc = "", faseConsejo = "", tripleDiosa = "", tripleDesc = "";
+    if (elongation < 15 || elongation > 345) {
+      faseNombre = "Luna nueva";
+      faseDesc = "un instante de siembra silenciosa, donde la intuición trabaja bajo tierra antes de mostrar resultados";
+      faseConsejo = "empezar pequeño y en secreto, confiando en las semillas que todavía no se ven";
+      tripleDiosa = "La Anciana (o Luna Oscura)";
+      tripleDesc = "el arquetipo de la sabiduría silenciosa, la intuición profunda y la capacidad de gestar en la oscuridad fértil";
+    } else if (elongation < 75) {
+      faseNombre = "Luna creciente";
+      faseDesc = "una energía joven que empuja hacia delante, llena de curiosidad, ganas de aprender y primeros brotes";
+      faseConsejo = "dar el primer paso concreto aunque el plan no esté perfecto todavía";
+      tripleDiosa = "La Doncella";
+      tripleDesc = "el arquetipo de la curiosidad limpia, el inicio valiente y las ganas de explorar el mundo";
+    } else if (elongation < 105) {
+      faseNombre = "cuarto creciente";
+      faseDesc = "un pulso de decisión y acción: la etapa en la que los proyectos superan la primera duda y toman cuerpo";
+      faseConsejo = "elegir una prioridad real y sostenerla con constancia ante las primeras resistencias";
+      tripleDiosa = "La Doncella en expansión";
+      tripleDesc = "el arquetipo del coraje práctico que convierte un sueño joven en acción real";
+    } else if (elongation < 165) {
+      faseNombre = (illum >= 90 ? "Luna casi llena (gibosa creciente)" : "Luna gibosa creciente");
+      faseDesc = "un momento de máxima maduración luminosa, en el que las emociones y los deseos crecen con fuerza hacia su plenitud";
+      faseConsejo = "pulir los detalles con paciencia y cuidar la calidad de lo que ya está tomando forma";
+      tripleDiosa = "La Madre naciente";
+      tripleDesc = "el arquetipo que cuida, nutre y pule con dedicación aquello que está por florecer";
+    } else if (elongation < 195) {
+      faseNombre = "Luna llena";
+      faseDesc = "la cumbre total de la luz lunar: transparencia emocional, lucidez, sensibilidad amplificada y necesidad de verdad";
+      faseConsejo = "agradecer lo que ha florecido y hablar con claridad antes de guardar emociones en el pecho";
+      tripleDiosa = "La Madre";
+      tripleDesc = "el arquetipo de la plenitud, la abundancia afectiva, la protección y la luz total";
+    } else if (elongation < 255) {
+      faseNombre = "Luna gibosa menguante";
+      faseDesc = "una vibración de sabiduría y generosidad, ideal para digerir lo aprendido y compartirlo con calma";
+      faseConsejo = "compartir tu experiencia con alguien que lo necesite sin imponer tu ritmo";
+      tripleDiosa = "La Madre sabia";
+      tripleDesc = "el arquetipo que comparte el fruto maduro y enseña desde la experiencia vivida";
+    } else if (elongation < 285) {
+      faseNombre = "cuarto menguante";
+      faseDesc = "una etapa de discernimiento y limpieza, donde el alma suelta pesos innecesarios para quedarse con lo esencial";
+      faseConsejo = "revisar qué compromisos o costumbres te restan paz y despedirlos con dignidad";
+      tripleDiosa = "La Anciana (en umbral)";
+      tripleDesc = "el arquetipo que discierne con lucidez qué merece quedarse y qué conviene soltar";
+    } else {
+      faseNombre = "Luna menguante";
+      faseDesc = "el recogimiento fértil previo al nuevo ciclo: intuición fina, necesidad de descanso real y mirada contemplativa";
+      faseConsejo = "proteger tu descanso y escuchar los silencios antes de abrir un ciclo nuevo";
+      tripleDiosa = "La Anciana";
+      tripleDesc = "el arquetipo de la paz contemplativa, el consejo sereno y la escucha limpia del alma";
+    }
+    const lunaMes = LUNAS_MES[M - 1];
+    const moonSign = SIGNOS[Math.floor(moonL / 30)];
+    const celtic = getNearestCeltic(M, D);
+    const celticTree = getCelticTree(M, D);
+
+    // Planetas y Ascendente
+    const ascL = ascendantLon(jd, lat, lon);
+    const planetas = [
+      { nombre: "Sol", lon: sunL, rol: "tu identidad profunda, tu vitalidad central y aquello que viniste a encender con calma a lo largo de la vida" },
+      { nombre: "Luna", lon: moonL, rol: "tu mundo emocional íntimo, cómo te sientes a salvo y qué necesitas de verdad en el afecto cotidiano" },
+      { nombre: "Ascendente", lon: ascL, rol: "la ventana a través de la cual saludas al mundo, tu primera impresión natural y el estilo con el que caminas los cambios" },
+      { nombre: "Mercurio", lon: planetGeoLon("Mercurio", dDays), rol: "tu mente curiosa, la forma en que ordenas tus ideas y el tono sincero con el que conversas y escribes" },
+      { nombre: "Venus", lon: planetGeoLon("Venus", dDays), rol: "tu manera de amar, de apreciar la belleza, de cuidar el hogar y de elegir lo que de verdad te da paz" },
+      { nombre: "Marte", lon: planetGeoLon("Marte", dDays), rol: "tu fuerza de voluntad, cómo defiendes lo que importa y la manera en que conviertes el deseo en acción concreta" },
+      { nombre: "Júpiter", lon: planetGeoLon("Júpiter", dDays), rol: "tu capacidad de confiar, de crecer con sentido y de encontrar puertas abiertas incluso en mitad de la duda" },
+      { nombre: "Saturno", lon: planetGeoLon("Saturno", dDays), rol: "la escuela de paciencia de tu vida, donde la madurez y el oficio acaban dándote tus frutos más duraderos" },
+      { nombre: "Urano", lon: planetGeoLon("Urano", dDays), rol: "la chispa de libertad que te despierta cuando un molde se queda pequeño y te invita a respirar aire nuevo" },
+      { nombre: "Neptuno", lon: planetGeoLon("Neptuno", dDays), rol: "tu sensibilidad intuitiva, el eco poético de tus sueños y tu vínculo silencioso con lo invisible" },
+      { nombre: "Plutón", lon: planetGeoLon("Plutón", dDays), rol: "tu poder de transformación profunda y la resiliencia secreta con la que renaces tras cada etapa exigente" }
+    ];
+
+    // Balance de Elementos y Modalidades
+    const elemCount = { Fuego: 0, Tierra: 0, Aire: 0, Agua: 0 };
+    const modCount = { Cardinal: 0, Fijo: 0, Mutable: 0 };
+    planetas.forEach(p => {
+      const s = SIGNOS[Math.floor(p.lon / 30)];
+      elemCount[s.e] += 1;
+      modCount[s.m] += 1;
+    });
+    const domElem = Object.entries(elemCount).sort((a,b) => b[1] - a[1])[0][0];
+    const minElem = Object.entries(elemCount).sort((a,b) => a[1] - b[1])[0][0];
+    const domMod = Object.entries(modCount).sort((a,b) => b[1] - a[1])[0][0];
+    const totalPts = planetas.length;
+
+    // Aspectos principales
+    const aspectDefs = [
+      { n: "Conjunción", deg: 0, orb: 8, txt: "funde ambas energías en un mismo impulso muy visible" },
+      { n: "Sextil", deg: 60, orb: 5, txt: "abre una oportunidad suave que florece cuando actúas con intención" },
+      { n: "Cuadratura", deg: 90, orb: 6, txt: "crea una tensión creativa que te empuja a crecer y encontrar equilibrio" },
+      { n: "Trígono", deg: 120, orb: 6, txt: "regala un talento natural que fluye con facilidad y armonía" },
+      { n: "Oposición", deg: 180, orb: 7, txt: "te invita a reconciliar dos polos complementarios dentro de ti" }
+    ];
+    const majorBodies = planetas.slice(0, 7);
+    const aspectos = [];
+    for (let i = 0; i < majorBodies.length; i++) {
+      for (let j = i + 1; j < majorBodies.length; j++) {
+        const d = angDist(majorBodies[i].lon, majorBodies[j].lon);
+        for (const ad of aspectDefs) {
+          if (Math.abs(d - ad.deg) <= ad.orb) {
+            aspectos.push({
+              a: majorBodies[i].nombre, b: majorBodies[j].nombre,
+              tipo: ad.n, orbe: Math.abs(d - ad.deg).toFixed(1).replace('.', ','), txt: ad.txt
+            });
+            break;
+          }
+        }
+      }
+    }
+
+    // Zodiaco chino
+    const chino = getChineseZodiac(Y, M, D, HH);
+
+    // Vida en cifras
+    const diffMs = Math.max(0, now - birthLocal);
+    const diasVividos = Math.floor(diffMs / 86400000);
+    const horasVividas = Math.floor(diffMs / 3600000);
+    const ageYears = diasVividos / 365.2425;
+    const lunasVividas = Math.floor(diasVividos / 29.530588);
+    const latidos = Math.round((diffMs / 60000) * 71);
+    const respiraciones = Math.round((diffMs / 60000) * 15);
+    const kmSol = Math.round(ageYears * 940000000);
+
+    // Próximo cumpleaños
+    let nextBday = new Date(now.getFullYear(), M - 1, D);
+    if (nextBday < new Date(now.getFullYear(), now.getMonth(), now.getDate())) {
+      nextBday = new Date(now.getFullYear() + 1, M - 1, D);
+    }
+    const diasCumple = Math.round((nextBday - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+    const diaCumpleNombre = DIAS_SEMANA[nextBday.getDay()].n;
+
+    // Numerología ampliada
+    const digits = `${D}${M}${Y}`.split('').map(Number);
+    const sumaBruta = digits.reduce((a, b) => a + b, 0);
+    const camino = reduceKeepMasters(sumaBruta);
+    const donDia = reduceKeepMasters(D);
+
+    // Arcanos del Tarot evolutivo
+    const arcPersNum = reduceTarot(sumaBruta);
+    const arcAlmaNum = arcPersNum > 9 ? reduceTarot(String(arcPersNum).split('').reduce((a,b)=>a+Number(b),0)) : arcPersNum;
+    const yNow = now.getFullYear();
+    const arcAnioNum = reduceTarot(D + M + String(yNow).split('').reduce((a,b)=>a+Number(b),0));
+    const arcPers = ARCANOS[arcPersNum];
+    const arcAlma = ARCANOS[arcAlmaNum];
+    const arcAnio = ARCANOS[arcAnioNum];
+
+    // Runa nórdica natal
+    const runa = getBirthRune(M, D);
+
+    // Pináculos
+    const rM = reduceKeepMasters(M);
+    const rD = reduceKeepMasters(D);
+    const rY = reduceKeepMasters(String(Y).split('').reduce((a,b) => a + Number(b), 0));
+    const p1 = reduceKeepMasters(rM + rD);
+    const p2 = reduceKeepMasters(rD + rY);
+    const p3 = reduceKeepMasters(p1 + p2);
+    const p4 = reduceKeepMasters(rM + rY);
+    const caminoBase = camino > 9 ? String(camino).split('').reduce((a,b)=>a+Number(b),0) : camino;
+    const finP1 = 36 - caminoBase;
+    const finP2 = finP1 + 9;
+    const finP3 = finP2 + 9;
+
+    // 3 años personales + mes personal
+    const yNext = yNow + 1;
+    const yAfter = yNow + 2;
+    const uNow = reduceKeepMasters(String(yNow).split('').reduce((a, b) => a + Number(b), 0));
+    const uNext = reduceKeepMasters(String(yNext).split('').reduce((a, b) => a + Number(b), 0));
+    const uAfter = reduceKeepMasters(String(yAfter).split('').reduce((a, b) => a + Number(b), 0));
+    const dmSum = rD + rM;
+    const pNow = reduceKeepMasters(dmSum + uNow);
+    const pNext = reduceKeepMasters(dmSum + uNext);
+    const pAfter = reduceKeepMasters(dmSum + uAfter);
+    const mPers = reduceKeepMasters(pNow + (now.getMonth() + 1));
+
+    const solSign = SIGNOS[Math.floor(sunL / 30)];
+    const ascSign = SIGNOS[Math.floor(ascL / 30)];
+    const chMin = CHAKRAS_ELEM[minElem];
+    const chDom = CHAKRAS_ELEM[domElem];
+
+    const celticText = celtic.exact
+      ? `justo en el día sagrado de <strong>${celtic.fiesta.n}</strong>`
+      : (celtic.before
+          ? `a apenas <strong>${celtic.diff} días</strong> de alcanzar <strong>${celtic.fiesta.n}</strong>`
+          : `apenas <strong>${celtic.diff} días</strong> después de haber celebrado <strong>${celtic.fiesta.n}</strong>`);
+
+    const planetasHTML = planetas.map(p => {
+      const s = SIGNOS[Math.floor(p.lon / 30)];
+      const degInSign = (p.lon % 30).toFixed(1).replace('.', ',');
+      return `<div class="lda-planet">
+        <div class="lda-planet-meta">${p.nombre} en ${s.n} (${degInSign}°) · Elemento ${s.e} · Modalidad ${s.m} · Regente: ${s.r}</div>
+        <p style="margin:0">En tu mapa celeste, <strong>${p.nombre}</strong> ocupa el grado <strong>${degInSign}° de ${s.n}</strong>, aportando ${s.desc}. El elemento <strong>${s.e}</strong> ${ELEMENTOS_INFO[s.e]}, mientras que la modalidad <strong>${s.m}</strong> ${MODALIDADES_INFO[s.m]}. En este punto exacto marca ${p.rol}, bajo la tutela simbólica de <strong>${s.r}</strong>.</p>
+      </div>`;
+    }).join('');
+
+    const barsElemHTML = Object.entries(elemCount).map(([k,v]) => {
+      const pct = Math.round((v / totalPts) * 100);
+      return `<div class="lda-bar-row"><span class="lda-bar-lbl">${k}</span><div class="lda-bar-track"><div class="lda-bar-fill" style="width:${pct}%"></div></div><span class="lda-bar-val">${v}/${totalPts}</span></div>`;
+    }).join('');
+
+    const barsModHTML = Object.entries(modCount).map(([k,v]) => {
+      const pct = Math.round((v / totalPts) * 100);
+      return `<div class="lda-bar-row"><span class="lda-bar-lbl">${k}</span><div class="lda-bar-track"><div class="lda-bar-fill" style="width:${pct}%;background:#B08D57"></div></div><span class="lda-bar-val">${v}/${totalPts}</span></div>`;
+    }).join('');
+
+    const aspectosHTML = aspectos.length
+      ? `<ul class="lda-aspect-list">${aspectos.slice(0, 8).map(as => `<li><strong>${as.a} en ${as.tipo} con ${as.b}</strong> (orbe ${as.orbe}°): ${as.txt}.</li>`).join('')}</ul>`
+      : `<p>Entre tus planetas principales no aparecen aspectos cerrados de orbe estrecho; eso suele señalar energías más independientes que aprenden a dialogar por tu propia voluntad consciente.</p>`;
+
+    const res = document.getElementById('lda-resultado');
+    res.innerHTML = `
+      <div class="lda-intro">
+        Naciste un <strong>${diaInfo.n}, ${fechaBonita}</strong>, a las <strong>${horaBonita}</strong> en <strong>${locText}</strong>, día consagrado al arcángel <strong>${diaInfo.arc}</strong> (planeta <strong>${diaInfo.p}</strong>, hora planetaria de <strong>${horaPlan.p}</strong>), con la <strong>${lunaMes}</strong> en fase de <strong>${faseNombre}</strong> (${illum}% iluminada) en <strong>${moonSign.n}</strong> y ${celticText}.
+      </div>
+
+      <nav class="lda-toc" aria-label="Índice del informe">
+        <div class="lda-toc-title">Índice rápido de tu cielo</div>
+        <a href="#lda-s1">1. Ángeles y Cábala</a>
+        <a href="#lda-s2">2. Luna y fiesta celta</a>
+        <a href="#lda-s3">3. Carta natal</a>
+        <a href="#lda-s4">4. Tarot y Runa</a>
+        <a href="#lda-s5">5. Zodiaco chino</a>
+        <a href="#lda-s6">6. Tu vida en cifras</a>
+        <a href="#lda-s7">7. Numerología</a>
+        <a href="#lda-s8">8. Chakras y síntesis</a>
+        <a href="#lda-s9">Ficha de bolsillo</a>
+      </nav>
+
+      <h2 id="lda-s1">1. Tres ángeles de la Cábala, letras hebreas y hora planetaria</h2>
+      <p>En la tradición cabalística de los setenta y dos nombres divinos —el llamado <em>Shem HaMeforash</em>, formado por combinaciones de tres letras hebreas extraídas del libro del Éxodo (14:19–21)—, cada ser humano llega acompañado por tres fuerzas angélicas complementarias que actúan como brújula interior. No son figuras lejanas ni jueces externos, sino tres matices de una misma presencia: el <strong>guardián físico</strong> (ligado a tu fecha solar, que sostiene tu vitalidad, tu carácter visible y tu modo de estar en el mundo), el <strong>guardián emocional</strong> (que rota cada día del año y matiza tu sensibilidad, tus vínculos y tu forma de buscar calma) y el <strong>guardián mental</strong> (marcado por la ventana exacta de veinte minutos en que naciste, que ilumina tu intuición, tus pensamientos y tu manera de tomar decisiones).</p>
+      <p>A esta tríada se suma la huella del día de la semana en que llegaste: un <strong>${diaInfo.n}</strong>, consagrado tradicionalmente al arcángel <strong>${diaInfo.arc}</strong>, ${diaInfo.desc}. Y para afinar aún más el retrato del instante exacto, la <strong>hora planetaria aproximada de tu llegada (${horaBonita})</strong> resuena con la energía de <strong>${horaPlan.p}</strong>, invitándote a cultivar <em>${horaPlan.c}</em>. En el diagrama inferior puedes ver cómo las Sefirot —los recipientes de luz del Árbol de la Vida— enlazan a tus tres guardianes en una misma arquitectura simbólica.</p>
+
+      <div class="lda-svg-box">
+        ${svgTreeOfLife([a1.sef, a2.sef, a3.sef])}
+        <div class="lda-svg-caption">Árbol de la Vida cabalístico: en burdeos aparecen resaltadas las Sefirot de tus tres guardianes</div>
+      </div>
+
+      <div class="lda-table-wrap">
+        <table class="lda-table">
+          <thead>
+            <tr><th>Dimensión</th><th>Ángel</th><th>Hebreo</th><th>N.º</th><th>Coro y Arcángel</th><th>Sefirá</th><th>Salmo</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Físico</td><td><strong>${a1.nombre}</strong></td><td style="font-size:18px;color:#7B1E2B;direction:rtl">${a1.hebreo}</td><td>${a1.num}</td><td>${a1.coro} · ${a1.arc}</td><td>${a1.sef}</td><td>${a1.salmo}</td></tr>
+            <tr><td>Emocional</td><td><strong>${a2.nombre}</strong></td><td style="font-size:18px;color:#7B1E2B;direction:rtl">${a2.hebreo}</td><td>${a2.num}</td><td>${a2.coro} · ${a2.arc}</td><td>${a2.sef}</td><td>${a2.salmo}</td></tr>
+            <tr><td>Mental (${horaBonita})</td><td><strong>${a3.nombre}</strong></td><td style="font-size:18px;color:#7B1E2B;direction:rtl">${a3.hebreo}</td><td>${a3.num}</td><td>${a3.coro} · ${a3.arc}</td><td>${a3.sef}</td><td>${a3.salmo}</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="lda-angel-block">
+        <div class="lda-angel-meta">1.er guardián (Físico / fecha solar) · Ángel n.º ${a1.num} · Coro: ${a1.coro} · Sefirá: ${a1.sef}</div>
+        <h3 style="margin-top:4px">${a1.nombre}<span class="lda-hebrew">${a1.hebreo}</span></h3>
+        <p style="margin-bottom:0">Resuena tradicionalmente con el <strong>Salmo ${a1.salmo}</strong> y pertenece al coro de los <strong>${a1.coro}</strong>, bajo la guía del arcángel <strong>${a1.arc}</strong>. Como guardián físico, tiñe la manera en que habitas tu cuerpo, tus rutinas y tus proyectos concretos. <strong>Su don luminoso</strong> se expresa como ${a1.don}. <strong>Cuando pierdes tu centro</strong>, su sombra puede asomar en forma de ${a1.sombra}; reconocerlo con calma, sin culpa, suele ser el primer paso para volver a tu eje.</p>
+        <div class="lda-angel-corr"><strong>Correspondencias prácticas:</strong> Vela ${a1.vela} · Aroma: ${a1.incienso} · Momento ideal: ${a1.momento}.</div>
+      </div>
+
+      <div class="lda-angel-block">
+        <div class="lda-angel-meta">2.º guardián (Emocional / rotación diaria) · Ángel n.º ${a2.num} · Coro: ${a2.coro} · Sefirá: ${a2.sef}</div>
+        <h3 style="margin-top:4px">${a2.nombre}<span class="lda-hebrew">${a2.hebreo}</span></h3>
+        <p style="margin-bottom:0">Resuena tradicionalmente con el <strong>Salmo ${a2.salmo}</strong> y forma parte del coro de los <strong>${a2.coro}</strong>, bajo la custodia de <strong>${a2.arc}</strong>. Como guardián emocional, habla del clima de tu corazón, de lo que te conmueve en silencio y de cómo cuidas los vínculos que de verdad importan. <strong>Su don</strong> se despliega en ${a2.don}. <strong>Su sombra</strong> aparece cuando la emoción se desborda o se endurece, manifestándose como ${a2.sombra}.</p>
+        <div class="lda-angel-corr"><strong>Correspondencias prácticas:</strong> Vela ${a2.vela} · Aroma: ${a2.incienso} · Momento ideal: ${a2.momento}.</div>
+      </div>
+
+      <div class="lda-angel-block">
+        <div class="lda-angel-meta">3.er guardián (Mental / hora ${horaBonita}) · Ángel n.º ${a3.num} · Coro: ${a3.coro} · Sefirá: ${a3.sef}</div>
+        <h3 style="margin-top:4px">${a3.nombre}<span class="lda-hebrew">${a3.hebreo}</span></h3>
+        <p style="margin-bottom:0">Resuena tradicionalmente con el <strong>Salmo ${a3.salmo}</strong> y pertenece al coro de los <strong>${a3.coro}</strong>, regido por <strong>${a3.arc}</strong>. Como guardián mental, acompaña tu diálogo interior, la forma en que ordenas tus ideas y la chispa que te inspira en los momentos de duda. <strong>Su don</strong> te regala ${a3.don}. <strong>Su sombra</strong> puede filtrarse como ${a3.sombra}, recordándote la importancia de pausar la mente antes de actuar.</p>
+        <div class="lda-angel-corr"><strong>Correspondencias prácticas:</strong> Vela ${a3.vela} · Aroma: ${a3.incienso} · Momento ideal: ${a3.momento}.</div>
+      </div>
+
+      <div class="lda-edu-note"><strong>Ángel del momento actual:</strong> Estos días rige en el ciclo solar <strong>${aNow.nombre}</strong> (<span style="direction:rtl;display:inline-block;color:#7B1E2B">${aNow.hebreo}</span>, Salmo ${aNow.salmo}), recordando cultivar ${aNow.don}.</div>
+
+      <h2 id="lda-s2">2. La Luna celta, la Triple Diosa y tu festividad en la Rueda del Año</h2>
+      <div class="lda-svg-box">
+        ${svgMoonPhase(elongation, illum)}
+        <div class="lda-svg-caption">${lunaMes} · ${faseNombre} (${illum}% iluminada · ${elongation.toFixed(1).replace('.', ',')}°) · ${moonSign.n}</div>
+      </div>
+      <p>En el instante exacto en que abriste los ojos al mundo, la Luna avanzaba en fase de <strong>${faseNombre}</strong>, mostrando un <strong>${illum}% de su disco iluminado</strong> mientras transitaba el signo de <strong>${moonSign.n}</strong>. En los almanaques tradicionales del hemisferio norte, a las lunas de ${mesesNombre[M - 1]} se las conoce como la <strong>${lunaMes}</strong>, un nombre heredado de antiguas observaciones campesinas que unían el cielo nocturno con el pulso de las estaciones.</p>
+      <p>Más allá de la astronomía, la fase lunar natal describe el ritmo íntimo con el que sueles procesar la vida: tu fase representa ${faseDesc}. Al mismo tiempo, llevar la Luna en <strong>${moonSign.n}</strong> (elemento <strong>${moonSign.e}</strong>, modalidad <strong>${moonSign.m}</strong>) tiñe tu mundo afectivo, tu memoria y tu necesidad de refugio de ${moonSign.desc}. Cuando te sientes cansado o abrumado, suele bastar con honrar estas dos claves —el ritmo de tu fase y el cuidado propio de ${moonSign.n}— para recuperar el aliento.</p>
+
+      <div class="lda-edu-note"><strong>Arquetipo de la Triple Diosa (${tripleDiosa}):</strong> Conectada directamente con tu fase natal, simboliza ${tripleDesc}. <em>Aprendizaje práctico:</em> ${faseConsejo}.</div>
+
+      <h3>Tu Luna celta (Calendario de los 13 árboles · Ogham)</h3>
+      <p>En la tradición celta del <strong>Ogham</strong> —el antiguo alfabeto de los árboles vinculado a las trece lunas del año—, tu fecha de nacimiento cae bajo la <strong>Luna del ${celticTree.arbol}</strong> (letra sagrada <strong>${celticTree.ogham} ${celticTree.nombreOgham}</strong>). Este árbol simboliza <em>${celticTree.lema}</em>: ${celticTree.desc}.</p>
+
+      <h3>Tu festividad celta en la Rueda del Año</h3>
+      <div class="lda-svg-box">
+        ${svgCelticWheel(celtic.fiesta.n)}
+        <div class="lda-svg-caption">Tu fecha se sitúa ${celticText} · Opuesta complementaria: ${celtic.fiesta.op}</div>
+      </div>
+      <p>En la gran <strong>Rueda del Año celta</strong> —que divide el giro de la Tierra alrededor del Sol en ocho estaciones sagradas, entre solsticios, equinoccios y fiestas de fuego—, tu nacimiento se encuentra ${celticText}. En el círculo opuesto te mira <strong>${celtic.fiesta.op}</strong>, recordándote que cada estación necesita su contrapeso: luz y recogimiento, siembra y cosecha.</p>
+      <p><strong>${celtic.fiesta.n}</strong> es ${celtic.fiesta.txt}. Sus colores tradicionales (<em>${celtic.fiesta.col}</em>), su elemento afín (<strong>${celtic.fiesta.elem}</strong>) y sus símbolos cotidianos (<em>${celtic.fiesta.simb}</em>) pueden servirte como un recordatorio sencillo cada año, cuando se acerca tu cumpleaños, para detenerte a celebrar lo vivido y renovar tus propósitos con serenidad.</p>
+      <div class="lda-table-wrap">
+        <table class="lda-table">
+          <thead><tr><th>Luna celta (Árbol)</th><th>Festividad cercana</th><th>Opuesta complementaria</th><th>Elemento y colores</th><th>Símbolos tradicionales</th></tr></thead>
+          <tbody><tr><td><strong>${celticTree.arbol}</strong> (${celticTree.ogham} ${celticTree.nombreOgham})</td><td><strong>${celtic.fiesta.n}</strong></td><td>${celtic.fiesta.op}</td><td>${celtic.fiesta.elem} · ${celtic.fiesta.col}</td><td>${celtic.fiesta.simb}</td></tr></tbody>
+        </table>
+      </div>
+
+      <h2 id="lda-s3">3. Tu carta natal completa: planetas, balance y aspectos</h2>
+      <div class="lda-svg-box">
+        ${svgNatalWheel(planetas, ascL)}
+        <div class="lda-svg-caption">Esquema simplificado de tu bóveda natal · Sol en ${solSign.n} · Ascendente en ${ascSign.n}</div>
+      </div>
+      <p>La carta natal es una fotografía irrepetible del cielo tomada desde el punto exacto de la Tierra donde naciste: el <strong>${fechaBonita}</strong> a las <strong>${horaBonita}</strong> en <strong>${locText}</strong> (${lat.toFixed(2)}°, ${lon.toFixed(2)}°). No dicta un destino rígido ni te encierra en etiquetas; funciona más bien como un mapa de tendencias, talentos y aprendizajes que te ayuda a comprender por qué sientes, piensas y reaccionas de una manera propia.</p>
+      <p>En el corazón de este mapa brillan dos pilares que conviene leer juntos: tu <strong>Sol en ${solSign.n}</strong> —tu esencia vital, aquello que te da propósito y energía cuando eres fiel a ti mismo— y tu <strong>Ascendente en ${ascSign.n}</strong>, el horizonte que se alzaba por el Este en el momento de tu nacimiento y que define la primera impresión que transmites, tu estilo al iniciar proyectos y la forma en que te adaptas a lo nuevo. A ellos se suma tu <strong>Luna en ${moonSign.n}</strong>, formando tu tríada natal básica.</p>
+
+      <h3>Balance de Elementos y Modalidades</h3>
+      <div class="lda-bars">
+        <div style="font-size:12px;color:#7A655A;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">Elementos (temperamento)</div>
+        ${barsElemHTML}
+        <div style="font-size:12px;color:#7A655A;text-transform:uppercase;letter-spacing:.05em;margin:14px 0 4px">Modalidades (forma de moverte)</div>
+        ${barsModHTML}
+      </div>
+      <p>El reparto de los cuatro elementos muestra el temperamento de fondo con el que caminas. En tu mapa domina el <strong>${domElem}</strong>, una fuerza que ${ELEMENTOS_INFO[domElem]}. Por contraste, el elemento más discreto es <strong>${minElem}</strong>: no significa una carencia, sino una cualidad que no siempre te sale de forma automática y que, cuando la cultivas de forma consciente, aporta un equilibrio precioso a tu día a día. En cuanto a la forma de moverte ante la vida, predomina la modalidad <strong>${domMod}</strong>, una energía que ${MODALIDADES_INFO[domMod]}.</p>
+
+      <h3>Aspectos principales</h3>
+      ${aspectosHTML}
+
+      <h3>Recorrido planeta a planeta</h3>
+      ${planetasHTML}
+
+      <h2 id="lda-s4">4. Tu Tarot evolutivo y tu Runa nórdica natal</h2>
+      <p>En el enfoque evolutivo del Tarot, los Arcanos Mayores no se usan para adivinar el futuro de forma rígida, sino como espejos simbólicos de crecimiento personal. Al sumar las cifras de tu fecha de nacimiento aparecen tres arquetipos principales: la <strong>Carta de Personalidad</strong> (las herramientas visibles con las que te desenvuelves y te muestras ante los demás), la <strong>Carta del Alma</strong> (tu motivación profunda, aquello que late en silencio cuando nadie te mira) y el <strong>Arcano del Año ${yNow}</strong> (la lección central y el clima interior que te acompaña durante este ciclo anual).</p>
+      <div class="lda-cards-grid">
+        <div class="lda-card-mini"><strong>${arcPers.n}</strong><span>Carta de Personalidad</span><span>${arcPers.d}.</span></div>
+        <div class="lda-card-mini"><strong>${arcAlma.n}</strong><span>Carta del Alma</span><span>${arcAlma.d}.</span></div>
+        <div class="lda-card-mini"><strong>${arcAnio.n}</strong><span>Arcano del Año ${yNow}</span><span>${arcAnio.d}.</span></div>
+      </div>
+
+      <div class="lda-svg-box">
+        <div class="lda-rune-big">${runa[0]}</div>
+        <div style="font-size:18px;color:#7B1E2B">${runa[1]}</div>
+        <div class="lda-svg-caption">Runa nórdica del Futhark antiguo asociada a tu fecha solar</div>
+      </div>
+      <p>En la tradición nórdica del <em>Futhark antiguo</em>, las veinticuatro runas acompañan el ciclo solar del año como si fueran estaciones interiores del espíritu. A tu fecha solar le corresponde la runa <strong>${runa[1]} (${runa[0]})</strong>, un símbolo antiguo asociado tradicionalmente a <em>${runa[2]}</em>. Más allá de su trazo geométrico, las runas destacan por su sabiduría sobria y pegada a la tierra; su consejo práctico para tu camino es claro y directo: <strong>${runa[3]}</strong>. Llevar esta idea presente en momentos de duda suele devolver sencillez y foco.</p>
+
+      <h2 id="lda-s5">5. El zodiaco chino: tu ${chino.animal.n} de ${chino.elem.n} ${chino.polaridad}</h2>
+      <p>Mientras la astrología occidental mira principalmente el paso del Sol por el mes, la tradición oriental observa el gran pulso anual de la Luna y el Sol combinando doce animales sagrados con cinco elementos vivos y la polaridad Yin/Yang. Desde esta mirada perteneces al <strong>Año del ${chino.animal.n} de ${chino.elem.n} ${chino.polaridad}</strong>. Cuenta la antigua leyenda de la <em>Gran Carrera</em> que el Emperador de Jade convocó a los animales a cruzar un río caudaloso para ordenar el calendario, y que el <strong>${chino.animal.n}</strong> ${chino.animal.ley}.</p>
+      <p>Tu elemento oriental, <strong>${chino.elem.n}</strong>, matiza profundamente ese carácter animal: ${chino.elem.desc}. La polaridad <strong>${chino.polaridad}</strong> aporta su propio ritmo (el <em>Yang</em> impulsa hacia fuera y la acción directa; el <em>Yin</em> profundiza hacia dentro y la escucha paciente). Tu dirección tradicional es el <strong>${chino.animal.dir}</strong> y tu estación afín es <strong>${chino.animal.est}</strong>. En la tabla inferior puedes ver también quiénes forman tu tríada de afinidad natural, tu amigo secreto, tu opuesto de aprendizaje y tu <em>animal interior</em> según la franja horaria en que naciste (${horaBonita}).</p>
+      <div class="lda-table-wrap">
+        <table class="lda-table">
+          <thead><tr><th>Tríada de afinidad</th><th>Amigo secreto</th><th>Opuesto de aprendizaje</th><th>Animal interior (hora ${horaBonita})</th></tr></thead>
+          <tbody><tr><td>${chino.animal.comp}</td><td>${chino.animal.sec}</td><td>${chino.animal.reto}</td><td>${chino.hora}</td></tr></tbody>
+        </table>
+      </div>
+      <div class="lda-edu-note"><strong>Consejo de equilibrio (${chino.elem.n}):</strong> ${chino.elem.consejo}.</div>
+
+      <h2 id="lda-s6">6. Tu vida contada en días, horas, lunas y latidos</h2>
+      <div class="lda-stats">
+        <div class="lda-stat"><span class="num">${fmtNum(diasVividos)}</span><span class="lbl">Días vividos</span></div>
+        <div class="lda-stat"><span class="num">${fmtNum(horasVividas)}</span><span class="lbl">Horas de vida</span></div>
+        <div class="lda-stat"><span class="num">${fmtNum(lunasVividas)}</span><span class="lbl">Ciclos lunares</span></div>
+        <div class="lda-stat"><span class="num">${fmtNum(latidos)}</span><span class="lbl">Latidos aprox.</span></div>
+        <div class="lda-stat"><span class="num">${fmtNum(respiraciones)}</span><span class="lbl">Respiraciones aprox.</span></div>
+        <div class="lda-stat"><span class="num">${fmtNum(kmSol)}</span><span class="lbl">Km junto al Sol</span></div>
+      </div>
+      <p>A veces vivimos tan deprisa que olvidamos la magnitud silenciosa del tiempo que ya hemos recorrido. Cada cifra de arriba es un recordatorio tangible de tu constancia: noches dormidas, conversaciones guardadas, aprendizajes superados y kilómetros reales viajando sobre la Tierra alrededor del Sol. Tu próximo cumpleaños llegará dentro de <strong>${diasCumple} días</strong> y caerá en <strong>${diaCumpleNombre}</strong>.</p>
+      <p>En la línea inferior se muestran también los grandes ciclos planetarios que suelen marcar giros de madurez en la vida humana: el ciclo expansivo de <strong>Júpiter</strong> cada 12 años, el primer gran examen de adultez de <strong>Saturno</strong> hacia los 29 y su segunda vuelta cerca de los 59, el despertar de <strong>Urano</strong> en torno a los 42 (y su retorno completo a los 84), y la llamada de sanación y sabiduría de <strong>Quirón</strong> alrededor de los 50. Situarte hoy en esa línea ayuda a mirar tu etapa actual con perspectiva y compasión.</p>
+      <div class="lda-svg-box">
+        ${svgLifeCycles(ageYears)}
+        <div class="lda-svg-caption">Tus grandes ciclos planetarios vitales (Júpiter 12, Saturno 29 y 59, Urano 42 y 84, Quirón 50)</div>
+      </div>
+
+      <h2 id="lda-s7">7. Numerología completa y mapa temporal (${yNow}–${yAfter})</h2>
+      <p>En la numerología pitagórica tradicional, la fecha de nacimiento es una clave matemática muy sencilla que revela el hilo conductor de tu aprendizaje. Tu número central es el <strong>Camino de Vida ${camino}</strong>, obtenido al sumar cada cifra de tu fecha: <strong>${digits.join(' + ')} = ${sumaBruta}</strong>${sumaBruta !== camino ? `, que al reducirse da <strong>${camino}</strong>` : ''} (los llamados Números Maestros 11, 22 y 33 nunca se reducen). Esta vibración describe ${CAMINOS[camino]}.</p>
+      <p>A su lado camina el <strong>Don del Día de Nacimiento (${donDia})</strong>, una habilidad innata que traes contigo desde el primer momento y que se expresa como <em>${DON_DIA[donDia]}</em>. En el plano más cercano del calendario actual, este mes transitas tu <strong>Mes Personal ${mPers}</strong>, un matiz breve que tiñe tus tareas y decisiones cotidianas. Debajo encontrarás tus <strong>cuatro Pináculos</strong> —las grandes estaciones de madurez vital— y la previsión de tus tres próximos <strong>Años Personales (${yNow}–${yAfter})</strong>.</p>
+
+      <div class="lda-pinaculos">
+        <div class="lda-pin"><strong>${p1}</strong><span>1.er Pináculo · 0 a ${finP1} años</span><span>Raíces y aprendizaje</span></div>
+        <div class="lda-pin"><strong>${p2}</strong><span>2.º Pináculo · ${finP1 + 1} a ${finP2} años</span><span>Construcción</span></div>
+        <div class="lda-pin"><strong>${p3}</strong><span>3.er Pináculo · ${finP2 + 1} a ${finP3} años</span><span>Cosecha</span></div>
+        <div class="lda-pin"><strong>${p4}</strong><span>4.º Pináculo · desde los ${finP3 + 1}</span><span>Sabiduría y legado</span></div>
+      </div>
+
+      <div class="lda-table-wrap">
+        <table class="lda-table">
+          <thead><tr><th>Año</th><th>Año Universal</th><th>Tu Año Personal</th><th>Clima principal</th></tr></thead>
+          <tbody>
+            <tr><td><strong>${yNow}</strong> (vigente)</td><td>${uNow}</td><td><strong>${pNow}</strong></td><td>${ANOS_PERS[pNow]}</td></tr>
+            <tr><td><strong>${yNext}</strong></td><td>${uNext}</td><td><strong>${pNext}</strong></td><td>${ANOS_PERS[pNext]}</td></tr>
+            <tr><td><strong>${yAfter}</strong></td><td>${uAfter}</td><td><strong>${pAfter}</strong></td><td>${ANOS_PERS[pAfter]}</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="lda-s8">8. Chakras, equilibrio energético y cuaderno de reflexión</h2>
+      <p>Como cierre práctico, puedes traducir todo lo que has leído al lenguaje sencillo del cuerpo. La tradición energética asocia cada elemento de la naturaleza con un centro vital o chakra. Tu fuerza natural (<strong>${domElem}</strong>) resuena con especial facilidad con el chakra <strong>${chDom.n}</strong>, vinculado al color <em>${chDom.col}</em>: es el lugar desde el que te sientes más fuerte y presente. En cambio, tu elemento más discreto (<strong>${minElem}</strong>) invita a mimar de vez en cuando el chakra <strong>${chMin.n}</strong> (color <em>${chMin.col}</em>), no porque algo esté roto, sino para regalarle descanso y equilibrio al conjunto. Una respiración consciente de tres minutos al día basta para notar el cambio.</p>
+      <div class="lda-edu-note"><strong>Respiración sencilla de equilibrio:</strong> ${chMin.resp}.</div>
+
+      <div class="lda-journal">
+        <strong style="color:#7B1E2B;font-style:italic">Tres preguntas para tu cuaderno personal:</strong>
+        <ol>
+          <li>Con tu <strong>Luna en ${moonSign.n}</strong> (${tripleDiosa}), ¿qué gesto cotidiano te devuelve de verdad la sensación de calma?</li>
+          <li>Como <strong>${arcPers.n}</strong> y <strong>Camino de Vida ${camino}</strong>, ¿qué decisión reciente honró tu autenticidad?</li>
+          <li>Recordando tu runa <strong>${runa[1]} (${runa[0]})</strong>, ¿qué pequeño paso te acerca esta semana a <em>${runa[3]}</em>?</li>
+        </ol>
+      </div>
+
+      <div id="lda-s9" class="lda-pocket">
+        <div class="lda-pocket-title">Tu ficha de bolsillo · Latidos del Alma</div>
+        <div class="lda-pocket-grid">
+          <div><strong>Sol:</strong> ${solSign.n}</div>
+          <div><strong>Luna:</strong> ${moonSign.n} (${faseNombre})</div>
+          <div><strong>Luna celta:</strong> ${celticTree.arbol} (${celticTree.ogham} ${celticTree.nombreOgham})</div>
+          <div><strong>Festividad celta:</strong> ${celtic.fiesta.n}</div>
+          <div><strong>Ascendente:</strong> ${ascSign.n}</div>
+          <div><strong>Hora planetaria:</strong> ${horaPlan.p}</div>
+          <div><strong>3 ángeles:</strong> ${a1.nombre}, ${a2.nombre}, ${a3.nombre}</div>
+          <div><strong>Arcángel del día:</strong> ${diaInfo.arc}</div>
+          <div><strong>Arcano personal:</strong> ${arcPers.n}</div>
+          <div><strong>Runa natal:</strong> ${runa[0]} ${runa[1]}</div>
+          <div><strong>Zodiaco chino:</strong> ${chino.animal.n} de ${chino.elem.n}</div>
+          <div><strong>Camino / Año ${yNow}:</strong> ${camino} / ${pNow}</div>
+        </div>
+      </div>
+
+      <blockquote class="lda-quote">«Naciste bajo un cielo irrepetible para recordar que la verdadera fuerza nunca necesita gritar: solo echar raíces firmes, mantener el corazón despierto y latir con nobleza.»</blockquote>
+
+      <div class="lda-actions">
+        <button type="button" class="lda-btn-sec" onclick="window.print()">Imprimir o guardar en PDF</button>
+        <button type="button" class="lda-btn-sec" id="lda-copy-resumen">Copiar resumen</button>
+        <button type="button" class="lda-btn-sec" id="lda-reset">Calcular otra fecha</button>
+        <div id="lda-copy-msg" class="lda-copy-msg"></div>
+      </div>
+
+      <div class="lda-foot">Creado con calma para <a href="https://apps.latidosdelalma.com" target="_blank" rel="noopener">apps.latidosdelalma.com</a> · Latidos del Alma</div>
+    `;
+
+    document.getElementById('lda-formulario').style.display = 'none';
+    res.style.display = 'block';
+
+    document.getElementById('lda-copy-resumen').onclick = async () => {
+      const txt = `Mi cielo en Latidos del Alma (${fechaBonita}, ${horaBonita}):\n• Sol: ${solSign.n} | Luna: ${moonSign.n} (${faseNombre}) | Ascendente: ${ascSign.n}\n• Luna celta: ${celticTree.arbol} (${celticTree.ogham}) | Festividad: ${celtic.fiesta.n}\n• Ángeles: ${a1.nombre}, ${a2.nombre} y ${a3.nombre} (Arcángel ${diaInfo.arc})\n• Tarot: ${arcPers.n} | Runa: ${runa[0]} ${runa[1]}\n• Zodiaco chino: ${chino.animal.n} de ${chino.elem.n}\n• Camino de Vida: ${camino} | Año Personal ${yNow}: ${pNow}\nDescúbrelo en https://apps.latidosdelalma.com`;
+      const msg = document.getElementById('lda-copy-msg');
+      try {
+        await navigator.clipboard.writeText(txt);
+        msg.textContent = 'Resumen copiado al portapapeles.';
+      } catch (err) {
+        msg.textContent = 'No se pudo copiar automáticamente; puedes usar Imprimir o guardar en PDF.';
+      }
+      setTimeout(() => { msg.textContent = ''; }, 3500);
+    };
+
+    document.getElementById('lda-reset').onclick = () => {
+      res.style.display = 'none';
+      fechaInput.value = '';
+      horaInput.value = '';
+      lugarInput.value = '';
+      elegido = null;
+      document.getElementById('lda-formulario').style.display = 'block';
+      document.getElementById('lda-cielo-app').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    document.getElementById('lda-cielo-app').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>
