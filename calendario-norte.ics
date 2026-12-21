@@ -1,0 +1,963 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Latidos del Alma//Calendario Norte//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Latidos del Alma · Hemisferio norte
+X-WR-TIMEZONE:Europe/Madrid
+X-WR-CALDESC:Lunas, Rueda del Año y eclipses del taller de Marc, Artesano de la Energía.
+BEGIN:VEVENT
+UID:ba14ddca2ba5ee738fd620de2cb80907@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra en silencio, como la tierra en invierno.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:e36999b858e52fb44bf010bbe61b60f9@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:● Luna del Lobo
+DESCRIPTION:La luna del invierno profundo, cuando el lobo aúlla y la manada se junta.\nGesto: Enciende una vela y nombra en voz baja lo que quieres soltar.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:bcc689b9b503123e329fc619391f3cd9@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:■ Imbolc · Rueda del Año
+DESCRIPTION:La luz regresa. Primeras señales de primavera y la promesa de la tierra.\nGesto: Enciende una vela blanca y deja un vaso de leche o agua junto a la ventana.\nTu rincón: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:648a9a1f24b0830f438e951d6234bd97@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:○ Luna nueva
+DESCRIPTION:Guarda tu intención como semilla bajo la nieve.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:bceb04f3e6b37803c512a069e63a0b0d@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:● Luna de Nieve
+DESCRIPTION:La luna más fría, la tierra duerme bajo el manto blanco.\nGesto: Prepara una infusión caliente y escribe qué semilla guardas para primavera.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:2d34f32caf8d8ecd37d3e1b6cde09c88@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:★ Eclipse penumbral de Luna
+DESCRIPTION:Visible desde España, sutil, poco después de medianoche. Obsérvalo sin prisa.\nhttps://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:045c394f39010f4627a2188a8230a8ea@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:○ Luna nueva
+DESCRIPTION:La tierra se ablanda: siembra lo que quieres ver crecer.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:8803849db9dbbcaaa82b76624ced8346@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:■ Ostara · Rueda del Año
+DESCRIPTION:Equinoccio de primavera: luz y oscuridad en equilibrio.\nGesto: Planta una semilla en una maceta y mírala crecer.\nTu rincón: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:881b06681ed97f8c29afb03cc7cbf01d@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:● Luna del Gusano
+DESCRIPTION:La tierra se ablanda y la vida despierta bajo el suelo.\nGesto: Sal a mirar la luna y da las gracias por lo que empieza a moverse.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ff40f53c301007b5dc0d78b879b429c4@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20270407
+DTEND;VALUE=DATE:20270408
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra con color, la primavera te acompaña.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:d1edf0c75c6429dd8fe56e6ca3235dd9@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20270421
+DTEND;VALUE=DATE:20270422
+SUMMARY:● Luna Rosa
+DESCRIPTION:La luna de las primeras flores, el color vuelve al campo.\nGesto: Deja una flor o una rama florida junto a tu vela.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:53dddb4eb208cf85c2a8711c7b2153eb@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:■ Beltane · Rueda del Año
+DESCRIPTION:La vida en su plenitud: fuego, flores y fertilidad.\nGesto: Deja flores en casa y celebra algo que ames.\nTu rincón: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1061744ecda2e7a4b943f2278b0b0914@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra en plena floración, sin miedo a pedir.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:5a8a5ebfc699c625bbb93401001cb55c@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:● Luna de las Flores
+DESCRIPTION:La luna de la abundancia y la floración plena.\nGesto: Recoge una flor, mírala un minuto y déjala donde estaba.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:6b693a9a3b92f34b0bb7f0f949f74af8@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20270604
+DTEND;VALUE=DATE:20270605
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra dulce, el verano hará su parte.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1f6adee221df94383ada95b1cc189699@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270620
+SUMMARY:● Luna de Fresa
+DESCRIPTION:La luna dulce del inicio del verano y la primera fruta.\nGesto: Come algo de temporada despacio, saboreando el verano que llega.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:b491467ef3fbcf89d6f652ac87932597@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20270621
+DTEND;VALUE=DATE:20270622
+SUMMARY:■ Litha · Rueda del Año
+DESCRIPTION:Solsticio de verano: el día más largo del año.\nGesto: Sal a ver el atardecer y da las gracias a la luz.\nTu rincón: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:4fe25ddd49f8cc6747dbe2d08b6958e0@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20270704
+DTEND;VALUE=DATE:20270705
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra fuerte, como las astas que crecen.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:a5fa1b654349e64d1df33603f5c78ddd@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20270718
+DTEND;VALUE=DATE:20270719
+SUMMARY:● Luna del Ciervo
+DESCRIPTION:La luna en que al ciervo le crecen las astas nuevas.\nGesto: Piensa qué parte de ti está creciendo y dale su espacio.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:8e200da280ad7399fe4c6273a1a92c3e@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+SUMMARY:■ Lughnasadh · Rueda del Año
+DESCRIPTION:Primera cosecha: el grano madura y se recoge.\nGesto: Comparte pan o fruta con alguien, agradeciendo lo recibido.\nTu rincón: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:b762c6dcc8877caa4b9db1904cf3ea0b@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra y riega: tu intención necesita agua y constancia.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:79ddd93455c37c00785fd938c44e3253@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
+SUMMARY:★ Eclipse total de Sol
+DESCRIPTION:Total en el sur de España y parcial en todo el país. Nunca mires el Sol sin gafas certificadas ISO 12312-2.\nhttps://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:bb165d5e74b8a3b203bd60b4fe41fc0a@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20270817
+DTEND;VALUE=DATE:20270818
+SUMMARY:● Luna del Esturión
+DESCRIPTION:La luna de las aguas plenas y la cosecha que se acerca.\nGesto: Bebe un vaso de agua despacio, agradeciendo lo que te sostiene.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:daee3c8b71b3333e9b4b02047febef02@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra y riega: tu intención necesita agua y constancia.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:f6582d7417c06e33ecb9838eaed7ec8f@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20270916
+DTEND;VALUE=DATE:20270917
+SUMMARY:● Luna de la Cosecha
+DESCRIPTION:La luna que alumbraba la recogida del grano.\nGesto: Escribe tres cosas que has cosechado este año, aunque sean pequeñas.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:b2f30aae3c201a97cd3393c0b2e6d48d@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20270923
+DTEND;VALUE=DATE:20270924
+SUMMARY:■ Mabon · Rueda del Año
+DESCRIPTION:Equinoccio de otoño: segunda cosecha y equilibrio.\nGesto: Escribe tu cosecha del año y guarda la lista en un libro.\nTu rincón: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:9c48e51bef828846ce87bfb1825d573a@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20270930
+DTEND;VALUE=DATE:20271001
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra pensando en la cosecha que quieres recoger.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1f259fbc7c8fbbfdcbcbdbdf6bccb392@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:● Luna del Cazador
+DESCRIPTION:La luna de prepararse para el invierno que viene.\nGesto: Ordena un rincón de casa y deja ir lo que ya no necesitas.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:67ef35bf8b45a82417b4d29bbd4a0d01@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20271029
+DTEND;VALUE=DATE:20271030
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra lo que te abrigará en invierno.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:e3abd04b1382e66582d0025874e976e3@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20271031
+DTEND;VALUE=DATE:20271101
+SUMMARY:■ Samhain · Rueda del Año
+DESCRIPTION:Año nuevo celta y fiesta de los muertos: el velo se afina.\nGesto: Enciende una vela por los tuyos y recuérdalos con cariño.\nTu rincón: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:f7d4a2d85d83383165902c38dc61ad51@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20271114
+DTEND;VALUE=DATE:20271115
+SUMMARY:● Luna del Castor
+DESCRIPTION:La luna de construir refugio antes del frío.\nGesto: Haz tu rincón más cálido: una manta, una vela, tu pausa.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:0bf46113c2926098e5a4c5fbdb343870@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20271128
+DTEND;VALUE=DATE:20271129
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra tu refugio interior.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1f2eaea47cfd2049337904d11fdf0b93@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20271213
+DTEND;VALUE=DATE:20271214
+SUMMARY:● Luna Fría
+DESCRIPTION:La luna de la noche más larga y el silencio del invierno.\nGesto: Apaga las luces un minuto y escucha tu respiración.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:9896056daa9c01e079245151483e8266@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20271222
+DTEND;VALUE=DATE:20271223
+SUMMARY:■ Yule · Rueda del Año
+DESCRIPTION:Solsticio de invierno: la noche más larga y el regreso del Sol.\nGesto: Enciende una vela al anochecer y pide tu deseo de luz.\nTu rincón: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:9dc2d7d35a78d9346b329c2cb486f9ec@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20271227
+DTEND;VALUE=DATE:20271228
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra en la oscuridad, la luz ya vuelve.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:d268d4da0bc99f9973f7d72c1ec8aee0@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20280112
+DTEND;VALUE=DATE:20280113
+SUMMARY:● Luna del Lobo
+DESCRIPTION:La luna del invierno profundo, cuando el lobo aúlla y la manada se junta.\nGesto: Enciende una vela y nombra en voz baja lo que quieres soltar.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ca7088551cd37963f4b423da5c10cf00@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20280112
+DTEND;VALUE=DATE:20280113
+SUMMARY:★ Eclipse parcial de Luna
+DESCRIPTION:Visible desde España de madrugada.\nhttps://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:194b0eb3104a8f696538b6533e381384@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20280126
+DTEND;VALUE=DATE:20280127
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra en silencio, como la tierra en invierno.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:5a88ff58006ec47efc3ae8b87a31edd2@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20280126
+DTEND;VALUE=DATE:20280127
+SUMMARY:★ Eclipse anular de Sol
+DESCRIPTION:Anillo de fuego al atardecer en el sur y este peninsular. Nunca mires el Sol sin gafas certificadas ISO 12312-2.\nhttps://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ff9fbc789023605ecf8016959e1c02d2@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20280201
+DTEND;VALUE=DATE:20280202
+SUMMARY:■ Imbolc · Rueda del Año
+DESCRIPTION:La luz regresa. Primeras señales de primavera y la promesa de la tierra.\nGesto: Enciende una vela blanca y deja un vaso de leche o agua junto a la ventana.\nTu rincón: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:7972008273b9e8c43712290a229c1b27@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20280210
+DTEND;VALUE=DATE:20280211
+SUMMARY:● Luna de Nieve
+DESCRIPTION:La luna más fría, la tierra duerme bajo el manto blanco.\nGesto: Prepara una infusión caliente y escribe qué semilla guardas para primavera.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ffb6bc9480b694fc10a0caaa0d3c7154@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20280225
+DTEND;VALUE=DATE:20280226
+SUMMARY:○ Luna nueva
+DESCRIPTION:Guarda tu intención como semilla bajo la nieve.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:8cbfb2ae506cd9f3f239281726df9b71@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20280311
+DTEND;VALUE=DATE:20280312
+SUMMARY:● Luna del Gusano
+DESCRIPTION:La tierra se ablanda y la vida despierta bajo el suelo.\nGesto: Sal a mirar la luna y da las gracias por lo que empieza a moverse.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1d0638f8174fcdafe8213e71087fd66f@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20280320
+DTEND;VALUE=DATE:20280321
+SUMMARY:■ Ostara · Rueda del Año
+DESCRIPTION:Equinoccio de primavera: luz y oscuridad en equilibrio.\nGesto: Planta una semilla en una maceta y mírala crecer.\nTu rincón: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:a09261cef3113dc7d21b023b3b0d9e8b@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20280326
+DTEND;VALUE=DATE:20280327
+SUMMARY:○ Luna nueva
+DESCRIPTION:La tierra se ablanda: siembra lo que quieres ver crecer.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ec2e888a5a85c9f6e20c3c19a8b4bdf5@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20280409
+DTEND;VALUE=DATE:20280410
+SUMMARY:● Luna Rosa
+DESCRIPTION:La luna de las primeras flores, el color vuelve al campo.\nGesto: Deja una flor o una rama florida junto a tu vela.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:e483ebcb27bfb2151bc4a3ccd4a3ff4e@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20280424
+DTEND;VALUE=DATE:20280425
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra con color, la primavera te acompaña.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:d37935e748890058ec2452491ff4dc65@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20280501
+DTEND;VALUE=DATE:20280502
+SUMMARY:■ Beltane · Rueda del Año
+DESCRIPTION:La vida en su plenitud: fuego, flores y fertilidad.\nGesto: Deja flores en casa y celebra algo que ames.\nTu rincón: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:a727965439f5c680542d74b86dbbcaa4@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20280508
+DTEND;VALUE=DATE:20280509
+SUMMARY:● Luna de las Flores
+DESCRIPTION:La luna de la abundancia y la floración plena.\nGesto: Recoge una flor, mírala un minuto y déjala donde estaba.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:bbb4374c93b0a9540040bab3ea064650@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20280524
+DTEND;VALUE=DATE:20280525
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra en plena floración, sin miedo a pedir.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ee5c6a07535ca50449d379919e0265ff@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20280607
+DTEND;VALUE=DATE:20280608
+SUMMARY:● Luna de Fresa
+DESCRIPTION:La luna dulce del inicio del verano y la primera fruta.\nGesto: Come algo de temporada despacio, saboreando el verano que llega.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:800165e47a667373b8596cf117e3852f@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20280621
+DTEND;VALUE=DATE:20280622
+SUMMARY:■ Litha · Rueda del Año
+DESCRIPTION:Solsticio de verano: el día más largo del año.\nGesto: Sal a ver el atardecer y da las gracias a la luz.\nTu rincón: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:fcb71b86090e9beea665fa46f48fccd2@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20280622
+DTEND;VALUE=DATE:20280623
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra dulce, el verano hará su parte.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:af5770209750fb9a002ac4aa0e74ada0@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20280706
+DTEND;VALUE=DATE:20280707
+SUMMARY:● Luna del Ciervo
+DESCRIPTION:La luna en que al ciervo le crecen las astas nuevas.\nGesto: Piensa qué parte de ti está creciendo y dale su espacio.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:675a87d3455ea0e77b9418bdbe3580b4@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20280706
+DTEND;VALUE=DATE:20280707
+SUMMARY:★ Eclipse parcial de Luna
+DESCRIPTION:Solo el final, al salir la Luna.\nhttps://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:56e167de266725cb0198dc9c9536bf61@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20280722
+DTEND;VALUE=DATE:20280723
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra fuerte, como las astas que crecen.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:269d45d36bf124b136d454679355401e@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20280801
+DTEND;VALUE=DATE:20280802
+SUMMARY:■ Lughnasadh · Rueda del Año
+DESCRIPTION:Primera cosecha: el grano madura y se recoge.\nGesto: Comparte pan o fruta con alguien, agradeciendo lo recibido.\nTu rincón: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:e7b248dceff1409bdddfeb4aea30a67d@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20280805
+DTEND;VALUE=DATE:20280806
+SUMMARY:● Luna del Esturión
+DESCRIPTION:La luna de las aguas plenas y la cosecha que se acerca.\nGesto: Bebe un vaso de agua despacio, agradeciendo lo que te sostiene.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ccaf0f6aee8d5c230b54509530cc07b1@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20280820
+DTEND;VALUE=DATE:20280821
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra y riega: tu intención necesita agua y constancia.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:3ee9573e20ec6ca07ee476c924391a07@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20280904
+DTEND;VALUE=DATE:20280905
+SUMMARY:● Luna de la Cosecha
+DESCRIPTION:La luna que alumbraba la recogida del grano.\nGesto: Escribe tres cosas que has cosechado este año, aunque sean pequeñas.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:bdc266be48188442edf418028322e415@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20280918
+DTEND;VALUE=DATE:20280919
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra pensando en la cosecha que quieres recoger.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:898c332c7c350e9c5ea2471b10e625ba@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20280923
+DTEND;VALUE=DATE:20280924
+SUMMARY:■ Mabon · Rueda del Año
+DESCRIPTION:Equinoccio de otoño: segunda cosecha y equilibrio.\nGesto: Escribe tu cosecha del año y guarda la lista en un libro.\nTu rincón: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:cac97e6a95e92a5fb79bb03366c8872c@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20281003
+DTEND;VALUE=DATE:20281004
+SUMMARY:● Luna del Cazador
+DESCRIPTION:La luna de prepararse para el invierno que viene.\nGesto: Ordena un rincón de casa y deja ir lo que ya no necesitas.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:66994415868508ca9a12478250bc55b1@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20281018
+DTEND;VALUE=DATE:20281019
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra lo que te abrigará en invierno.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:40d081367fc1708fdd434a662ea5df42@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20281031
+DTEND;VALUE=DATE:20281101
+SUMMARY:■ Samhain · Rueda del Año
+DESCRIPTION:Año nuevo celta y fiesta de los muertos: el velo se afina.\nGesto: Enciende una vela por los tuyos y recuérdalos con cariño.\nTu rincón: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:6d24eaa7a6f519c838ed84cccdbcc95e@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20281102
+DTEND;VALUE=DATE:20281103
+SUMMARY:● Luna del Castor
+DESCRIPTION:La luna de construir refugio antes del frío.\nGesto: Haz tu rincón más cálido: una manta, una vela, tu pausa.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:78f82a672ebc09aabaad53e377dcc94a@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20281116
+DTEND;VALUE=DATE:20281117
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra tu refugio interior.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:57034a5743703c4d179759233d80999d@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20281202
+DTEND;VALUE=DATE:20281203
+SUMMARY:● Luna Fría
+DESCRIPTION:La luna de la noche más larga y el silencio del invierno.\nGesto: Apaga las luces un minuto y escucha tu respiración.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:dc2b578c3d603519e7dfc0bcbf2afab2@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20281216
+DTEND;VALUE=DATE:20281217
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra en la oscuridad, la luz ya vuelve.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:daa5e87bcd1c2b3a71e5da67bd978a70@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20281222
+DTEND;VALUE=DATE:20281223
+SUMMARY:■ Yule · Rueda del Año
+DESCRIPTION:Solsticio de invierno: la noche más larga y el regreso del Sol.\nGesto: Enciende una vela al anochecer y pide tu deseo de luz.\nTu rincón: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:b700e30e2cc4ea5ed28988fe2d2a7d45@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20281231
+DTEND;VALUE=DATE:20290101
+SUMMARY:● Luna Azul
+DESCRIPTION:Segunda luna llena del mes, la luna extra del año.\nGesto: Haz tu pausa de hoy mirando la luna, sin pedir nada.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:c02b53d45830f12d2532f52068c7a37f@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20281231
+DTEND;VALUE=DATE:20290101
+SUMMARY:★ Eclipse total de Luna
+DESCRIPTION:La Luna sale ya eclipsada al anochecer, despidiendo el año.\nhttps://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:3d10abd5aeb8d5ae330b412cc24db353@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20290114
+DTEND;VALUE=DATE:20290115
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra en silencio, como la tierra en invierno.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:76d426c720a4b5e82b777f9afd88f851@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20290130
+DTEND;VALUE=DATE:20290131
+SUMMARY:● Luna del Lobo
+DESCRIPTION:La luna del invierno profundo, cuando el lobo aúlla y la manada se junta.\nGesto: Enciende una vela y nombra en voz baja lo que quieres soltar.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:36be33c01cd50d450352a73e89fa1096@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20290201
+DTEND;VALUE=DATE:20290202
+SUMMARY:■ Imbolc · Rueda del Año
+DESCRIPTION:La luz regresa. Primeras señales de primavera y la promesa de la tierra.\nGesto: Enciende una vela blanca y deja un vaso de leche o agua junto a la ventana.\nTu rincón: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:bf830d57dfe37dd0d5f60ac8f964e894@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20290213
+DTEND;VALUE=DATE:20290214
+SUMMARY:○ Luna nueva
+DESCRIPTION:Guarda tu intención como semilla bajo la nieve.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:0dfbed1c21be4e3d85e87c56873a9368@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20290228
+DTEND;VALUE=DATE:20290301
+SUMMARY:● Luna de Nieve
+DESCRIPTION:La luna más fría, la tierra duerme bajo el manto blanco.\nGesto: Prepara una infusión caliente y escribe qué semilla guardas para primavera.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:e0dccc7cec0fbbd16b82285e45ebd042@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20290315
+DTEND;VALUE=DATE:20290316
+SUMMARY:○ Luna nueva
+DESCRIPTION:La tierra se ablanda: siembra lo que quieres ver crecer.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:805ec0222d31443badb648e81ffc888b@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20290320
+DTEND;VALUE=DATE:20290321
+SUMMARY:■ Ostara · Rueda del Año
+DESCRIPTION:Equinoccio de primavera: luz y oscuridad en equilibrio.\nGesto: Planta una semilla en una maceta y mírala crecer.\nTu rincón: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:cc8dd32a6ef48f91d9f568692a9b860a@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20290330
+DTEND;VALUE=DATE:20290331
+SUMMARY:● Luna del Gusano
+DESCRIPTION:La tierra se ablanda y la vida despierta bajo el suelo.\nGesto: Sal a mirar la luna y da las gracias por lo que empieza a moverse.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:a7650c2283b2eada6e03e853b7c8b999@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20290413
+DTEND;VALUE=DATE:20290414
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra con color, la primavera te acompaña.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:92a5778133b20722f45193df4ab26a84@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20290428
+DTEND;VALUE=DATE:20290429
+SUMMARY:● Luna Rosa
+DESCRIPTION:La luna de las primeras flores, el color vuelve al campo.\nGesto: Deja una flor o una rama florida junto a tu vela.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:bcdba534c2e60c30caa5d7deecd0e68c@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20290501
+DTEND;VALUE=DATE:20290502
+SUMMARY:■ Beltane · Rueda del Año
+DESCRIPTION:La vida en su plenitud: fuego, flores y fertilidad.\nGesto: Deja flores en casa y celebra algo que ames.\nTu rincón: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:dbfde82fce0eedd3e29b839c778cd15e@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20290513
+DTEND;VALUE=DATE:20290514
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra en plena floración, sin miedo a pedir.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:6aad0d1fb2b744c52c8ce96850718ca6@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20290527
+DTEND;VALUE=DATE:20290528
+SUMMARY:● Luna de las Flores
+DESCRIPTION:La luna de la abundancia y la floración plena.\nGesto: Recoge una flor, mírala un minuto y déjala donde estaba.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:b7a73bd809386a36aa52d03d97575cc8@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20290612
+DTEND;VALUE=DATE:20290613
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra dulce, el verano hará su parte.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:f8f82771b3f9ab9899c8c7f95b3ea4d3@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20290621
+DTEND;VALUE=DATE:20290622
+SUMMARY:■ Litha · Rueda del Año
+DESCRIPTION:Solsticio de verano: el día más largo del año.\nGesto: Sal a ver el atardecer y da las gracias a la luz.\nTu rincón: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:2e2ef48a1a9a19e9d4777042baea4afb@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20290626
+DTEND;VALUE=DATE:20290627
+SUMMARY:● Luna de Fresa
+DESCRIPTION:La luna dulce del inicio del verano y la primera fruta.\nGesto: Come algo de temporada despacio, saboreando el verano que llega.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:8f7c6697027b83bf1d12f746b4e9be53@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20290626
+DTEND;VALUE=DATE:20290627
+SUMMARY:★ Eclipse total de Luna
+DESCRIPTION:Visible con la Luna baja, de madrugada.\nhttps://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:c2806e4f8a703310eebe04f56b700a93@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20290711
+DTEND;VALUE=DATE:20290712
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra fuerte, como las astas que crecen.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:bf291ed2415d1c085a0304ba684c2ae8@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20290725
+DTEND;VALUE=DATE:20290726
+SUMMARY:● Luna del Ciervo
+DESCRIPTION:La luna en que al ciervo le crecen las astas nuevas.\nGesto: Piensa qué parte de ti está creciendo y dale su espacio.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:4aefbb208cb4c8f17b041726ec2d2296@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20290801
+DTEND;VALUE=DATE:20290802
+SUMMARY:■ Lughnasadh · Rueda del Año
+DESCRIPTION:Primera cosecha: el grano madura y se recoge.\nGesto: Comparte pan o fruta con alguien, agradeciendo lo recibido.\nTu rincón: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:89e798855332205751b6aa2a359a98a7@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20290810
+DTEND;VALUE=DATE:20290811
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra y riega: tu intención necesita agua y constancia.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:70e81fb3cf1425e048b590c987d82e0f@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20290824
+DTEND;VALUE=DATE:20290825
+SUMMARY:● Luna del Esturión
+DESCRIPTION:La luna de las aguas plenas y la cosecha que se acerca.\nGesto: Bebe un vaso de agua despacio, agradeciendo lo que te sostiene.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:297da436b2ac14c9b5d22419cbbd72ed@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20290908
+DTEND;VALUE=DATE:20290909
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra pensando en la cosecha que quieres recoger.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:cf9ba2cc4ab8f7f607cd7e130312c6e8@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20290922
+DTEND;VALUE=DATE:20290923
+SUMMARY:● Luna de la Cosecha
+DESCRIPTION:La luna que alumbraba la recogida del grano.\nGesto: Escribe tres cosas que has cosechado este año, aunque sean pequeñas.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:67674bd8c84040aeba410956fb1ecc5f@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20290923
+DTEND;VALUE=DATE:20290924
+SUMMARY:■ Mabon · Rueda del Año
+DESCRIPTION:Equinoccio de otoño: segunda cosecha y equilibrio.\nGesto: Escribe tu cosecha del año y guarda la lista en un libro.\nTu rincón: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1c54e79c4a1790ef3a3185a973e16f62@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20291007
+DTEND;VALUE=DATE:20291008
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra lo que te abrigará en invierno.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:efd0f434321319f961c9a6aaf51fe941@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20291022
+DTEND;VALUE=DATE:20291023
+SUMMARY:● Luna del Cazador
+DESCRIPTION:La luna de prepararse para el invierno que viene.\nGesto: Ordena un rincón de casa y deja ir lo que ya no necesitas.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:b8fd1acdf3e979d49195d9d306c59a42@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20291031
+DTEND;VALUE=DATE:20291101
+SUMMARY:■ Samhain · Rueda del Año
+DESCRIPTION:Año nuevo celta y fiesta de los muertos: el velo se afina.\nGesto: Enciende una vela por los tuyos y recuérdalos con cariño.\nTu rincón: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:0419eb4eb23e26e1f365fe08490ede79@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20291106
+DTEND;VALUE=DATE:20291107
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra tu refugio interior.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:69b0a7967b24430eaeb4862e6735b5a8@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20291121
+DTEND;VALUE=DATE:20291122
+SUMMARY:● Luna del Castor
+DESCRIPTION:La luna de construir refugio antes del frío.\nGesto: Haz tu rincón más cálido: una manta, una vela, tu pausa.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:ab7b36d0ea8049f4cc1934a86047e13d@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20291205
+DTEND;VALUE=DATE:20291206
+SUMMARY:○ Luna nueva
+DESCRIPTION:Siembra en la oscuridad, la luz ya vuelve.\nEscribe tu intención y guárdala hasta la luna llena.\nTu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:dfbcbe501cadbe1c69023e3fee3d0a0f@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20291220
+DTEND;VALUE=DATE:20291221
+SUMMARY:● Luna Fría
+DESCRIPTION:La luna de la noche más larga y el silencio del invierno.\nGesto: Apaga las luces un minuto y escucha tu respiración.\nTu ficha y tu pausa: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:8ffabec19f981ecf72f9813db27237ab@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20291220
+DTEND;VALUE=DATE:20291221
+SUMMARY:★ Eclipse total de Luna
+DESCRIPTION:Visible desde España en plena noche de invierno.\nhttps://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:1d4781a32e42ac18f928a63d8bc76b60@latidosdelalma.com
+DTSTAMP:20261221T090500Z
+DTSTART;VALUE=DATE:20291222
+DTEND;VALUE=DATE:20291223
+SUMMARY:■ Yule · Rueda del Año
+DESCRIPTION:Solsticio de invierno: la noche más larga y el regreso del Sol.\nGesto: Enciende una vela al anochecer y pide tu deseo de luz.\nTu rincón: https://apps.latidosdelalma.com/
+URL:https://apps.latidosdelalma.com/
+END:VEVENT
+END:VCALENDAR
