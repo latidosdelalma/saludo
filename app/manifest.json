@@ -1,0 +1,24 @@
+{
+  "name": "Latidos del Alma",
+  "short_name": "Latidos",
+  "description": "Tu pausa, tus lunas y tus fondos del taller de Marc, Artesano de la Energía.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF4EF",
+  "theme_color": "#A63D2F",
+  "icons": [
+    {
+      "src": "icono-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icono-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
