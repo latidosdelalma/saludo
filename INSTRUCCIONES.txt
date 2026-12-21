@@ -1,0 +1,20 @@
+TU INTENCIÓN LUNAR · MATERIAL COMPLETO
+
+1. En GitHub, repositorio latidosdelalma/saludo, raíz:
+   Add file > Upload files > choose your files (sin arrastrar)
+   Sube: intencion.js, brote-1.jpg, brote-2.jpg, brote-3.jpg, brote-4.jpg, brote-5.jpg
+   Commit changes.
+
+2. En Carrd apps, apartado Tu intención lunar, Embed:
+   Type Code, Style Inline, Defer script tags MARCADO.
+   Pega entero el contenido de CODIGO-EMBED.txt.
+
+3. Botón de acceso en la botonera, después de Doce Lunas:
+   Tu intención lunar · Gratis
+
+Comportamiento:
+- Se puede sembrar cualquier día hasta luna llena.
+- Al sembrar y refrescar, sale Sembrada con tu frase y el brote del día.
+- El brote crece en 5 estados con la luna.
+- En luna llena devuelve tu frase.
+- Cambiar mi intención borra y vuelve el formulario.

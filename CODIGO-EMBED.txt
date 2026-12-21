@@ -1,0 +1,17 @@
+<style>
+.intencion-latidos{background:transparent;border:1px solid rgba(176,141,87,.45);padding:26px 24px;font-family:Georgia,serif;color:#5A3A26;text-align:center;max-width:560px;margin:0 auto;box-sizing:border-box}
+.intencion-latidos p{line-height:1.55;margin:8px 0}
+.intencion-latidos textarea{width:100%;box-sizing:border-box;border:1px solid rgba(176,141,87,.65);border-radius:0;padding:14px;font-family:Georgia,serif;font-size:17px;font-style:italic;background:rgba(255,253,249,.65);color:#5A3A26;resize:none;outline:none;text-align:center}
+.intencion-latidos button{background:#B65C57;color:#FAF4EF;border:0;border-radius:999px;padding:14px 36px;width:auto;font-family:Georgia,serif;font-size:16px;letter-spacing:.02em;cursor:pointer;margin-top:16px;box-shadow:none}
+.intencion-latidos .guardada{font-style:italic;font-size:24px;color:#7A4A2E}
+.intencion-latidos .promesa{font-style:italic;font-size:15px;color:#A05A3C}
+.intencion-latidos .cambiar{font-style:italic;font-size:13px;color:#A05A3C;text-decoration:underline;cursor:pointer;background:none;border:0;padding:0;margin-top:10px}
+</style>
+<div class="intencion-latidos" id="intencion-latidos">
+<div id="intencion-cuerpo">
+<textarea id="intencion-texto" rows="3" placeholder="Este ciclo quiero..."></textarea><br>
+<button id="intencion-guardar" onclick="var t=document.getElementById('intencion-texto').value.trim();if(!t)return;try{localStorage.setItem('lda-intencion',JSON.stringify({texto:t,fecha:new Date().toISOString()}));}catch(e){}location.reload();">Sembrar mi intención</button>
+<p style="font-size:12.5px;color:#A05A3C;font-style:italic">Sin cuentas. Sin prisa. Solo tú y la luna.</p>
+</div>
+</div>
+<script src="https://latidosdelalma.github.io/saludo/intencion.js"></script>
