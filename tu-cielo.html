@@ -1,5 +1,42 @@
-<!-- Incrustar directamente en Carrd (Embed -> Code) — Versión 5 Referencia Completa -->
+<!-- Incrustar directamente en Carrd (Embed -> Code) — Versión 6 Narrativa Completa (Corregida) -->
 <style>
+  #lda-cielo-contenedor {
+    --papel: #FFFDF9;
+    --borde: #E5DACB;
+    --oro-suave: #E6D6B8;
+    --tinta: #4F453F;
+    color: var(--tinta);
+    background: rgba(255, 253, 249, 0.78);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    padding: 12px 12px 16px;
+    width: 100%;
+    max-width: 100%;
+    max-height: 780px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    margin: 0 auto;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--oro-suave) transparent;
+  }
+
+  #lda-cielo-contenedor::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  #lda-cielo-contenedor::-webkit-scrollbar-thumb {
+    background: var(--oro-suave);
+    border-radius: 999px;
+  }
+
+  @media (max-width: 440px) {
+    #lda-cielo-contenedor {
+      max-height: 560px;
+    }
+  }
+
   #lda-cielo-app {
     width: 100%;
     max-width: 100%;
@@ -420,12 +457,6 @@
     padding-top: 16px;
     border-top: 1px solid rgba(176, 141, 87, .3);
   }
-  #lda-cielo-app .lda-copy-msg {
-    font-size: 13px;
-    color: #7B1E2B;
-    margin-top: 8px;
-    min-height: 18px;
-  }
   #lda-cielo-app .lda-foot {
     text-align: center;
     margin-top: 20px;
@@ -446,6 +477,7 @@
   }
 </style>
 
+<div id="lda-cielo-contenedor">
 <div id="lda-cielo-app">
   <form id="lda-formulario" class="lda-form-card" autocomplete="off">
     <label for="lda-fecha">Fecha de nacimiento</label>
@@ -467,6 +499,36 @@
 
   <div id="lda-resultado"></div>
 </div>
+</div>
+
+<script>
+(function () {
+  var contenedor = document.getElementById('lda-cielo-contenedor');
+  if (!contenedor) return;
+
+  /* Arreglo para que el índice rápido solo mueva esta cajita y no toda la página */
+  contenedor.addEventListener('click', function (e) {
+    var enlace = e.target.closest('a[href^="#"]');
+    if (!enlace) return;
+
+    var idDestino = enlace.getAttribute('href').slice(1);
+    if (!idDestino) return;
+
+    var destino = contenedor.querySelector('#' + CSS.escape(idDestino));
+    if (destino) {
+      e.preventDefault();
+      var rectContenedor = contenedor.getBoundingClientRect();
+      var rectDestino = destino.getBoundingClientRect();
+      var posicion = (rectDestino.top - rectContenedor.top) + contenedor.scrollTop - 16;
+
+      contenedor.scrollTo({
+        top: posicion,
+        behavior: 'smooth'
+      });
+    }
+  });
+})();
+</script>
 
 <script>
 (() => {
@@ -488,8 +550,14 @@
     if (q.length < 3) { lista.innerHTML = ''; return; }
     timer = setTimeout(async () => {
       try {
-        const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=6&accept-language=es&q=' + encodeURIComponent(q));
-        const datos = await r.json();
+        const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=8&addressdetails=1&accept-language=es&q=' + encodeURIComponent(q));
+        const datosRaw = await r.json();
+        // Pone primero ciudades y pueblos antes que provincias enteras
+        const datos = datosRaw.sort((a, b) => {
+          const esCiudadA = (a.type === 'city' || a.type === 'town' || a.type === 'village' || a.addresstype === 'city' || a.addresstype === 'town') ? 0 : 1;
+          const esCiudadB = (b.type === 'city' || b.type === 'town' || b.type === 'village' || b.addresstype === 'city' || b.addresstype === 'town') ? 0 : 1;
+          return esCiudadA - esCiudadB;
+        }).slice(0, 6);
         lista.innerHTML = '';
         datos.forEach(d => {
           const b = document.createElement('button');
@@ -636,6 +704,14 @@
   function angDist(a, b) {
     const d = Math.abs(norm360(a - b));
     return d > 180 ? 360 - d : d;
+  }
+
+  // Helpers gramaticales
+  function artCoro(coro) {
+    return (coro === 'Potestades' || coro === 'Dominaciones' || coro === 'Virtudes') ? 'las' : 'los';
+  }
+  function artElem(elem) {
+    return elem === 'Tierra' ? 'la' : 'el';
   }
 
   // =========================================================
@@ -813,6 +889,58 @@
     { n: "Piscis", e: "Agua", m: "Mutable", r: "Neptuno (y Júpiter)", desc: "compasión oceánica, intuición poética, empatía casi física y conexión natural con la música, el arte y lo invisible" }
   ];
 
+  // Nodos Lunares para la Misión de vida (cada clave corresponde al eje con su Nodo Norte)
+  const NODOS_INFO = {
+    Aries: {
+      sur: "sabes leer a los demás, buscar la paz, mediar en los conflictos y evitar roces innecesarios. Te sale en automático pensar en el otro antes que en ti, aunque la trampa conocida es dudar demasiado o callarte cosas importantes por mantener la armonía a toda costa",
+      norte: "atreverte a dar el primer paso por ti mismo, a decir «esto es lo que quiero yo» sin culpa y a confiar en tu propio instinto. No has venido solo a complacer ni a esperar a que todo esté en calma para moverte"
+    },
+    Tauro: {
+      sur: "sabes leer entre líneas, resistir crisis profundas y moverte en terrenos emocionales intensos. Tu trampa conocida es vivir en alerta constante o engancharte a preocupaciones y dramas que te desgastan",
+      norte: "construir una vida tranquila, sencilla y palpable. Tu evolución está en disfrutar lo real, cuidar tu cuerpo, echar raíces firmes y confiar en que la paz no es aburrida, sino sagrada"
+    },
+    Géminis: {
+      sur: "tienes una visión amplia, intuición filosófica y fe natural en tus ideas. La trampa conocida es creer que ya lo entiendes todo o encerrarte en tus propias conclusiones sin escuchar los matices cercanos",
+      norte: "mantener la mente curiosa, hacer preguntas sinceras y aprender de lo cotidiano. Tu camino florece cuando escuchas puntos de vista distintos y traduces las grandes ideas en conversaciones sencillas"
+    },
+    Cáncer: {
+      sur: "eres responsable, resistente y sabes sostener deberes muy pesados sin quejarte. La trampa conocida es esconder tu ternura detrás del deber o creer que solo vales cuando rindes y resuelves problemas",
+      norte: "bajar la armadura, dar lugar real a tus emociones y cuidar el hogar que te nutre. Has venido a descubrir que pedir cariño, descansar y sentir no te debilita: te vuelve verdaderamente humano"
+    },
+    Leo: {
+      sur: "eres libre, independiente y sabes mirar las cosas desde fuera con objetividad. La trampa conocida es distanciarte de tus propias ganas o esconderte en el grupo para no destacar demasiado",
+      norte: "atreverte a brillar desde el corazón, crear con alegría y mostrar lo que te hace único sin pedir permiso. Has venido a disfrutar del calor humano y a permitir que los demás te vean de verdad"
+    },
+    Virgo: {
+      sur: "tienes una sensibilidad enorme, empatía silenciosa y facilidad para soñar o comprender el dolor ajeno. La trampa conocida es perderte en la duda, idealizar situaciones o dejar cosas pendientes por miedo a bajarlas a tierra",
+      norte: "poner orden práctico, cuidar tus rutinas diarias y convertir tu compasión en gestos concretos y útiles. Tu alma encuentra paz cuando tus manos construyen algo limpio, claro y real"
+    },
+    Libra: {
+      sur: "tienes empuje, autonomía y sabes abrirte paso por ti mismo cuando hace falta. La trampa conocida es querer resolverlo todo solo o ir demasiado deprisa sin escuchar a quien camina a tu lado",
+      norte: "descubrir la fuerza de la cooperación, la escucha fina y el respeto mutuo. Has venido a compartir el camino, a negociar desde el corazón y a aprender que caminar acompañado te hace llegar más lejos y en paz"
+    },
+    Escorpio: {
+      sur: "sabes cuidar lo tangible, valorar la estabilidad y defender tu zona segura con paciencia. La trampa conocida es aferrarte a lo conocido aunque ya se haya quedado pequeño por miedo a perder el control",
+      norte: "confiar en tu capacidad de transformación, soltar lo que ya cumplió su ciclo y entregarte de verdad a los vínculos profundos. Cada vez que te atreves a cambiar de piel, descubres una fuerza nueva"
+    },
+    Sagitario: {
+      sur: "eres ágil, curioso y te mueves con soltura entre datos, conversaciones e ideas cotidianas. La trampa conocida es dispersarte en mil detalles pequeños o darle demasiadas vueltas a la cabeza sin decidir un rumbo",
+      norte: "levantar la mirada hacia el horizonte amplio, fiarte de tu intuición y elegir un propósito que te ilusione de verdad. Has venido a creer en un camino más grande y a caminarlo con sinceridad"
+    },
+    Capricornio: {
+      sur: "tienes una gran memoria emocional, instinto protector y apego profundo a tus raíces. La trampa conocida es quedarte atrapado en lo familiar o esperar a que otros te den la seguridad que ya puedes darte tú",
+      norte: "tomar las riendas de tu propia vida con madurez serena, construir tus propios cimientos y confiar en tu capacidad de sostener metas reales con paciencia y dignidad"
+    },
+    Acuario: {
+      sur: "sabes liderar, crear con fuerza y hacer sentir tu presencia allá donde llegas. La trampa conocida es querer ser el centro o medir tu valor por el aplauso inmediato que recibes",
+      norte: "pensar con libertad, sumar tu talento a causas y proyectos compartidos y ser fiel a tu originalidad sin buscar aprobación constante. Tu luz brilla más cuando ayuda a que todos respiren mejor"
+    },
+    Piscis: {
+      sur: "eres práctico, observador y sabes detectar enseguida cualquier fallo o detalle por arreglar. La trampa conocida es exigirte perfección absoluta o preocuparte tanto por controlarlo todo que te quedas sin aire",
+      norte: "soltar el control de vez en cuando, confiar en la vida y abrir espacio a la compasión, al descanso y a tu intuición. Has venido a recordar que no todo se resuelve con lógica: muchas cosas se sanan con ternura y fe"
+    }
+  };
+
   const ELEMENTOS_INFO = {
     Fuego: "aporta entusiasmo, coraje, calor humano e impulso vital",
     Tierra: "aporta raíz firme, sentido práctico, paciencia y constancia",
@@ -835,7 +963,6 @@
     { n: "sábado", p: "Saturno", arc: "Cassiel", desc: "el arcángel de la paciencia madura, el silencio fértil, la memoria de los ancestros y la ley del tiempo" }
   ];
 
-  // Horas planetarias (orden caldeo: Saturno, Júpiter, Marte, Sol, Venus, Mercurio, Luna)
   const CALDEO = [
     { p: "Saturno", c: "paciencia, disciplina y raíz firme" },
     { p: "Júpiter", c: "confianza, expansión y sabiduría amable" },
@@ -845,11 +972,27 @@
     { p: "Mercurio", c: "lucidez mental, diálogo y curiosidad" },
     { p: "Luna", c: "intuición, sensibilidad y cuidado del hogar" }
   ];
-  const DAY_CALDEO_START = [3, 6, 2, 5, 1, 4, 0]; // dom=Sol(3), lun=Luna(6), mar=Marte(2), mié=Merc(5), jue=Júp(1), vie=Ven(4), sáb=Sat(0)
+  const DAY_CALDEO_START = [3, 6, 2, 5, 1, 4, 0];
   function getPlanetaryHour(dow, hour) {
     const startIdx = DAY_CALDEO_START[dow];
     const hoursSinceSunrise = (hour - 6 + 24) % 24;
     return CALDEO[(startIdx + hoursSinceSunrise) % 7];
+  }
+
+  function getMomentoDelDia(hour) {
+    if (hour >= 6 && hour < 12) return "una mañana";
+    if (hour >= 12 && hour < 14) return "un mediodía";
+    if (hour >= 14 && hour < 20) return "una tarde";
+    if (hour >= 20 && hour <= 23) return "una noche";
+    return "una madrugada";
+  }
+
+  function getEstacion(month, day) {
+    const md = month * 100 + day;
+    if (md >= 321 && md < 621) return "primavera";
+    if (md >= 621 && md < 922) return "verano";
+    if (md >= 922 && md < 1221) return "otoño";
+    return "invierno";
   }
 
   const LUNAS_MES = [
@@ -858,17 +1001,16 @@
     "Luna de la Cosecha", "Luna del Cazador", "Luna del Castor", "Luna Fría"
   ];
 
-  // Los 72 nombres hebreos (Shem HaMeforash) + correspondencias de coro
   const SEF_CORO = [
-    { coro: "Serafines", arc: "Metatrón", sef: "Kéter (la Corona)", vela: "Blanca o dorada", incienso: "Olíbano (incienso puro)", momento: "Amanecer" },
-    { coro: "Querubines", arc: "Raziel", sef: "Jojmá (la Sabiduría)", vela: "Azul cielo o blanca", incienso: "Mirra y sándalo", momento: "Primera hora de la mañana" },
-    { coro: "Tronos", arc: "Tzaphkiel", sef: "Biná (el Entendimiento)", vela: "Índigo o violeta suave", incienso: "Cedro y lavanda", momento: "Media mañana" },
-    { coro: "Dominaciones", arc: "Tzadkiel", sef: "Jésed (la Misericordia)", vela: "Azul real o púrpura", incienso: "Canela y copal", momento: "Mediodía" },
-    { coro: "Potestades", arc: "Camael", sef: "Guevurá (la Fuerza justa)", vela: "Roja o burdeos", incienso: "Romero y sangre de drago", momento: "Tarde" },
-    { coro: "Virtudes", arc: "Rafael", sef: "Tiféret (la Belleza)", vela: "Amarilla o dorada", incienso: "Jazmín y naranja dulce", momento: "Puesta de sol" },
-    { coro: "Principados", arc: "Haniel", sef: "Nétzaj (la Victoria)", vela: "Verde o rosa suave", incienso: "Rosa y benjuí", momento: "Anochecer" },
-    { coro: "Arcángeles", arc: "Miguel", sef: "Hod (el Esplendor)", vela: "Naranja o ámbar", incienso: "Salvia y laurel", momento: "Noche temprana" },
-    { coro: "Ángeles", arc: "Gabriel", sef: "Yesod (el Fundamento)", vela: "Plata o blanca perlada", incienso: "Azahar y almizcle suave", momento: "Antes de dormir" }
+    { coro: "Serafines", arc: "Metatrón", sef: "Kéter (la Corona)", vela: "blanca o dorada", incienso: "olíbano (incienso puro)", momento: "amanecer" },
+    { coro: "Querubines", arc: "Raziel", sef: "Jojmá (la Sabiduría)", vela: "azul cielo o blanca", incienso: "mirra y sándalo", momento: "primera hora de la mañana" },
+    { coro: "Tronos", arc: "Tzaphkiel", sef: "Biná (el Entendimiento)", vela: "índigo o violeta suave", incienso: "cedro y lavanda", momento: "media mañana" },
+    { coro: "Dominaciones", arc: "Tzadkiel", sef: "Jésed (la Misericordia)", vela: "azul real o púrpura", incienso: "canela y copal", momento: "mediodía" },
+    { coro: "Potestades", arc: "Camael", sef: "Guevurá (la Fuerza justa)", vela: "roja o burdeos", incienso: "romero y sangre de drago", momento: "tarde" },
+    { coro: "Virtudes", arc: "Rafael", sef: "Tiféret (la Belleza)", vela: "amarilla o dorada", incienso: "jazmín y naranja dulce", momento: "puesta de sol" },
+    { coro: "Principados", arc: "Haniel", sef: "Nétzaj (la Victoria)", vela: "verde o rosa suave", incienso: "rosa y benjuí", momento: "anochecer" },
+    { coro: "Arcángeles", arc: "Miguel", sef: "Hod (el Esplendor)", vela: "naranja o ámbar", incienso: "salvia y laurel", momento: "noche temprana" },
+    { coro: "Ángeles", arc: "Gabriel", sef: "Yesod (el Fundamento)", vela: "plata o blanca perlada", incienso: "azahar y almizcle suave", momento: "antes de dormir" }
   ];
 
   const HEB_72 = [
@@ -978,21 +1120,21 @@
     };
   }
 
+  // Corregido: usa la posición real del Sol (5° por ángel) para el guardián físico
   function getAngelIndices(month, day, hour, minute) {
-    const ref = new Date(2001, month - 1, day);
-    const mar21 = new Date(2001, 2, 21);
-    let diff = Math.floor((ref - mar21) / 86400000);
+    const jdTemp = julianDay(2026, month, day, 12);
+    const sunLTemp = sunLongitude(jdTemp - 2451543.5);
+    const physical = (Math.floor(sunLTemp / 5) % 72) + 1;
+
+    const refUTC = Date.UTC(2001, month - 1, day);
+    const mar21UTC = Date.UTC(2001, 2, 21);
+    let diff = Math.round((refUTC - mar21UTC) / 86400000);
     if (diff < 0) diff += 365;
-    const physical = Math.min(72, Math.floor(diff / 5) + 1);
-    const mar20 = new Date(2001, 2, 20);
-    let d2 = Math.floor((ref - mar20) / 86400000);
-    if (d2 < 0) d2 += 365;
-    const emotional = (d2 % 72) + 1;
+    const emotional = ((diff + 1) % 72) + 1;
     const mental = (Math.floor((hour * 60 + minute) / 20) % 72) + 1;
     return [physical, emotional, mental];
   }
 
-  // Rueda celta (sin sección de altar/ritual de Sabbat)
   const FIESTAS_CELTAS = [
     { m: 2, d: 1, n: "Imbolc", op: "Lughnasadh", elem: "Tierra y Fuego joven", col: "blanco, plata y verde tierno", simb: "velas blancas, leche y primeros brotes", txt: "la fiesta del despertar silencioso bajo la tierra, cuando se encienden las primeras velas blancas en honor a la luz que regresa tras el corazón del invierno" },
     { m: 3, d: 21, n: "Ostara", op: "Mabon", elem: "Aire y Tierra", col: "verde pastel, amarillo y lila", simb: "semillas, huevos pintados y flores de primavera", txt: "el equinoccio de primavera, momento sagrado de equilibrio perfecto entre la luz y la sombra donde todo brota con fuerza renovada" },
@@ -1017,7 +1159,6 @@
     return { fiesta: best, diff: bestDiff, before: signed > 0, exact: signed === 0 };
   }
 
-  // Calendario celta de los 13 árboles (Ogham) — 13 lunas del año
   const CELTIC_TREES = [
     { start: [12, 24], end: [1, 20], arbol: "Abedul", ogham: "ᚁ", nombreOgham: "Beth", lema: "nuevos comienzos y purificación", desc: "la primera luz del invierno que despeja lo viejo con humildad y anuncia que un ciclo limpio vuelve a abrirse" },
     { start: [1, 21], end: [2, 17], arbol: "Serbal", ogham: "ᚂ", nombreOgham: "Luis", lema: "visión despierta y protección", desc: "la lucidez serena que sabe distinguir el ruido de lo verdadero y resguardar el hogar interior" },
@@ -1048,7 +1189,6 @@
     return CELTIC_TREES[0];
   }
 
-  // Arcanos Mayores (Tarot evolutivo de nacimiento)
   const ARCANOS = {
     1: { n: "I · El Mago", d: "iniciativa creadora, ingenio despierto y capacidad de manifestar ideas con las propias manos" },
     2: { n: "II · La Sacerdotisa", d: "intuición silenciosa, memoria interior y sabiduría que escucha antes de hablar" },
@@ -1079,43 +1219,42 @@
     return x === 0 ? 22 : x;
   }
 
-  // 24 Runas del Futhark antiguo (ciclo solar desde el 29 de junio aprox.)
+  // 24 Runas del Futhark antiguo
   const RUNAS = [
-    ["ᚠ","Fehu","riqueza viva y gratitud","valorar lo que ya tienes antes de buscar más"],
-    ["ᚢ","Uruz","fuerza vital y salud","confiar en tu resistencia sin ignorar tu descanso"],
-    ["ᚦ","Thurisaz","protección y límite claro","actuar con prudencia antes de responder en caliente"],
-    ["ᚨ","Ansuz","palabra sabia e inspiración","escuchar señales discretas y hablar con verdad"],
-    ["ᚱ","Raidho","camino y movimiento justo","honrar el ritmo del viaje y no solo la meta"],
-    ["ᚲ","Kenaz","antorcha interior y oficio","mantener viva la curiosidad creadora"],
-    ["ᚷ","Gebo","intercambio honesto y alianza","dar y recibir en equilibrio"],
-    ["ᚹ","Wunjo","alegría serena y pertenencia","celebrar las pequeñas victorias cotidianas"],
-    ["ᚺ","Hagalaz","sacudida que limpia","ver la crisis como terreno fértil para lo nuevo"],
-    ["ᚾ","Nauthiz","necesidad y temple","transformar la escasez en claridad de prioridades"],
-    ["ᛁ","Isa","pausa y quietud","no forzar respuestas antes de tiempo"],
-    ["ᛃ","Jera","cosecha merecida","respetar los tiempos de siembra y maduración"],
-    ["ᛇ","Eihwaz","raíz y perseverancia","doblarse un poco sin quebrarse nunca"],
-    ["ᛈ","Perthro","misterio y destino abierto","aceptar lo inesperado con calma lúcida"],
-    ["ᛉ","Algiz","amparo y vigilancia serena","cuidar tu energía y tus límites sanos"],
-    ["ᛊ","Sowilo","luz solar y claridad","avanzar con franqueza y confianza en tu luz"],
-    ["ᛏ","Tiwaz","rectitud y coraje noble","defender lo justo sin caer en la dureza"],
-    ["ᛒ","Berkano","nacimiento y cuidado","alimentar proyectos nuevos con ternura constante"],
-    ["ᛖ","Ehwaz","compañerismo y avance","cuidar la lealtad en los equipos que te acompañan"],
-    ["ᛗ","Mannaz","humanidad compartida","reconocerte en el espejo de los demás"],
-    ["ᛚ","Laguz","agua fluida e intuición","dejar que la emoción corra sin estancarse"],
-    ["ᛜ","Ingwaz","semilla guardada","dar forma en silencio antes de mostrar el fruto"],
-    ["ᛞ","Dagaz","amanecer y giro limpio","abrirte a un cambio de mirada sin miedo"],
-    ["ᛟ","Othala","hogar y legado","honrar lo heredado eligiendo qué quieres conservar"]
+    ["ᚠ","Fehu","riqueza viva y gratitud","valorar lo que ya tienes antes de buscar más","habla de prosperidad ganada con esfuerzo honesto y de la alegría de compartir los frutos","aparece como miedo a perder seguridad o apego excesivo a lo material"],
+    ["ᚢ","Uruz","fuerza vital y salud","confiar en tu resistencia sin ignorar tu descanso","recuerda el vigor natural del cuerpo y el coraje sereno para atravesar pruebas exigentes","se cuela cuando fuerzas la máquina sin escuchar cuándo toca parar"],
+    ["ᚦ","Thurisaz","protección y límite claro","actuar con prudencia antes de responder en caliente","simboliza el escudo que cuida lo sagrado y la pausa sabia antes de tomar una decisión importante","aparece cuando la defensa se vuelve dureza o desconfianza constante"],
+    ["ᚨ","Ansuz","palabra sabia e inspiración","escuchar señales discretas y hablar con verdad","representa el mensaje claro, la mente atenta y la comunicación que ilumina en lugar de confundir","asoma cuando uno se cierra a escuchar consejos o habla desde la prisa"],
+    ["ᚱ","Raidho","camino y movimiento justo","honrar el ritmo del viaje y no solo la meta","habla de avanzar con dirección propia, respetando cada etapa como parte valiosa del aprendizaje","se nota en la impaciencia por llegar antes de tiempo o en el miedo a cambiar de ruta"],
+    ["ᚲ","Kenaz","antorcha interior y oficio","mantener viva la curiosidad creadora","simboliza el fuego del artesano que ilumina lo que estaba en sombra y aprende haciendo con las manos","aparece como agotamiento creativo o dureza al juzgar tu propia obra"],
+    ["ᚷ","Gebo","intercambio honesto y alianza","dar y recibir en equilibrio","representa los acuerdos limpios, la gratitud mutua y los vínculos donde nadie pierde su dignidad","asoma cuando das demasiado sin dejar que te cuiden también a ti"],
+    ["ᚹ","Wunjo","alegría serena y pertenencia","celebrar las pequeñas victorias cotidianas","recuerda el calor de sentirse en casa con uno mismo y con la gente que suma paz","se cuela cuando pospones disfrutar esperando que todo sea perfecto"],
+    ["ᚺ","Hagalaz","sacudida que limpia","ver la crisis como terreno fértil para lo nuevo","simboliza el granizo que despeja el aire pesado y deja espacio limpio para reconstruir mejor","aparece como resistencia al cambio cuando la vida pide soltar algo viejo"],
+    ["ᚾ","Nauthiz","necesidad y temple","transformar la escasez en claridad de prioridades","enseña a distinguir lo esencial de lo superficial y a sacar fuerza serena en épocas ajustadas","asoma como sensación de ahogo o autoexigencia implacable"],
+    ["ᛁ","Isa","pausa y quietud","no forzar respuestas antes de tiempo","habla del invierno necesario en el que todo reposa bajo la superficie antes de volver a brotar","se nota cuando el miedo a equivocarte te deja congelado más tiempo del debido"],
+    ["ᛃ","Jera","cosecha merecida","respetar los tiempos de siembra y maduración","recuerda que cada esfuerzo paciente acaba dando fruto cuando llega su estación exacta","aparece como desánimo cuando el resultado tarda un poco más de lo previsto"],
+    ["ᛇ","Eihwaz","raíz y perseverancia","doblarse un poco sin quebrarse nunca","simboliza la resistencia honda del tejo sagrado, capaz de atravesar tormentas manteniendo su eje","asoma cuando confundes ser constante con no permitirte descansar"],
+    ["ᛈ","Perthro","misterio y destino abierto","aceptar lo inesperado con calma lúcida","habla de las sorpresas de la vida y de la intuición silenciosa que lee señales donde otros ven azar","se cuela como necesidad de controlar hasta el último detalle por miedo a lo incierto"],
+    ["ᛉ","Algiz","amparo y vigilancia serena","cuidar tu energía y tus límites sanos","simboliza la protección natural y el instinto despierto que sabe cuándo abrir la puerta y cuándo cerrarla","aparece como hipervigilancia o dificultad para bajar la guardia incluso en casa"],
+    ["ᛊ","Sowilo","luz solar y claridad","avanzar con franqueza y confianza en tu luz","representa la claridad que disipa la niebla, devuelve el ánimo y reafirma quién eres de verdad","asoma cuando la prisa por brillar te hace olvidar tus propios límites físicos"],
+    ["ᛏ","Tiwaz","rectitud y coraje noble","defender lo justo sin caer en la dureza","habla de integridad, palabra cumplida y valentía serena para sostener tus valores","se nota cuando el sentido del deber se vuelve rigidez contigo o con los demás"],
+    ["ᛒ","Berkano","nacimiento y cuidado","alimentar proyectos nuevos con ternura constante","simboliza el brote tierno, la sanación suave y la paciencia de ver crecer lo que cuidas","aparece cuando te cuesta soltar el control para que lo nuevo crezca a su aire"],
+    ["ᛖ","Ehwaz","compañerismo y avance","cuidar la lealtad en los equipos que te acompañan","habla de la confianza mutua y de caminar a paso coordinado con quien suma en tu vida","asoma como desconfianza o ganas de ir siempre por tu cuenta"],
+    ["ᛗ","Mannaz","humanidad compartida","reconócete en el espejo de los demás, deja que te acompañen cuando pesan las cargas y recuerda que compartir tu verdad no te hace más pequeño, te hace más real","significa literalmente «el ser humano» y está unida a la búsqueda de sabiduría humilde: la idea de que nadie es una isla y crecemos de verdad escuchando, cooperando y aprendiendo de cada encuentro","se cuela cuando te exiges demasiado en soledad —como si pedir ayuda fuera señal de debilidad— o cuando te desconectas de la gente porque sientes que no te entienden"],
+    ["ᛚ","Laguz","agua fluida e intuición","dejar que la emoción corra sin estancarse","simboliza la corriente viva del alma, la escucha profunda y la capacidad de adaptarte con suavidad","aparece como desborde emocional o tendencia a guardarlo todo dentro"],
+    ["ᛜ","Ingwaz","semilla guardada","dar forma en silencio antes de mostrar el fruto","habla de los proyectos que maduran mejor en la calma íntima antes de salir a la luz","asoma como miedo a dar el paso cuando la idea ya está lista"],
+    ["ᛞ","Dagaz","amanecer y giro limpio","abrirte a un cambio de mirada sin miedo","simboliza el instante exacto en que se disipa la noche y entiendes una situación desde un ángulo nuevo","se nota cuando te cuesta creer que una etapa difícil puede girar de verdad"],
+    ["ᛟ","Othala","hogar y legado","honrar lo heredado eligiendo qué quieres conservar","habla de tus raíces, de la casa que construyes con cariño y de los valores que merece la pena transmitir","aparece como apego a viejas costumbres familiares que ya no te hacen bien"]
   ];
   function getBirthRune(month, day) {
     const ref = new Date(2001, month - 1, day);
-    const start = new Date(2001, 5, 29); // 29 junio inicio tradicional moderno del ciclo Fehu
+    const start = new Date(2001, 5, 29);
     let diff = Math.floor((ref - start) / 86400000);
     if (diff < 0) diff += 365;
     const idx = Math.floor((diff / 365) * 24) % 24;
     return RUNAS[idx];
   }
 
-  // Chakras según elemento dominante y ausente
   const CHAKRAS_ELEM = {
     Fuego: { n: "Plexo solar (Manipura)", col: "amarillo dorado", resp: "respiración diafragmática lenta (inhala 4, exhala 4) para templar la energía sin quemarte" },
     Tierra: { n: "Raíz (Muladhara)", col: "rojo oscuro o terracota", resp: "respiración honda sintiendo la planta de los pies firme en el suelo (inhala 4, sostén 2, exhala 6)" },
@@ -1123,30 +1262,37 @@
     Agua: { n: "Sacro (Svadhisthana)", col: "naranja cálido", resp: "respiración suave y ondular, exhalando lento para soltar emociones retenidas" }
   };
 
-  // Zodiaco chino
   const CHINO_ANIMALES = [
-    { n: "Rata", ley: "se subió al lomo del Buey para cruzar el río sin agotarse y saltó a la orilla en el último instante, ganándose el primer puesto por astucia e ingenio", comp: "el Dragón y el Mono", sec: "el Buey", reto: "el Caballo", dir: "Norte", est: "invierno" },
-    { n: "Buey", ley: "avanzó sin prisa ni quejas por las aguas bravas cargando con paso firme y constante, ganando el respeto eterno por su nobleza y resistencia", comp: "la Serpiente y el Gallo", sec: "la Rata", reto: "la Cabra", dir: "Nornoreste", est: "fin del invierno" },
-    { n: "Tigre", ley: "se lanzó a cruzar el río luchando cuerpo a cuerpo contra la corriente con pura valentía, llegando majestuoso en tercer lugar como símbolo de coraje protector", comp: "el Caballo y el Perro", sec: "el Cerdo (Jabalí)", reto: "el Mono", dir: "Estenoreste", est: "inicio de primavera" },
-    { n: "Conejo", ley: "cruzó saltando con elegancia de piedra en piedra y apoyándose en troncos flotantes, demostrando que la calma y la gracia también conquistan metas grandes", comp: "la Cabra y el Cerdo (Jabalí)", sec: "el Perro", reto: "el Gallo", dir: "Este", est: "primavera" },
-    { n: "Dragón", ley: "pudo haber llegado primero volando por el cielo, pero se detuvo para traer lluvia a una aldea sedienta y soplar suavemente para ayudar al Conejo", comp: "la Rata y el Mono", sec: "el Gallo", reto: "el Perro", dir: "Estesureste", est: "fin de primavera" },
-    { n: "Serpiente", ley: "se enroscó discretamente junto a la pezuña del Caballo para cruzar sin gastar fuerzas, apareciendo de pronto con una sabiduría silenciosa e imprevista", comp: "el Buey y el Gallo", sec: "el Mono", reto: "el Cerdo (Jabalí)", dir: "Sursureste", est: "inicio de verano" },
-    { n: "Caballo", ley: "galopó con entusiasmo desbordante hacia la orilla, demostrando un corazón libre, generoso y siempre sediento de horizontes abiertos", comp: "el Tigre y el Perro", sec: "la Cabra", reto: "la Rata", dir: "Sur", est: "verano" },
-    { n: "Cabra", ley: "unió fuerzas con el Mono y el Gallo sobre una balsa improvisada, recordando al mundo la fuerza serena de la cooperación y la ternura", comp: "el Conejo y el Cerdo (Jabalí)", sec: "el Caballo", reto: "el Buey", dir: "Sursuroeste", est: "fin de verano" },
-    { n: "Mono", ley: "usó su ingenio ágil y su humor despierto para improvisar soluciones entre las olas, ganando su sitio con chispa y adaptabilidad", comp: "la Rata y el Dragón", sec: "la Serpiente", reto: "el Tigre", dir: "Oestesuroeste", est: "inicio de otoño" },
-    { n: "Gallo", ley: "observó la corriente con ojos atentos y organizó la travesía con precisión, llegando con orgullo y espíritu vigilante", comp: "el Buey y la Serpiente", sec: "el Dragón", reto: "el Conejo", dir: "Oeste", est: "otoño" },
-    { n: "Perro", ley: "se entretuvo jugando y cuidando a los demás en el agua cristalina, demostrando que su lealtad y su corazón bueno siempre valen más que la prisa", comp: "el Tigre y el Caballo", sec: "el Conejo", reto: "el Dragón", dir: "Oestenoroeste", est: "fin de otoño" },
-    { n: "Cerdo (Jabalí)", ley: "se detuvo a comer y descansar tranquilamente antes de cruzar, llegando con una sonrisa noble que honra la abundancia y la bondad sencilla", comp: "el Conejo y la Cabra", sec: "el Tigre", reto: "la Serpiente", dir: "Nornoroeste", est: "inicio de invierno" }
+    { n: "Rata", ley: "se subió al lomo del Buey para cruzar el río sin agotarse y saltó a la orilla en el último instante, ganándose el primer puesto por astucia e ingenio", comp: "el Dragón y el Mono", sec: "el Buey", reto: "el Caballo", dir: "Norte", est: "invierno", corazon: "eres cercano, despierto y muy protector con los tuyos; valoras la complicidad y sabes leer rápido lo que necesita cada persona", trabajo: "se te da bien encontrar soluciones ingeniosas donde otros se atascan y organizar los recursos con ojo práctico" },
+    { n: "Buey", ley: "avanzó sin prisa ni quejas por las aguas bravas cargando con paso firme y constante, ganando el respeto eterno por su nobleza y resistencia", comp: "la Serpiente y el Gallo", sec: "la Rata", reto: "la Cabra", dir: "Nornoreste", est: "fin del invierno", corazon: "quieres con hechos más que con discursos; eres fiel, paciente y ese hombro firme al que los demás acuden cuando arrecia el viento", trabajo: "destacas por la constancia, el oficio bien hecho y la capacidad de sostener proyectos largos sin tirar la toalla" },
+    { n: "Tigre", ley: "se lanzó a cruzar el río luchando cuerpo a cuerpo contra la corriente con pura valentía, llegando majestuoso en tercer lugar como símbolo de coraje protector", comp: "el Caballo y el Perro", sec: "el Cerdo (Jabalí)", reto: "el Mono", dir: "Estenoreste", est: "inicio de primavera", corazon: "eres cálido, leal y con una presencia que no pasa desapercibida; cuando quieres a alguien lo proteges con todo y no soportas la injusticia ni la falsedad", trabajo: "necesitas sentir que lo que haces tiene alma; no toleras sitios que apagan la ilusión ni órdenes vacías solo porque «siempre se ha hecho así»" },
+    { n: "Conejo", ley: "cruzó saltando con elegancia de piedra en piedra y apoyándose en troncos flotantes, demostrando que la calma y la gracia también conquistan metas grandes", comp: "la Cabra y el Cerdo (Jabalí)", sec: "el Perro", reto: "el Gallo", dir: "Este", est: "primavera", corazon: "tienes un trato amable, sensible y diplomático; cuidas el ambiente de casa y percibes enseguida cuando algo incomoda a los demás", trabajo: "rindes mejor en entornos serenos donde se valora el buen gusto, la escucha y el cuidado fino de los detalles" },
+    { n: "Dragón", ley: "pudo haber llegado primero volando por el cielo, pero se detuvo para traer lluvia a una aldea sedienta y soplar suavemente para ayudar al Conejo", comp: "la Rata y el Mono", sec: "el Gallo", reto: "el Perro", dir: "Estesureste", est: "fin de primavera", corazon: "aportas entusiasmo, generosidad y un corazón grande; cuando te ilusionas con alguien o con un sueño, contagias energía alrededor", trabajo: "necesitas retos con sentido y espacio para crear; te apagas cuando te encierran en rutinas grises sin horizonte" },
+    { n: "Serpiente", ley: "se enroscó discretamente junto a la pezuña del Caballo para cruzar sin gastar fuerzas, apareciendo de pronto con una sabiduría silenciosa e imprevista", comp: "el Buey y el Gallo", sec: "el Mono", reto: "el Cerdo (Jabalí)", dir: "Sursureste", est: "inicio de verano", corazon: "eres reservado al principio pero profundamente leal con quien se gana tu confianza; intuyes las intenciones reales antes que nadie", trabajo: "piensas antes de hablar, analizas en silencio cada pieza y sabes esperar el momento exacto para dar un paso certero" },
+    { n: "Caballo", ley: "galopó con entusiasmo desbordante hacia la orilla, demostrando un corazón libre, generoso y siempre sediento de horizontes abiertos", comp: "el Tigre y el Perro", sec: "la Cabra", reto: "la Rata", dir: "Sur", est: "verano", corazon: "necesitas aire, franqueza y cariño sin ataduras asfixiantes; cuando te sientes respetado, entregas toda tu alegría", trabajo: "te motiva el movimiento, aprender cosas nuevas y sentir libertad para resolver las tareas a tu propio ritmo" },
+    { n: "Cabra", ley: "unió fuerzas con el Mono y el Gallo sobre una balsa improvisada, recordando al mundo la fuerza serena de la cooperación y la ternura", comp: "el Conejo y el Cerdo (Jabalí)", sec: "el Caballo", reto: "el Buey", dir: "Sursuroeste", est: "fin de verano", corazon: "tienes una sensibilidad preciosa, empatía natural y necesidad de sentir que las personas a tu lado te tratan con dulzura y respeto", trabajo: "floreces cuando colaboras en proyectos creativos o de cuidado donde tu mirada humana marca la diferencia" },
+    { n: "Mono", ley: "usó su ingenio ágil y su humor despierto para improvisar soluciones entre las olas, ganando su sitio con chispa y adaptabilidad", comp: "la Rata y el Dragón", sec: "la Serpiente", reto: "el Tigre", dir: "Oestesuroeste", est: "inicio de otoño", corazon: "destacas por tu humor rápido, tu cercanía y la facilidad con la que levantas el ánimo incluso en días torcidos", trabajo: "aprendes a gran velocidad, improvisas soluciones brillantes y te aburres pronto si no hay un mínimo de reto mental" },
+    { n: "Gallo", ley: "observó la corriente con ojos atentos y organizó la travesía con precisión, llegando con orgullo y espíritu vigilante", comp: "el Buey y la Serpiente", sec: "el Dragón", reto: "el Conejo", dir: "Oeste", est: "otoño", corazon: "eres franco, cumplidor y cuidas con esmero a tu gente; te cuesta tolerar las medias verdades o la falta de compromiso", trabajo: "tu ojo para el orden, la claridad y el detalle te convierte en alguien en quien se puede confiar plenamente" },
+    { n: "Perro", ley: "se entretuvo jugando y cuidando a los demás en el agua cristalina, demostrando que su lealtad y su corazón bueno siempre valen más que la prisa", comp: "el Tigre y el Caballo", sec: "el Conejo", reto: "el Dragón", dir: "Oestenoroeste", est: "fin de otoño", corazon: "tu lealtad es de las que ya casi no quedan; defiendes al débil, guardas la palabra dada y necesitas sentir que la gente a tu lado va de frente", trabajo: "te importa más la honestidad del proyecto que el brillo aparente; trabajas mejor cuando ves un propósito justo y humano" },
+    { n: "Cerdo (Jabalí)", ley: "se detuvo a comer y descansar tranquilamente antes de cruzar, llegando con una sonrisa noble que honra la abundancia y la bondad sencilla", comp: "el Conejo y la Cabra", sec: "el Tigre", reto: "la Serpiente", dir: "Nornoroeste", est: "inicio de invierno", corazon: "irradias cercanía, generosidad y ganas de disfrutar la vida en buena compañía; buscas la paz real en tu mesa y en tus afectos", trabajo: "aportas buen ambiente, constancia honesta y una mirada práctica que ayuda a mantener los pies en la tierra" }
   ];
   const CHINO_HORAS = [
-    "la Rata (23:00–01:00)", "el Buey (01:00–03:00)", "el Tigre (03:00–05:00)",
-    "el Conejo (05:00–07:00)", "el Dragón (07:00–09:00)", "la Serpiente (09:00–11:00)",
-    "el Caballo (11:00–13:00)", "la Cabra (13:00–15:00)", "el Mono (15:00–17:00)",
-    "el Gallo (17:00–19:00)", "el Perro (19:00–21:00)", "el Cerdo (21:00–23:00)"
+    { n: "la Rata (23:00–01:00)", matiz: "un fondo ágil, observador e ingenioso que capta detalles al vuelo" },
+    { n: "el Buey (01:00–03:00)", matiz: "una reserva paciente, firme y constante que no se rinde a la primera" },
+    { n: "el Tigre (03:00–05:00)", matiz: "un pulso valiente y protector que despierta cuando toca defender lo importante" },
+    { n: "el Conejo (05:00–07:00)", matiz: "una delicadeza serena que busca calma, trato amable y belleza en lo cotidiano" },
+    { n: "el Dragón (07:00–09:00)", matiz: "una chispa ambiciosa y luminosa que siempre sueña un poco más grande" },
+    { n: "la Serpiente (09:00–11:00)", matiz: "una voz silenciosa, observadora e intuitiva que analiza cada detalle en calma antes de actuar" },
+    { n: "el Caballo (11:00–13:00)", matiz: "un espíritu libre e inquieto que necesita sentir horizonte y aire fresco" },
+    { n: "la Cabra (13:00–15:00)", matiz: "un corazón tierno y creativo que valora la armonía y el cuidado mutuo" },
+    { n: "el Mono (15:00–17:00)", matiz: "una mente rápida y con humor que sabe improvisar salidas ingeniosas" },
+    { n: "el Gallo (17:00–19:00)", matiz: "un ojo atento, ordenado y exigente que busca las cosas claras y bien hechas" },
+    { n: "el Perro (19:00–21:00)", matiz: "una lealtad honda y un instinto justo que cuida siempre a su gente" },
+    { n: "el Cerdo (21:00–23:00)", matiz: "una bondad sencilla y acogedora que sabe disfrutar de la calma del hogar" }
   ];
   const CHINO_ELEMS = [
     { n: "Madera", desc: "aporta crecimiento generoso, creatividad viva, raíces firmes y visión de futuro", consejo: "descansar sin culpa y no exigirte brotar a toda velocidad en cada estación" },
-    { n: "Fuego", desc: "aporta calidez magnética, coraje apasionado, entusiasmo vivo y presencia luminosa", consejo: "bajar el ritmo cuando sientas saturación para proteger tu energía vital" },
+    { n: "Fuego", desc: "aporta calidez magnética, coraje apasionado, entusiasmo vivo y presencia luminosa", consejo: "bajar el ritmo cuando sientas saturación y descansar sin culpa, para no quemar toda tu energía intentando cuidar, arreglar y sostener todo a la vez" },
     { n: "Tierra", desc: "aporta estabilidad serena, sentido práctico, fidelidad honda y espíritu protector", consejo: "abrir ventanas al cambio y permitirte pedir ayuda cuando llevas mucho peso" },
     { n: "Metal", desc: "aporta temple claro, firmeza ética, sentido de justicia y voluntad decidida", consejo: "cuidar la flexibilidad emocional y recordar que la ternura no resta fuerza" },
     { n: "Agua", desc: "aporta intuición fluida, empatía profunda, escucha calma y capacidad de adaptación", consejo: "poner límites claros para no absorber cargas ni dudas que no son tuyas" }
@@ -1170,28 +1316,28 @@
   }
 
   const CAMINOS = {
-    1: "el camino del pionero independiente, llamado a abrir senda propia con valentía, iniciativa y autenticidad",
-    2: "el camino del mediador sensible, llamado a tejer puentes, escuchar con alma fina y cultivar la paz verdadera",
-    3: "el camino de la expresión luminosa, llamado a dar voz, belleza, palabra y alegría creadora al mundo",
-    4: "el camino del constructor paciente, llamado a crear cimientos sólidos, orden sereno y refugios duraderos",
-    5: "el camino del espíritu libre, llamado a experimentar, aprender del cambio y vivir con curiosidad despierta",
-    6: "el camino del cuidador amoroso, llamado a sostener el hogar, proteger los vínculos y crear belleza cotidiana",
-    7: "el camino del buscador interior, llamado a estudiar en profundidad, observar en silencio y hallar verdades limpias",
-    8: "el camino del realizador justo, llamado a equilibrar el poder material con la integridad y la generosidad",
-    9: "el camino del alma humanitaria, llamado a cerrar ciclos con compasión y servir al bien común sin apego",
-    11: "el Número Maestro 11, el mensajero intuitivo: nunca se reduce porque vibra como un puente directo entre la lucidez cotidiana y la inspiración espiritual, llamándote a confiar en tus corazonadas y encender claridad alrededor",
-    22: "el Número Maestro 22, el gran constructor de sueños: nunca se reduce porque une la visión más alta con la capacidad práctica de volverla realidad útil y duradera para mucha gente",
-    33: "el Número Maestro 33, el camino de la compasión y del maestro de maestros: nunca se reduce porque reúne la palabra creadora del 3 con el cuidado amoroso del 6, invitándote a sanar con presencia sincera sin olvidar cuidarte a ti mismo"
+    1: "el camino del pionero independiente, llamado a abrir senda propia con valentía, iniciativa y autenticidad, aprendiendo a confiar en tu propio criterio",
+    2: "el camino del mediador sensible, llamado a tejer puentes, escuchar con alma fina y cultivar la paz verdadera sin perderte por agradar a todos",
+    3: "el camino de la expresión luminosa, llamado a dar voz, belleza, palabra y alegría creadora al mundo con honestidad y sin miedo a mostrarte",
+    4: "el camino del constructor paciente, llamado a crear cimientos sólidos, orden sereno y refugios duraderos, recordando también darte permiso para descansar",
+    5: "el camino del espíritu libre, llamado a experimentar, aprender del cambio y vivir con curiosidad despierta sin atarte a moldes que apagan tu chispa",
+    6: "el camino del cuidador amoroso, llamado a sostener el hogar, proteger los vínculos y crear belleza cotidiana sin olvidar cuidarte también a ti",
+    7: "el camino del buscador interior, llamado a estudiar en profundidad, observar en silencio y hallar verdades limpias que luego compartes con calma",
+    8: "el camino del realizador justo, llamado a equilibrar el poder material con la integridad, la constancia y la generosidad",
+    9: "el camino del alma humanitaria, llamado a cerrar ciclos con compasión y servir al bien común soltando lo que ya cumplió su función",
+    11: "el Número Maestro 11 (el mensajero intuitivo): nunca se reduce porque vibra como un puente directo entre la lucidez cotidiana y la inspiración espiritual, llamándote a confiar en tus corazonadas y encender claridad alrededor",
+    22: "el Número Maestro 22 (el gran constructor de sueños): nunca se reduce porque une la visión más alta con la capacidad práctica de volverla realidad útil y duradera para mucha gente",
+    33: "el Número Maestro 33 (el maestro de la compasión): nunca se reduce porque dentro de ti conviven la chispa creativa y expresiva del 3 con la necesidad de cuidar y sostener a los tuyos propia del 6. Dicho en lenguaje sencillo: eres alguien con un corazón grande que aprende a través del cariño real y del ejemplo. Su gran lección es no confundir querer bien con cargarlo todo tú solo: tu luz no está para quemarse por los demás, sino para cuidar también de ti con esa misma ternura"
   };
 
   const ANOS_PERS = {
-    1: "un tiempo de comienzos valientes, siembra de proyectos nuevos y recuperación de autonomía para inaugurar el ciclo siguiente",
-    2: "un tiempo de paciencia fértil, escucha fina, alianzas cuidadas y maduración tranquila de lo que acabas de sembrar",
-    3: "un tiempo de expansión creativa, comunicación abierta, reencuentros luminosos y alegría expresada sin miedo",
-    4: "un tiempo de orden práctico, trabajo constante, cimientos firmes y organización paciente de tu vida material",
-    5: "un tiempo de movimiento renovador, cambios de aire, aprendizajes frescos y libertad para soltar lo que ya aprieta",
-    6: "un tiempo centrado en el hogar, la familia, los afectos profundos y el cuidado amoroso de tu espacio cotidiano",
-    7: "un tiempo de introspección fértil, estudio sereno, descanso reparador y escucha limpia de tu voz interior",
+    1: "un tiempo de siembra y de abrir puertas nuevas. Aunque a veces no se vean los frutos al instante, en un Año 1 se toman decisiones de fondo que marcan el rumbo de los nueve años siguientes",
+    2: "no es un año para correr ni para forzar resultados, sino para cuidar las raíces de lo que ya sembraste, apoyarte en las personas correctas y confiar en que las pausas colocan cada pieza en un sitio mejor",
+    3: "un tiempo de expansión creativa, alegría cotidiana, conversaciones que abren puertas y ganas de compartir lo que has construido con mucha más ligereza",
+    4: "un tiempo de orden práctico, trabajo constante, revisar cimientos y organizar con calma tu vida material para que lo que sueñas tenga suelo firme",
+    5: "un tiempo de movimiento renovador, cambios de aire, aprendizajes frescos y libertad para soltar costumbres o situaciones que ya aprietan",
+    6: "un tiempo centrado en el hogar, la familia, los afectos profundos y el cuidado amoroso de tu espacio cotidiano y de tus vínculos reales",
+    7: "un tiempo de introspección fértil, estudio sereno, descanso reparador y escucha limpia de tu voz interior antes de decidir el siguiente paso",
     8: "un tiempo de cosecha merecida, decisiones claras, orden económico y afirmación justa de tu propio valor",
     9: "un tiempo de cierre sereno de ciclos, balance honesto y liberación de mochilas viejas para hacer espacio a lo nuevo",
     11: "un Año Maestro 11 (que nunca se reduce): un periodo de despertares claros, intuición agudizada e inspiración profunda donde las señales discretas guían tus pasos",
@@ -1199,12 +1345,56 @@
     33: "un Año Maestro 33 (que nunca se reduce): un periodo de entrega compasiva, sanación afectiva y enseñanza desde el ejemplo cotidiano"
   };
 
+  const PINACULOS_INFO = {
+    1: "una etapa para abrir camino por cuenta propia, ganar confianza en tu criterio y atreverte a tomar decisiones valientes sin depender de la aprobación de fuera",
+    2: "una etapa de escucha fina, paciencia y cooperación. Más que correr o imponerse, toca cuidar los vínculos reales, negociar con tacto y confiar en los tiempos lentos",
+    3: "una etapa de expresión creativa, alegría sencilla y comunicación. Te invita a compartir tus ideas, disfrutar de lo cotidiano y mostrarte con más soltura",
+    4: "una etapa de trabajo constante, orden práctico y construcción de cimientos firmes. Puede pedir esfuerzo, pero todo lo que levantas con paciencia se vuelve duradero",
+    5: "una etapa de movimiento, cambios de aire y libertad. Es tiempo de soltar rutinas que aprietan, aprender cosas nuevas y adaptarte con curiosidad a los giros de la vida",
+    6: "una etapa centrada en el hogar, la familia, los afectos y el cuidado responsable. El reto es querer bien a los tuyos sin olvidarte de cuidarte también a ti",
+    7: "una etapa de calma, estudio profundo e introspección. Toca mirar hacia dentro, entender el sentido de lo vivido y confiar en tu propia sabiduría interior",
+    8: "una etapa de madurez material, decisiones claras y cosecha merecida. Te invita a equilibrar tu fuerza práctica con la justicia, el orden y la generosidad",
+    9: "una etapa de cierre sereno, compasión y balance. Es tiempo de soltar mochilas viejas, perdonar lo pendiente y preparar terreno limpio para un ciclo nuevo",
+    11: "un Pináculo Maestro 11 (nunca se reduce): una etapa de mucha intuición, sensibilidad y lucidez interior. Sueles captar cosas antes de que ocurran y aprendes a fiarte de tus corazonadas",
+    22: "un Pináculo Maestro 22 (nunca se reduce): una etapa para aterrizar sueños grandes en realidades concretas y útiles, uniendo visión amplia con trabajo paciente",
+    33: "un Pináculo Maestro 33 (nunca se reduce): una etapa marcada por el cariño profundo, el servicio honesto y el aprendizaje de cuidar sin quemarte ni cargarlo todo tú solo"
+  };
+
+  const MESES_PERS = {
+    1: "un mes de iniciativa y nuevos comienzos, ideal para dar el primer paso en algo que llevas tiempo pensando",
+    2: "un mes tranquilo de escucha, acuerdos y paciencia; conviene avanzar sin prisas y apoyarte en quien suma paz",
+    3: "un mes de aire fresco, creatividad y conversaciones que animan; buen momento para compartir ideas con ligereza",
+    4: "un mes práctico de orden, constancia y papeles o tareas pendientes; poner estructura hoy te dará mucha calma mañana",
+    5: "un mes movido de cambios pequeños, flexibilidad y novedades; déjate sorprender sin intentar controlarlo todo",
+    6: "un mes volcado en casa, la familia y los afectos; el cuidado cotidiano y los detalles sencillos son tu mejor brújula",
+    7: "un mes para bajar revoluciones, descansar la mente y escuchar tu intuición antes de decidir pasos grandes",
+    8: "un mes de decisiones claras, asuntos prácticos o económicos y afirmación justa de tu propio valor",
+    9: "un mes de cierre y limpieza: terminar tareas abiertas y soltar lo que ya no te aporta paz",
+    11: "un Mes Maestro 11: días con la intuición muy despierta, señales claras y sensibilidad extra para leer lo que importa",
+    22: "un Mes Maestro 22: buen momento para dar forma práctica y real a una idea grande que ya tienes madura",
+    33: "un Mes Maestro 33: días para actuar desde el cariño honesto, tender puentes y recordar también tu propio descanso"
+  };
+
+  const PLANETA_TEMA = {
+    Sol: "tu esencia y vitalidad",
+    Luna: "tus emociones y tu necesidad de refugio",
+    Ascendente: "la forma en que te muestras al mundo",
+    Mercurio: "tu mente y tu manera de hablar",
+    Venus: "tu forma de querer y valorar la paz",
+    Marte: "tu empuje y cómo actúas",
+    Júpiter: "tu confianza y ganas de crecer",
+    Saturno: "tu paciencia y disciplina",
+    Urano: "tu necesidad de libertad",
+    Neptuno: "tu intuición y sensibilidad",
+    Plutón: "tu fuerza de transformación"
+  };
+
   const DON_DIA = {
     1: "iniciativa natural y capacidad de empezar de cero sin perder tu norte",
     2: "tacto fino, empatía silenciosa y don para percibir lo que no se dice en voz alta",
     3: "chispa creativa, cercanía cálida y talento para levantar el ánimo alrededor",
     4: "método práctico, constancia admirable y mano firme para sostener lo importante",
-    5: "adaptabilidad viva, ingenio despierto y amor sano por la libertad",
+    5: "una mente despierta, curiosidad viva, facilidad para adaptarte a los imprevistos y un amor muy sano por la libertad",
     6: "corazón protector, sentido del hogar y vocación natural de cuidar bien",
     7: "mirada analítica, intuición serena y gusto por comprender el fondo de las cosas",
     8: "determinación realista, sentido de justicia y fuerza para organizar recursos",
@@ -1245,6 +1435,8 @@
     const horaBonita = `${String(HH).padStart(2,'0')}:${String(MM).padStart(2,'0')}`;
     const diaInfo = DIAS_SEMANA[birthLocal.getDay()];
     const horaPlan = getPlanetaryHour(birthLocal.getDay(), HH);
+    const momentoDia = getMomentoDelDia(HH);
+    const estacion = getEstacion(M, D);
 
     // Ángeles natales + Ángel del momento actual
     const now = new Date();
@@ -1263,55 +1455,63 @@
       faseNombre = "Luna nueva";
       faseDesc = "un instante de siembra silenciosa, donde la intuición trabaja bajo tierra antes de mostrar resultados";
       faseConsejo = "empezar pequeño y en secreto, confiando en las semillas que todavía no se ven";
-      tripleDiosa = "La Anciana (o Luna Oscura)";
+      tripleDiosa = "la Anciana (o Luna Oscura)";
       tripleDesc = "el arquetipo de la sabiduría silenciosa, la intuición profunda y la capacidad de gestar en la oscuridad fértil";
     } else if (elongation < 75) {
       faseNombre = "Luna creciente";
       faseDesc = "una energía joven que empuja hacia delante, llena de curiosidad, ganas de aprender y primeros brotes";
       faseConsejo = "dar el primer paso concreto aunque el plan no esté perfecto todavía";
-      tripleDiosa = "La Doncella";
+      tripleDiosa = "la Doncella";
       tripleDesc = "el arquetipo de la curiosidad limpia, el inicio valiente y las ganas de explorar el mundo";
     } else if (elongation < 105) {
       faseNombre = "cuarto creciente";
       faseDesc = "un pulso de decisión y acción: la etapa en la que los proyectos superan la primera duda y toman cuerpo";
       faseConsejo = "elegir una prioridad real y sostenerla con constancia ante las primeras resistencias";
-      tripleDiosa = "La Doncella en expansión";
+      tripleDiosa = "la Doncella en expansión";
       tripleDesc = "el arquetipo del coraje práctico que convierte un sueño joven en acción real";
     } else if (elongation < 165) {
       faseNombre = (illum >= 90 ? "Luna casi llena (gibosa creciente)" : "Luna gibosa creciente");
-      faseDesc = "un momento de máxima maduración luminosa, en el que las emociones y los deseos crecen con fuerza hacia su plenitud";
-      faseConsejo = "pulir los detalles con paciencia y cuidar la calidad de lo que ya está tomando forma";
-      tripleDiosa = "La Madre naciente";
-      tripleDesc = "el arquetipo que cuida, nutre y pule con dedicación aquello que está por florecer";
+      faseDesc = "la luna de la maduración luminosa, de ese momento en el que las emociones y los proyectos han crecido lo suficiente como para querer tomar forma limpia y bonita";
+      faseConsejo = "confiar en tu paciencia y cuidar la calidad de lo que estás construyendo, sin exigirte que todo esté terminado antes de tiempo";
+      tripleDiosa = "la Madre naciente";
+      tripleDesc = "esa etapa intermedia en la que ya no eres solo impulso inicial, sino alguien que cuida, nutre y pule con dedicación aquello que está a punto de florecer";
     } else if (elongation < 195) {
       faseNombre = "Luna llena";
       faseDesc = "la cumbre total de la luz lunar: transparencia emocional, lucidez, sensibilidad amplificada y necesidad de verdad";
       faseConsejo = "agradecer lo que ha florecido y hablar con claridad antes de guardar emociones en el pecho";
-      tripleDiosa = "La Madre";
+      tripleDiosa = "la Madre";
       tripleDesc = "el arquetipo de la plenitud, la abundancia afectiva, la protección y la luz total";
     } else if (elongation < 255) {
       faseNombre = "Luna gibosa menguante";
       faseDesc = "una vibración de sabiduría y generosidad, ideal para digerir lo aprendido y compartirlo con calma";
       faseConsejo = "compartir tu experiencia con alguien que lo necesite sin imponer tu ritmo";
-      tripleDiosa = "La Madre sabia";
+      tripleDiosa = "la Madre sabia";
       tripleDesc = "el arquetipo que comparte el fruto maduro y enseña desde la experiencia vivida";
     } else if (elongation < 285) {
       faseNombre = "cuarto menguante";
       faseDesc = "una etapa de discernimiento y limpieza, donde el alma suelta pesos innecesarios para quedarse con lo esencial";
       faseConsejo = "revisar qué compromisos o costumbres te restan paz y despedirlos con dignidad";
-      tripleDiosa = "La Anciana (en umbral)";
+      tripleDiosa = "la Anciana (en umbral)";
       tripleDesc = "el arquetipo que discierne con lucidez qué merece quedarse y qué conviene soltar";
     } else {
       faseNombre = "Luna menguante";
       faseDesc = "el recogimiento fértil previo al nuevo ciclo: intuición fina, necesidad de descanso real y mirada contemplativa";
       faseConsejo = "proteger tu descanso y escuchar los silencios antes de abrir un ciclo nuevo";
-      tripleDiosa = "La Anciana";
+      tripleDiosa = "la Anciana";
       tripleDesc = "el arquetipo de la paz contemplativa, el consejo sereno y la escucha limpia del alma";
     }
     const lunaMes = LUNAS_MES[M - 1];
     const moonSign = SIGNOS[Math.floor(moonL / 30)];
     const celtic = getNearestCeltic(M, D);
     const celticTree = getCelticTree(M, D);
+
+    // Nodos Lunares (Misión de vida)
+    const nnLon = norm360(125.1228 - 0.0529538083 * dDays);
+    const nsLon = norm360(nnLon + 180);
+    const nnSign = SIGNOS[Math.floor(nnLon / 30)];
+    const nsSign = SIGNOS[Math.floor(nsLon / 30)];
+    const nnDeg = (nnLon % 30).toFixed(1).replace('.', ',');
+    const nsDeg = (nsLon % 30).toFixed(1).replace('.', ',');
 
     // Planetas y Ascendente
     const ascL = ascendantLon(jd, lat, lon);
@@ -1337,9 +1537,16 @@
       elemCount[s.e] += 1;
       modCount[s.m] += 1;
     });
-    const domElem = Object.entries(elemCount).sort((a,b) => b[1] - a[1])[0][0];
-    const minElem = Object.entries(elemCount).sort((a,b) => a[1] - b[1])[0][0];
-    const domMod = Object.entries(modCount).sort((a,b) => b[1] - a[1])[0][0];
+    const sortedElems = Object.entries(elemCount).sort((a,b) => b[1] - a[1]);
+    const maxVal = sortedElems[0][1];
+    const domElems = sortedElems.filter(e => e[1] === maxVal).map(e => e[0]);
+    const domElem = domElems[0];
+    const minVal = sortedElems[sortedElems.length - 1][1];
+    const minElems = sortedElems.filter(e => e[1] === minVal).map(e => e[0]);
+    const minElem = minElems[0];
+    const maxModVal = Math.max(...Object.values(modCount));
+    const domMods = Object.entries(modCount).filter(m => m[1] === maxModVal).map(m => m[0]);
+    const domMod = domMods[0];
     const totalPts = planetas.length;
 
     // Aspectos principales
@@ -1386,7 +1593,7 @@
       nextBday = new Date(now.getFullYear() + 1, M - 1, D);
     }
     const diasCumple = Math.round((nextBday - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
-    const diaCumpleNombre = DIAS_SEMANA[nextBday.getDay()].n;
+    const diaCumpleInfo = DIAS_SEMANA[nextBday.getDay()];
 
     // Numerología ampliada
     const digits = `${D}${M}${Y}`.split('').map(Number);
@@ -1418,6 +1625,8 @@
     const finP1 = 36 - caminoBase;
     const finP2 = finP1 + 9;
     const finP3 = finP2 + 9;
+    const edadInt = Math.floor(ageYears);
+    const pinAct = edadInt <= finP1 ? 1 : (edadInt <= finP2 ? 2 : (edadInt <= finP3 ? 3 : 4));
 
     // 3 años personales + mes personal
     const yNext = yNow + 1;
@@ -1430,6 +1639,7 @@
     const pNext = reduceKeepMasters(dmSum + uNext);
     const pAfter = reduceKeepMasters(dmSum + uAfter);
     const mPers = reduceKeepMasters(pNow + (now.getMonth() + 1));
+    const mesActualNombre = mesesNombre[now.getMonth()];
 
     const solSign = SIGNOS[Math.floor(sunL / 30)];
     const ascSign = SIGNOS[Math.floor(ascL / 30)];
@@ -1462,13 +1672,13 @@
     }).join('');
 
     const aspectosHTML = aspectos.length
-      ? `<ul class="lda-aspect-list">${aspectos.slice(0, 8).map(as => `<li><strong>${as.a} en ${as.tipo} con ${as.b}</strong> (orbe ${as.orbe}°): ${as.txt}.</li>`).join('')}</ul>`
+      ? `<ul class="lda-aspect-list">${aspectos.slice(0, 8).map(as => `<li><strong>${as.a} en ${as.tipo} con ${as.b}</strong> (orbe ${as.orbe}°): une <em>${PLANETA_TEMA[as.a]}</em> con <em>${PLANETA_TEMA[as.b]}</em>; ${as.txt}.</li>`).join('')}</ul>`
       : `<p>Entre tus planetas principales no aparecen aspectos cerrados de orbe estrecho; eso suele señalar energías más independientes que aprenden a dialogar por tu propia voluntad consciente.</p>`;
 
     const res = document.getElementById('lda-resultado');
     res.innerHTML = `
       <div class="lda-intro">
-        Naciste un <strong>${diaInfo.n}, ${fechaBonita}</strong>, a las <strong>${horaBonita}</strong> en <strong>${locText}</strong>, día consagrado al arcángel <strong>${diaInfo.arc}</strong> (planeta <strong>${diaInfo.p}</strong>, hora planetaria de <strong>${horaPlan.p}</strong>), con la <strong>${lunaMes}</strong> en fase de <strong>${faseNombre}</strong> (${illum}% iluminada) en <strong>${moonSign.n}</strong> y ${celticText}.
+        Llegaste al mundo en <strong>${momentoDia} de ${estacion}</strong>, un <strong>${diaInfo.n}, ${fechaBonita}</strong>, a las <strong>${horaBonita}</strong> en <strong>${locText}</strong>. Los ${diaInfo.n} caminan bajo el amparo del arcángel <strong>${diaInfo.arc}</strong> y la energía de <strong>${diaInfo.p}</strong> (${diaInfo.desc}). Además, en la antigüedad cada hora del día se dedicaba a uno de los siete astros visibles dejando un matiz extra en la forma de ser: a tu hora exacta mandaba la <strong>hora planetaria de ${horaPlan.p}</strong>, invitándote a cultivar <em>${horaPlan.c}</em>. En lo alto, la <strong>${lunaMes}</strong> avanzaba en fase de <strong>${faseNombre}</strong> (${illum}% iluminada) en <strong>${moonSign.n}</strong>, ${celticText}.
       </div>
 
       <nav class="lda-toc" aria-label="Índice del informe">
@@ -1480,13 +1690,13 @@
         <a href="#lda-s5">5. Zodiaco chino</a>
         <a href="#lda-s6">6. Tu vida en cifras</a>
         <a href="#lda-s7">7. Numerología</a>
-        <a href="#lda-s8">8. Chakras y síntesis</a>
-        <a href="#lda-s9">Ficha de bolsillo</a>
+        <a href="#lda-s8">8. Misión de vida</a>
+        <a href="#lda-s9">9. Chakras y síntesis</a>
+        <a href="#lda-s10">Ficha de bolsillo</a>
       </nav>
 
-      <h2 id="lda-s1">1. Tres ángeles de la Cábala, letras hebreas y hora planetaria</h2>
-      <p>En la tradición cabalística de los setenta y dos nombres divinos —el llamado <em>Shem HaMeforash</em>, formado por combinaciones de tres letras hebreas extraídas del libro del Éxodo (14:19–21)—, cada ser humano llega acompañado por tres fuerzas angélicas complementarias que actúan como brújula interior. No son figuras lejanas ni jueces externos, sino tres matices de una misma presencia: el <strong>guardián físico</strong> (ligado a tu fecha solar, que sostiene tu vitalidad, tu carácter visible y tu modo de estar en el mundo), el <strong>guardián emocional</strong> (que rota cada día del año y matiza tu sensibilidad, tus vínculos y tu forma de buscar calma) y el <strong>guardián mental</strong> (marcado por la ventana exacta de veinte minutos en que naciste, que ilumina tu intuición, tus pensamientos y tu manera de tomar decisiones).</p>
-      <p>A esta tríada se suma la huella del día de la semana en que llegaste: un <strong>${diaInfo.n}</strong>, consagrado tradicionalmente al arcángel <strong>${diaInfo.arc}</strong>, ${diaInfo.desc}. Y para afinar aún más el retrato del instante exacto, la <strong>hora planetaria aproximada de tu llegada (${horaBonita})</strong> resuena con la energía de <strong>${horaPlan.p}</strong>, invitándote a cultivar <em>${horaPlan.c}</em>. En el diagrama inferior puedes ver cómo las Sefirot —los recipientes de luz del Árbol de la Vida— enlazan a tus tres guardianes en una misma arquitectura simbólica.</p>
+      <h2 id="lda-s1">1. Tus tres ángeles de la Cábala y el ángel del momento</h2>
+      <p>Cuenta la antigua tradición cabalística de los setenta y dos nombres divinos —el llamado <em>Shem HaMeforash</em>, pequeñas combinaciones de tres letras hebreas extraídas del libro del Éxodo— que nadie llega al mundo con las manos vacías. Cada persona nace acompañada por tres presencias distintas que, juntas, dibujan la manera en que habitas tu cuerpo, cuidas lo que quieres y ordenas tus pensamientos. No pienses en ellos como figuras lejanas ni como jueces que apuntan errores: imagínalos más bien como tres compañeros silenciosos que te conocen desde el primer día y que, cada uno a su manera, te recuerdan quién eres cuando las prisas o el cansancio te hacen dudarlo. Para leerlos sin perderte, quédate con tres palabras sencillas: el <strong>coro</strong> es la familia espiritual a la que pertenece cada ángel, la <strong>Sefirá</strong> es la cualidad de luz que representa (como la paciencia, la fuerza justa o la misericordia), y el <strong>Salmo</strong> es el versículo tradicional con el que se le recuerda.</p>
 
       <div class="lda-svg-box">
         ${svgTreeOfLife([a1.sef, a2.sef, a3.sef])}
@@ -1509,46 +1719,49 @@
       <div class="lda-angel-block">
         <div class="lda-angel-meta">1.er guardián (Físico / fecha solar) · Ángel n.º ${a1.num} · Coro: ${a1.coro} · Sefirá: ${a1.sef}</div>
         <h3 style="margin-top:4px">${a1.nombre}<span class="lda-hebrew">${a1.hebreo}</span></h3>
-        <p style="margin-bottom:0">Resuena tradicionalmente con el <strong>Salmo ${a1.salmo}</strong> y pertenece al coro de los <strong>${a1.coro}</strong>, bajo la guía del arcángel <strong>${a1.arc}</strong>. Como guardián físico, tiñe la manera en que habitas tu cuerpo, tus rutinas y tus proyectos concretos. <strong>Su don luminoso</strong> se expresa como ${a1.don}. <strong>Cuando pierdes tu centro</strong>, su sombra puede asomar en forma de ${a1.sombra}; reconocerlo con calma, sin culpa, suele ser el primer paso para volver a tu eje.</p>
-        <div class="lda-angel-corr"><strong>Correspondencias prácticas:</strong> Vela ${a1.vela} · Aroma: ${a1.incienso} · Momento ideal: ${a1.momento}.</div>
+        <p style="margin-bottom:0">El primero es tu <strong>guardián físico</strong>, el que camina contigo desde lo concreto, las rutinas y la forma en que sostienes la vida día a día. Unido tradicionalmente al <strong>Salmo ${a1.salmo}</strong>, al coro de ${artCoro(a1.coro)} <strong>${a1.coro}</strong> y al arcángel <strong>${a1.arc}</strong>, su huella se nota en ${a1.don}. Seguramente más de una vez te has sentido en paz cuando logras habitar esa parte de ti con calma. Su otra cara aparece cuando la exigencia aprieta o te desconectas de tu ritmo natural, asomando como ${a1.sombra}: en esos ratos, ${a1.nombre} te recuerda con serenidad que cada proceso tiene su propio tiempo de madurar.</p>
+        <div class="lda-angel-corr"><strong>Gesto sencillo de conexión:</strong> vela ${a1.vela} · aroma: ${a1.incienso} · momento ideal: ${a1.momento}.</div>
       </div>
 
       <div class="lda-angel-block">
         <div class="lda-angel-meta">2.º guardián (Emocional / rotación diaria) · Ángel n.º ${a2.num} · Coro: ${a2.coro} · Sefirá: ${a2.sef}</div>
         <h3 style="margin-top:4px">${a2.nombre}<span class="lda-hebrew">${a2.hebreo}</span></h3>
-        <p style="margin-bottom:0">Resuena tradicionalmente con el <strong>Salmo ${a2.salmo}</strong> y forma parte del coro de los <strong>${a2.coro}</strong>, bajo la custodia de <strong>${a2.arc}</strong>. Como guardián emocional, habla del clima de tu corazón, de lo que te conmueve en silencio y de cómo cuidas los vínculos que de verdad importan. <strong>Su don</strong> se despliega en ${a2.don}. <strong>Su sombra</strong> aparece cuando la emoción se desborda o se endurece, manifestándose como ${a2.sombra}.</p>
-        <div class="lda-angel-corr"><strong>Correspondencias prácticas:</strong> Vela ${a2.vela} · Aroma: ${a2.incienso} · Momento ideal: ${a2.momento}.</div>
+        <p style="margin-bottom:0">El segundo es tu <strong>guardián emocional</strong>, ese que no siempre se ve a primera vista pero manda cuando quieres, cuando proteges a los tuyos o cuando te cuesta encontrar paz. Enlazado con el <strong>Salmo ${a2.salmo}</strong>, el coro de ${artCoro(a2.coro)} <strong>${a2.coro}</strong> y la custodia de <strong>${a2.arc}</strong>, te regala ${a2.don}. Su sombra suele colarse cuando las emociones se desbordan o cuando te callas más de la cuenta por mantener la calma, manifestándose como ${a2.sombra}. Cada vez que te descubras haciendo eso, recuerda que poner un límite amable también es una forma de cuidarte.</p>
+        <div class="lda-angel-corr"><strong>Gesto sencillo de conexión:</strong> vela ${a2.vela} · aroma: ${a2.incienso} · momento ideal: ${a2.momento}.</div>
       </div>
 
       <div class="lda-angel-block">
         <div class="lda-angel-meta">3.er guardián (Mental / hora ${horaBonita}) · Ángel n.º ${a3.num} · Coro: ${a3.coro} · Sefirá: ${a3.sef}</div>
         <h3 style="margin-top:4px">${a3.nombre}<span class="lda-hebrew">${a3.hebreo}</span></h3>
-        <p style="margin-bottom:0">Resuena tradicionalmente con el <strong>Salmo ${a3.salmo}</strong> y pertenece al coro de los <strong>${a3.coro}</strong>, regido por <strong>${a3.arc}</strong>. Como guardián mental, acompaña tu diálogo interior, la forma en que ordenas tus ideas y la chispa que te inspira en los momentos de duda. <strong>Su don</strong> te regala ${a3.don}. <strong>Su sombra</strong> puede filtrarse como ${a3.sombra}, recordándote la importancia de pausar la mente antes de actuar.</p>
-        <div class="lda-angel-corr"><strong>Correspondencias prácticas:</strong> Vela ${a3.vela} · Aroma: ${a3.incienso} · Momento ideal: ${a3.momento}.</div>
+        <p style="margin-bottom:0">El tercero es tu <strong>guardián mental</strong>, el más sutil de los tres, porque depende de esos veinte minutos exactos en que abriste los ojos. Unido al <strong>Salmo ${a3.salmo}</strong>, al coro de ${artCoro(a3.coro)} <strong>${a3.coro}</strong> y al arcángel <strong>${a3.arc}</strong>, acompaña tus pensamientos, tu intuición y la forma en que decides qué es verdad para ti, desplegándose como ${a3.don}. Solo conviene vigilar su exceso cuando te sientes muy presionado: entonces puede filtrarse como ${a3.sombra}, recordándote la importancia de pausar la mente y respirar ancho antes de actuar.</p>
+        <div class="lda-angel-corr"><strong>Gesto sencillo de conexión:</strong> vela ${a3.vela} · aroma: ${a3.incienso} · momento ideal: ${a3.momento}.</div>
       </div>
 
-      <div class="lda-edu-note"><strong>Ángel del momento actual:</strong> Estos días rige en el ciclo solar <strong>${aNow.nombre}</strong> (<span style="direction:rtl;display:inline-block;color:#7B1E2B">${aNow.hebreo}</span>, Salmo ${aNow.salmo}), recordando cultivar ${aNow.don}.</div>
+      <div class="lda-angel-block" style="border-left-color:#B08D57">
+        <div class="lda-angel-meta">El ángel del momento actual · Ciclo solar de ${mesActualNombre} · N.º ${aNow.num} · Coro: ${aNow.coro} · Sefirá: ${aNow.sef}</div>
+        <h3 style="margin-top:4px">${aNow.nombre}<span class="lda-hebrew">${aNow.hebreo}</span></h3>
+        <p style="margin-bottom:0">Mientras lees estas líneas, el cielo no solo recuerda el día en que naciste: también te ofrece un compañero para el instante que estás viviendo hoy. En estos días camina sobre el ciclo solar <strong>${aNow.nombre}</strong>, unido al <strong>Salmo ${aNow.salmo}</strong>, bajo la mirada de <strong>${aNow.arc}</strong> y la esfera de <strong>${aNow.sef}</strong>. Su regalo llega en forma de ${aNow.don}. Si estos días te notas cansado o le das demasiadas vueltas a lo que falta por resolver, su sombra te alerta sobre ${aNow.sombra}. <strong>Consejo práctico para hoy:</strong> si tienes una decisión ya madura pero la estás aplazando por miedo, da hoy un paso pequeño y honesto con ilusión tranquila.</p>
+        <div class="lda-angel-corr"><strong>Gesto sencillo para estos días:</strong> vela ${aNow.vela} · aroma: ${aNow.incienso} · momento ideal: ${aNow.momento}.</div>
+      </div>
 
       <h2 id="lda-s2">2. La Luna celta, la Triple Diosa y tu festividad en la Rueda del Año</h2>
       <div class="lda-svg-box">
         ${svgMoonPhase(elongation, illum)}
         <div class="lda-svg-caption">${lunaMes} · ${faseNombre} (${illum}% iluminada · ${elongation.toFixed(1).replace('.', ',')}°) · ${moonSign.n}</div>
       </div>
-      <p>En el instante exacto en que abriste los ojos al mundo, la Luna avanzaba en fase de <strong>${faseNombre}</strong>, mostrando un <strong>${illum}% de su disco iluminado</strong> mientras transitaba el signo de <strong>${moonSign.n}</strong>. En los almanaques tradicionales del hemisferio norte, a las lunas de ${mesesNombre[M - 1]} se las conoce como la <strong>${lunaMes}</strong>, un nombre heredado de antiguas observaciones campesinas que unían el cielo nocturno con el pulso de las estaciones.</p>
-      <p>Más allá de la astronomía, la fase lunar natal describe el ritmo íntimo con el que sueles procesar la vida: tu fase representa ${faseDesc}. Al mismo tiempo, llevar la Luna en <strong>${moonSign.n}</strong> (elemento <strong>${moonSign.e}</strong>, modalidad <strong>${moonSign.m}</strong>) tiñe tu mundo afectivo, tu memoria y tu necesidad de refugio de ${moonSign.desc}. Cuando te sientes cansado o abrumado, suele bastar con honrar estas dos claves —el ritmo de tu fase y el cuidado propio de ${moonSign.n}— para recuperar el aliento.</p>
+      <p>En el instante exacto en que abriste los ojos al mundo, la Luna avanzaba en fase de <strong>${faseNombre}</strong>, mostrando un <strong>${illum}% de su disco iluminado</strong> mientras transitaba el signo de <strong>${moonSign.n}</strong>. En los almanaques tradicionales del hemisferio norte, a las lunas de ${mesesNombre[M - 1]} se las conoce como la <strong>${lunaMes}</strong>, un nombre heredado de antiguas observaciones campesinas que unían el cielo nocturno con el pulso de las estaciones. Tu fase natal representa ${faseDesc}. Al mismo tiempo, llevar la Luna en <strong>${moonSign.n}</strong> (elemento <strong>${moonSign.e}</strong>, modalidad <strong>${moonSign.m}</strong>) tiñe tu mundo afectivo, tu memoria y tu necesidad de refugio de ${moonSign.desc}.</p>
 
-      <div class="lda-edu-note"><strong>Arquetipo de la Triple Diosa (${tripleDiosa}):</strong> Conectada directamente con tu fase natal, simboliza ${tripleDesc}. <em>Aprendizaje práctico:</em> ${faseConsejo}.</div>
+      <p>Para entender aún mejor esa energía lunar, las antiguas tradiciones hablaban de la <strong>Triple Diosa</strong>: una forma poética de relacionar las fases de la Luna con tres grandes momentos de la vida y de la naturaleza. Cuando la Luna crece es la <strong>Doncella</strong> (los inicios, la curiosidad, las ganas de explorar); cuando está llena es la <strong>Madre</strong> (la plenitud, el cuidado, lo que ya da fruto); y cuando mengua o se oscurece es la <strong>Anciana</strong> (la calma, la experiencia y la sabiduría de soltar). Como naciste en fase de <strong>${faseNombre}</strong>, tu energía conecta con <strong>${tripleDiosa}</strong>: ${tripleDesc}. Su aprendizaje práctico para tu día a día es muy sencillo: <strong>${faseConsejo}</strong>.</p>
 
       <h3>Tu Luna celta (Calendario de los 13 árboles · Ogham)</h3>
-      <p>En la tradición celta del <strong>Ogham</strong> —el antiguo alfabeto de los árboles vinculado a las trece lunas del año—, tu fecha de nacimiento cae bajo la <strong>Luna del ${celticTree.arbol}</strong> (letra sagrada <strong>${celticTree.ogham} ${celticTree.nombreOgham}</strong>). Este árbol simboliza <em>${celticTree.lema}</em>: ${celticTree.desc}.</p>
+      <p>Y si miramos el antiguo calendario celta de los trece árboles (<strong>Ogham</strong>) —el antiguo alfabeto sagrado vinculado a las trece lunas del año—, tu nacimiento cae bajo la <strong>Luna del ${celticTree.arbol}</strong> (letra sagrada <strong>${celticTree.ogham} ${celticTree.nombreOgham}</strong>). Este árbol simboliza <em>${celticTree.lema}</em>: ${celticTree.desc}.</p>
 
       <h3>Tu festividad celta en la Rueda del Año</h3>
       <div class="lda-svg-box">
         ${svgCelticWheel(celtic.fiesta.n)}
         <div class="lda-svg-caption">Tu fecha se sitúa ${celticText} · Opuesta complementaria: ${celtic.fiesta.op}</div>
       </div>
-      <p>En la gran <strong>Rueda del Año celta</strong> —que divide el giro de la Tierra alrededor del Sol en ocho estaciones sagradas, entre solsticios, equinoccios y fiestas de fuego—, tu nacimiento se encuentra ${celticText}. En el círculo opuesto te mira <strong>${celtic.fiesta.op}</strong>, recordándote que cada estación necesita su contrapeso: luz y recogimiento, siembra y cosecha.</p>
-      <p><strong>${celtic.fiesta.n}</strong> es ${celtic.fiesta.txt}. Sus colores tradicionales (<em>${celtic.fiesta.col}</em>), su elemento afín (<strong>${celtic.fiesta.elem}</strong>) y sus símbolos cotidianos (<em>${celtic.fiesta.simb}</em>) pueden servirte como un recordatorio sencillo cada año, cuando se acerca tu cumpleaños, para detenerte a celebrar lo vivido y renovar tus propósitos con serenidad.</p>
+      <p>En la gran <strong>Rueda del Año celta</strong> —que divide el giro de la Tierra alrededor del Sol en ocho estaciones sagradas, entre solsticios, equinoccios y fiestas de fuego—, tu nacimiento se encuentra ${celticText}. <strong>${celtic.fiesta.n}</strong> es ${celtic.fiesta.txt}. Sus colores tradicionales (<em>${celtic.fiesta.col}</em>), su elemento afín (<strong>${celtic.fiesta.elem}</strong>) y sus símbolos de siempre (<em>${celtic.fiesta.simb}</em>) pueden servirte cada año como recordatorio para detenerte, celebrar lo vivido y renovar tus propósitos. En la otra orilla del círculo te mira <strong>${celtic.fiesta.op}</strong>, recordándote que incluso la luz más alegre necesita pausas para descansar y echar raíz.</p>
       <div class="lda-table-wrap">
         <table class="lda-table">
           <thead><tr><th>Luna celta (Árbol)</th><th>Festividad cercana</th><th>Opuesta complementaria</th><th>Elemento y colores</th><th>Símbolos tradicionales</th></tr></thead>
@@ -1556,13 +1769,14 @@
         </table>
       </div>
 
-      <h2 id="lda-s3">3. Tu carta natal completa: planetas, balance y aspectos</h2>
+      <h2 id="lda-s3">3. Tu carta natal: los hilos que te tejen por dentro</h2>
       <div class="lda-svg-box">
         ${svgNatalWheel(planetas, ascL)}
         <div class="lda-svg-caption">Esquema simplificado de tu bóveda natal · Sol en ${solSign.n} · Ascendente en ${ascSign.n}</div>
       </div>
-      <p>La carta natal es una fotografía irrepetible del cielo tomada desde el punto exacto de la Tierra donde naciste: el <strong>${fechaBonita}</strong> a las <strong>${horaBonita}</strong> en <strong>${locText}</strong> (${lat.toFixed(2)}°, ${lon.toFixed(2)}°). No dicta un destino rígido ni te encierra en etiquetas; funciona más bien como un mapa de tendencias, talentos y aprendizajes que te ayuda a comprender por qué sientes, piensas y reaccionas de una manera propia.</p>
-      <p>En el corazón de este mapa brillan dos pilares que conviene leer juntos: tu <strong>Sol en ${solSign.n}</strong> —tu esencia vital, aquello que te da propósito y energía cuando eres fiel a ti mismo— y tu <strong>Ascendente en ${ascSign.n}</strong>, el horizonte que se alzaba por el Este en el momento de tu nacimiento y que define la primera impresión que transmites, tu estilo al iniciar proyectos y la forma en que te adaptas a lo nuevo. A ellos se suma tu <strong>Luna en ${moonSign.n}</strong>, formando tu tríada natal básica.</p>
+      <p>Imagina tu carta natal como una fotografía irrepetible del cielo tomada desde el punto exacto de la Tierra donde naciste: el <strong>${fechaBonita}</strong> a las <strong>${horaBonita}</strong> en <strong>${locText}</strong> (${lat.toFixed(2)}°, ${lon.toFixed(2)}°). No es una condena ni una etiqueta cerrada: es un mapa amable que ayuda a entender por qué sientes, piensas y reaccionas a tu manera. En el centro de ese mapa brilla tu <strong>Sol en ${solSign.n}</strong> —tu esencia vital, hecha de ${solSign.desc}— y a su lado caminan tu <strong>Luna en ${moonSign.n}</strong> (tu refugio emocional) y tu <strong>Ascendente en ${ascSign.n}</strong>, el horizonte que se alzaba por el Este a tu hora y que define la primera impresión que transmites y el estilo con el que caminas los cambios.</p>
+
+      <p>Para que se entienda sin saber astrología: los <strong>elementos</strong> muestran tu temperamento de fondo (el <em>Fuego</em> aporta impulso y calor humano; la <em>Tierra</em>, raíz firme y sentido práctico; el <em>Aire</em>, curiosidad y diálogo; el <em>Agua</em>, empatía e intuición). Las <strong>modalidades</strong> hablan de cómo te mueves ante los cambios (la <em>Cardinal</em> arranca proyectos nuevos; la <em>Fija</em> sostiene, protege y profundiza lo que ya echó raíces; la <em>Mutable</em> adapta y une etapas distintas con flexibilidad). Y los <strong>aspectos</strong> son simplemente la forma en que «se hablan» dos planetas entre sí: a veces se entienden con fluidez natural, otras se dan un empujón creativo que te hace crecer, y otras te invitan a buscar equilibrio entre dos polos opuestos.</p>
 
       <h3>Balance de Elementos y Modalidades</h3>
       <div class="lda-bars">
@@ -1571,7 +1785,7 @@
         <div style="font-size:12px;color:#7A655A;text-transform:uppercase;letter-spacing:.05em;margin:14px 0 4px">Modalidades (forma de moverte)</div>
         ${barsModHTML}
       </div>
-      <p>El reparto de los cuatro elementos muestra el temperamento de fondo con el que caminas. En tu mapa domina el <strong>${domElem}</strong>, una fuerza que ${ELEMENTOS_INFO[domElem]}. Por contraste, el elemento más discreto es <strong>${minElem}</strong>: no significa una carencia, sino una cualidad que no siempre te sale de forma automática y que, cuando la cultivas de forma consciente, aporta un equilibrio precioso a tu día a día. En cuanto a la forma de moverte ante la vida, predomina la modalidad <strong>${domMod}</strong>, una energía que ${MODALIDADES_INFO[domMod]}.</p>
+      <p>En tu mapa ${domElems.length > 1 ? `comparten protagonismo <strong>${domElems.map(e => artElem(e) + ' ' + e).join(' y ')}</strong> (${domElems.map(e => ELEMENTOS_INFO[e]).join('; y ')})` : `domina ${artElem(domElem)} <strong>${domElem}</strong>, una fuerza que ${ELEMENTOS_INFO[domElem]}`}. Por contraste, ${minElems.length > 1 ? `los elementos más discretos son <strong>${minElems.map(e => artElem(e) + ' ' + e).join(' y ')}</strong>` : `el elemento más discreto es ${artElem(minElem)} <strong>${minElem}</strong>`}: no significa ningún defecto, sino una cualidad que no te sale tan en automático y que, cuando la cuidas de forma consciente, aporta un equilibrio precioso a tu día a día. En cuanto a tu forma de moverte ante la vida, ${domMods.length > 1 ? `comparten protagonismo las modalidades <strong>${domMods.join(' y ')}</strong> (${domMods.map(m => MODALIDADES_INFO[m]).join('; y ')})` : `predomina la modalidad <strong>${domMod}</strong>, una energía que ${MODALIDADES_INFO[domMod]}`}.</p>
 
       <h3>Aspectos principales</h3>
       ${aspectosHTML}
@@ -1580,7 +1794,7 @@
       ${planetasHTML}
 
       <h2 id="lda-s4">4. Tu Tarot evolutivo y tu Runa nórdica natal</h2>
-      <p>En el enfoque evolutivo del Tarot, los Arcanos Mayores no se usan para adivinar el futuro de forma rígida, sino como espejos simbólicos de crecimiento personal. Al sumar las cifras de tu fecha de nacimiento aparecen tres arquetipos principales: la <strong>Carta de Personalidad</strong> (las herramientas visibles con las que te desenvuelves y te muestras ante los demás), la <strong>Carta del Alma</strong> (tu motivación profunda, aquello que late en silencio cuando nadie te mira) y el <strong>Arcano del Año ${yNow}</strong> (la lección central y el clima interior que te acompaña durante este ciclo anual).</p>
+      <p>En el enfoque evolutivo del Tarot, los Arcanos Mayores no se usan para adivinar un futuro rígido, sino como espejos simbólicos de crecimiento personal. Al sumar las cifras de tu fecha aparecen tres cartas guía: tu <strong>Carta de Personalidad</strong> es <strong>${arcPers.n}</strong>, que habla de las herramientas visibles con las que te desenvuelves y te muestras ante los demás (${arcPers.d}); tu <strong>Carta del Alma</strong> es <strong>${arcAlma.n}</strong>, mostrando lo que late en silencio cuando nadie te mira (${arcAlma.d}); y tu <strong>Arcano del Año ${yNow}</strong> es <strong>${arcAnio.n}</strong>, que te ofrece la lección central de este ciclo anual (${arcAnio.d}).</p>
       <div class="lda-cards-grid">
         <div class="lda-card-mini"><strong>${arcPers.n}</strong><span>Carta de Personalidad</span><span>${arcPers.d}.</span></div>
         <div class="lda-card-mini"><strong>${arcAlma.n}</strong><span>Carta del Alma</span><span>${arcAlma.d}.</span></div>
@@ -1592,20 +1806,21 @@
         <div style="font-size:18px;color:#7B1E2B">${runa[1]}</div>
         <div class="lda-svg-caption">Runa nórdica del Futhark antiguo asociada a tu fecha solar</div>
       </div>
-      <p>En la tradición nórdica del <em>Futhark antiguo</em>, las veinticuatro runas acompañan el ciclo solar del año como si fueran estaciones interiores del espíritu. A tu fecha solar le corresponde la runa <strong>${runa[1]} (${runa[0]})</strong>, un símbolo antiguo asociado tradicionalmente a <em>${runa[2]}</em>. Más allá de su trazo geométrico, las runas destacan por su sabiduría sobria y pegada a la tierra; su consejo práctico para tu camino es claro y directo: <strong>${runa[3]}</strong>. Llevar esta idea presente en momentos de duda suele devolver sencillez y foco.</p>
+      <p>En la antigua tradición del <em>Futhark</em> —el alfabeto sagrado de veinticuatro runas con el que los pueblos del norte leían el pulso de las estaciones y del alma—, a tu fecha solar le corresponde la runa <strong>${runa[1]} (${runa[0]})</strong>, asociada a <em>${runa[2]}</em>. Más allá de su trazo geométrico, su enseñanza es sobria y pegada a la tierra: su <strong>luz</strong> ${runa[4]}. Su <strong>sombra</strong>, en cambio, ${runa[5]}. El consejo práctico de <strong>${runa[1]}</strong> para tu camino es sencillo y muy honesto: <strong>${runa[3]}</strong>.</p>
 
-      <h2 id="lda-s5">5. El zodiaco chino: tu ${chino.animal.n} de ${chino.elem.n} ${chino.polaridad}</h2>
-      <p>Mientras la astrología occidental mira principalmente el paso del Sol por el mes, la tradición oriental observa el gran pulso anual de la Luna y el Sol combinando doce animales sagrados con cinco elementos vivos y la polaridad Yin/Yang. Desde esta mirada perteneces al <strong>Año del ${chino.animal.n} de ${chino.elem.n} ${chino.polaridad}</strong>. Cuenta la antigua leyenda de la <em>Gran Carrera</em> que el Emperador de Jade convocó a los animales a cruzar un río caudaloso para ordenar el calendario, y que el <strong>${chino.animal.n}</strong> ${chino.animal.ley}.</p>
-      <p>Tu elemento oriental, <strong>${chino.elem.n}</strong>, matiza profundamente ese carácter animal: ${chino.elem.desc}. La polaridad <strong>${chino.polaridad}</strong> aporta su propio ritmo (el <em>Yang</em> impulsa hacia fuera y la acción directa; el <em>Yin</em> profundiza hacia dentro y la escucha paciente). Tu dirección tradicional es el <strong>${chino.animal.dir}</strong> y tu estación afín es <strong>${chino.animal.est}</strong>. En la tabla inferior puedes ver también quiénes forman tu tríada de afinidad natural, tu amigo secreto, tu opuesto de aprendizaje y tu <em>animal interior</em> según la franja horaria en que naciste (${horaBonita}).</p>
+      <h2 id="lda-s5">5. El zodiaco chino: ${chino.animal.n} de ${chino.elem.n} ${chino.polaridad}</h2>
+      <p>Mientras la astrología occidental mira el paso del Sol por el mes, la tradición oriental observa el gran pulso anual de la Luna y el Sol combinando doce animales sagrados con cinco elementos vivos y la polaridad <strong>Yin/Yang</strong> (donde el <em>Yang</em> empuja hacia fuera y hacia la acción directa, y el <em>Yin</em> profundiza hacia dentro y hacia la escucha tranquila). Desde esa mirada naciste en el <strong>Año del ${chino.animal.n} de ${chino.elem.n} ${chino.polaridad}</strong>.</p>
+      <p>Cuenta la antigua leyenda de la <em>Gran Carrera</em> que el Emperador de Jade convocó a todos los animales a cruzar un río caudaloso para decidir el orden del calendario, y que el <strong>${chino.animal.n}</strong> ${chino.animal.ley}.</p>
+      <p>En el corazón y en los vínculos, ${chino.animal.corazon}. En el trabajo y en tus proyectos, ${chino.animal.trabajo}. Tu elemento oriental, <strong>${chino.elem.n}</strong>, matiza todo esto porque ${chino.elem.desc}. Y aquí está el secreto que equilibra tu carácter: por nacer a las <strong>${horaBonita}</strong>, tu <strong>animal interior</strong> es <strong>${chino.hora.n}</strong>, añadiendo ${chino.hora.matiz}.</p>
       <div class="lda-table-wrap">
         <table class="lda-table">
-          <thead><tr><th>Tríada de afinidad</th><th>Amigo secreto</th><th>Opuesto de aprendizaje</th><th>Animal interior (hora ${horaBonita})</th></tr></thead>
-          <tbody><tr><td>${chino.animal.comp}</td><td>${chino.animal.sec}</td><td>${chino.animal.reto}</td><td>${chino.hora}</td></tr></tbody>
+          <thead><tr><th>Tríada de afinidad</th><th>Amigo secreto</th><th>Opuesto de aprendizaje</th><th>Dirección y estación afín</th></tr></thead>
+          <tbody><tr><td>${chino.animal.comp}</td><td>${chino.animal.sec}</td><td>${chino.animal.reto}</td><td>${chino.animal.dir} · ${chino.animal.est}</td></tr></tbody>
         </table>
       </div>
-      <div class="lda-edu-note"><strong>Consejo de equilibrio (${chino.elem.n}):</strong> ${chino.elem.consejo}.</div>
+      <div class="lda-edu-note"><strong>Consejo oriental para equilibrar tu ${chino.elem.n}:</strong> ${chino.elem.consejo}.</div>
 
-      <h2 id="lda-s6">6. Tu vida contada en días, horas, lunas y latidos</h2>
+      <h2 id="lda-s6">6. Tu vida contada en días, horas, lunas, respiraciones y kilómetros</h2>
       <div class="lda-stats">
         <div class="lda-stat"><span class="num">${fmtNum(diasVividos)}</span><span class="lbl">Días vividos</span></div>
         <div class="lda-stat"><span class="num">${fmtNum(horasVividas)}</span><span class="lbl">Horas de vida</span></div>
@@ -1614,49 +1829,81 @@
         <div class="lda-stat"><span class="num">${fmtNum(respiraciones)}</span><span class="lbl">Respiraciones aprox.</span></div>
         <div class="lda-stat"><span class="num">${fmtNum(kmSol)}</span><span class="lbl">Km junto al Sol</span></div>
       </div>
-      <p>A veces vivimos tan deprisa que olvidamos la magnitud silenciosa del tiempo que ya hemos recorrido. Cada cifra de arriba es un recordatorio tangible de tu constancia: noches dormidas, conversaciones guardadas, aprendizajes superados y kilómetros reales viajando sobre la Tierra alrededor del Sol. Tu próximo cumpleaños llegará dentro de <strong>${diasCumple} días</strong> y caerá en <strong>${diaCumpleNombre}</strong>.</p>
-      <p>En la línea inferior se muestran también los grandes ciclos planetarios que suelen marcar giros de madurez en la vida humana: el ciclo expansivo de <strong>Júpiter</strong> cada 12 años, el primer gran examen de adultez de <strong>Saturno</strong> hacia los 29 y su segunda vuelta cerca de los 59, el despertar de <strong>Urano</strong> en torno a los 42 (y su retorno completo a los 84), y la llamada de sanación y sabiduría de <strong>Quirón</strong> alrededor de los 50. Situarte hoy en esa línea ayuda a mirar tu etapa actual con perspectiva y compasión.</p>
+      <p>A veces vivimos tan deprisa que olvidamos la magnitud silenciosa del tiempo que ya hemos recorrido. Cada cifra de arriba es un recordatorio tangible de tu constancia: noches dormidas, conversaciones guardadas, aprendizajes superados, millones de respiraciones acompañando cada susto y cada alivio, y miles de millones de kilómetros viajando a bordo de la Tierra alrededor del Sol. Tu próximo cumpleaños llegará dentro de <strong>${diasCumple} días</strong> y caerá en <strong>${diaCumpleInfo.n}</strong>, día consagrado a <strong>${diaCumpleInfo.p}</strong> y al arcángel <strong>${diaCumpleInfo.arc}</strong>.</p>
+      <p>En la línea inferior se muestran también los grandes ciclos planetarios que suelen marcar giros de madurez en la vida humana: <strong>Júpiter</strong> (cada 12 años) abre etapas de expansión y oportunidades; <strong>Saturno</strong> (hacia los 29 y los 59 años) trae exámenes de madurez, cimientos y responsabilidad real; <strong>Urano</strong> (hacia los 42 y los 84 años) despierta ganas de libertad, verdad y aire fresco; y <strong>Quirón</strong> (alrededor de los 50) invita a sanar viejas heridas para convertirlas en sabiduría tranquila. Situarte hoy con <strong>${ageYears.toFixed(1).replace('.', ',')} años</strong> en esa línea ayuda a mirar tu etapa actual con perspectiva y compasión.</p>
       <div class="lda-svg-box">
         ${svgLifeCycles(ageYears)}
         <div class="lda-svg-caption">Tus grandes ciclos planetarios vitales (Júpiter 12, Saturno 29 y 59, Urano 42 y 84, Quirón 50)</div>
       </div>
 
-      <h2 id="lda-s7">7. Numerología completa y mapa temporal (${yNow}–${yAfter})</h2>
-      <p>En la numerología pitagórica tradicional, la fecha de nacimiento es una clave matemática muy sencilla que revela el hilo conductor de tu aprendizaje. Tu número central es el <strong>Camino de Vida ${camino}</strong>, obtenido al sumar cada cifra de tu fecha: <strong>${digits.join(' + ')} = ${sumaBruta}</strong>${sumaBruta !== camino ? `, que al reducirse da <strong>${camino}</strong>` : ''} (los llamados Números Maestros 11, 22 y 33 nunca se reducen). Esta vibración describe ${CAMINOS[camino]}.</p>
-      <p>A su lado camina el <strong>Don del Día de Nacimiento (${donDia})</strong>, una habilidad innata que traes contigo desde el primer momento y que se expresa como <em>${DON_DIA[donDia]}</em>. En el plano más cercano del calendario actual, este mes transitas tu <strong>Mes Personal ${mPers}</strong>, un matiz breve que tiñe tus tareas y decisiones cotidianas. Debajo encontrarás tus <strong>cuatro Pináculos</strong> —las grandes estaciones de madurez vital— y la previsión de tus tres próximos <strong>Años Personales (${yNow}–${yAfter})</strong>.</p>
+      <h2 id="lda-s7">7. Numerología completa y tu mapa del tiempo (${yNow}–${yAfter})</h2>
+      <p>En la numerología pitagórica tradicional, la fecha en que naciste no es un simple dato del calendario: es como una pequeña partitura que te ayuda a entender qué vienes a aprender, qué dones traes ya en la mochila y en qué estación de tu vida te encuentras ahora mismo. Tu número principal es el <strong>Camino de Vida ${camino}</strong>, obtenido al sumar cada cifra de tu fecha: <strong>${digits.join(' + ')} = ${sumaBruta}</strong>${sumaBruta !== camino ? `, que al reducirse da <strong>${camino}</strong>` : ''} (los llamados <strong>Números Maestros 11, 22 y 33 nunca se reducen</strong> porque unen una visión muy amplia con un aprendizaje igual de profundo). Esta vibración describe ${CAMINOS[camino]}.</p>
+      <p>A su lado camina el <strong>Don del Día de Nacimiento (${donDia})</strong>, que habla de la herramienta natural que traes de serie desde pequeño y que se expresa como <em>${DON_DIA[donDia]}</em>. Tus <strong>cuatro Pináculos</strong> son las cuatro grandes estaciones en las que cambia la lección principal de tu camino (ahora mismo te encuentras en el <strong>${pinAct}.º Pináculo</strong>).</p>
 
       <div class="lda-pinaculos">
-        <div class="lda-pin"><strong>${p1}</strong><span>1.er Pináculo · 0 a ${finP1} años</span><span>Raíces y aprendizaje</span></div>
-        <div class="lda-pin"><strong>${p2}</strong><span>2.º Pináculo · ${finP1 + 1} a ${finP2} años</span><span>Construcción</span></div>
-        <div class="lda-pin"><strong>${p3}</strong><span>3.er Pináculo · ${finP2 + 1} a ${finP3} años</span><span>Cosecha</span></div>
-        <div class="lda-pin"><strong>${p4}</strong><span>4.º Pináculo · desde los ${finP3 + 1}</span><span>Sabiduría y legado</span></div>
+        <div class="lda-pin" ${pinAct === 1 ? 'style="border:1.5px solid #7B1E2B;background:#FAF4E8"' : ''}><strong>${p1}</strong><span>1.er Pináculo · 0 a ${finP1} años${pinAct === 1 ? ' (actual)' : ''}</span><span>Raíces y aprendizaje</span></div>
+        <div class="lda-pin" ${pinAct === 2 ? 'style="border:1.5px solid #7B1E2B;background:#FAF4E8"' : ''}><strong>${p2}</strong><span>2.º Pináculo · ${finP1 + 1} a ${finP2} años${pinAct === 2 ? ' (actual)' : ''}</span><span>Construcción</span></div>
+        <div class="lda-pin" ${pinAct === 3 ? 'style="border:1.5px solid #7B1E2B;background:#FAF4E8"' : ''}><strong>${p3}</strong><span>3.er Pináculo · ${finP2 + 1} a ${finP3} años${pinAct === 3 ? ' (actual)' : ''}</span><span>Cosecha</span></div>
+        <div class="lda-pin" ${pinAct === 4 ? 'style="border:1.5px solid #7B1E2B;background:#FAF4E8"' : ''}><strong>${p4}</strong><span>4.º Pináculo · desde los ${finP3 + 1}${pinAct === 4 ? ' (actual)' : ''}</span><span>Sabiduría y legado</span></div>
       </div>
+
+      <div class="lda-angel-block" ${pinAct === 1 ? 'style="border-left-color:#7B1E2B"' : ''}>
+        <div class="lda-angel-meta">1.er Pináculo · Número ${p1} · De los 0 a los ${finP1} años${pinAct === 1 ? ' · Tu etapa actual' : ''}</div>
+        <p style="margin:0">Es la etapa donde echas raíces y descubres tus primeras herramientas. Con el <strong>${p1}</strong>, este tramo se vive como ${PINACULOS_INFO[p1]}.</p>
+      </div>
+      <div class="lda-angel-block" ${pinAct === 2 ? 'style="border-left-color:#7B1E2B"' : ''}>
+        <div class="lda-angel-meta">2.º Pináculo · Número ${p2} · De los ${finP1 + 1} a los ${finP2} años${pinAct === 2 ? ' · Tu etapa actual' : ''}</div>
+        <p style="margin:0">Es la etapa de construir tu propio lugar en el mundo y asumir responsabilidades reales. Con el <strong>${p2}</strong>, este tramo trae ${PINACULOS_INFO[p2]}.</p>
+      </div>
+      <div class="lda-angel-block" ${pinAct === 3 ? 'style="border-left-color:#7B1E2B"' : ''}>
+        <div class="lda-angel-meta">3.er Pináculo · Número ${p3} · De los ${finP2 + 1} a los ${finP3} años${pinAct === 3 ? ' · Tu etapa actual' : ''}</div>
+        <p style="margin:0">Es la etapa de cosecha madura, donde integras lo aprendido en las dos anteriores. Con el <strong>${p3}</strong>, estos años representan ${PINACULOS_INFO[p3]}.</p>
+      </div>
+      <div class="lda-angel-block" ${pinAct === 4 ? 'style="border-left-color:#7B1E2B"' : ''}>
+        <div class="lda-angel-meta">4.º Pináculo · Número ${p4} · Desde los ${finP3 + 1} años en adelante${pinAct === 4 ? ' · Tu etapa actual' : ''}</div>
+        <p style="margin:0">Es la etapa de sabiduría y legado, donde importa más la paz real que demostrar nada. Con el <strong>${p4}</strong>, este ciclo abre ${PINACULOS_INFO[p4]}.</p>
+      </div>
+
+      <p>Para leer el calendario cercano sin líos, conviene distinguir entre el <strong>Año Universal</strong> —el clima que vivimos todos a la vez ese año— y el <strong>Año Personal</strong> —cómo te toca vivirlo a ti en concreto según tu fecha de nacimiento—. Este mes de <strong>${mesActualNombre} de ${yNow}</strong> transitas tu <strong>Mes Personal ${mPers}</strong>: ${MESES_PERS[mPers]}. Debajo puedes ver lo que te trae este año, el que entra y el siguiente:</p>
 
       <div class="lda-table-wrap">
         <table class="lda-table">
-          <thead><tr><th>Año</th><th>Año Universal</th><th>Tu Año Personal</th><th>Clima principal</th></tr></thead>
+          <thead><tr><th>Año</th><th>Año Universal</th><th>Tu Año Personal</th><th>Qué te espera en tu vida real</th></tr></thead>
           <tbody>
             <tr><td><strong>${yNow}</strong> (vigente)</td><td>${uNow}</td><td><strong>${pNow}</strong></td><td>${ANOS_PERS[pNow]}</td></tr>
-            <tr><td><strong>${yNext}</strong></td><td>${uNext}</td><td><strong>${pNext}</strong></td><td>${ANOS_PERS[pNext]}</td></tr>
+            <tr><td><strong>${yNext}</strong> (próximo)</td><td>${uNext}</td><td><strong>${pNext}</strong></td><td>${ANOS_PERS[pNext]}</td></tr>
             <tr><td><strong>${yAfter}</strong></td><td>${uAfter}</td><td><strong>${pAfter}</strong></td><td>${ANOS_PERS[pAfter]}</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h2 id="lda-s8">8. Chakras, equilibrio energético y cuaderno de reflexión</h2>
-      <p>Como cierre práctico, puedes traducir todo lo que has leído al lenguaje sencillo del cuerpo. La tradición energética asocia cada elemento de la naturaleza con un centro vital o chakra. Tu fuerza natural (<strong>${domElem}</strong>) resuena con especial facilidad con el chakra <strong>${chDom.n}</strong>, vinculado al color <em>${chDom.col}</em>: es el lugar desde el que te sientes más fuerte y presente. En cambio, tu elemento más discreto (<strong>${minElem}</strong>) invita a mimar de vez en cuando el chakra <strong>${chMin.n}</strong> (color <em>${chMin.col}</em>), no porque algo esté roto, sino para regalarle descanso y equilibrio al conjunto. Una respiración consciente de tres minutos al día basta para notar el cambio.</p>
-      <div class="lda-edu-note"><strong>Respiración sencilla de equilibrio:</strong> ${chMin.resp}.</div>
+      <h2 id="lda-s8">8. Tu misión de vida: de dónde vienes y hacia dónde creces</h2>
+      <p>Si juntamos todas las pistas de tu cielo —y aprovechamos el cálculo de tus <strong>Nodos Lunares</strong>, la brújula clásica de evolución—, tu misión de vida dibuja un viaje muy claro y muy humano. El <strong>Nodo Sur</strong> señala lo que ya te sale en automático (tu zona de comodidad), y el <strong>Nodo Norte</strong> señala hacia dónde te invita a crecer la vida aunque al principio te cueste un poco más.</p>
+      <div class="lda-angel-block">
+        <div class="lda-angel-meta">Tu punto de partida · Nodo Sur en ${nsSign.n} (${nsDeg}°)</div>
+        <p style="margin:0">De forma natural, ${NODOS_INFO[nnSign.n].sur}.</p>
+      </div>
+      <div class="lda-angel-block" style="border-left-color:#7B1E2B">
+        <div class="lda-angel-meta">Hacia dónde creces · Nodo Norte en ${nnSign.n} (${nnDeg}°)</div>
+        <p style="margin:0">Por eso tu brújula apunta justo en la dirección opuesta: has venido a ${NODOS_INFO[nnSign.n].norte}.</p>
+      </div>
+      <p>Uniendo este eje de Nodos con tu <strong>Camino de Vida ${camino}</strong>, la constancia de tu <strong>Sol en ${solSign.n}</strong> y el acompañamiento de tu ángel <strong>${a1.nombre}</strong>, tu misión no consiste en encajar en moldes ajenos ni en agotarte cuidándolo todo, sino en <strong>caminar con nobleza, crecer desde tu propia voz y honrar tu propio ritmo</strong>.</p>
+
+      <h2 id="lda-s9">9. Chakras, equilibrio energético y tu ficha de bolsillo</h2>
+      <p>Después de mirar el cielo, las lunas, los números y los ángeles, conviene bajar todo eso al cuerpo, porque al final es ahí donde notamos si estamos en paz o si vamos saturados. En las tradiciones orientales se habla de <strong>chakras</strong>: imagínalos simplemente como <strong>pequeños puntos de equilibrio en el cuerpo</strong> que se asocian a los cuatro elementos de la naturaleza (Fuego, Tierra, Aire y Agua).</p>
+      <p>Tu <strong>punto fuerte</strong> ${domElems.length > 1 ? `lo comparten ${domElems.map(e => `${artElem(e)} <strong>${e}</strong> (chakra <strong>${CHAKRAS_ELEM[e].n}</strong>, color <em>${CHAKRAS_ELEM[e].col}</em>)`).join(' y ')}` : `es ${artElem(domElem)} <strong>${domElem}</strong>, la energía que más brilla en tu carta natal y que se conecta con el chakra <strong>${chDom.n}</strong>, asociado al color <em>${chDom.col}</em>`}: es el lugar desde el que te sientes más firme, sereno y con la cabeza clara. A su lado, en todo mapa hay siempre un lado que aparece menos —tu <strong>punto a mimar</strong>—, que en tu caso ${minElems.length > 1 ? `se reparte entre ${minElems.map(e => `${artElem(e)} <strong>${e}</strong> (chakra <strong>${CHAKRAS_ELEM[e].n}</strong>, color <em>${CHAKRAS_ELEM[e].col}</em>)`).join(' y ')}` : `es ${artElem(minElem)} <strong>${minElem}</strong> (chakra <strong>${chMin.n}</strong>, color <em>${chMin.col}</em>)`}. No es ningún defecto; simplemente es una parte de ti que no te sale tan en automático y que, cuando la cuidas un poco, te evita caer en el cansancio o en la rigidez.</p>
+      <div class="lda-edu-note"><strong>Un gesto sencillo para volver a tu eje:</strong> cuando notes la cabeza llena o el cuerpo tenso, siéntate tres minutos con los pies bien apoyados en el suelo y prueba ${minElems.length > 1 ? `cualquiera de estas respiraciones: <strong>${minElems[0]}</strong> (${CHAKRAS_ELEM[minElems[0]].resp}) o <strong>${minElems[1]}</strong> (${CHAKRAS_ELEM[minElems[1]].resp})` : `esta respiración: ${chMin.resp}`}.</div>
 
       <div class="lda-journal">
         <strong style="color:#7B1E2B;font-style:italic">Tres preguntas para tu cuaderno personal:</strong>
         <ol>
-          <li>Con tu <strong>Luna en ${moonSign.n}</strong> (${tripleDiosa}), ¿qué gesto cotidiano te devuelve de verdad la sensación de calma?</li>
-          <li>Como <strong>${arcPers.n}</strong> y <strong>Camino de Vida ${camino}</strong>, ¿qué decisión reciente honró tu autenticidad?</li>
-          <li>Recordando tu runa <strong>${runa[1]} (${runa[0]})</strong>, ¿qué pequeño paso te acerca esta semana a <em>${runa[3]}</em>?</li>
+          <li>Con tu <strong>Sol en ${solSign.n}</strong> y tu <strong>Luna en ${moonSign.n}</strong> (${tripleDiosa}), ¿qué gesto pequeño en casa te devuelve de verdad la sensación de calma?</li>
+          <li>Como <strong>Camino de Vida ${camino}</strong> y <strong>Nodo Norte en ${nnSign.n}</strong>, ¿qué decisión pendiente te toca tomar por ti esta semana?</li>
+          <li>Recordando tu runa <strong>${runa[1]} (${runa[0]})</strong> y tu <strong>${chino.animal.n} de ${chino.elem.n}</strong>, ¿en qué aspecto de tu vida puedes aflojar un poco la exigencia sin perder tu nobleza?</li>
         </ol>
       </div>
 
-      <div id="lda-s9" class="lda-pocket">
+      <div id="lda-s10" class="lda-pocket">
         <div class="lda-pocket-title">Tu ficha de bolsillo · Latidos del Alma</div>
         <div class="lda-pocket-grid">
           <div><strong>Sol:</strong> ${solSign.n}</div>
@@ -1666,21 +1913,20 @@
           <div><strong>Ascendente:</strong> ${ascSign.n}</div>
           <div><strong>Hora planetaria:</strong> ${horaPlan.p}</div>
           <div><strong>3 ángeles:</strong> ${a1.nombre}, ${a2.nombre}, ${a3.nombre}</div>
-          <div><strong>Arcángel del día:</strong> ${diaInfo.arc}</div>
+          <div><strong>Ángel del momento:</strong> ${aNow.nombre}</div>
           <div><strong>Arcano personal:</strong> ${arcPers.n}</div>
           <div><strong>Runa natal:</strong> ${runa[0]} ${runa[1]}</div>
           <div><strong>Zodiaco chino:</strong> ${chino.animal.n} de ${chino.elem.n}</div>
-          <div><strong>Camino / Año ${yNow}:</strong> ${camino} / ${pNow}</div>
+          <div><strong>Misión de vida:</strong> ${nsSign.n} → ${nnSign.n}</div>
+          <div><strong>Camino de Vida:</strong> ${camino}</div>
+          <div><strong>Año Personal ${yNow} / ${yNext} / ${yAfter}:</strong> ${pNow} / ${pNext} / ${pAfter}</div>
         </div>
       </div>
 
       <blockquote class="lda-quote">«Naciste bajo un cielo irrepetible para recordar que la verdadera fuerza nunca necesita gritar: solo echar raíces firmes, mantener el corazón despierto y latir con nobleza.»</blockquote>
 
       <div class="lda-actions">
-        <button type="button" class="lda-btn-sec" onclick="window.print()">Imprimir o guardar en PDF</button>
-        <button type="button" class="lda-btn-sec" id="lda-copy-resumen">Copiar resumen</button>
         <button type="button" class="lda-btn-sec" id="lda-reset">Calcular otra fecha</button>
-        <div id="lda-copy-msg" class="lda-copy-msg"></div>
       </div>
 
       <div class="lda-foot">Creado con calma para <a href="https://apps.latidosdelalma.com" target="_blank" rel="noopener">apps.latidosdelalma.com</a> · Latidos del Alma</div>
@@ -1689,18 +1935,6 @@
     document.getElementById('lda-formulario').style.display = 'none';
     res.style.display = 'block';
 
-    document.getElementById('lda-copy-resumen').onclick = async () => {
-      const txt = `Mi cielo en Latidos del Alma (${fechaBonita}, ${horaBonita}):\n• Sol: ${solSign.n} | Luna: ${moonSign.n} (${faseNombre}) | Ascendente: ${ascSign.n}\n• Luna celta: ${celticTree.arbol} (${celticTree.ogham}) | Festividad: ${celtic.fiesta.n}\n• Ángeles: ${a1.nombre}, ${a2.nombre} y ${a3.nombre} (Arcángel ${diaInfo.arc})\n• Tarot: ${arcPers.n} | Runa: ${runa[0]} ${runa[1]}\n• Zodiaco chino: ${chino.animal.n} de ${chino.elem.n}\n• Camino de Vida: ${camino} | Año Personal ${yNow}: ${pNow}\nDescúbrelo en https://apps.latidosdelalma.com`;
-      const msg = document.getElementById('lda-copy-msg');
-      try {
-        await navigator.clipboard.writeText(txt);
-        msg.textContent = 'Resumen copiado al portapapeles.';
-      } catch (err) {
-        msg.textContent = 'No se pudo copiar automáticamente; puedes usar Imprimir o guardar en PDF.';
-      }
-      setTimeout(() => { msg.textContent = ''; }, 3500);
-    };
-
     document.getElementById('lda-reset').onclick = () => {
       res.style.display = 'none';
       fechaInput.value = '';
@@ -1708,10 +1942,10 @@
       lugarInput.value = '';
       elegido = null;
       document.getElementById('lda-formulario').style.display = 'block';
-      document.getElementById('lda-cielo-app').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('lda-cielo-contenedor').scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    document.getElementById('lda-cielo-app').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('lda-cielo-contenedor').scrollTo({ top: 0, behavior: 'smooth' });
   });
 })();
 </script>
