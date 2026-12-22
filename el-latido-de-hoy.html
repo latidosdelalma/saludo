@@ -579,11 +579,26 @@
 
   .lda-sello {
     font-size: 0.82rem;
+    font-family: inherit;
     background: #FFFFFF;
     border: 1px solid var(--oro-suave);
     border-radius: 999px;
-    padding: 4px 12px;
+    padding: 5px 12px;
     color: var(--tinta);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+  }
+
+  .lda-sello:hover {
+    background: var(--papel-suave);
+    border-color: var(--oro);
+  }
+
+  .lda-sello:active {
+    transform: scale(0.97);
   }
 
   .lda-sello span {
@@ -1760,7 +1775,13 @@
 
     var existe = mem.historial.some(function (item) { return item.fecha === fechaClave; });
     if (!existe) {
-      mem.historial.unshift({ fecha: fechaClave, corta: fechaCorta, palabra: palabraHoy.p });
+      mem.historial.unshift({
+        fecha: fechaClave,
+        corta: fechaCorta,
+        larga: fechaBonita,
+        palabra: palabraHoy.p,
+        pregunta: palabraHoy.q
+      });
       if (mem.historial.length > 7) mem.historial = mem.historial.slice(0, 7);
     }
     guardarMemoria(mem);
@@ -1779,9 +1800,24 @@
       wrap.style.display = 'block';
       cont.innerHTML = '';
       lista.forEach(function (item) {
-        var el = document.createElement('span');
+        var el = document.createElement('button');
+        el.type = 'button';
         el.className = 'lda-sello';
-        el.innerHTML = '<span>' + item.corta + ' · </span>' + item.palabra;
+        el.title = 'Descargar la tarjeta de ' + item.palabra;
+        el.innerHTML = '<span>' + item.corta + ' · </span>' + item.palabra + ' <span>↓</span>';
+        el.addEventListener('click', function () {
+          var encontrada = PALABRAS.find(function (x) { return x.p === item.palabra; });
+          var q = item.pregunta || (encontrada ? encontrada.q : '');
+          var fLarga = item.larga || item.corta;
+          dibujarTarjetaPNG(item.palabra, q, fLarga);
+          var canvas = document.getElementById('lda-canvas');
+          var enlace = document.createElement('a');
+          enlace.download = 'mi-latido-' + (item.fecha || item.corta.replace(/\s+/g, '-')) + '.png';
+          enlace.href = canvas.toDataURL('image/png');
+          enlace.click();
+          // Restore today's preview on the canvas
+          dibujarTarjetaPNG();
+        });
         cont.appendChild(el);
       });
     });
@@ -2008,7 +2044,10 @@
     return lineas;
   }
 
-  function dibujarTarjetaPNG() {
+  function dibujarTarjetaPNG(pOpt, qOpt, fechaOpt) {
+    var palTexto = pOpt || palabraHoy.p;
+    var pregTexto = qOpt || palabraHoy.q;
+    var fecTexto = fechaOpt || fechaBonita;
     var canvas = document.getElementById('lda-canvas');
     var ctx = canvas.getContext('2d');
     var W = canvas.width;
@@ -2067,15 +2106,15 @@
     ctx.textAlign = 'center';
     ctx.fillStyle = '#E8D9C5';
     ctx.font = '32px Georgia, serif';
-    ctx.fillText(fechaBonita, W / 2, 365);
+    ctx.fillText(fecTexto, W / 2, 365);
 
     ctx.fillStyle = '#FFF9F0';
     ctx.font = 'bold 96px Georgia, serif';
-    ctx.fillText(palabraHoy.p, W / 2, 505);
+    ctx.fillText(palTexto, W / 2, 505);
 
     ctx.fillStyle = '#EDE0CF';
     ctx.font = 'italic 38px Georgia, serif';
-    var lineas = partirLineas(ctx, palabraHoy.q, W - 180);
+    var lineas = partirLineas(ctx, pregTexto, W - 180);
     var y = 605;
     lineas.forEach(function (lin) {
       ctx.fillText(lin, W / 2, y);
