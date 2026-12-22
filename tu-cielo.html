@@ -6,35 +6,14 @@
     --oro-suave: #E6D6B8;
     --tinta: #4F453F;
     color: var(--tinta);
-    background: rgba(255, 253, 249, 0.78);
-    border: 1px solid var(--borde);
-    border-radius: 16px;
-    padding: 12px 12px 16px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
     width: 100%;
     max-width: 100%;
-    max-height: 700px;
-    overflow-y: auto;
-    overflow-x: hidden;
     margin: 0 auto;
     box-sizing: border-box;
-    scroll-behavior: smooth;
-    scrollbar-width: thin;
-    scrollbar-color: var(--oro-suave) transparent;
-  }
-
-  #lda-cielo-contenedor::-webkit-scrollbar {
-    width: 6px;
-  }
-
-  #lda-cielo-contenedor::-webkit-scrollbar-thumb {
-    background: var(--oro-suave);
-    border-radius: 999px;
-  }
-
-  @media (max-width: 440px) {
-    #lda-cielo-contenedor {
-      max-height: 560px;
-    }
   }
 
   #lda-cielo-app {
@@ -521,14 +500,7 @@
     var destino = contenedor.querySelector('#' + CSS.escape(idDestino));
     if (destino) {
       e.preventDefault();
-      var rectContenedor = contenedor.getBoundingClientRect();
-      var rectDestino = destino.getBoundingClientRect();
-      var posicion = (rectDestino.top - rectContenedor.top) + contenedor.scrollTop - 16;
-
-      contenedor.scrollTo({
-        top: posicion,
-        behavior: 'smooth'
-      });
+      destino.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   });
 })();
@@ -2424,10 +2396,10 @@
       if (nombreInput) nombreInput.value = '';
       elegido = null;
       document.getElementById('lda-formulario').style.display = 'block';
-      document.getElementById('lda-cielo-contenedor').scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('lda-cielo-contenedor').scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
-    document.getElementById('lda-cielo-contenedor').scrollTo({ top: 0, behavior: 'smooth' });
+    document.getElementById('lda-cielo-contenedor').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 })();
 </script>
