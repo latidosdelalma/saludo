@@ -6,7 +6,7 @@
 <title>El Latido de hoy · Latidos del Alma</title>
 <style>
   :root {
-    --fondo: #FAF4EF;
+    --fondo: #FAF4E8;
     --papel: #FFFBF4;
     --papel-suave: #F8F1E4;
     --borde: #E5DACB;
@@ -22,11 +22,6 @@
 
   * {
     box-sizing: border-box;
-  }
-
-  html, body {
-    background: transparent;
-    overflow-x: hidden;
   }
 
   body {
@@ -2127,30 +2122,6 @@
     enlace.href = canvas.toDataURL('image/png');
     enlace.click();
   });
-
-
-  function avisarAltura() {
-    try {
-      var h = document.documentElement.scrollHeight;
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage({ ldaLatidoHeight: h }, '*');
-      }
-    } catch (e) {}
-  }
-
-  var _irAPasoOriginal = irAPaso;
-  irAPaso = function (num) {
-    _irAPasoOriginal(num);
-    setTimeout(avisarAltura, 60);
-    setTimeout(avisarAltura, 350);
-  };
-
-  window.addEventListener('load', avisarAltura);
-  window.addEventListener('resize', avisarAltura);
-  if (typeof ResizeObserver !== 'undefined') {
-    new ResizeObserver(avisarAltura).observe(document.body);
-  }
-  setTimeout(avisarAltura, 150);
 
   comprobarSiYaLatiste();
 })();
