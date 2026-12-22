@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Latido de hoy · Latidos del Alma</title>
+<style>
+  :root {
+    --fondo: #FAF4E8;
+    --papel: #FFFBF4;
+    --papel-suave: #F8F1E4;
+    --borde: #E5DACB;
+    --oro: #D8C094;
+    --oro-suave: #E6D6B8;
+    --tinta: #4F453F;
+    --tinta-suave: #75685F;
+    --acento: #7B1E2B;
+    --acento-hover: #631621;
+    --burdeos: #351C26;
+    --burdeos-claro: #512B39;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 18px 14px 36px;
+    background: var(--fondo);
+    color: var(--tinta);
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .lda-wrap {
+    max-width: 580px;
+    margin: 0 auto;
+  }
+
+  /* Solo la fecha encima del recuadro */
+  .lda-header {
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .lda-fecha {
+    font-size: 0.9rem;
+    color: var(--tinta-suave);
+    margin: 0;
+    letter-spacing: 0.03em;
+  }
+
+  /* Tarjeta principal */
+  .lda-card {
+    background: var(--papel);
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+    padding: 24px 22px 26px;
+    box-shadow: 0 8px 26px rgba(79, 69, 63, 0.05);
+  }
+
+  /* Puntos de progreso (5 pasos) */
+  .lda-dots {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    align-items: center;
+  }
+
+  .lda-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--oro-suave);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .lda-dot.activo {
+    background: var(--acento);
+    transform: scale(1.1);
+  }
+
+  .lda-dot.hecho {
+    background: #B86B6B;
+  }
+
+  /* Pasos */
+  .lda-step {
+    display: none;
+    animation: ldaFade 0.35s ease;
+  }
+
+  .lda-step.activo {
+    display: block;
+  }
+
+  @keyframes ldaFade {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lda-step { animation: none; }
+    .lda-corazon-svg { transition: none !important; }
+    .lda-dot { transition: none; }
+    .lda-oraculo-inner { transition: none !important; }
+    .lda-oraculo-slot { transition: none !important; }
+  }
+
+  h2.lda-paso-titulo {
+    font-size: 1.45rem;
+    font-weight: normal;
+    margin: 0 0 10px;
+    color: var(--tinta);
+    line-height: 1.3;
+  }
+
+  .lda-texto {
+    font-size: 0.98rem;
+    margin: 0 0 14px;
+    color: var(--tinta);
+  }
+
+  .lda-puente {
+    font-size: 0.92rem;
+    color: var(--tinta-suave);
+    font-style: italic;
+    margin: 0 0 18px;
+  }
+
+  /* Botones de estado (10 opciones) */
+  .lda-opciones {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin-bottom: 18px;
+  }
+
+  @media (min-width: 480px) {
+    .lda-opciones {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .lda-opcion {
+    width: 100%;
+    text-align: left;
+    padding: 12px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--borde);
+    background: #FFFFFF;
+    color: var(--tinta);
+    font-family: inherit;
+    font-size: 0.94rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .lda-opcion:hover {
+    border-color: var(--oro);
+    background: var(--papel-suave);
+  }
+
+  .lda-opcion:active {
+    transform: scale(0.99);
+  }
+
+  /* Caja del mensaje (Paso 2) */
+  .lda-carta-box {
+    background: var(--papel-suave);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 4px 0 16px;
+  }
+
+  .lda-carta-box strong {
+    display: block;
+    color: var(--acento);
+    margin-bottom: 12px;
+    font-size: 1.05rem;
+    font-weight: normal;
+  }
+
+  .lda-carta-box p {
+    margin: 0 0 12px;
+    font-size: 0.96rem;
+    line-height: 1.72;
+  }
+
+  .lda-carta-box p:last-child {
+    margin-bottom: 0;
+  }
+
+  .lda-aviso-siguiente {
+    font-size: 0.9rem;
+    color: var(--tinta-suave);
+    font-style: italic;
+    border-left: 2px solid var(--oro);
+    padding: 4px 0 4px 12px;
+    margin: 0 0 18px;
+  }
+
+  /* Botones de navegación */
+  .lda-acciones {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .lda-btn {
+    flex: 1 1 140px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: 1px solid var(--borde);
+    background: #FFFFFF;
+    color: var(--tinta);
+    transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    text-align: center;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .lda-btn:hover {
+    background: var(--papel-suave);
+    border-color: var(--oro);
+  }
+
+  .lda-btn-primario {
+    background: var(--acento);
+    border-color: var(--acento);
+    color: #FFFBF4;
+  }
+
+  .lda-btn-primario:hover {
+    background: var(--acento-hover);
+    border-color: var(--acento-hover);
+  }
+
+  .lda-btn-block {
+    width: 100%;
+    flex: none;
+    margin-top: 10px;
+  }
+
+  /* Paso 3 · Respiración */
+  .lda-respira-centro {
+    text-align: center;
+    padding: 8px 0 12px;
+  }
+
+  .lda-anillo {
+    width: 168px;
+    height: 168px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    border: 1px solid var(--oro-suave);
+    background: radial-gradient(circle, rgba(216, 192, 148, 0.16) 0%, rgba(255, 251, 244, 0) 70%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .lda-corazon-svg {
+    width: 86px;
+    height: 86px;
+    transform: scale(1);
+    transition: transform 3.8s ease-in-out;
+  }
+
+  .lda-corazon-svg.crece {
+    transform: scale(1.26);
+  }
+
+  .lda-fase-texto {
+    font-size: 1.55rem;
+    color: var(--acento);
+    margin: 0 0 2px;
+    font-weight: normal;
+  }
+
+  .lda-cuenta {
+    font-size: 0.96rem;
+    color: var(--tinta-suave);
+    margin: 0 0 6px;
+  }
+
+  .lda-ritmo-info {
+    font-size: 0.8rem;
+    color: var(--tinta-suave);
+    margin: 0 0 14px;
+  }
+
+  .lda-tiempo-box {
+    background: var(--papel-suave);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin: 0 auto 14px;
+    max-width: 340px;
+  }
+
+  .lda-tiempo-label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--tinta);
+    margin-bottom: 8px;
+  }
+
+  .lda-tiempo-fila {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .lda-minutos-input {
+    width: 78px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--oro);
+    background: #FFFFFF;
+    color: var(--tinta);
+    font-family: inherit;
+    font-size: 1.05rem;
+    text-align: center;
+    outline: none;
+  }
+
+  .lda-tiempo-ayuda {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--tinta-suave);
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  .lda-guia-respira {
+    font-size: 0.9rem;
+    color: var(--tinta-suave);
+    font-style: italic;
+    max-width: 380px;
+    margin: 0 auto 16px;
+  }
+
+  /* Paso 4 · Elige tu carta (Oráculo / Tarot) */
+  .lda-oraculo-centro {
+    text-align: center;
+    padding: 4px 0 8px;
+  }
+
+  .lda-oraculo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 22px auto 20px;
+    max-width: 480px;
+    perspective: 1000px;
+  }
+
+  @media (max-width: 420px) {
+    .lda-oraculo-grid {
+      gap: 8px;
+    }
+  }
+
+  .lda-oraculo-slot {
+    aspect-ratio: 2 / 3.1;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    padding: 0;
+    transition: opacity 0.45s ease, transform 0.45s ease;
+    position: relative;
+  }
+
+  .lda-oraculo-slot:not(.elegida):not(.apartada):hover {
+    transform: translateY(-6px);
+  }
+
+  .lda-oraculo-slot.apartada {
+    opacity: 0.22;
+    transform: scale(0.92);
+    pointer-events: none;
+  }
+
+  .lda-oraculo-slot.elegida {
+    transform: scale(1.06);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .lda-oraculo-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.75s ease;
+  }
+
+  .lda-oraculo-slot.elegida .lda-oraculo-inner {
+    transform: rotateY(180deg);
+  }
+
+  .lda-oraculo-cara {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 10px;
+    box-shadow: 0 8px 20px rgba(53, 28, 38, 0.16);
+  }
+
+  /* Dorso burdeos con doble marco dorado */
+  .lda-oraculo-dorso {
+    background: radial-gradient(circle at center, var(--burdeos-claro) 0%, var(--burdeos) 100%);
+    border: 1px solid var(--oro);
+  }
+
+  .lda-oraculo-dorso::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(216, 192, 148, 0.45);
+    border-radius: 9px;
+    pointer-events: none;
+  }
+
+  .lda-oraculo-dorso svg {
+    width: 38px;
+    height: 38px;
+    opacity: 0.92;
+  }
+
+  /* Cara revelada */
+  .lda-oraculo-frente {
+    background: var(--papel-suave);
+    border: 1px solid var(--oro);
+    transform: rotateY(180deg);
+    text-align: center;
+    color: var(--tinta);
+  }
+
+  .lda-oraculo-frente::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(216, 192, 148, 0.55);
+    border-radius: 9px;
+    pointer-events: none;
+  }
+
+  .lda-oraculo-palabra {
+    font-size: 1.05rem;
+    font-weight: bold;
+    color: var(--acento);
+    margin: 0 0 6px;
+    line-height: 1.2;
+  }
+
+  .lda-oraculo-pregunta-mini {
+    font-size: 0.72rem;
+    font-style: italic;
+    color: var(--tinta-suave);
+    margin: 0;
+    line-height: 1.35;
+  }
+
+  .lda-oraculo-revelada {
+    background: var(--papel-suave);
+    border: 1px solid var(--oro-suave);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin: 12px 0 16px;
+    animation: ldaFade 0.5s ease;
+  }
+
+  .lda-oraculo-revelada h3 {
+    margin: 0 0 6px;
+    font-size: 1.55rem;
+    color: var(--acento);
+    font-weight: normal;
+  }
+
+  .lda-oraculo-revelada p {
+    margin: 0;
+    font-size: 0.98rem;
+    font-style: italic;
+    color: var(--tinta);
+  }
+
+  /* Paso 5 · Tarjeta final y canvas */
+  .lda-png-wrap {
+    margin: 0 auto 16px;
+    text-align: center;
+  }
+
+  #lda-canvas {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 12px 28px rgba(53, 28, 38, 0.2);
+    display: block;
+    margin: 0 auto;
+  }
+
+  .lda-semilla {
+    font-size: 0.92rem;
+    color: var(--tinta-suave);
+    text-align: center;
+    margin: 0 0 18px;
+  }
+
+  /* Camino de palabras (sellos) */
+  .lda-camino {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--borde);
+  }
+
+  .lda-camino-titulo {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--tinta-suave);
+    margin: 0 0 8px;
+  }
+
+  .lda-sellos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .lda-sello {
+    font-size: 0.82rem;
+    background: #FFFFFF;
+    border: 1px solid var(--oro-suave);
+    border-radius: 999px;
+    padding: 4px 12px;
+    color: var(--tinta);
+  }
+
+  .lda-sello span {
+    color: var(--tinta-suave);
+    font-size: 0.76rem;
+  }
+
+  .lda-ya-latiste {
+    background: var(--papel-suave);
+    border: 1px solid var(--oro);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .lda-ya-latiste p {
+    margin: 0 0 10px;
+    font-size: 0.94rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="lda-wrap" id="lda-latido-app">
+  <header class="lda-header">
+    <p class="lda-fecha" id="lda-fecha-hoy"></p>
+  </header>
+
+  <main class="lda-card">
+    <div class="lda-dots" aria-label="Progreso">
+      <span class="lda-dot activo" data-dot="1"></span>
+      <span class="lda-dot" data-dot="2"></span>
+      <span class="lda-dot" data-dot="3"></span>
+      <span class="lda-dot" data-dot="4"></span>
+      <span class="lda-dot" data-dot="5"></span>
+    </div>
+
+    <!-- PASO 1 -->
+    <section class="lda-step activo" id="lda-paso-1">
+      <div id="lda-aviso-hecho" class="lda-ya-latiste" style="display:none;">
+        <p><strong>Ya latiste hoy.</strong> Tu palabra sigue siendo esta. Mañana, con tu café, habrá otro latido.</p>
+        <button type="button" class="lda-btn lda-btn-primario" id="lda-ver-mi-palabra-hoy">Ver mi palabra de hoy</button>
+      </div>
+
+      <div id="lda-selector-estados">
+        <h2 class="lda-paso-titulo">¿Cómo estás hoy?</h2>
+        <p class="lda-texto">Mi abuelo se lo preguntaba a todo el pueblo. Hoy te lo pregunto yo. De verdad.</p>
+        <p class="lda-puente">No tienes que estar bien para entrar. Entra tal como llegas; aquí nadie te corrige. Aslan espera en la puerta y la carga puede quedarse fuera un rato.</p>
+
+        <div class="lda-opciones">
+          <button type="button" class="lda-opcion" data-estado="peso">Llego con peso</button>
+          <button type="button" class="lda-opcion" data-estado="triste">Llego triste</button>
+          <button type="button" class="lda-opcion" data-estado="cabeza">Llego cabeza a mil</button>
+          <button type="button" class="lda-opcion" data-estado="sin_fuerzas">Llego sin fuerzas</button>
+          <button type="button" class="lda-opcion" data-estado="enfado">Llego tenso o enfadado</button>
+          <button type="button" class="lda-opcion" data-estado="dudas">Llego con dudas</button>
+          <button type="button" class="lda-opcion" data-estado="soledad">Llego solo</button>
+          <button type="button" class="lda-opcion" data-estado="agradecido">Llego agradecido</button>
+          <button type="button" class="lda-opcion" data-estado="calma">Llego en calma</button>
+          <button type="button" class="lda-opcion" data-estado="alegria">Llego con alegría</button>
+        </div>
+      </div>
+
+      <div class="lda-camino" id="lda-camino-1" style="display:none;">
+        <p class="lda-camino-titulo">Tu camino de palabras</p>
+        <div class="lda-sellos" id="lda-sellos-1"></div>
+      </div>
+    </section>
+
+    <!-- PASO 2 -->
+    <section class="lda-step" id="lda-paso-2">
+      <div class="lda-carta-box">
+        <strong id="lda-mensaje-encabezado"></strong>
+        <div id="lda-mensaje-cuerpo"></div>
+      </div>
+
+      <p class="lda-aviso-siguiente">Quédate un momento con esto, en el banco del taller. Cuando estés listo, respiraremos juntos el rato que tú elijas y después sacarás tu carta de hoy.</p>
+
+      <div class="lda-acciones">
+        <button type="button" class="lda-btn" id="lda-btn-atras-2">← Atrás</button>
+        <button type="button" class="lda-btn lda-btn-primario" id="lda-btn-ir-respira">Respirar conmigo →</button>
+      </div>
+    </section>
+
+    <!-- PASO 3 (Respiración con selector numérico libre) -->
+    <section class="lda-step" id="lda-paso-3">
+      <div class="lda-respira-centro">
+        <div class="lda-anillo">
+          <svg class="lda-corazon-svg" id="lda-corazon-svg" viewBox="0 0 100 90" aria-hidden="true">
+            <path d="M50 82 C46 78 10 53 10 28 C10 14 21 5 33 5 C41 5 47 10 50 16 C53 10 59 5 67 5 C79 5 90 14 90 28 C90 53 54 78 50 82 Z"
+                  fill="#9E3B33" stroke="#D8C094" stroke-width="2.5"/>
+            <polyline points="20,46 37,46 43,33 50,58 57,38 63,46 80,46"
+                      fill="none" stroke="#F4E3C1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <h2 class="lda-fase-texto" id="lda-fase-texto">Cuando estés listo</h2>
+        <p class="lda-cuenta" id="lda-cuenta">02:00</p>
+        <p class="lda-ritmo-info" id="lda-ritmo-info"></p>
+
+        <div class="lda-tiempo-box" id="lda-tiempo-box">
+          <label class="lda-tiempo-label" for="lda-minutos-input">¿Cuántos minutos quieres respirar?</label>
+          <div class="lda-tiempo-fila">
+            <input type="number" id="lda-minutos-input" class="lda-minutos-input" value="2" min="1" max="30" inputmode="numeric">
+            <span>minutos</span>
+          </div>
+          <span class="lda-tiempo-ayuda">Mínimo 1 minuto · máximo 30 minutos</span>
+        </div>
+
+        <p class="lda-guia-respira">Sigue el corazón. Si te pierdes, vuelve a él. Nada más. Al terminar, elegirás tu carta de hoy.</p>
+
+        <button type="button" class="lda-btn lda-btn-primario lda-btn-block" id="lda-btn-toggle-respira">Empezar a respirar</button>
+
+        <div class="lda-acciones" style="margin-top:12px;">
+          <button type="button" class="lda-btn" id="lda-btn-atras-3">← Atrás</button>
+          <button type="button" class="lda-btn" id="lda-btn-saltar-respira">Ya estoy · Elegir carta</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 4 (Nuevo: Elige tu carta - toque de Tarot / Oráculo) -->
+    <section class="lda-step" id="lda-paso-4">
+      <div class="lda-oraculo-centro">
+        <h2 class="lda-paso-titulo" id="lda-oraculo-titulo">Elige tu carta</h2>
+        <p class="lda-puente" id="lda-oraculo-sub" style="margin-bottom:6px;">Sin pensarlo demasiado, toca la carta que hoy te llame.</p>
+
+        <div class="lda-oraculo-grid" id="lda-oraculo-grid">
+          <button type="button" class="lda-oraculo-slot" data-carta="0" aria-label="Elegir primera carta">
+            <div class="lda-oraculo-inner">
+              <div class="lda-oraculo-cara lda-oraculo-dorso">
+                <svg viewBox="0 0 100 90" aria-hidden="true">
+                  <path d="M50 80 C46 76 12 52 12 28 C12 15 22 6 34 6 C41 6 47 11 50 17 C53 11 59 6 66 6 C78 6 88 15 88 28 C88 52 54 76 50 80 Z"
+                        fill="none" stroke="#D8C094" stroke-width="3.5"/>
+                  <polyline points="22,45 38,45 44,33 50,57 56,38 62,45 78,45"
+                            fill="none" stroke="#F4E3C1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="lda-oraculo-cara lda-oraculo-frente">
+                <p class="lda-oraculo-palabra"></p>
+                <p class="lda-oraculo-pregunta-mini"></p>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="lda-oraculo-slot" data-carta="1" aria-label="Elegir segunda carta">
+            <div class="lda-oraculo-inner">
+              <div class="lda-oraculo-cara lda-oraculo-dorso">
+                <svg viewBox="0 0 100 90" aria-hidden="true">
+                  <path d="M50 80 C46 76 12 52 12 28 C12 15 22 6 34 6 C41 6 47 11 50 17 C53 11 59 6 66 6 C78 6 88 15 88 28 C88 52 54 76 50 80 Z"
+                        fill="none" stroke="#D8C094" stroke-width="3.5"/>
+                  <polyline points="22,45 38,45 44,33 50,57 56,38 62,45 78,45"
+                            fill="none" stroke="#F4E3C1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="lda-oraculo-cara lda-oraculo-frente">
+                <p class="lda-oraculo-palabra"></p>
+                <p class="lda-oraculo-pregunta-mini"></p>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="lda-oraculo-slot" data-carta="2" aria-label="Elegir tercera carta">
+            <div class="lda-oraculo-inner">
+              <div class="lda-oraculo-cara lda-oraculo-dorso">
+                <svg viewBox="0 0 100 90" aria-hidden="true">
+                  <path d="M50 80 C46 76 12 52 12 28 C12 15 22 6 34 6 C41 6 47 11 50 17 C53 11 59 6 66 6 C78 6 88 15 88 28 C88 52 54 76 50 80 Z"
+                        fill="none" stroke="#D8C094" stroke-width="3.5"/>
+                  <polyline points="22,45 38,45 44,33 50,57 56,38 62,45 78,45"
+                            fill="none" stroke="#F4E3C1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="lda-oraculo-cara lda-oraculo-frente">
+                <p class="lda-oraculo-palabra"></p>
+                <p class="lda-oraculo-pregunta-mini"></p>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <div class="lda-oraculo-revelada" id="lda-oraculo-revelada" style="display:none;">
+          <h3 id="lda-oraculo-palabra-grande"></h3>
+          <p id="lda-oraculo-pregunta-grande"></p>
+        </div>
+
+        <div class="lda-acciones" id="lda-oraculo-acciones-antes">
+          <button type="button" class="lda-btn" id="lda-btn-atras-4">← Volver a respirar</button>
+        </div>
+
+        <div class="lda-acciones" id="lda-oraculo-acciones-despues" style="display:none;">
+          <button type="button" class="lda-btn lda-btn-primario lda-btn-block" id="lda-btn-ver-tarjeta">Recoger mi tarjeta →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 5 (Tarjeta final para guardar y compartir) -->
+    <section class="lda-step" id="lda-paso-5">
+      <div class="lda-png-wrap">
+        <canvas id="lda-canvas" width="900" height="1060"></canvas>
+      </div>
+
+      <p class="lda-semilla">Llévate la palabra y su pregunta contigo. No hace falta responderla ahora: déjala trabajar en silencio durante el día, como una semilla. Cuando el día se tuerza, vuelve a ella y respira.</p>
+
+      <div class="lda-acciones">
+        <button type="button" class="lda-btn lda-btn-primario" id="lda-btn-descargar">Guardar mi palabra (PNG)</button>
+        <a class="lda-btn" id="lda-btn-whatsapp" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+      </div>
+
+      <div class="lda-camino" id="lda-camino-5" style="display:none;">
+        <p class="lda-camino-titulo">Tu camino de palabras</p>
+        <div class="lda-sellos" id="lda-sellos-5"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  var STORAGE_KEY = 'lda_latido_hoy_v5';
+
+  var ESTADOS = {
+    peso: {
+      etiqueta: 'con peso',
+      ritmo: [
+        { nombre: 'Inhala', seg: 4, crece: true },
+        { nombre: 'Mantén', seg: 2, crece: true },
+        { nombre: 'Exhala', seg: 6, crece: false },
+        { nombre: 'Descansa', seg: 2, crece: false }
+      ],
+      ritmoTexto: 'Ritmo suave: Inhala 4 · Mantén 2 · Exhala 6 · Descansa 2',
+      mensajes: [
+        [
+          'Si hoy llegas con peso encima, no hace falta que lo sueltes todo de golpe ni que finjas que no te cuesta. A veces el alma se cansa antes que el cuerpo, y aun así seguimos tirando del carro como si fuera lo normal.',
+          'En el taller, cuando una pieza pesa demasiado, se apoya sobre el banco antes de moverla ni un centímetro. Hoy puedes hacer exactamente lo mismo: dejar de sostenerlo todo a pulso durante un rato y permitir que este momento te sostenga a ti.',
+          'Piensa por un segundo si todo lo que llevas en la espalda te pertenece de verdad o si te has quedado guardando cargas ajenas por costumbre o por cariño.',
+          'No eres menos fuerte por necesitar parar. Respira despacio conmigo y deja que este rato te quite un poco de peso de los hombros.'
+        ],
+        [
+          'Traes la mochila llena, y se nota incluso en cómo aprietas la mandíbula sin darte cuenta. Hay días en los que la vida se acumula de golpe y uno solo quiere apoyar la cabeza en un sitio tranquilo.',
+          'Quédate aquí un instante. Siente el peso de tus pies en el suelo, afloja los hombros aunque sea medio centímetro y deja que el aire salga más despacio de lo que entra.',
+          'Hoy no se trata de resolver todo lo que te preocupa ni de tener respuestas brillantes. Con quitarle una piedra pequeña al camino o darte permiso para ir más lento, ya has hecho mucho.',
+          'Deja que el banco sostenga el peso mientras respiramos juntos.'
+        ],
+        [
+          'Cuando uno carga con demasiado durante mucho tiempo, acaba creyendo que la tensión es su estado natural. Pero no lo es: tu cuerpo solo está intentando aguantar el tipo.',
+          'Aquí no tienes que demostrar que puedes con todo. Si hoy el día pesa, se dice en voz baja y se respeta. Ese simple gesto ya afloja la mitad del nudo.',
+          'Elige una sola cosa que sí pueda esperar hasta mañana y apártala mentalmente fuera de la puerta del taller durante este rato.',
+          'Tómate un respiro de verdad, sin prisas. Tu carta te espera al otro lado.'
+        ],
+        [
+          "A veces el cansancio no se nota en los brazos ni en las piernas, sino en ese silencio denso que se instala detrás de los ojos cuando llevas demasiados días resolviendo cosas.",
+          "Hoy no hace falta que encuentres la forma de quitar todo el peso de golpe. Con que reconozcas que está ahí y te sientes un minuto a apoyarlo en el suelo, ya cambia el aire.",
+          "La madera más firme también necesita descansar lejos de la prensa para no combarse. Tú no eres distinto.",
+          "Respira hondo conmigo y date permiso para soltar, aunque sea solo mientras dura este rato."
+        ],
+        [
+          "Si llevas tiempo sintiendo que todo recae sobre ti, no es extraño que hoy el cuerpo te pida una tregua. Sostener a los demás también cansa, aunque se haga con todo el cariño del mundo.",
+          "En este taller no te toca ser fuerte ni tener una solución para nadie. Aquí vienes solo a dejar que alguien te cuide un minuto con palabras sencillas.",
+          "Afloja las manos, baja la barbilla un poco y deja que el aire salga más despacio de lo que entra.",
+          "Cuando acabe la respiración, llévate tu carta como quien guarda un alivio pequeño en el bolsillo."
+        ],
+        [
+          "Hay cargas que uno arrastra tanto tiempo que casi se olvida de cómo se sentía caminar ligero. Si hoy has entrado con esa sensación, me alegro de que hayas parado un segundo aquí.",
+          "No hace falta que cargues con el día entero de una sola vez. Parte la jornada en trozos pequeños y quédate únicamente con lo que tienes delante ahora mismo.",
+          "Dejar una cosa para mañana no es fallar; es saber medir tus fuerzas con cabeza.",
+          "Vamos a respirar despacio para abrir un poco de hueco en el pecho."
+        ],
+        [
+          "Cuando el peso aprieta, hasta respirar parece costar un poco más de lo normal. Por eso hoy no te pido grandes cambios ni propósitos nuevos: solo un rato sentado en el banco.",
+          "Observa qué parte de ti está más tensa ahora mismo y mándale aire tranquilo, sin pelearte con ello ni exigirle que desaparezca al instante.",
+          "Las cosas pesadas se mueven despacio y con paciencia. Hoy con acompañarte ya es suficiente.",
+          "Cuando estés listo, respiramos juntos."
+        ]
+      ]
+    },
+    triste: {
+      etiqueta: 'triste',
+      ritmo: [
+        { nombre: 'Inhala', seg: 4, crece: true },
+        { nombre: 'Mantén', seg: 4, crece: true },
+        { nombre: 'Exhala', seg: 4, crece: false },
+        { nombre: 'Descansa', seg: 4, crece: false }
+      ],
+      ritmoTexto: 'Ritmo de cuna: Inhala 4 · Mantén 4 · Exhala 4 · Descansa 4',
+      mensajes: [
+        [
+          'La tristeza no es una avería que haya que arreglar a toda prisa ni algo que debas esconder para no molestar. Es una visita honesta que, cuando llega, solo pide un sitio donde sentarse un rato sin que la juzguen.',
+          'No te fuerces a sonreír hoy si por dentro no te sale. En este taller no hay que poner buena cara ni explicar por qué duele lo que duele.',
+          'Trátate hoy con la misma delicadeza con la que tratarías a un buen amigo que se sienta a tu lado sin palabras. Lo que sientes tiene derecho a ocupar espacio.',
+          'Deja que el aire entre suave, como una manta tibia. Un rato basta para recordarte que no estás solo.'
+        ],
+        [
+          'Cuando el corazón pesa por dentro, hasta los gestos más pequeños cuestan el doble. Levantar la taza, contestar un mensaje, seguir con la rutina… todo eso tiene mucho más mérito del que te sueles reconocer.',
+          'A veces la tristeza llega para recordarnos que algo nos importaba de verdad, o que hemos estado aguantando demasiado tiempo en silencio.',
+          'Hoy baja el ritmo todo lo que puedas. Date permiso para estar callado si te apetece, para buscar un rincón cálido y no exigirte ser productivo.',
+          'La luz siempre vuelve despacio, casi sin hacer ruido. Quédate este rato aquí y respira.'
+        ],
+        [
+          'Hay días grises que no se arreglan con frases bonitas, sino con compañía tranquila. Así que hoy no vengo a convencerte de que todo es estupendo: vengo a sentarme un rato contigo en el banco.',
+          'Deja que los hombros caigan y suelta el aire largo. No hace falta entender hoy por qué duele; a veces basta con acompañar el momento.',
+          'Mañana será otro día y el aire traerá otro matiz. Por hoy, cuidarte en lo sencillo ya es una gran victoria.',
+          'Respira conmigo, sin prisa, y deja que tu carta de hoy te abrace.'
+        ],
+        [
+          "Hay tristezas que llegan sin avisar y sin un motivo claro que se pueda señalar con el dedo. Si hoy es uno de esos días, no te desgastes buscando explicaciones a toda costa.",
+          "Simplemente quédate un rato en un sitio amable, con una luz suave y sin pedirte más de lo que hoy puedes dar.",
+          "En el taller también hay días de lluvia en los que se trabaja despacio, casi en susurros, y no pasa nada por ello.",
+          "Respira conmigo. Incluso en los días nublados el cielo sigue estando ahí detrás."
+        ],
+        [
+          "Cuando estás triste, el mundo parece ir a una velocidad absurda mientras tú necesitas caminar despacio. No te sientas obligado a correr al ritmo de fuera.",
+          "Está bien bajar la persiana un rato, hablar poco o apoyarte en las rutinas sencillas que no te exigen pensar demasiado.",
+          "Tu corazón está haciendo su trabajo en silencio, acomodando lo que pesa para que poco a poco vuelva a caber la calma.",
+          "Quédate este rato aquí y deja que el aire te acompañe sin prisa."
+        ],
+        [
+          "No todo lo que duele tiene que curarse hoy antes de irte a dormir. A veces las heridas solo piden que dejes de tocarlas y que les des tiempo y calor.",
+          "Date el mismo respeto que le darías a alguien a quien quieres de verdad si lo vieras pasar un mal día: menos exigencia y más abrigo.",
+          "Mientras respiramos despacio, deja que el pecho se ensanche un poco, aunque solo sea para que entre aire nuevo.",
+          "Aquí no estás solo."
+        ],
+        [
+          "La tristeza es a veces el precio de tener un corazón que siente de verdad y que no se ha vuelto de piedra. Aunque hoy duela, también habla bien de ti.",
+          "No intentes espantarla a la fuerza ni distraerte todo el rato para no verla. Salúdala en voz baja y quédate un momento quieto a su lado.",
+          "Con cada exhalación larga, algo se ablanda un poco por dentro.",
+          "Vamos a respirar juntos y luego sacarás tu carta."
+        ]
+      ]
+    },
+    cabeza: {
+      etiqueta: 'cabeza a mil',
+      ritmo: [
+        { nombre: 'Inhala', seg: 4, crece: true },
+        { nombre: 'Mantén', seg: 2, crece: true },
+        { nombre: 'Exhala', seg: 6, crece: false },
+        { nombre: 'Descansa', seg: 2, crece: false }
+      ],
+      ritmoTexto: 'Ritmo calmante: Inhala 4 · Mantén 2 · Exhala 6 · Descansa 2',
+      mensajes: [
+        [
+          'Si hoy llegas con la cabeza a mil, baja un momento al cuerpo. Pies bien apoyados en el suelo, hombros abajo, la lengua despegada del paladar y el aire entrando y saliendo despacio.',
+          'Tu mente intenta protegerte pensando en todo a la vez, adelantándose a problemas que quizá ni ocurran. Pero no todo pensamiento necesita respuesta hoy, ni toda urgencia es tan urgente de verdad.',
+          'Una cosa cada vez, como en el taller: primero medir, luego cortar. Si lo intentas todo a la vez, solo te agotas y te llenas de ruido.',
+          'Cuando el pensamiento vuelva a correr —que volverá— no te pelees con él. Vuelve al aire, a los pies y a este momento.'
+        ],
+        [
+          'Cuando el ruido de dentro sube demasiado, pelearse con él o intentar callarlo a la fuerza solo lo hace más grande. Hoy vamos a bajarle el volumen simplemente alargando la salida del aire.',
+          'Imagina que dejas tus listas, tus pendientes y tus «y si…» apoyados en una silla fuera de la puerta del taller. No se van a perder; solo van a esperar un rato.',
+          'La calma no consiste en dejar la mente en blanco, sino en no creerte todo lo que piensas cuando estás cansado o acelerado.',
+          'Respira conmigo y deja que el polvo se pose poco a poco en el suelo.'
+        ],
+        [
+          'Llevas tantas ventanas abiertas en la cabeza que es normal sentir que te falta aire. Antes de abrir una más, vamos a cerrar un momento el ruido y mirar solo lo que tienes delante.',
+          'Pregúntate qué es lo único pequeño y amable que realmente necesita tu atención hoy. Todo lo demás puede esperar su turno sin que el mundo se caiga.',
+          'En cuanto sueltes el aire un par de veces más despacio, el cuerpo empezará a mandarle a la cabeza el mensaje de que ahora mismo estáis a salvo.',
+          'Quédate aquí un rato. El resto puede esperar.'
+        ],
+        [
+          "Cuando la cabeza no para de dar vueltas, es muy fácil acabar agotado sin haber dado un solo paso fuera del sitio. Los pensamientos repetitivos gastan más fuerza que el trabajo de las manos.",
+          "Hoy vamos a hacer algo muy simple: dejar de escuchar esa radio interior durante un rato y volver a lo que sí es real ahora mismo —tu asiento, tus pies y el aire que entra por la nariz.",
+          "No hace falta resolver mañana hoy. Mañana tendrá su propia luz y su propia claridad.",
+          "Respira despacio conmigo y deja que el ruido baje un par de tonos."
+        ],
+        [
+          "Tienes tantas cosas abiertas a la vez que normal que sientas saturación. Pero no todo lo que grita dentro de tu cabeza merece estar en primera fila.",
+          "Imagina que cada pendiente es una herramienta: en la mesa no caben todas a la vez; solo se coge la que toca usar ahora y las demás se dejan en la estantería.",
+          "Dale a tu cuerpo la señal de que por este rato no hay nada que vigilar ni nada que anticipar.",
+          "Sigue el corazón al respirar y ya verás cómo la mente se va quedando atrás sola."
+        ],
+        [
+          "Pensar mucho a veces da la sensación falsa de que así lo controlamos todo, pero en realidad solo nos tensa el cuello y nos roba el sueño.",
+          "Si hoy llegas con la cabeza hecha un hervidero, lo más inteligente que puedes hacer es parar en seco un par de minutos y soltar el volante.",
+          "Un rato de silencio real ordena más ideas que una hora entera dando vueltas en círculo.",
+          "Cuando quieras, respiramos juntos."
+        ],
+        [
+          "No te creas la prisa que te mete la cabeza. Casi nunca es tan urgente como parece desde dentro cuando llevas horas sin descansar.",
+          "Baja los hombros, separa los dientes un milímetro y suelta todo el aire por la boca o por la nariz sin forzar.",
+          "Con cada vuelta lenta de la respiración, los pensamientos van perdiendo filo.",
+          "Quédate aquí conmigo y date este respiro."
+        ]
+      ]
+    },
+    sin_fuerzas: {
+      etiqueta: 'sin fuerzas',
+      ritmo: [
+        { nombre: 'Inhala', seg: 5, crece: true },
+        { nombre: 'Mantén', seg: 3, crece: true },
+        { nombre: 'Exhala', seg: 4, crece: false },
+        { nombre: 'Descansa', seg: 2, crece: false }
+      ],
+      ritmoTexto: 'Ritmo de aliento: Inhala 5 · Mantén 3 · Exhala 4 · Descansa 2',
+      mensajes: [
+        [
+          'Hoy llegas con la batería baja, y lo más honesto que puedes hacer es reconocerlo sin sentirte culpable. No somos máquinas diseñadas para rendir al cien por cien todos los días del año.',
+          'No hace falta empujar una puerta cuando lo que te pide el cuerpo es apoyar la espalda contra ella y descansar. El cansancio también es una forma de sabiduría.',
+          'Si hoy solo puedes hacer lo mínimo imprescindible, haz lo mínimo imprescindible y hazlo en paz. Lo que no llegue hoy no te hace peor persona.',
+          'Vamos a respirar un poco más hondo solo para encender una brasa pequeña, la justa para atravesar el día con algo de calor.'
+        ],
+        [
+          'Cuando no quedan fuerzas, cualquier detalle parece una montaña. Por eso hoy no toca escalar nada: toca cuidar de ti en lo básico y sencillo.',
+          'Toma un sorbo de agua si lo tienes cerca, estira un poco el cuello y date este rato de aire limpio sin pensar en lo que todavía falta por hacer.',
+          'Hasta la tierra necesita su tiempo de barbecho antes de volver a dar fruto. Descansar no es perder el tiempo: es recuperar el pulso.',
+          'Despacio también se llega. Respira conmigo.'
+        ],
+        [
+          'Seguramente llevas días tirando de reserva sin darte cuenta, y hoy el cuerpo te ha enseñado el aviso con claridad. Escúchalo antes de que tenga que gritar más fuerte.',
+          'Aquí no tienes que demostrar entereza ni aguantar el ritmo de nadie. Si hoy toca ir en primera marcha, se va en primera marcha.',
+          'Una respiración honda y pausada le devuelve oxígeno al pecho y calma a los nervios. No te pedirá esfuerzo: solo presencia.',
+          'Quédate en el banco del taller y deja que este aliento te acompañe.'
+        ],
+        [
+          "No pasa nada por llegar hoy con lo justo. La vida tiene temporadas de empujar fuerte y temporadas en las que lo único sensato es cuidar lo poco que queda en el depósito.",
+          "Deja de reprocharte no estar a la altura de lo que rendías otros días. El cuerpo no es una máquina sin límites y pedir descanso es su forma de cuidarte.",
+          "Haz hoy solo lo necesario, y hazlo a tu paso. Lo que pueda esperar, que espere sin remordimientos.",
+          "Vamos a respirar suave para darle un poco de oxígeno fresco al pecho."
+        ],
+        [
+          "Cuando el cansancio cala hondo, hasta decidir qué cenar o contestar un mensaje puede hacerse cuesta arriba. Si te sientes así, no te fuerzas: simplifica el día todo lo que puedas.",
+          "Un vaso de agua, una silla cómoda y unos minutos sin mirar pantallas ya ayudan más de lo que parece.",
+          "Recuerda que incluso el descanso forma parte del trabajo bien hecho; sin pausa no hay oficio que aguante.",
+          "Respira conmigo sin prisa. Aquí nadie te apura."
+        ],
+        [
+          "Hay agotamientos que vienen de dormir poco y otros que vienen de sostener demasiado durante mucho tiempo. Sea cual sea el tuyo hoy, merece respeto.",
+          "No tienes que brillar hoy ni demostrar nada a nadie. Con llegar al final del día en paz contigo mismo, ya has cumplido de sobra.",
+          "Deja que el aire entre hondo y tranquilo, sin tensión en los hombros.",
+          "Tu carta te espera al otro lado de este respiro."
+        ],
+        [
+          "Cuando te faltan las fuerzas, a veces lo único que necesitas es dejar de exigírte que las tengas. En cuanto aflojas esa pelea interior, recuperas una chispa de alivio.",
+          "Permítete hoy la versión más sencilla y amable de ti mismo. Lo pequeño también cuenta.",
+          "Apoya la espalda, respira con el corazón y quédate este rato a recargar un poco."
+        ]
+      ]
+    },
+    enfado: {
+      etiqueta: 'tenso o enfadado',
+      ritmo: [
+        { nombre: 'Inhala', seg: 4, crece: true },
+        { nombre: 'Mantén', seg: 2, crece: true },
+        { nombre: 'Exhala', seg: 6, crece: false },
+        { nombre: 'Descansa', seg: 2, crece: false }
+      ],
+      ritmoTexto: 'Ritmo para aflojar: Inhala 4 · Mantén 2 · Exhala 6 · Descansa 2',
+      mensajes: [
+        [
+          'Cuando llegas tenso o enfadado, suele ser porque algo ha cruzado un límite que para ti era importante, o porque llevas tiempo tragándote cosas que no te parecían justas.',
+          'No hace falta reprimir el enfado ni tampoco dejar que queme la casa entera. Como el fuego en la chimenea, si lo entiendes te da calor y claridad; si se desborda, te hace daño primero a ti.',
+          'Antes de contestar ese mensaje o darle mil vueltas más a lo que ha pasado, dale un respiro al cuerpo. Suelta las manos, relaja la frente y saca el aire despacio.',
+          'Un rato de pausa ahora te ahorra horas de desgaste después.'
+        ],
+        [
+          'La rabia y la tensión consumen una cantidad enorme de energía en muy poco tiempo. No le regales el resto de tu día a lo que te ha molestado.',
+          'Siéntate un instante aquí. Nota dónde se te acumula el apretón —en el cuello, en el estómago, en el pecho— y al exhalar imagina que se ablanda un poco.',
+          'No tienes que darle la razón a quien te ha herido ni fingir que no te importa. Solo tienes que cuidarte para recuperar el timón de tu propio día.',
+          'Respira largo conmigo y deja que las aguas bajen un poco.'
+        ],
+        [
+          'Hay días en los que la paciencia se agota antes de empezar, y cualquier roce parece una chispa. Eso no te hace mala persona: te hace humano.',
+          'En el taller, cuando una madera se astilla, se deja de apretar y se mira a favor de la veta. Hoy toca dejar de forzar y buscar un respiro antes de dar el siguiente paso.',
+          'Permítete este rato para enfriar el pulso y volver a escucharte con calma.',
+          'Tu carta de hoy te ayudará a mirar las cosas desde un sitio más sereno.'
+        ],
+        [
+          "Si hoy vienes con el pulso acelerado por algo que te ha molestado o te parece injusto, date primero un segundo para ti antes de regalarle ni un minuto más de tu paz.",
+          "Cuando uno responde desde el calentón, casi siempre acaba diciendo o cargando cosas que luego le pesan todavía más. Parar un instante es un gesto de fuerza, no de debilidad.",
+          "Deja que el aire salga despacio y largo, como si soplaras para enfriar una taza demasiado caliente.",
+          "Ya tendrás tiempo después de pensar con la cabeza fría qué quieres hacer."
+        ],
+        [
+          "El enfado es una alarma que salta cuando algo nos duele o nos parece que no está bien. Escucha lo que quiere avisarte, pero no dejes que se quede al mando de todo tu día.",
+          "Suelta los puños, descruza los brazos si los tienes cerrados y nota cómo se apoya el cuerpo en la silla.",
+          "Un par de minutos respirando despacio bajan la chispa y te devuelven la claridad para elegir mejor tus pasos.",
+          "Respira conmigo y date ese margen."
+        ],
+        [
+          "A veces no es una sola cosa grande, sino un montón de pequeños roces acumulados hasta que la última gota colma el vaso. Si hoy te ha saltado la paciencia, es normal que estés tenso.",
+          "No te juzgues por sentir rabia o hartazgo; solo cuida dónde la sueltas para que no te lastime a ti mismo por dentro.",
+          "En el banco del taller podemos dejar que el humo se disipe un poco antes de seguir.",
+          "Alarga la salida del aire y deja que el cuerpo afloje."
+        ],
+        [
+          "Cuando la tensión se queda atrapada en el cuello y en el estómago, el día entero se hace áspero. Hoy vamos a suavizarlo un poco sin discutir con nadie.",
+          "Mientras respiras, imagina que con cada exhalación sueltas la necesidad de tener la última palabra o de cambiar lo que ya ha pasado.",
+          "Tu calma vale mucho más que esa discusión.",
+          "Tómate este rato para volver a ti."
+        ]
+      ]
+    },
+    dudas: {
+      etiqueta: 'con dudas',
+      ritmo: [
+        { nombre: 'Inhala', seg: 4, crece: true },
+        { nombre: 'Mantén', seg: 4, crece: true },
+        { nombre: 'Exhala', seg: 4, crece: false },
+        { nombre: 'Descansa', seg: 4, crece: false }
+      ],
+      ritmoTexto: 'Ritmo sereno: Inhala 4 · Mantén 4 · Exhala 4 · Descansa 4',
+      mensajes: [
+        [
+          'No saber qué camino tomar o sentir que todo está algo borroso da mucho vértigo, sobre todo cuando uno quisiera tener garantías antes de dar el primer paso.',
+          'Pero la claridad casi nunca llega a fuerza de darle vueltas en círculo desde el miedo. Suele aparecer cuando el agua se queda quieta el tiempo suficiente para poder ver el fondo.',
+          'Hoy no necesitas resolver el próximo año entero ni tener todas las piezas del puzle en la mano. Te basta con ver el paso más cercano y honesto.',
+          'Respira despacio conmigo; a veces la respuesta ya está dentro y solo necesita silencio para hacerse oír.'
+        ],
+        [
+          'Dudar significa que te importa hacerlo bien y que estás prestando atención a tu vida. Quien va en piloto automático nunca se hace preguntas.',
+          'Date permiso para habitar la duda un día más sin convertirla en una emergencia. Las decisiones buenas suelen madurar mejor cuando no las empujamos con prisa.',
+          'Deja que el pecho se abra al inhalar y que la urgencia se vaya al soltar el aire.',
+          'Llévate hoy tu carta y deja que trabaje en silencio como una semilla.'
+        ],
+        [
+          'Cuando el mapa parece confuso, lo mejor es parar un momento, apoyar la brújula sobre algo firme y respirar. Nadie toma buenas decisiones corriendo sin aliento.',
+          'Confía en que has salido adelante de otras encrucijadas en las que tampoco veías claro el camino. Tienes más criterio y más oficio del que piensas.',
+          'Por ahora, siéntate en el banco y deja que este rato te devuelva un poco de centro.',
+          'La claridad llega paso a paso, y hoy empieza aquí.'
+        ],
+        [
+          "No tener claro el siguiente paso inquieta mucho, pero tampoco hace falta que te inventes una certeza falsa solo para quedarte tranquilo hoy.",
+          "En la vida hay momentos de siembra y momentos de niebla en los que simplemente toca avanzar despacio, prestando atención al tramo que sí se ve.",
+          "Pregúntate si de verdad tienes que decidirlo ahora mismo o si puedes darte un margen para que las piezas se asienten.",
+          "Respira hondo conmigo y deja que el ruido se aparta un poco para escuchar mejor tu propio criterio."
+        ],
+        [
+          "Las dudas suelen hacerse más grandes cuando intentamos resolverlas con prisa y miedo a equivocarnos. Pero casi ninguna decisión se acierta desde el nerviosismo.",
+          "Confía un poco en la persona que eres y en las veces anteriores en las que tampoco sabías qué hacer y al final encontraste tu salida.",
+          "Siéntate aquí un momento sin exigirte respuestas. A veces el silencio dice más que cien vueltas en la cabeza.",
+          "Cuando estés listo, respiramos juntos."
+        ],
+        [
+          "Dudar no es estar perdido; es estar mirando las cosas con cuidado porque te importa el camino que eliges.",
+          "Hoy aparca las grandes conclusiones y quédate con lo que sí sabes con seguridad ahora mismo, aunque sea algo muy sencillo.",
+          "Aire dentro con calma, aire fuera con calma. Lo que tenga que aclararse se irá viendo poco a poco.",
+          "Tu carta de hoy puede darte una pista amable."
+        ],
+        [
+          "Cuando dos caminos parecen complicados a la vez, lo mejor es parar en el cruce y dejar que el cansancio no tome la decisión por ti.",
+          "Descansa la vista, relaja la frente y date un rato de respiración pausada para recuperar la perspectiva.",
+          "Al salir de aquí no hace falta que lo tengas todo resuelto: con sentirte un poco más centrado ya habrás ganado mucho."
+        ]
+      ]
+    },
+    soledad: {
+      etiqueta: 'solo',
+      ritmo: [
+        { nombre: 'Inhala', seg: 4, crece: true },
+        { nombre: 'Mantén', seg: 4, crece: true },
+        { nombre: 'Exhala', seg: 4, crece: false },
+        { nombre: 'Descansa', seg: 4, crece: false }
+      ],
+      ritmoTexto: 'Ritmo de abrigo: Inhala 4 · Mantén 4 · Exhala 4 · Descansa 4',
+      mensajes: [
+        [
+          'La soledad pesa distinto según el día, pero duele especialmente cuando uno siente que está rodeado de ruido y aun así nadie se detiene a preguntar de verdad cómo está.',
+          'Por eso hoy quiero empezar diciéndote algo muy sencillo: me alegra que hayas entrado aquí. Este rato es tuyo, nadie te mete prisa y no tienes que fingir nada.',
+          'A veces un puente pequeño —un café compartido, un mensaje corto, recordar a alguien que nos quiso bien— basta para recordarnos que seguimos perteneciendo a algún lugar.',
+          'Respira conmigo este rato. Mientras el corazón late, siempre hay compañía.'
+        ],
+        [
+          'Sentirse solo no significa que te falte valor ni que estés roto; a veces simplemente atravesamos etapas en las que el camino se estrecha y cuesta más coincidir con quien nos entiende.',
+          'Hoy cuida de ti como cuidarías de una casa en invierno: enciende una luz cálida, tómate algo rico y mantén cerca lo que te hace sentir a salvo.',
+          'En el banco del taller siempre hay hueco para uno más. Quédate aquí y respira despacio.',
+          'Llévate tu palabra de hoy en el bolsillo como un recordatorio amable.'
+        ],
+        [
+          'Hay silencios que descansan y silencios que se hacen largos. Si hoy el tuyo se está haciendo demasiado grande, no te castigues por sentirlo.',
+          'Deja que el aire llene el pecho con calma, como un abrazo sencillo que no pide explicaciones ni consejos.',
+          'Un rato de presencia contigo mismo también es una forma de volver a casa.',
+          'Vamos a respirarlo juntos.'
+        ],
+        [
+          "Hay días en los que la casa parece más silenciosa de lo normal o en los que uno echa de menos una voz cercana que lo entienda sin tener que explicar tanto.",
+          "Si hoy te sientes así, quiero que sepas que en este rincón tienes un sitio tranquilo donde nadie te juzga y nadie tiene prisa por irse.",
+          "Cuida tu espacio hoy: pon una luz agradable, hazte algo que te guste y date un poco del mismo cariño que tú sabes dar a otros.",
+          "Respira conmigo un rato. Incluso en silencio, nos acompañamos."
+        ],
+        [
+          "A veces la soledad no es falta de gente alrededor, sino sentir que nadie está mirando lo mismo que miras tú. Y esa sensación puede pesar bastante.",
+          "No te encierres en la idea de que siempre será así. Las etapas cambian y los vínculos buenos suelen aparecer cuando uno sigue cuidando su propia casa interior.",
+          "Por hoy, quédate un momento en el banco y deja que este respiro te haga compañía.",
+          "Después sacarás tu carta para llevarla contigo."
+        ],
+        [
+          "Sentirte solo un rato no te quita ni un gramo de valor. Muchas personas valiosas atraviesan días silenciosos en los que simplemente necesitan volver a escucharse con cariño.",
+          "Si hoy te apetece, después de respirar puedes escribir una frase corta a alguien con quien hace tiempo que no hablas, sin esperar nada grande.",
+          "Y si hoy prefieres el silencio, que sea un silencio amable contigo mismo.",
+          "Vamos a respirar despacio."
+        ],
+        [
+          "Me alegra que hayas pasado por el taller hoy. A veces basta con un gesto pequeño —entrar, leer unas palabras tranquilas y respirar un rato— para sentir que el día abriga un poco más.",
+          "Deja que el aire entre suave y llene el pecho sin prisas.",
+          "Aquí siempre hay hueco para ti cuando necesites parar."
+        ]
+      ]
+    },
+    agradecido: {
+      etiqueta: 'agradecido',
+      ritmo: [
+        { nombre: 'Inhala', seg: 4, crece: true },
+        { nombre: 'Mantén', seg: 4, crece: true },
+        { nombre: 'Exhala', seg: 4, crece: false },
+        { nombre: 'Descansa', seg: 4, crece: false }
+      ],
+      ritmoTexto: 'Ritmo sereno: Inhala 4 · Mantén 4 · Exhala 4 · Descansa 4',
+      mensajes: [
+        [
+          'Qué buen momento para entrar en el taller con el corazón agradecido. Quien sabe dar las gracias por lo pequeño tiene una forma especial de mirar el mundo.',
+          'A menudo corremos tanto detrás de lo que nos falta que se nos olvida saborear lo que ya nos sostiene: un techo, un olor familiar, unas manos que ayudan o simplemente haber llegado hasta hoy.',
+          'Guarda esta sensación en la memoria del cuerpo como se guarda la madera buena para los días de frío.',
+          'Respira conmigo para afianzar esta gratitud y que te dure todo el día.'
+        ],
+        [
+          'La gratitud no es negar las dificultades; es elegir mirar también la luz que se cuela por las rendijas mientras atraviesas el día.',
+          'Quédate un instante notando cómo sienta el pecho cuando no falta nada urgente. Disfrútalo sin miedo a que se acabe.',
+          'Tu carta de hoy viene a sumar a ese buen poso que ya traes contigo.',
+          'Vamos a respirarlo despacio.'
+        ],
+        [
+          'Cuando el alma agradece, todo se vuelve un poco más ligero y más nítido. Es como limpiar un cristal para volver a ver el jardín.',
+          'Dedica este rato a recordar tres cosas sencillas por las que hoy das gracias, aunque parezcan diminutas.',
+          'Llévate esa calidez contigo al salir del taller.'
+        ],
+        [
+          "Entrar hoy dando las gracias es como abrir una ventana en una mañana limpia y dejar que entre aire nuevo en toda la casa.",
+          "No es casualidad que notes lo bueno cuando lo tienes delante: hace falta tener los ojos despiertos para valorar lo cotidiano sin darlo por hecho.",
+          "Respira despacio para que esa sensación no se escape corriendo detrás del reloj, sino que se quede posada en ti.",
+          "Tu carta de hoy te espera con calma."
+        ],
+        [
+          "Cuando el corazón agradece, hasta las tareas sencillas del día se hacen más ligeras. Es un oficio bonito el de fijarse en lo que sí funciona.",
+          "Tómate este rato para saborear eso que hoy te hace dar las gracias, sin compararlo con nada ni pensar en lo que falta.",
+          "Deja que el aire llene el pecho con serenidad y guárdate esa calidez para cuando vengan días más grises."
+        ],
+        [
+          "Hay riquezas que no caben en ningún cajón: una risa a tiempo, un plato caliente, un rato de paz o alguien que te pregunta cómo estás de verdad.",
+          "Qué suerte que hoy puedas reconocer las tuyas. Disfrútalas sin miedo y compártelas si te nace.",
+          "Vamos a respirar juntos un rato para afianzar ese buen ánimo."
+        ],
+        [
+          "La gratitud serena deja un poso muy hondo en el alma. Como la buena madera, aguanta bien el paso del tiempo y siempre da abrigo.",
+          "Siente el peso tranquilo de tus pies, la calma en el pecho y el ritmo suave de la respiración.",
+          "Al acabar elegirás tu carta de hoy."
+        ]
+      ]
+    },
+    calma: {
+      etiqueta: 'en calma',
+      ritmo: [
+        { nombre: 'Inhala', seg: 4, crece: true },
+        { nombre: 'Mantén', seg: 4, crece: true },
+        { nombre: 'Exhala', seg: 4, crece: false },
+        { nombre: 'Descansa', seg: 4, crece: false }
+      ],
+      ritmoTexto: 'Ritmo de cuna: Inhala 4 · Mantén 4 · Exhala 4 · Descansa 4',
+      mensajes: [
+        [
+          'Qué buen regalo llegar en calma. Cuando el agua está quieta, se ve mucho mejor el fondo y hasta los problemas parecen recuperar su tamaño real.',
+          'Guarda en el cuerpo esta sensación: cómo están tus hombros, cómo entra y sale el aire, cómo suena el silencio hoy. Es tu punto de referencia para cuando vuelvan los días movidos.',
+          'Los días tranquilos son la madera buena con la que luego resistimos los días de tormenta. No lo desaproveches corriendo de más.',
+          'Respira conmigo para afianzar esta serenidad.'
+        ],
+        [
+          'Disfruta de este hueco sereno sin buscarle problemas ni preguntarte cuánto va a durar. A veces simplemente está bien que las cosas estén en paz.',
+          'Cuando estamos en calma, escuchamos mejor a los demás y también nos tratamos con más justicia a nosotros mismos.',
+          'Respira despacio y llévate esta paz como una semilla en el bolsillo.',
+          'Que te acompañe durante toda la jornada.'
+        ],
+        [
+          'La calma es una riqueza silenciosa. No hace ruido, pero lo sostiene todo mejor que cualquier prisa.',
+          'Aprovecha este rato para agradecer el ritmo que traes hoy y dejarlo posarse un poco más hondo.',
+          'Tu carta te espera al terminar de respirar.'
+        ],
+        [
+          "No siempre hace falta venir con un problema bajo el brazo para sentarse en el banco. Venir en calma y cuidar esa paz es igual de importante.",
+          "Aprovecha este buen momento para mirar cómo está tu cuerpo cuando no hay prisa ni tensión: así te será más fácil volver aquí en los días movidos.",
+          "Respira hondo y deja que la serenidad se extienda un poco más.",
+          "Luego sacarás tu carta para acompañar el resto del día."
+        ],
+        [
+          "La calma de hoy no es un descuido ni una suerte pasajera; es también el fruto de todo lo que has ido aprendiendo y soltando.",
+          "Guarda en la memoria el sabor de este rato quieto. Es la mejor reserva que puedes tener para cuando vuelva el ruido.",
+          "Sigue el corazón al respirar y disfruta de no tener que arreglar nada ahora mismo."
+        ],
+        [
+          "Cuando todo está sereno por dentro, las decisiones salen más claras y las palabras pesan mejor. Qué buen estado para empezar o cerrar el día.",
+          "No corras a llenar este silencio con tareas de más: déjalo respirar un rato tal como está.",
+          "Tu carta te espera al otro lado."
+        ],
+        [
+          "Me alegra verte llegar así de tranquilo al taller. A veces lo mejor que podemos hacer por nosotros y por los de alrededor es simplemente cuidar este buen pulso.",
+          "Respira despacio conmigo y deja que esta paz te dure muchas horas."
+        ]
+      ]
+    },
+    alegria: {
+      etiqueta: 'con alegría',
+      ritmo: [
+        { nombre: 'Inhala', seg: 4, crece: true },
+        { nombre: 'Mantén', seg: 4, crece: true },
+        { nombre: 'Exhala', seg: 4, crece: false },
+        { nombre: 'Descansa', seg: 4, crece: false }
+      ],
+      ritmoTexto: 'Ritmo de cuna: Inhala 4 · Mantén 4 · Exhala 4 · Descansa 4',
+      mensajes: [
+        [
+          'Qué alegría que entres con luz propia hoy. En el taller siempre hace falta un día así para recordar por qué merece la pena el oficio y por qué seguimos cuidando lo pequeño.',
+          'No dejes que la prisa te pase por encima de este momento: míralo, agradécelo y déjalo entrar del todo en el pecho.',
+          'La alegría también se entrena respirándola despacio, para que no se escape en un suspiro y te acompañe mucho más rato.',
+          'Vamos a respirar juntos para sacar tu carta de hoy.'
+        ],
+        [
+          'Cuando el corazón viene contento, hasta el aire sabe distinto y los colores parecen un poco más vivos. Celebra también lo sencillo, que es donde suele vivir lo mejor.',
+          'Guarda este chispazo de buen ánimo en un rincón seguro; los días alegres también alimentan a los que vendrán después.',
+          'Respira conmigo y llévate esta energía limpia para compartirla con quien te cruces hoy.',
+          'Que esta alegría te dure mucho rato.'
+        ],
+        [
+          'Qué bonito encontrarse con alguien que llega con ganas y buena luz. Disfruta de sentirte así de vivo hoy, sin pedir permiso ni disculpas.',
+          'Deja que este rato de respiración te ayude a saborear el presente con los cinco sentidos.',
+          'Al terminar te espera tu carta del día.'
+        ],
+        [
+          "Qué gusto cuando entras con esa chispa en los ojos. La alegría de verdad no hace falta justificarla ni esconderla: se celebra y se respira a fondo.",
+          "Dedica este rato a sentir dónde la notas en el cuerpo —en el pecho, en la cara, en las ganas de moverte— para recordarla bien.",
+          "Luego sacarás tu carta para llevarte un detalle bonito del día."
+        ],
+        [
+          "No todos los días vienen tan ligeros, así que cuando llega uno bueno merece que le prestemos toda nuestra atención y lo disfrutemos sin frenos.",
+          "No te quedes pensando si durará mucho o poco: saborea el momento mientras está aquí, como un café bueno recién hecho.",
+          "Respira conmigo despacio para guardar bien esa energía limpia."
+        ],
+        [
+          "Cuando el ánimo está arriba, todo se ve con más margen y hasta lo pequeño tiene gracia. Qué buen regalo llevas hoy contigo.",
+          "Si te nace, comparte una pizca de esta alegría con alguien que se cruce en tu camino hoy; lo bueno, repartido, siempre crece.",
+          "Tómate tu respiro tranquilo y vamos a por tu carta."
+        ],
+        [
+          "La alegría también es una forma de descanso para el alma. Recarga, abriga y recuerda que la vida también trae días luminosos.",
+          "Sigue el ritmo del corazón un rato y disfruta de estar aquí."
+        ]
+      ]
+    }
+  };
+
+  // 365 palabras y preguntas únicas (una distinta cada día del año)
+  var PALABRAS = [
+    { p: "Aceite", q: "¿Qué aceite suaviza hoy la fricción de tu día?" },
+    { p: "Umbral", q: "¿Qué estás listo para dejar fuera antes de entrar?" },
+    { p: "Raíz", q: "¿Qué pequeño hábito te sostiene cuando todo se mueve?" },
+    { p: "Tregua", q: "¿Con qué pensamiento podrías firmar la paz hoy?" },
+    { p: "Brasa", q: "¿Qué sigue encendido en ti aunque casi no haga ruido?" },
+    { p: "Pausa", q: "¿Qué pasaría si hoy te permitieras llegar diez minutos más tarde a la prisa?" },
+    { p: "Cauce", q: "¿Qué emoción pide espacio para pasar sin que la frenes?" },
+    { p: "Lumbre", q: "¿A quién te apetece regalar un poco de calor hoy?" },
+    { p: "Sombra", q: "¿Qué parte de ti merece descansar lejos de las exigencias?" },
+    { p: "Semilla", q: "¿Qué gesto diminuto de hoy te lo agradecerás dentro de un mes?" },
+    { p: "Veta", q: "¿Qué belleza escondida tiene este día aunque no sea perfecto?" },
+    { p: "Orilla", q: "¿Dónde termina lo que te corresponde y empieza lo que no?" },
+    { p: "Lento", q: "¿Qué cosa saldría mejor si hoy la hicieras a mitad de velocidad?" },
+    { p: "Refugio", q: "¿Qué rincón o costumbre te devuelve siempre a casa?" },
+    { p: "Hogar", q: "¿Qué gesto sencillo hace que hoy te sientas en casa contigo?" },
+    { p: "Manos", q: "¿Qué agradeces hoy que tus manos hayan sabido hacer?" },
+    { p: "Pulso", q: "¿Cuándo sientes que tu vida va a tu ritmo y no al de fuera?" },
+    { p: "Ceniza", q: "¿Qué ya terminó y solo necesita que lo dejes reposar?" },
+    { p: "Grieta", q: "¿Por qué herida antigua se coló al final una luz nueva?" },
+    { p: "Puente", q: "¿Con quién podrías tender un puente pequeño hoy?" },
+    { p: "Silencio", q: "¿Qué escuchas cuando apagas el ruido durante cinco minutos?" },
+    { p: "Aliento", q: "¿Qué te devuelve el aire cuando el día se pone cuesta arriba?" },
+    { p: "Peso", q: "¿Qué carga llevas hoy que en realidad no te toca sostener?" },
+    { p: "Tierra", q: "¿Qué te ayuda a volver a poner los pies en el suelo?" },
+    { p: "Llave", q: "¿Qué puerta llevas tiempo esperando abrir sin darte permiso?" },
+    { p: "Nudo", q: "¿Qué preocupación se afloja un poco si la miras de frente?" },
+    { p: "Luz", q: "¿Qué momento pequeño ha iluminado tu día sin hacer ruido?" },
+    { p: "Barro", q: "¿Qué estás moldeando ahora mismo aunque todavía no tenga forma?" },
+    { p: "Ciclo", q: "¿Qué etapa tuya pide respeto porque aún está cambiando?" },
+    { p: "Voz", q: "¿Qué te dirías hoy si te hablaras como a alguien a quien quieres mucho?" },
+    { p: "Cuidado", q: "¿Qué detalle cotidiano tuyo merece un poco más de mimo?" },
+    { p: "Paso", q: "¿Cuál es el único paso sencillo que sí depende de ti hoy?" },
+    { p: "Abrigo", q: "¿Qué palabra o recuerdo te abriga cuando sientes frío por dentro?" },
+    { p: "Calma", q: "¿Qué costumbre sencilla te devuelve a un lugar sereno?" },
+    { p: "Espejo", q: "¿Qué te molesta de fuera que en realidad habla de algo que necesitas cuidar?" },
+    { p: "Fruto", q: "¿Qué esfuerzo tuyo de hace meses hoy te está dando paz?" },
+    { p: "Paciencia", q: "¿Con qué proceso tuyo te conviene ser más paciente hoy?" },
+    { p: "Verdad", q: "¿Qué verdad pequeña te cuesta decirte en voz baja?" },
+    { p: "Viento", q: "¿Qué ha cambiado en tu vida para bien aunque al principio te asustó?" },
+    { p: "Mesa", q: "¿Con quién te apetecería sentarte a charlar sin mirar el reloj?" },
+    { p: "Agua", q: "¿Dónde te convendría hoy adaptarte en vez de chocar?" },
+    { p: "Fuego", q: "¿Qué idea o proyecto te enciende las ganas cuando piensas en él?" },
+    { p: "Manta", q: "¿Qué necesitas hoy para sentirte un poco más protegido?" },
+    { p: "Rastro", q: "¿Qué huella bonita quieres dejar en quien te cruce hoy?" },
+    { p: "Ventana", q: "¿Qué perspectiva nueva ves si te apartas un paso del problema?" },
+    { p: "Pan", q: "¿Qué cosa sencilla y cotidiana te alimenta de verdad?" },
+    { p: "Corteza", q: "¿Qué coraza usas todavía aunque quizá ya no te haga falta?" },
+    { p: "Risa", q: "¿Qué te hizo reír últimamente de forma sincera?" },
+    { p: "Margen", q: "¿Dónde puedes dejarte hoy un poco de margen para equivocarte?" },
+    { p: "Hilo", q: "¿Qué historia que te cuentas sobre ti merece reescribirse?" },
+    { p: "Banco", q: "¿Qué asunto puedes apoyar un rato sobre el banco antes de seguir?" },
+    { p: "Aroma", q: "¿Qué olor te devuelve de golpe a un momento bueno?" },
+    { p: "Límite", q: "¿Qué pequeño límite te daría más paz si lo pusieras con calma?" },
+    { p: "Rama", q: "¿De qué hábito viejo puedes soltar una rama seca?" },
+    { p: "Cuna", q: "¿Qué parte cansada de ti necesita hoy ternura en vez de presión?" },
+    { p: "Camino", q: "¿Cómo has cambiado desde hace un año hasta hoy?" },
+    { p: "Sostén", q: "¿En quién o en qué puedes apoyarte hoy sin sentir culpa?" },
+    { p: "Piel", q: "¿Qué sientes en el cuerpo ahora mismo cuando te detienes?" },
+    { p: "Gota", q: "¿Qué gesto mínimo puedes repetir cada día hasta que haga mella?" },
+    { p: "Piedra", q: "¿Qué lección difícil te ha hecho más firme con el tiempo?" },
+    { p: "Vela", q: "¿Qué intención sencilla quieres mantener encendida hoy?" },
+    { p: "Pluma", q: "¿Qué sería un poquito más ligero si hoy dejaras de forzarlo?" },
+    { p: "Surco", q: "¿Qué rutina tuya te está cuidando y cuál te está agotando?" },
+    { p: "Eco", q: "¿Qué palabras amables que te dijeron siguen resonando en ti?" },
+    { p: "Trigo", q: "¿Qué cosa buena en tu vida necesita solo tiempo para madurar?" },
+    { p: "Borde", q: "¿Qué te avisa de que estás llegando a tu límite antes de agotarte?" },
+    { p: "Cesta", q: "¿Qué tres cosas buenas caben hoy en tu cesta?" },
+    { p: "Niebla", q: "¿Puedes esperar sin prisa cuando hoy no ves todo claro?" },
+    { p: "Nido", q: "¿Qué haces para proteger tu tranquilidad diaria?" },
+    { p: "Tinta", q: "¿Qué frase merece quedar escrita hoy para no olvidarla?" },
+    { p: "Ojo", q: "¿Qué detalle bonito sueles pasar por alto cuando vas con prisa?" },
+    { p: "Puño", q: "¿Qué estás apretando con fuerza que podrías soltar un poco?" },
+    { p: "Taza", q: "¿Qué momento corto del día disfrutas más si lo saboreas?" },
+    { p: "Suelo", q: "¿Qué te da seguridad real en esta etapa de tu vida?" },
+    { p: "Horizonte", q: "¿Qué te ilusiona ver llegar en los próximos meses?" },
+    { p: "Cuerda", q: "¿Qué te mantiene unido a las personas que de verdad te importan?" },
+    { p: "Brizna", q: "¿Qué pequeña señal te muestra que vas en buena dirección?" },
+    { p: "Pila", q: "¿Qué actividad te recarga de verdad aunque dure quince minutos?" },
+    { p: "Madera", q: "¿Qué parte de ti ha ganado carácter con los años?" },
+    { p: "Canto", q: "¿Qué canción o sonido te cambia el ánimo en segundos?" },
+    { p: "Sello", q: "¿Qué valor tuyo no quieres negociar hoy?" },
+    { p: "Tornillo", q: "¿Qué pequeño ajuste en tu rutina te haría el día más fácil?" },
+    { p: "Faro", q: "¿Qué principio te guía cuando dudas qué camino tomar?" },
+    { p: "Hoja", q: "¿Qué estás listo para dejar caer con gratitud?" },
+    { p: "Vino", q: "¿Qué mejora en tu vida si le das tiempo en lugar de empujarlo?" },
+    { p: "Cobre", q: "¿Qué virtud tuya brilla más cuando la cuidas un poco?" },
+    { p: "Sal", q: "¿Qué le da sentido y sabor real a tus días?" },
+    { p: "Alba", q: "¿Cómo te gusta empezar el día cuando puedes elegirlo tú?" },
+    { p: "Ocaso", q: "¿Qué merece cerrarse hoy con una palabra de gracias?" },
+    { p: "Rueda", q: "¿En qué asunto estás dando vueltas sin avanzar?" },
+    { p: "Llanto", q: "¿Qué emoción se alivia cuando te permites sentirla sin esconderla?" },
+    { p: "Puerta", q: "¿A qué cosa nueva te gustaría decir que sí poco a poco?" },
+    { p: "Clavo", q: "¿Qué idea fija te está complicando un día que podría ser sencillo?" },
+    { p: "Savia", q: "¿Qué conversación o pasión te hace sentir vivo?" },
+    { p: "Arena", q: "¿Qué asunto se te escapa de las manos por más que intentes controlarlo?" },
+    { p: "Tiza", q: "¿Qué plan de hoy puedes cambiar si el cuerpo te pide otra cosa?" },
+    { p: "Techo", q: "¿Qué agradeces hoy que te esté dando cobijo?" },
+    { p: "Cama", q: "¿Qué pensamiento te vendría bien dejar fuera antes de dormir?" },
+    { p: "Broche", q: "¿Con qué gesto pequeño te gustaría cerrar bien este día?" },
+    { p: "Pétalo", q: "¿Dónde puedes ser hoy más suave contigo mismo?" },
+    { p: "Lupa", q: "¿En qué defecto propio te fijas demasiado hoy?" },
+    { p: "Tijera", q: "¿Qué compromiso innecesario te quitaría aire si lo recortaras?" },
+    { p: "Río", q: "¿Qué situación de tu vida te pide dejarla fluir un poco más?" },
+    { p: "Pozo", q: "¿De dónde sacas tu serenidad cuando fuera hay mucho ruido?" },
+    { p: "Lana", q: "¿Qué compañía te resulta cómoda, sin tener que fingir nada?" },
+    { p: "Grano", q: "¿Qué paso pequeño de hoy suma más de lo que parece?" },
+    { p: "Alero", q: "¿Qué necesitas cuando el día se vuelve demasiado intenso?" },
+    { p: "Silla", q: "¿Dónde te sientes bien simplemente estando, sin hacer nada?" },
+    { p: "Carta", q: "¿Qué te gustaría decirle a alguien si te diera tiempo hoy?" },
+    { p: "Chispa", q: "¿Qué curiosidad tuya pide que le hagas un hueco esta semana?" },
+    { p: "Nube", q: "¿Qué preocupación de hoy probablemente no importará dentro de un mes?" },
+    { p: "Luna", q: "¿Qué parte de ti cambia con las fases y merece ser escuchada?" },
+    { p: "Sol", q: "¿Dónde recibes hoy el calor más sincero?" },
+    { p: "Roca", q: "¿Qué creencia firme te ha ayudado a atravesar momentos duros?" },
+    { p: "Huerto", q: "¿Qué estás cuidando en tu vida que necesita constancia?" },
+    { p: "Fuente", q: "¿Qué hábito te devuelve siempre claridad mental?" },
+    { p: "Miel", q: "¿Qué palabra amable te cuesta poco regalar hoy?" },
+    { p: "Polvo", q: "¿Qué asunto viejo ha acumulado polvo porque aún no lo cerraste?" },
+    { p: "Aire", q: "¿Qué espacio necesitas ventilar hoy en tu casa o en tu mente?" },
+    { p: "Cintura", q: "¿Dónde puedes mostrar hoy un poco más de flexibilidad?" },
+    { p: "Timón", q: "¿Qué parte de este día sí puedes decidir tú?" },
+    { p: "Muro", q: "¿Qué pared has levantado para protegerte que quizá ya pesa demasiado?" },
+    { p: "Tejido", q: "¿Con quién sientes que la vida se teje más fácil?" },
+    { p: "Escoba", q: "¿Qué pequeño desorden te daría gusto despejar hoy?" },
+    { p: "Bolsillo", q: "¿Qué buena noticia o recuerdo quieres llevar contigo hoy?" },
+    { p: "Huella", q: "¿Qué te recuerda quién eres cuando te olvidas de ti?" },
+    { p: "Martillo", q: "¿Dónde estás usando demasiada fuerza cuando bastaría más maña?" },
+    { p: "Lazo", q: "¿Qué vínculo tuyo merece hoy un mensaje corto de cariño?" },
+    { p: "Seda", q: "¿Con qué tema te conviene hablar hoy con tacto y calma?" },
+    { p: "Plomo", q: "¿Qué noticia o conversación te está pesando más de la cuenta?" },
+    { p: "Tramo", q: "¿Qué tramo del camino ya has dejado atrás y casi nunca celebras?" },
+    { p: "Tallo", q: "¿Qué proyecto tuyo aún es frágil y necesita protección?" },
+    { p: "Copa", q: "¿Qué te apetece brindar o celebrar hoy, aunque sea pequeño?" },
+    { p: "Brújula", q: "¿Qué te dice tu intuición hoy sobre lo que te conviene?" },
+    { p: "Cuenco", q: "¿Qué puedes recibir hoy con las manos abiertas, sin rechazarlo?" },
+    { p: "Muelle", q: "¿Qué lugar o persona te ayuda a descansar después de un día largo?" },
+    { p: "Caña", q: "¿Dónde te ayuda hoy doblarte un poco sin romperte?" },
+    { p: "Cerrojo", q: "¿Qué miedo te impide confiar un poco más?" },
+    { p: "Vado", q: "¿Qué dificultad tienes delante que sí tiene un paso más fácil?" },
+    { p: "Lomo", q: "¿Qué verdad llevas guardada como un libro que nunca abres?" },
+    { p: "Bala", q: "¿Qué palabra brusca te alegras de haber frenado antes de decirla?" },
+    { p: "Piso", q: "¿Qué hábito es el cimiento firme de tus buenos días?" },
+    { p: "Sabor", q: "¿Qué comida o bebida te reconforta de verdad?" },
+    { p: "Rima", q: "¿Qué cosas de tu vida encajan mejor cuando no las fuerzas?" },
+    { p: "Pincel", q: "¿Qué detalle pequeño mejoraría hoy el color de tu tarde?" },
+    { p: "Freno", q: "¿Dónde te convendría frenar antes de cansarte de más?" },
+    { p: "Motor", q: "¿Qué razón sincera te levanta cada mañana?" },
+    { p: "Palabra", q: "¿Qué palabra describe mejor cómo te quieres sentir hoy?" },
+    { p: "Gesto", q: "¿Qué gesto sencillo tuyo suele hacer sentir bien a los demás?" },
+    { p: "Tono", q: "¿En qué tono te estás hablando hoy por dentro?" },
+    { p: "Ritmo", q: "¿Vas hoy a tu propio paso o intentando alcanzar a otros?" },
+    { p: "Clima", q: "¿Qué ambiente emocional estás creando a tu alrededor hoy?" },
+    { p: "Brote", q: "¿Qué señal de mejora pequeña estás notando en ti?" },
+    { p: "Cima", q: "¿De qué logro discreto te sientes orgulloso?" },
+    { p: "Valle", q: "¿Qué descanso necesitas después de tanto subir?" },
+    { p: "Pacto", q: "¿Qué promesa sencilla puedes cumplir contigo mismo hoy?" },
+    { p: "Suerte", q: "¿En qué te has sentido afortunado últimamente?" },
+    { p: "Duda", q: "¿Qué pregunta llevas días evitando hacerte?" },
+    { p: "Causa", q: "¿Por qué cosa merece la pena hoy guardar la calma?" },
+    { p: "Cosecha", q: "¿Qué estás recogiendo hoy de decisiones pasadas?" },
+    { p: "Vértigo", q: "¿Qué paso te da miedo aunque sabes que te haría bien?" },
+    { p: "Muestra", q: "¿Qué pequeño ejemplo de cariño has visto hoy?" },
+    { p: "Aplomo", q: "¿Qué te ayuda a mantenerte firme cuando fuera hay nervios?" },
+    { p: "Trato", q: "¿Te estás tratando hoy con el mismo respeto que das a otros?" },
+    { p: "Mirada", q: "¿Qué cambia si hoy miras el problema con más compasión?" },
+    { p: "Giro", q: "¿Qué pequeña costumbre te vendría bien cambiar de rumbo?" },
+    { p: "Aporte", q: "¿Qué cualidad tuya mejora el ambiente donde estás?" },
+    { p: "Sencillez", q: "¿Qué tarea de hoy estás complicando más de lo necesario?" },
+    { p: "Respiro", q: "¿En qué momento del día vas a regalarte una pausa real?" },
+    { p: "Pista", q: "¿Qué señal del cuerpo te está pidiendo atención hoy?" },
+    { p: "Cimiento", q: "¿Qué te sostiene cuando todo lo demás parece moverse?" },
+    { p: "Oficio", q: "¿Qué haces bien casi sin darte cuenta y merece valorarse?" },
+    { p: "Abril", q: "¿Qué parte de tu vida siente ganas de volver a florecer?" },
+    { p: "Otoño", q: "¿Qué te apetece soltar ahora con tranquilidad?" },
+    { p: "Invierno", q: "¿Qué necesitas hoy para cuidarte como en un día de frío?" },
+    { p: "Verano", q: "¿Qué recuerdo luminoso te devuelve siempre buen humor?" },
+    { p: "Estación", q: "¿En qué momento vital sientes que te encuentras ahora?" },
+    { p: "Norte", q: "¿Qué es lo que de verdad te importa esta semana?" },
+    { p: "Sur", q: "¿Qué te da calor y cercanía cuando el día se enfría?" },
+    { p: "Este", q: "¿Qué idea nueva está empezando a asomar en tu mente?" },
+    { p: "Oeste", q: "¿Qué asunto está llegando ya a su final natural?" },
+    { p: "Cercanía", q: "¿A quién te gustaría sentir hoy un poco más cerca?" },
+    { p: "Distancia", q: "¿De qué situación te vendría bien tomar un poco de aire?" },
+    { p: "Calor", q: "¿Qué lugar o gesto te reconforta al instante?" },
+    { p: "Fresco", q: "¿Qué conversación o paseo te despeja siempre la cabeza?" },
+    { p: "Permiso", q: "¿Qué permiso te estás negando hoy sin motivo real?" },
+    { p: "Compañía", q: "¿Qué presencia te hace sentir que no tienes que fingir?" },
+    { p: "Ausencia", q: "¿Qué echas de menos hoy y qué dice eso de lo que valoras?" },
+    { p: "Presencia", q: "¿Cuándo estuviste hoy del todo en lo que hacías?" },
+    { p: "Foco", q: "¿En qué única cosa merece la pena poner hoy tu energía?" },
+    { p: "Ruido", q: "¿Qué distracción te roba paz sin darte nada a cambio?" },
+    { p: "Música", q: "¿Qué melodía te acompaña bien en un día como hoy?" },
+    { p: "Ritual", q: "¿Qué pequeña costumbre diaria te ordena por dentro?" },
+    { p: "Detalle", q: "¿Qué cosa diminuta ha mejorado hoy tu día?" },
+    { p: "Ternura", q: "¿Dónde te haría bien hablar hoy con un poco más de dulzura?" },
+    { p: "Firmeza", q: "¿Qué decisión necesitas sostener con calma y sin culpa?" },
+    { p: "Claridad", q: "¿Qué sabes con certeza aunque hoy todo parezca confuso?" },
+    { p: "Confianza", q: "¿En qué aspecto tuyo puedes confiar un poco más hoy?" },
+    { p: "Miedo", q: "¿Qué te intenta proteger ese miedo que sientes?" },
+    { p: "Coraje", q: "¿Qué pequeño paso valiente puedes dar hoy?" },
+    { p: "Alivio", q: "¿Qué noticia o gesto te quitó un peso de encima hace poco?" },
+    { p: "Gratitud", q: "¿Qué tres cosas sencillas agradeces tener hoy?" },
+    { p: "Perdón", q: "¿Qué error antiguo tuyo ya merece quedar en paz?" },
+    { p: "Honestidad", q: "¿En qué te conviene ser hoy un poco más sincero contigo?" },
+    { p: "Juego", q: "¿Cuándo fue la última vez que hiciste algo solo por disfrutar?" },
+    { p: "Asombro", q: "¿Qué cosa cotidiana te ha sorprendido últimamente?" },
+    { p: "Belleza", q: "¿Dónde has visto hoy algo bonito sin buscarlo?" },
+    { p: "Orden", q: "¿Qué rincón pequeño te daría paz recoger hoy?" },
+    { p: "Desorden", q: "¿Qué perfección innecesaria puedes soltar hoy?" },
+    { p: "Tiempo", q: "¿A qué le estás dedicando tiempo que ya no te aporta nada?" },
+    { p: "Energía", q: "¿Qué te deja más agotado de lo que admites?" },
+    { p: "Sueño", q: "¿Qué te ayuda a dormir con el corazón un poco más tranquilo?" },
+    { p: "Despertar", q: "¿Con qué pensamiento te gustaría empezar mañana?" },
+    { p: "Tarde", q: "¿Qué haces bien cuando baja el ritmo de la tarde?" },
+    { p: "Noche", q: "¿Qué te llevas en paz antes de apagar la luz?" },
+    { p: "Mañana", q: "¿Qué intención sencilla eliges para estrenar el día?" },
+    { p: "Esfuerzo", q: "¿Qué esfuerzo tuyo nadie ve pero sostiene mucho?" },
+    { p: "Descanso", q: "¿Sabes descansar sin sentir que estás perdiendo el tiempo?" },
+    { p: "Abrazo", q: "¿A quién abrazarías hoy un poco más fuerte?" },
+    { p: "Rostro", q: "¿Qué expresión pones cuando por fin te relajas?" },
+    { p: "Manera", q: "¿Qué forma tuya de hacer las cosas te hace único?" },
+    { p: "Origen", q: "¿Qué aprendizaje de tu historia te sigue ayudando hoy?" },
+    { p: "Herencia", q: "¿Qué buen consejo antiguo sigue teniendo razón hoy?" },
+    { p: "Futuro", q: "¿Qué parte de lo que viene no depende de preocuparse hoy?" },
+    { p: "Presente", q: "¿Qué hay de bueno justo en este instante si miras alrededor?" },
+    { p: "Pasado", q: "¿Qué etapa difícil te alegra haber superado ya?" },
+    { p: "Balance", q: "¿Qué te está dando paz ahora mismo en tu vida?" },
+    { p: "Cuenta", q: "¿Qué exigencia propia podrías tachar de la lista hoy?" },
+    { p: "Rescate", q: "¿Qué vieja afición te gustaría recuperar un poco?" },
+    { p: "Tesoro", q: "¿Qué recuerdo guardas como si valiera oro?" },
+    { p: "Mapa", q: "¿Qué camino nuevo se abre cuando sueltas el plan rígido?" },
+    { p: "Sendas", q: "¿Qué decisión sencilla te acerca a la vida que quieres?" },
+    { p: "Puerto", q: "¿Dónde te sientes a salvo cuando el día trae oleaje?" },
+    { p: "Ancla", q: "¿Qué te mantiene sereno cuando todo alrededor corre?" },
+    { p: "Brisa", q: "¿Qué gesto amable refresca hoy tu ánimo?" },
+    { p: "Lluvia", q: "¿Qué necesitas dejar pasar para que la tierra vuelva a oler bien?" },
+    { p: "Trueno", q: "¿Qué emoción fuerte está pidiendo que la escuches sin miedo?" },
+    { p: "Arco", q: "¿Qué algo bueno llegó después de un mal rato?" },
+    { p: "Estrella", q: "¿Qué ilusión pequeña sigue guiando tus pasos?" },
+    { p: "Cielo", q: "¿Qué te recuerda mirar arriba unos segundos?" },
+    { p: "Nieve", q: "¿Qué parte de tu vida pide quietud y pausa ahora?" },
+    { p: "Helada", q: "¿Qué relación o idea necesita un poco más de calor humano?" },
+    { p: "Deshielo", q: "¿Qué rencor pequeño empieza por fin a ablandarse?" },
+    { p: "Hojarasca", q: "¿Qué recuerdos conviene agradecer y dejar en el suelo?" },
+    { p: "Sendero", q: "¿Con quién te resulta agradable caminar sin prisa?" },
+    { p: "Cruce", q: "¿Qué decisión se vuelve más clara si te das una noche de calma?" },
+    { p: "Bisagra", q: "¿Qué pequeño cambio diario hace que todo gire mejor?" },
+    { p: "Cerámica", q: "¿Qué parte de ti ha quedado más fuerte tras recomponerse?" },
+    { p: "Cristal", q: "¿Qué verdad se ve más clara cuando dejas de complicarla?" },
+    { p: "Hierro", q: "¿Dónde necesitas hoy constancia más que prisa?" },
+    { p: "Oro", q: "¿Qué valoras más en tu vida de lo que sueles decir?" },
+    { p: "Plata", q: "¿Qué cualidad tranquila tuya pasa desapercibida?" },
+    { p: "Bronce", q: "¿Qué costumbre lleva años funcionando bien para ti?" },
+    { p: "Espejismo", q: "¿Qué preocupación parece enorme pero quizá no sea real?" },
+    { p: "Certeza", q: "¿Qué cosa sencilla sabes que hoy te sienta bien?" },
+    { p: "Latido", q: "¿Qué te hace sentir que hoy valió la pena estar aquí?" },
+    { p: "Centro", q: "¿Qué te devuelve al equilibrio en dos minutos?" },
+    { p: "Equilibrio", q: "¿Entre qué dos cosas te conviene buscar hoy un punto medio?" },
+    { p: "Balanza", q: "¿Estás dando hoy tanto cuidado hacia dentro como hacia fuera?" },
+    { p: "Línea", q: "¿Qué conversación sencilla te quitaría un peso de encima?" },
+    { p: "Punto", q: "¿Qué asunto merece hoy un punto y aparte?" },
+    { p: "Coma", q: "¿Dónde necesitas una pausa breve antes de seguir hablando?" },
+    { p: "Página", q: "¿Qué capítulo tuyo estás escribiendo con más calma ahora?" },
+    { p: "Índice", q: "¿Cuáles son las tres cosas que sí importan hoy?" },
+    { p: "Prólogo", q: "¿Qué estás preparando hoy sin darte mucha cuenta?" },
+    { p: "Final", q: "¿Qué cosa que ya no suma merece un cierre limpio?" },
+    { p: "Lectura", q: "¿Qué libro o idea te ha hecho pensar bien últimamente?" },
+    { p: "Cuaderno", q: "¿Qué idea suelta no quieres que se te olvide hoy?" },
+    { p: "Lápiz", q: "¿Qué plan de hoy merece escribirse con lápiz y no con tinta?" },
+    { p: "Goma", q: "¿Qué expectativa dura contigo mismo podrías borrar hoy?" },
+    { p: "Regla", q: "¿Qué norma personal te estás imponiendo quizá sin necesidad?" },
+    { p: "Escuadra", q: "¿Qué necesitas alinear para sentirte más coherente?" },
+    { p: "Nivel", q: "¿Qué te avisa cuando estás perdiendo la serenidad?" },
+    { p: "Sierra", q: "¿Qué carga conviene partir en trozos más pequeños?" },
+    { p: "Lija", q: "¿Qué aspereza del día puedes suavizar con un gesto amable?" },
+    { p: "Barniz", q: "¿Qué cuidaste con paciencia hasta verlo bien terminado?" },
+    { p: "Cola", q: "¿Qué gesto sencillo mantiene unida a la gente que quieres?" },
+    { p: "Tuerca", q: "¿Qué necesitas apretar un poco para sentir más orden?" },
+    { p: "Engranaje", q: "¿Qué hábito diario hace que todo fluya más suave?" },
+    { p: "Reloj", q: "¿A qué le estás mirando la hora con demasiada ansiedad?" },
+    { p: "Péndulo", q: "¿Dónde pasas de un extremo a otro sin parar en el centro?" },
+    { p: "Linterna", q: "¿Qué pequeña certeza ilumina hoy un paso corto?" },
+    { p: "Candil", q: "¿Qué recuerdo amable enciendes cuando el día se oscurece?" },
+    { p: "Chimenea", q: "¿Qué lugar te da esa sensación de estar a salvo?" },
+    { p: "Leña", q: "¿Qué te ayuda a mantener el ánimo cuando bajan las fuerzas?" },
+    { p: "Humo", q: "¿Qué discusión sin sentido conviene dejar disiparse?" },
+    { p: "Caldera", q: "¿Dónde se te acumula la presión antes de notarla?" },
+    { p: "Vapor", q: "¿Cómo liberas tensión de forma sana cuando el día aprieta?" },
+    { p: "Cuchara", q: "¿Qué haces hoy solo para nutrirte con calma?" },
+    { p: "Plato", q: "¿Qué disfrutas más cuando comes sin prisas ni pantallas?" },
+    { p: "Cerca", q: "¿Qué límite sano te cuida sin alejarte de quien quieres?" },
+    { p: "Verja", q: "¿A qué necesitas abrir hoy un poco la puerta?" },
+    { p: "Patio", q: "¿Qué espacio sencillo de tu vida te trae aire limpio?" },
+    { p: "Tejado", q: "¿Qué te da tranquilidad saber que ya está cubierto?" },
+    { p: "Pared", q: "¿Dónde sientes que necesitas apoyo y aún no lo pediste?" },
+    { p: "Escalón", q: "¿Cuál es el único peldaño que toca subir hoy?" },
+    { p: "Pasamanos", q: "¿En qué te apoyas cuando cuesta mantener el paso?" },
+    { p: "Esquina", q: "¿Qué perspectiva nueva aparece si miras desde otro lado?" },
+    { p: "Plaza", q: "¿Con qué persona te sientes cómodo hablando de cualquier cosa?" },
+    { p: "Árbol", q: "¿Qué te enseña alguien paciente que tienes en tu vida?" },
+    { p: "Pájaro", q: "¿Qué señal ligera te alegró el camino últimamente?" },
+    { p: "Alas", q: "¿Qué te gustaría intentar si hoy tuvieras menos miedo?" },
+    { p: "Bruma", q: "¿Qué tema pide esperar a que se despeje el cansancio?" },
+    { p: "Rocío", q: "¿Qué detalle fresco ha traído la mañana de hoy?" },
+    { p: "Prado", q: "¿Dónde te sientes libre de expectativas ajenas?" },
+    { p: "Trébol", q: "¿Qué golpe de buena suerte sencilla agradeces hoy?" },
+    { p: "Hierba", q: "¿Qué virtud pequeña pero constante te sostiene?" },
+    { p: "Espina", q: "¿Qué molestia te está enseñando a cuidarte mejor?" },
+    { p: "Flor", q: "¿Qué belleza discreta se merece hoy tu atención?" },
+    { p: "Polen", q: "¿Qué buena idea estás contagiando a quienes te rodean?" },
+    { p: "Colmena", q: "¿En qué proyecto común te gusta sumar tu parte?" },
+    { p: "Cera", q: "¿Qué costumbre buena protege lo que te importa?" },
+    { p: "Abeja", q: "¿Qué esfuerzo pequeño de hoy dará dulzura más adelante?" },
+    { p: "Senda", q: "¿Qué te dice tu cuerpo sobre si hoy toca correr o pasear?" },
+    { p: "Barranco", q: "¿Qué riesgo innecesario te conviene evitar hoy?" },
+    { p: "Cueva", q: "¿Necesitas hoy un rato a solas para ordenar lo de dentro?" },
+    { p: "Claro", q: "¿Qué momento de paz se abrió hoy en medio del ajetreo?" },
+    { p: "Loma", q: "¿Qué ves con más claridad ahora que estás lejos del problema?" },
+    { p: "Riachuelo", q: "¿Qué conversación fluyó sola sin tener que forzarla?" },
+    { p: "Charco", q: "¿Qué pequeño tropiezo te lo tomaste al final con humor?" },
+    { p: "Lago", q: "¿Qué te ayuda a estar quieto por dentro un rato?" },
+    { p: "Ola", q: "¿Qué emoción fuerte va a bajar sola si le das unos minutos?" },
+    { p: "Marea", q: "¿Qué en tu vida sube y baja y solo pide aprender el ritmo?" },
+    { p: "Espuma", q: "¿Qué asunto parece muy llamativo pero en el fondo es ligero?" },
+    { p: "Concha", q: "¿Qué cosa pequeña te gusta guardar solo para ti?" },
+    { p: "Perla", q: "¿Qué aprendizaje valioso nació de un momento incómodo?" },
+    { p: "Barca", q: "¿Qué llevas en tu barca hoy que de verdad necesitas?" },
+    { p: "Remo", q: "¿Dónde toca remar despacio y con ritmo en vez de apurar?" },
+    { p: "Timonel", q: "¿Quién decide hoy la calma de tu mente?" },
+    { p: "Mástil", q: "¿Qué valor tuyo se mantiene derecho incluso con viento?" },
+    { p: "Cable", q: "¿Qué te conecta con lo que te hace sentir vivo?" },
+    { p: "Red", q: "¿Quién forma tu red de calma cuando el día se complica?" },
+    { p: "Oración", q: "¿Qué deseo sincero guardas hoy en silencio?" },
+    { p: "Ofrenda", q: "¿Qué buen gesto puedes regalar hoy sin esperar nada?" },
+    { p: "Gracia", q: "¿Qué momento de hoy salió mejor de lo que esperabas?" },
+    { p: "Milagro", q: "¿Qué cosa cotidiana casi das por hecha y en el fondo es enorme?" },
+    { p: "Alma", q: "¿Qué necesita hoy tu alma más allá de lo que marca la agenda?" },
+    { p: "Espíritu", q: "¿Qué te hace sentir conectado con algo más grande que la prisa?" },
+    { p: "Corazón", q: "¿Qué te está pidiendo hoy tu corazón en una sola palabra?" },
+    { p: "Mente", q: "¿Qué pensamiento cansado puedes dejar descansar un rato?" },
+    { p: "Cuerpo", q: "¿Qué parte de tu cuerpo merece hoy un agradecimiento?" },
+    { p: "Resiliencia", q: "¿Qué te demuestra hoy que eres más fuerte de lo que creías?" },
+    { p: "Calidez", q: "¿Qué gesto tuyo abriga el ambiente en casa?" },
+    { p: "Quietud", q: "¿Qué escuchas dentro de ti cuando paras un instante?" },
+    { p: "Serenidad", q: "¿Qué te ayuda a volver a un sitio tranquilo en mitad del día?" },
+    { p: "Alegría", q: "¿Qué razón sencilla tienes hoy para sonreír un segundo?" },
+    { p: "Amistad", q: "¿Qué amigo se alegraría hoy de recibir un mensaje tuyo?" },
+    { p: "Familia", q: "¿Qué momento compartido sencillo te llena el depósito?" },
+    { p: "Respeto", q: "¿Dónde te conviene honrar hoy tu propio ritmo?" },
+    { p: "Nobleza", q: "¿Qué buena acción discreta hiciste hoy?" },
+    { p: "Lealtad", q: "¿En qué te has sido fiel a ti mismo últimamente?" },
+    { p: "Esperanza", q: "¿Qué pequeña señal te recuerda que mañana puede ser mejor?" },
+    { p: "Fe", q: "¿En qué te apoyas cuando todavía no ves el resultado?" },
+    { p: "Valor", q: "¿Qué conversación sencilla llevas tiempo aplazando?" },
+    { p: "Paz", q: "¿Qué decisión de hoy te dejaría dormir más tranquilo?" },
+    { p: "Libertad", q: "¿Qué carga mental puedes soltar para sentirte un poco más libre?" },
+    { p: "Autenticidad", q: "¿Dónde puedes mostrarte hoy tal como eres sin adornos?" },
+    { p: "Coherencia", q: "¿En qué se parecen hoy lo que piensas y lo que haces?" },
+    { p: "Curiosidad", q: "¿Qué pregunta nueva te apetece hacerte hoy?" },
+    { p: "Imaginación", q: "¿Cómo sería tu día si le añadieras un toque más de calma?" },
+    { p: "Escucha", q: "¿A quién podrías escuchar hoy sin interrumpir ni aconsejar?" },
+    { p: "Entrega", q: "¿Qué haces con ganas incluso cuando cuesta?" },
+    { p: "Límites", q: "¿Qué pequeña frontera te devuelve hoy aire y respeto?" },
+    { p: "Agradecimiento", q: "¿Por qué cosa sencilla mereces darte hoy las gracias a ti?" },
+    { p: "Aceptación", q: "¿Qué realidad de hoy se vuelve más llevadera si dejas de luchar contra ella?" }
+  ];
+
+  var hoy = new Date();
+  var fechaClave = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0') + '-' + String(hoy.getDate()).padStart(2, '0');
+  var fechaBonita = hoy.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+  var fechaCorta = hoy.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }).replace('.', '');
+
+  var inicioAno = new Date(hoy.getFullYear(), 0, 0);
+  var diaDelAno = Math.floor((hoy - inicioAno) / 86400000);
+
+  document.getElementById('lda-fecha-hoy').textContent = fechaBonita;
+
+  var palabraHoy = PALABRAS[diaDelAno % PALABRAS.length];
+
+  var estadoActual = 'calma';
+  var timer = null;
+  var corriendo = false;
+  var segundosTotales = 120;
+  var segundosRestantes = 120;
+  var faseIndex = 0;
+  var faseSegRestantes = 0;
+  var cuentaAtrasTimer = null;
+  var cartaElegida = false;
+
+  var minInput = document.getElementById('lda-minutos-input');
+
+  function leerMinutosElegidos() {
+    var val = parseInt(minInput.value, 10);
+    if (isNaN(val) || val < 1) val = 1;
+    if (val > 30) val = 30;
+    minInput.value = val;
+    return val;
+  }
+
+  function formatearTiempo(seg) {
+    var m = Math.floor(seg / 60);
+    var s = seg % 60;
+    return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  }
+
+  function leerMemoria() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : { historial: [] };
+    } catch (e) {
+      return { historial: [] };
+    }
+  }
+
+  function guardarMemoria(data) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (e) {}
+  }
+
+  function registrarLatidoDeHoy(estado) {
+    var mem = leerMemoria();
+    mem.ultimoDia = fechaClave;
+    mem.ultimoEstado = estado;
+    mem.ultimaPalabra = palabraHoy.p;
+    mem.ultimaPregunta = palabraHoy.q;
+
+    var existe = mem.historial.some(function (item) { return item.fecha === fechaClave; });
+    if (!existe) {
+      mem.historial.unshift({ fecha: fechaClave, corta: fechaCorta, palabra: palabraHoy.p });
+      if (mem.historial.length > 7) mem.historial = mem.historial.slice(0, 7);
+    }
+    guardarMemoria(mem);
+  }
+
+  function pintarCamino() {
+    var mem = leerMemoria();
+    var lista = mem.historial || [];
+    ['1', '5'].forEach(function (num) {
+      var wrap = document.getElementById('lda-camino-' + num);
+      var cont = document.getElementById('lda-sellos-' + num);
+      if (!lista.length) {
+        wrap.style.display = 'none';
+        return;
+      }
+      wrap.style.display = 'block';
+      cont.innerHTML = '';
+      lista.forEach(function (item) {
+        var el = document.createElement('span');
+        el.className = 'lda-sello';
+        el.innerHTML = '<span>' + item.corta + ' · </span>' + item.palabra;
+        cont.appendChild(el);
+      });
+    });
+  }
+
+  function irAPaso(num) {
+    document.querySelectorAll('.lda-step').forEach(function (s) {
+      s.classList.remove('activo');
+    });
+    document.getElementById('lda-paso-' + num).classList.add('activo');
+
+    document.querySelectorAll('.lda-dot').forEach(function (dot) {
+      var d = Number(dot.getAttribute('data-dot'));
+      dot.classList.remove('activo', 'hecho');
+      if (d < num) dot.classList.add('hecho');
+      if (d === num) dot.classList.add('activo');
+    });
+
+    if (num !== 3) detenerRespiracion();
+  }
+
+  function comprobarSiYaLatiste() {
+    var mem = leerMemoria();
+    var aviso = document.getElementById('lda-aviso-hecho');
+    var selector = document.getElementById('lda-selector-estados');
+    if (mem.ultimoDia === fechaClave) {
+      aviso.style.display = 'block';
+      selector.style.display = 'none';
+      estadoActual = mem.ultimoEstado || 'calma';
+    } else {
+      aviso.style.display = 'none';
+      selector.style.display = 'block';
+    }
+    pintarCamino();
+  }
+
+  function cargarPaso2(estado) {
+    estadoActual = estado;
+    var info = ESTADOS[estado];
+    document.getElementById('lda-mensaje-encabezado').textContent = 'Para ti, que llegas ' + info.etiqueta + ':';
+
+    var mem = leerMemoria();
+    if (!mem.ultimosTextos || typeof mem.ultimosTextos !== 'object') {
+      mem.ultimosTextos = {};
+    }
+
+    var indice = hoy.getDay() % info.mensajes.length;
+    if (mem.ultimosTextos[estado] === indice) {
+      indice = (indice + 1) % info.mensajes.length;
+    }
+
+    mem.ultimosTextos[estado] = indice;
+    guardarMemoria(mem);
+
+    var parrafos = info.mensajes[indice];
+    var cuerpo = document.getElementById('lda-mensaje-cuerpo');
+    cuerpo.innerHTML = '';
+    parrafos.forEach(function (txt) {
+      var p = document.createElement('p');
+      p.textContent = txt;
+      cuerpo.appendChild(p);
+    });
+    irAPaso(2);
+  }
+
+  function prepararPaso3() {
+    var info = ESTADOS[estadoActual];
+    var mins = leerMinutosElegidos();
+    segundosTotales = mins * 60;
+    segundosRestantes = segundosTotales;
+    faseIndex = 0;
+    faseSegRestantes = info.ritmo[0].seg;
+    corriendo = false;
+
+    document.getElementById('lda-fase-texto').textContent = 'Cuando estés listo';
+    document.getElementById('lda-cuenta').textContent = formatearTiempo(segundosRestantes);
+    document.getElementById('lda-ritmo-info').textContent = info.ritmoTexto;
+    document.getElementById('lda-tiempo-box').style.display = 'block';
+    document.getElementById('lda-btn-toggle-respira').textContent = 'Empezar a respirar';
+    document.getElementById('lda-corazon-svg').classList.remove('crece');
+    irAPaso(3);
+  }
+
+  function detenerRespiracion() {
+    clearInterval(timer);
+    clearInterval(cuentaAtrasTimer);
+    timer = null;
+    cuentaAtrasTimer = null;
+    corriendo = false;
+  }
+
+  function actualizarVisualFase() {
+    var info = ESTADOS[estadoActual];
+    var fase = info.ritmo[faseIndex];
+    var corazon = document.getElementById('lda-corazon-svg');
+    document.getElementById('lda-fase-texto').textContent = fase.nombre + ' · ' + faseSegRestantes;
+    document.getElementById('lda-cuenta').textContent = formatearTiempo(segundosRestantes);
+    if (fase.crece) {
+      corazon.classList.add('crece');
+    } else {
+      corazon.classList.remove('crece');
+    }
+  }
+
+  function arrancarBucleRespiracion() {
+    corriendo = true;
+    document.getElementById('lda-tiempo-box').style.display = 'none';
+    document.getElementById('lda-btn-toggle-respira').textContent = 'Pausar';
+    actualizarVisualFase();
+    timer = setInterval(function () {
+      segundosRestantes--;
+      faseSegRestantes--;
+
+      if (segundosRestantes <= 0) {
+        detenerRespiracion();
+        prepararPaso4();
+        return;
+      }
+
+      if (faseSegRestantes <= 0) {
+        var info = ESTADOS[estadoActual];
+        faseIndex = (faseIndex + 1) % info.ritmo.length;
+        faseSegRestantes = info.ritmo[faseIndex].seg;
+      }
+
+      actualizarVisualFase();
+    }, 1000);
+  }
+
+  function toggleRespiracion() {
+    if (corriendo) {
+      detenerRespiracion();
+      document.getElementById('lda-btn-toggle-respira').textContent = 'Continuar respirando';
+      document.getElementById('lda-fase-texto').textContent = 'En pausa';
+      return;
+    }
+
+    if (cuentaAtrasTimer) return;
+
+    if (segundosRestantes === segundosTotales) {
+      var mins = leerMinutosElegidos();
+      segundosTotales = mins * 60;
+      segundosRestantes = segundosTotales;
+      document.getElementById('lda-cuenta').textContent = formatearTiempo(segundosRestantes);
+      document.getElementById('lda-tiempo-box').style.display = 'none';
+
+      var prep = 3;
+      var btn = document.getElementById('lda-btn-toggle-respira');
+      btn.textContent = 'Preparando…';
+      document.getElementById('lda-fase-texto').textContent = 'Empezamos en ' + prep;
+      cuentaAtrasTimer = setInterval(function () {
+        prep--;
+        if (prep <= 0) {
+          clearInterval(cuentaAtrasTimer);
+          cuentaAtrasTimer = null;
+          arrancarBucleRespiracion();
+        } else {
+          document.getElementById('lda-fase-texto').textContent = 'Empezamos en ' + prep;
+        }
+      }, 1000);
+    } else {
+      arrancarBucleRespiracion();
+    }
+  }
+
+  function prepararPaso4() {
+    cartaElegida = false;
+    document.getElementById('lda-oraculo-titulo').textContent = 'Elige tu carta';
+    document.getElementById('lda-oraculo-sub').textContent = 'Sin pensarlo demasiado, toca la carta que hoy te llame.';
+    document.getElementById('lda-oraculo-revelada').style.display = 'none';
+    document.getElementById('lda-oraculo-acciones-antes').style.display = 'flex';
+    document.getElementById('lda-oraculo-acciones-despues').style.display = 'none';
+
+    document.querySelectorAll('.lda-oraculo-slot').forEach(function (slot) {
+      slot.classList.remove('elegida', 'apartada');
+      slot.querySelector('.lda-oraculo-palabra').textContent = '';
+      slot.querySelector('.lda-oraculo-pregunta-mini').textContent = '';
+    });
+
+    irAPaso(4);
+  }
+
+  function elegirCarta(slotElegido) {
+    if (cartaElegida) return;
+    cartaElegida = true;
+
+    slotElegido.querySelector('.lda-oraculo-palabra').textContent = palabraHoy.p;
+    slotElegido.querySelector('.lda-oraculo-pregunta-mini').textContent = palabraHoy.q;
+
+    document.querySelectorAll('.lda-oraculo-slot').forEach(function (slot) {
+      if (slot === slotElegido) {
+        slot.classList.add('elegida');
+      } else {
+        slot.classList.add('apartada');
+      }
+    });
+
+    document.getElementById('lda-oraculo-titulo').textContent = 'Tu carta de hoy';
+    document.getElementById('lda-oraculo-sub').textContent = 'Quédate un instante con ella antes de llevártela contigo.';
+    document.getElementById('lda-oraculo-acciones-antes').style.display = 'none';
+
+    setTimeout(function () {
+      document.getElementById('lda-oraculo-palabra-grande').textContent = palabraHoy.p;
+      document.getElementById('lda-oraculo-pregunta-grande').textContent = palabraHoy.q;
+      document.getElementById('lda-oraculo-revelada').style.display = 'block';
+      document.getElementById('lda-oraculo-acciones-despues').style.display = 'flex';
+    }, 450);
+  }
+
+  function partirLineas(ctx, texto, maxWidth) {
+    var palabras = texto.split(' ');
+    var lineas = [];
+    var actual = '';
+    palabras.forEach(function (pal) {
+      var prueba = actual ? actual + ' ' + pal : pal;
+      if (ctx.measureText(prueba).width > maxWidth && actual) {
+        lineas.push(actual);
+        actual = pal;
+      } else {
+        actual = prueba;
+      }
+    });
+    if (actual) lineas.push(actual);
+    return lineas;
+  }
+
+  function dibujarTarjetaPNG() {
+    var canvas = document.getElementById('lda-canvas');
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width;
+    var H = canvas.height;
+
+    var grad = ctx.createRadialGradient(W / 2, H * 0.42, 60, W / 2, H / 2, H * 0.72);
+    grad.addColorStop(0, '#512B39');
+    grad.addColorStop(1, '#26141B');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = 'rgba(216, 192, 148, 0.75)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(36, 36, W - 72, H - 72);
+    ctx.strokeStyle = 'rgba(216, 192, 148, 0.35)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(50, 50, W - 100, H - 100);
+
+    // Corazón kintsugi
+    ctx.save();
+    ctx.translate(W / 2, 185);
+    ctx.scale(1.9, 1.9);
+    ctx.beginPath();
+    ctx.moveTo(0, -30);
+    ctx.bezierCurveTo(-18, -56, -54, -40, -54, -10);
+    ctx.bezierCurveTo(-54, 20, -10, 46, 0, 56);
+    ctx.closePath();
+    ctx.fillStyle = '#534F50';
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(0, -30);
+    ctx.bezierCurveTo(18, -56, 54, -40, 54, -10);
+    ctx.bezierCurveTo(54, 20, 10, 46, 0, 56);
+    ctx.closePath();
+    ctx.fillStyle = '#B8262D';
+    ctx.fill();
+
+    ctx.strokeStyle = '#D8B36A';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(-36, -24); ctx.lineTo(-16, -6); ctx.lineTo(-28, 18);
+    ctx.moveTo(-16, -6); ctx.lineTo(0, 6);
+    ctx.moveTo(18, -28); ctx.lineTo(28, -8); ctx.lineTo(14, 18);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#F7E7B8';
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(2, 4); ctx.lineTo(14, 4); ctx.lineTo(21, -14); ctx.lineTo(29, 20); ctx.lineTo(36, -6); ctx.lineTo(42, 4); ctx.lineTo(50, 4);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#E8D9C5';
+    ctx.font = '32px Georgia, serif';
+    ctx.fillText(fechaBonita, W / 2, 365);
+
+    ctx.fillStyle = '#FFF9F0';
+    ctx.font = 'bold 96px Georgia, serif';
+    ctx.fillText(palabraHoy.p, W / 2, 505);
+
+    ctx.fillStyle = '#EDE0CF';
+    ctx.font = 'italic 38px Georgia, serif';
+    var lineas = partirLineas(ctx, palabraHoy.q, W - 180);
+    var y = 605;
+    lineas.forEach(function (lin) {
+      ctx.fillText(lin, W / 2, y);
+      y += 52;
+    });
+
+    ctx.fillStyle = '#D8B36A';
+    ctx.font = 'bold 38px Georgia, serif';
+    ctx.fillText('Latidos del Alma', W / 2, 855);
+
+    ctx.fillStyle = '#E8D9C5';
+    ctx.font = '26px Georgia, serif';
+    ctx.fillText('Marc · Artesano de la Energía', W / 2, 902);
+
+    ctx.fillStyle = 'rgba(232, 217, 197, 0.7)';
+    ctx.font = '22px Georgia, serif';
+    ctx.fillText('latidosdelalma.com', W / 2, 960);
+  }
+
+  function irAPaso5() {
+    registrarLatidoDeHoy(estadoActual);
+
+    var textoWa = 'Mi Latido de hoy en Latidos del Alma:\n\n' +
+      '«' + palabraHoy.p + '»\n' +
+      palabraHoy.q + '\n\n' +
+      'Descúbrelo tú también: https://apps.latidosdelalma.com';
+    document.getElementById('lda-btn-whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(textoWa);
+
+    dibujarTarjetaPNG();
+    pintarCamino();
+    irAPaso(5);
+  }
+
+  // Eventos
+  document.querySelectorAll('.lda-opcion').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      cargarPaso2(btn.getAttribute('data-estado'));
+    });
+  });
+
+  document.getElementById('lda-ver-mi-palabra-hoy').addEventListener('click', irAPaso5);
+  document.getElementById('lda-btn-atras-2').addEventListener('click', function () { irAPaso(1); });
+  document.getElementById('lda-btn-ir-respira').addEventListener('click', prepararPaso3);
+  document.getElementById('lda-btn-atras-3').addEventListener('click', function () { irAPaso(2); });
+
+  minInput.addEventListener('input', function () {
+    if (!corriendo && !cuentaAtrasTimer) {
+      var val = parseInt(minInput.value, 10);
+      if (!isNaN(val) && val >= 1 && val <= 30) {
+        segundosTotales = val * 60;
+        segundosRestantes = segundosTotales;
+        document.getElementById('lda-cuenta').textContent = formatearTiempo(segundosRestantes);
+      }
+    }
+  });
+
+  document.getElementById('lda-btn-toggle-respira').addEventListener('click', toggleRespiracion);
+  document.getElementById('lda-btn-saltar-respira').addEventListener('click', prepararPaso4);
+
+  document.querySelectorAll('.lda-oraculo-slot').forEach(function (slot) {
+    slot.addEventListener('click', function () {
+      elegirCarta(slot);
+    });
+  });
+
+  document.getElementById('lda-btn-atras-4').addEventListener('click', prepararPaso3);
+  document.getElementById('lda-btn-ver-tarjeta').addEventListener('click', irAPaso5);
+
+  document.getElementById('lda-btn-descargar').addEventListener('click', function () {
+    var canvas = document.getElementById('lda-canvas');
+    var enlace = document.createElement('a');
+    enlace.download = 'mi-latido-' + fechaClave + '.png';
+    enlace.href = canvas.toDataURL('image/png');
+    enlace.click();
+  });
+
+  comprobarSiYaLatiste();
+})();
+</script>
+</body>
+</html>
