@@ -491,6 +491,10 @@
     <div class="lda-lista-wrap"><div id="lda-lista"></div></div>
     <div class="lda-hint">Puedes elegir tu ciudad en la lista desplegable para mayor precisión astronómica.</div>
 
+    <label for="lda-nombre">Nombre completo (opcional, para profundizar en numerología)</label>
+    <input id="lda-nombre" value="" autocomplete="off" placeholder="Ej.: Nombre y apellidos">
+    <div class="lda-hint">Si lo dejas en blanco, el informe funciona igual. Si lo escribes, sumaremos tu Número del Alma, Personalidad y Expresión/Destino.</div>
+
     <div id="lda-err" class="lda-err"></div>
     <div style="text-align:center;margin-top:26px">
       <button type="submit" class="lda-btn">Descubrir mi cielo</button>
@@ -535,10 +539,12 @@
   const fechaInput = document.getElementById('lda-fecha');
   const horaInput = document.getElementById('lda-hora');
   const lugarInput = document.getElementById('lda-lugar');
+  const nombreInput = document.getElementById('lda-nombre');
   const lista = document.getElementById('lda-lista');
   fechaInput.value = '';
   horaInput.value = '';
   lugarInput.value = '';
+  if (nombreInput) nombreInput.value = '';
 
   let elegido = null;
   let timer = null;
@@ -700,6 +706,237 @@
     const eps = 23.4393 - 0.0130 * T;
     return norm360(atan2D(cosD(lst), -(sinD(lst) * cosD(eps) + tanD(lat) * sinD(eps))));
   }
+
+  // =========================================================
+  // AMPLIACIONES: QUIRÓN, CASAS (SIGNOS ENTEROS), REVOLUCIÓN SOLAR Y NUMEROLOGÍA DEL NOMBRE
+  // =========================================================
+  function chironGeoLon(d) {
+    const ws = 282.9404 + 4.70935e-5 * d;
+    const es = 0.016709 - 1.151e-9 * d;
+    const Ms = norm360(356.0470 + 0.9856002585 * d);
+    const Es = Ms + RAD * es * sinD(Ms) * (1 + es * cosD(Ms));
+    const xs = cosD(Es) - es;
+    const ys = Math.sqrt(1 - es * es) * sinD(Es);
+    const rs = Math.sqrt(xs * xs + ys * ys);
+    const vs = atan2D(ys, xs);
+    const sunX = rs * cosD(vs + ws);
+    const sunY = rs * sinD(vs + ws);
+
+    const N = 209.392;
+    const inc = 6.932;
+    const w = 339.124;
+    const a = 13.711;
+    const e = 0.3791;
+    const M = norm360(27.51 + 0.019413 * d);
+    let E = M + RAD * e * sinD(M) * (1 + e * cosD(M));
+    for (let k = 0; k < 6; k++) E = E - (E - RAD * e * sinD(E) - M) / (1 - e * cosD(E));
+    const x = a * (cosD(E) - e);
+    const y = a * Math.sqrt(1 - e * e) * sinD(E);
+    const r = Math.sqrt(x * x + y * y);
+    const v = atan2D(y, x);
+    const xh = r * (cosD(N) * cosD(v + w) - sinD(N) * sinD(v + w) * cosD(inc));
+    const yh = r * (sinD(N) * cosD(v + w) + cosD(N) * sinD(v + w) * cosD(inc));
+    return norm360(atan2D(yh + sunY, xh + sunX));
+  }
+
+  function getWholeHouse(planetLon, ascLon) {
+    return ((Math.floor(norm360(planetLon) / 30) - Math.floor(norm360(ascLon) / 30)) % 12 + 12) % 12 + 1;
+  }
+
+  function jdToLocalParts(jd, tzOffsetHours) {
+    const jdLocal = jd + tzOffsetHours / 24 + 0.5;
+    const Z = Math.floor(jdLocal);
+    const F = jdLocal - Z;
+    let A = Z;
+    if (Z >= 2299161) {
+      const alpha = Math.floor((Z - 1867216.25) / 36524.25);
+      A = Z + 1 + alpha - Math.floor(alpha / 4);
+    }
+    const B = A + 1524;
+    const C = Math.floor((B - 122.1) / 365.25);
+    const D = Math.floor(365.25 * C);
+    const E = Math.floor((B - D) / 30.6001);
+    const day = B - D - Math.floor(30.6001 * E);
+    const month = (E < 14) ? E - 1 : E - 13;
+    const year = (month > 2) ? C - 4716 : C - 4715;
+    const totalMinutes = Math.round(F * 1440);
+    let hour = Math.floor(totalMinutes / 60);
+    let minute = totalMinutes % 60;
+    if (hour >= 24) { hour -= 24; }
+    return { year, month, day, hour, minute };
+  }
+
+  function calcSolarReturnJD(year, targetSunLon, approxMonth, approxDay) {
+    let lo = julianDay(year, approxMonth, approxDay, 0) - 2;
+    let hi = julianDay(year, approxMonth, approxDay, 0) + 2;
+    for (let i = 0; i < 42; i++) {
+      const mid = (lo + hi) / 2;
+      const diff = norm360(sunLongitude(mid - 2451543.5) - targetSunLon + 180) - 180;
+      if (diff < 0) lo = mid; else hi = mid;
+    }
+    return (lo + hi) / 2;
+  }
+
+  function calcNameNumerology(rawName) {
+    const clean = (rawName || '')
+      .toUpperCase()
+      .normalize('NFD')
+      .replace(/[̀-ͯ]/g, '')
+      .replace(/[^A-Z]/g, '');
+    if (!clean) return null;
+    const map = {
+      A:1,J:1,S:1, B:2,K:2,T:2, C:3,L:3,U:3, D:4,M:4,V:4,
+      E:5,N:5,W:5, F:6,O:6,X:6, G:7,P:7,Y:7, H:8,Q:8,Z:8, I:9,R:9
+    };
+    const vowels = new Set(['A','E','I','O','U']);
+    let vSum = 0, cSum = 0;
+    for (const ch of clean) {
+      const val = map[ch] || 0;
+      if (vowels.has(ch)) vSum += val; else cSum += val;
+    }
+    const tSum = vSum + cSum;
+    return {
+      vSum, cSum, tSum,
+      alma: reduceKeepMasters(vSum),
+      personalidad: reduceKeepMasters(cSum),
+      destino: reduceKeepMasters(tSum)
+    };
+  }
+
+  const CASAS_INFO = {
+    1:  { nombre: "Casa 1", ambito: "identidad, cuerpo y cómo te muestras al mundo", desc: "tu puerta de entrada al mundo: tu presencia natural, la forma en que empiezas las cosas y cómo te reconoces en el espejo cada mañana" },
+    2:  { nombre: "Casa 2", ambito: "recursos, sustento y valoración propia", desc: "lo que te sostiene de verdad: tu relación con el dinero, los talentos que sabes cuidar y la certeza serena de lo que vales" },
+    3:  { nombre: "Casa 3", ambito: "palabra, mente cotidiana y entorno cercano", desc: "la manera en que conversas, aprendes y te relacionas con hermanos, vecinos y la vida diaria que te rodea" },
+    4:  { nombre: "Casa 4", ambito: "hogar, raíces y refugio emocional", desc: "los cimientos invisibles de tu alma: la familia de origen, la casa que construyes y el lugar al que regresas cuando necesitas paz" },
+    5:  { nombre: "Casa 5", ambito: "creación, alegría, hijos y afectos sinceros", desc: "el territorio de lo que nace del corazón: tu creatividad viva, el disfrute sencillo, las ilusiones y el cariño que das sin cálculo" },
+    6:  { nombre: "Casa 6", ambito: "rutinas, oficio diario y cuidado del cuerpo", desc: "el ritmo cotidiano que sostiene tu salud: tus hábitos, tu manera de servir con honestidad y el orden práctico que te da calma" },
+    7:  { nombre: "Casa 7", ambito: "pareja, alianzas y acuerdos importantes", desc: "el espejo de tus vínculos de igual a igual: cómo amas, cómo negocias y qué buscas en las personas con las que compartes camino" },
+    8:  { nombre: "Casa 8", ambito: "transformación profunda, duelos y entrega real", desc: "las aguas hondas del alma: los grandes cierres de ciclo, la intimidad sin máscaras y la capacidad de renacer más fuerte tras cada pérdida" },
+    9:  { nombre: "Casa 9", ambito: "sentido de vida, horizontes y sabiduría", desc: "la mirada amplia que busca propósito: tus creencias profundas, los viajes que te ensanchan el alma y lo que te inspira a aprender" },
+    10: { nombre: "Casa 10", ambito: "vocación, obra pública y legado", desc: "la huella que dejas en el mundo: tu camino profesional, la responsabilidad que asumes y el respeto que te ganas con hechos" },
+    11: { nombre: "Casa 11", ambito: "proyectos compartidos, comunidad y futuro", desc: "el horizonte colectivo: tus sueños a largo plazo, las amistades afines y la fuerza de sumar tu voz a una causa con sentido" },
+    12: { nombre: "Casa 12", ambito: "silencio interior, intuición y memorias ocultas", desc: "la habitación secreta de tu espíritu: tu vida interior, los descansos que sanan, las corazonadas y todo aquello que madura en silencio" }
+  };
+
+  const SATURNO_SIGNO_INFO = {
+    Aries: "te pide aprender a confiar en tu propio impulso sin sentir que debes demostrar tu valía a golpes; con los años te regala una valentía serena, firme y dueña de sí misma",
+    Tauro: "te invita a construir seguridad material y calma interior paso a paso, sin miedo a la escasez; cuando madura, se convierte en una raíz profunda que nada logra sacudir",
+    Géminis: "te enseña a ordenar los pensamientos, elegir bien tus palabras y no dudar de tu propia inteligencia; con el tiempo te vuelve una voz clara, honesta y serena que calma a quien la escucha",
+    Cáncer: "toca la necesidad de refugio y la memoria afectiva; al principio puede sentirse como cautela o peso en la familia, pero al madurar te convierte en un pilar tierno, leal y protector",
+    Leo: "te pide atreverte a mostrar tu luz sin esperar el aplauso de fuera ni encogerte por pudor; con los años te regala una dignidad cálida y creativa que inspira desde la sencillez",
+    Virgo: "se expresa en una exigencia muy alta contigo mismo y en ganas de que todo salga limpio y correcto; cuando aprende a descansar, se vuelve un oficio impecable y sanador",
+    Libra: "te enseña que la armonía verdadera nace del respeto mutuo y no de callarte para agradar; al madurar te da un don precioso para sostener acuerdos justos y relaciones de frente",
+    Escorpio: "te invita a perder el miedo a las pérdidas y a confiar en tu propia capacidad de renacer; con el tiempo te otorga una fortaleza emocional serena y una lealtad inquebrantable",
+    Sagitario: "te pide dar raíces reales a tus ideales y distinguir entre promesas bonitas y hechos honestos; al principio puede traer cautela al creer o confiar, pero con los años se convierte en una sabiduría recta y luminosa",
+    Capricornio: "aporta un sentido muy serio del deber y una resistencia callada; su gran regalo al madurar es descubrir que puedes descansar sin culpa y que tu autoridad nace de la nobleza",
+    Acuario: "te invita a respetar tu manera distinta de pensar sin sentirte extraño ni aislarte por orgullo; con el tiempo te convierte en un puente lúcido entre la libertad personal y la comunidad",
+    Piscis: "te pide poner orillas amables a tu sensibilidad para no cargar con el dolor de todo el mundo; cuando madura, transforma tu empatía en una compasión tranquila y realista"
+  };
+
+  const QUIRON_SIGNO_INFO = {
+    Aries: "una herida antigua respecto a sentir que tienes derecho a ocupar tu sitio y elegir por ti mismo; al sanarla, te vuelves alguien que anima a los demás a creer en su propia fuerza",
+    Tauro: "una sensibilidad discreta en torno al merecimiento, la estabilidad o sentirte verdaderamente seguro; con los años te convierte en un refugio sereno que valora lo auténtico y palpable",
+    Géminis: "una espina antigua ligada a sentirte malinterpretado o no escuchado del todo al expresarte; precisamente por haberlo vivido en carne propia, desarrollas el don precioso de escuchar con empatía real y explicar cosas hondas en un lenguaje cercano, claro y humano",
+    Cáncer: "una memoria tierna y vulnerable en torno al hogar, el cuidado recibido o el miedo a no pertenecer; al integrarla, te vuelves una presencia maternal o protectora que sabe abrigar corazones cansados",
+    Leo: "una duda silenciosa sobre si tu luz propia es suficiente para ser querido tal cual eres; al sanarla, inspiras a otros a mostrarse sin máscaras y a celebrar su alegría sencilla",
+    Virgo: "una herida relacionada con la autocrítica severa y la sensación de no hacerlo nunca bastante bien; con el tiempo te regala una mirada práctica y compasiva que ordena la vida sin crueldad",
+    Libra: "una sensibilidad honda en los vínculos y el temor a que el conflicto rompa la paz; al madurar, te conviertes en un mediador sabio que ayuda a sanar acuerdos desde la verdad y el cariño",
+    Escorpio: "una marca antigua ligada a las pérdidas, la traición o el miedo a volver a abrir el pecho; al transformarla, adquieres una capacidad extraordinaria para acompañar duelos con respeto y temple",
+    Sagitario: "una herida en torno a encontrar tu propio sentido de vida sin que otros decidan qué debes creer; al sanarla, te vuelves un maestro cercano que abre horizontes con humildad",
+    Capricornio: "una sensación antigua de haber tenido que ser mayor o fuerte antes de tiempo; al abrazarla, descubres una madurez tierna que enseña a sostener responsabilidades sin endurecer el corazón",
+    Acuario: "una espina discreta ligada a sentirte diferente o un poco al margen del grupo; al integrarla, te conviertes en alguien que acoge con naturalidad la rareza y la libertad ajena",
+    Piscis: "una sensibilidad muy fina que a veces te hace absorber penas que no son tuyas; al sanarla, tu intuición se vuelve una medicina tranquila, serena y llena de compasión real"
+  };
+
+  const ALMA_INFO = {
+    1: "por dentro necesitas sentir autonomía, espacio propio para decidir y la certeza de que construyes tu camino sin que nadie te dicte cada paso. Su trampa aparece cuando te cuesta pedir ayuda por miedo a perder libertad",
+    2: "tu corazón anhela ternura, comprensión mutua y un ambiente sereno donde no haya gritos ni tensiones ocultas. Tu desafío silencioso es no callarte tus propias necesidades solo por mantener la calma aparente",
+    3: "por debajo de todo late el deseo de expresarte con sinceridad, reír con ligereza y rodearte de belleza cotidiana que devuelva la ilusión. Su sombra asoma cuando escondes lo que te duele detrás de una sonrisa",
+    4: "tu alma descansa cuando la vida tiene orden, palabra cumplida y cimientos firmes donde apoyarte sin sobresaltos. Su trampa aparece cuando la necesidad de seguridad se convierte en rigidez o miedo a soltar",
+    5: "por dentro necesitas aire fresco, curiosidad viva y margen para aprender y moverte a tu ritmo sin sentirte encerrado. Tu reto es diferenciar la libertad verdadera de huir cuando algo pide paciencia",
+    6: "por debajo de tus ideas y tus proyectos, lo que de verdad te llena es la calma en casa, la lealtad en el cariño y sentir que los tuyos están bien cuidados. Su trampa conocida aparece cuando cargas preocupaciones que no te tocan o te olvidas de cuidarte a ti con esa misma ternura",
+    7: "en silencio necesitas tiempo a solas, conversaciones con fondo y silencio limpio para entender la vida sin ruido superficial. Tu aprendizaje consiste en no aislarte demasiado cuando el mundo se vuelve ruidoso",
+    8: "por dentro te mueve el deseo de construir algo sólido, justo y digno, capaz de sostener y proteger a las personas que amas. Su sombra asoma cuando mides todo tu valor por lo que logras resolver",
+    9: "tu alma busca un sentido grande que abrace a todos: ayudar con nobleza, perdonar lo viejo y dejar el mundo un poquito más amable. Tu reto es no quemarte intentando salvar situaciones que no dependen de ti",
+    11: "una sensibilidad espiritual despierta (Número Maestro 11, nunca se reduce): por dentro percibes matices, señales y emociones que otros pasan por alto, buscando vivir en coherencia con tu intuición y tu luz interior",
+    22: "una vocación de construir con propósito grande (Número Maestro 22, nunca se reduce): tu corazón solo descansa de verdad cuando logras convertir un sueño hondo en algo concreto, útil y duradero para los demás",
+    33: "un corazón inmenso y compasivo (Número Maestro 33, nunca se reduce): tu motor íntimo es amar y acompañar desde el ejemplo sencillo, recordando siempre que cuidarte a ti también forma parte del amor"
+  };
+
+  const PERSONALIDAD_INFO = {
+    1: "desde fuera proyectas decisión, independencia y temple para abrir camino incluso cuando no hay mapa",
+    2: "los demás suelen percibirte como alguien amable, cercano, buen escuchador y fácil de tratar en la calma",
+    3: "transmitir calidez, simpatía y palabra viva te sale natural; sueles iluminar el ambiente cuando te sientes a gusto",
+    4: "das imagen de persona formal, práctica, trabajadora y de fiar, alguien que responde con hechos y no con humo",
+    5: "desde fuera te ven despierto, ágil, curioso y con facilidad para adaptarte a los imprevistos sin perder frescura",
+    6: "proyectas cercanía protectora, sentido del hogar y ese aire tranquilo que hace sentir a la gente bienvenida",
+    7: "transmitir reserva, serenidad y mirada observadora es tu sello; muchos notan enseguida que piensas antes de hablar",
+    8: "aunque por dentro tengas una sensibilidad enorme, desde fuera la gente suele percibirte como alguien firme, capaz, resolutivo y con los pies en la tierra. A veces esa presencia hace que otros den por hecho que «siempre puedes con todo»",
+    9: "proyectas nobleza, empatía amplia y una serenidad madura que invita a la gente a confiarte lo que lleva dentro",
+    11: "muchos perciben en ti una sensibilidad distinta, una presencia luminosa y una escucha que calma sin necesidad de grandes discursos",
+    22: "das sensación de visión grande unida a capacidad real para organizar, sostener y volver tangibles proyectos exigentes",
+    33: "irradias una calidez protectora y humana muy difícil de imitar, haciendo que quienes se acercan se sientan comprendidos"
+  };
+
+  const EXPRESION_INFO = {
+    1: "pones tus talentos en marcha liderando con criterio propio, abriendo etapas nuevas y actuando con franqueza valiente",
+    2: "despliegas tu don a través de la escucha fina, la cooperación paciente y la capacidad de unir voluntades distintas",
+    3: "brillas creando, comunicando, contando historias o dando belleza y cercanía a ideas que necesitan alma",
+    4: "tu manera de dejar huella es construir con método, orden constante y paciencia artesanal aquello que merece durar",
+    5: "aprendes haciendo, explorando y resolviendo sobre la marcha. Necesitas variedad, aire fresco y margen para hacer las cosas a tu manera; tu talento florece cuando unes tu curiosidad viva con tu constancia de fondo",
+    6: "materializas tu propósito cuidando, embelleciendo espacios, acompañando procesos familiares y creando refugios de paz",
+    7: "despliegas tus dones investigando a fondo, comprendiendo símbolos y compartiendo verdades claras sin adornos vacíos",
+    8: "tu forma natural de avanzar es organizar recursos con justicia, sostener responsabilidades grandes y dar solidez real a los proyectos",
+    9: "pones tu talento al servicio del bien común, integrando aprendizajes y acompañando cierres con nobleza y humanidad",
+    11: "tu destino te invita a inspirar con tu intuición y traducir verdades sutiles en palabras o creaciones comprensibles para todos",
+    22: "tu destino combina idealismo y oficio práctico para levantar proyectos estables que benefician de forma real a muchas personas",
+    33: "tu destino une expresión creativa y ternura compasiva para enseñar, sanar y acompañar con el ejemplo cotidiano"
+  };
+
+  const RS_ASC_INFO = {
+    Aries: "un año de iniciativa valiente, aire fresco y ganas de abrir puertas nuevas. Conviene canalizar la energía con calma para avanzar con paso firme y no agotarte por correr demasiado",
+    Tauro: "un año de echar raíces, cuidar tu cuerpo y valorar lo sencillo y palpable. Pide avanzar sin prisas, cuidando tu bolsillo, tu descanso y las cosas reales que te dan paz",
+    Géminis: "un año movido, curioso y lleno de conversaciones, aprendizajes y pequeños cambios. Te sentará muy bien mantener la mente abierta sin dispersarte en mil frentes a la vez",
+    Cáncer: "un año volcado en el hogar, la familia y las emociones sinceras. Te pide proteger tu intimidad, escuchar lo que de verdad sientes y nutrir los vínculos que te hacen sentir a salvo",
+    Leo: "un año para recuperar la ilusión, crear desde el corazón y darte permiso para disfrutar sin culpa. Tu energía sube cuando te atreves a ser tú mismo con naturalidad",
+    Virgo: "un año práctico de orden, cuidado de la salud y pequeños ajustes diarios que lo cambian todo. Te vendrá muy bien pulir tus rutinas sin exigirte una perfección imposible",
+    Libra: "un año centrado en los acuerdos, el equilibrio en tus relaciones y la belleza cotidiana. El aprendizaje está en buscar armonía real sin callarte lo que importa",
+    Escorpio: "un año de transformación profunda y limpieza interior. Es un buen ciclo para soltar pesos antiguos, cerrar etapas con dignidad y renacer con más claridad emocional",
+    Sagitario: "un año de esperanza, aprendizaje amplio y ganas de mirar más allá de la rutina. Tu ánimo se enciende cuando eliges un horizonte que te ilusiona de verdad",
+    Capricornio: "un año de realismo sereno, orden y paciencia. No es un ciclo de correr detrás de espejismos, sino de ir paso a paso construyendo cimientos sólidos que te den tranquilidad a largo plazo",
+    Acuario: "un año de aire diferente, libertad mental y soluciones originales. Te invita a soltar moldes viejos y rodearte de ideas y personas que te dejen respirar",
+    Piscis: "un año sensible, intuitivo y compasivo. Conviene respetar tus pausas de silencio, confiar en tus corazonadas y no cargar con preocupaciones que no te corresponden"
+  };
+
+  const RS_SOL_CASA_INFO = {
+    1: "este año toda tu vitalidad se centra en ti mismo, en renovar tu imagen, tus fuerzas y la dirección personal que quieres dar a tu vida",
+    2: "tu energía se enfoca en estabilizar tu economía, valorar mejor tus talentos y construir una base material que te dé calma",
+    3: "el protagonismo recae en la palabra, los estudios, los trámites cotidianos y las conversaciones clave con tu entorno cercano",
+    4: "el foco del ciclo está en casa, la familia, tus raíces y el deseo profundo de sentir paz en tu propio refugio",
+    5: "el foco vital de este ciclo cae en lo que creas con tus propias manos, tus aficiones, los proyectos con alma y el tiempo sencillo con las personas que quieres. Disfrutar de lo pequeño no es perder el tiempo, sino recuperar fuerzas",
+    6: "tu año pide atención cariñosa a tu salud, tus horarios, el trabajo diario y el orden práctico que te permite vivir con menos peso",
+    7: "la vida pone el acento en la pareja, las alianzas y los acuerdos importantes; aprenderás mucho escuchando y pactando con honestidad",
+    8: "este año invita a soltar viejos apegos, ordenar asuntos compartidos y atravesar una renovación emocional que te dejará más ligero",
+    9: "tu foco se ensancha hacia nuevos aprendizajes, viajes, proyectos editoriales o espirituales y la búsqueda de un propósito con sentido",
+    10: "el protagonismo se sitúa en tu camino profesional, tus metas visibles y las decisiones de responsabilidad que marcan tu etapa",
+    11: "tu energía florece en los proyectos de futuro, las amistades sinceras y las ilusiones que compartes con otras personas",
+    12: "este año pide momentos de recogimiento, descanso real y cierre silencioso de etapas antes de arrancar un capítulo nuevo"
+  };
+
+  const RS_LUNA_CASA_INFO = {
+    1: "emocionalmente necesitas ser fiel a lo que sientes y mostrarte con autenticidad sin ponerte armaduras innecesarias",
+    2: "tu corazón se tranquiliza cuando ves estabilidad concreta, previsión tranquila y gestos palpables de seguridad",
+    3: "para sentirte bien necesitarás hablar con gente de confianza, aprender cosas que te despejen y dar aire fresco a la mente",
+    4: "tu bienestar emocional pasa este año por cuidar la calma doméstica, mimar tu hogar y respetar tus ratos de descanso",
+    5: "por dentro necesitas alegría sencilla, espacios para crear a tu aire y compartir tiempo de calidad con quienes iluminan tu vida",
+    6: "tu paz interior depende mucho de tener rutinas amables, dormir bien y no sobrecargar tu día con tareas que agotan",
+    7: "por dentro necesitas refugio, trato cálido y reciprocidad real en tus vínculos cercanos. Hablar con franqueza, escuchar sin encerrarte en el silencio y apoyarte en quienes te hacen sentir en casa será tu mejor medicina",
+    8: "tus emociones serán hondas y lúcidas este año; te hará bien soltar rencores antiguos y permitirte desahogarte con quien confías",
+    9: "tu ánimo se recarga cuando tienes un horizonte abierto, lecturas que te nutren y espacio para creer en un mañana mejor",
+    10: "emocionalmente te importa sentir que tu esfuerzo tiene sentido y que se reconoce tu entrega con justicia y respeto",
+    11: "tu corazón agradece rodearse de personas afines, proyectos compartidos con alma y conversaciones que miren al futuro con ilusión",
+    12: "este año tu sensibilidad estará muy fina; necesitarás ratos de silencio, naturaleza o lectura tranquila para recargar el alma"
+  };
 
   function angDist(a, b) {
     const d = Math.abs(norm360(a - b));
@@ -1675,6 +1912,179 @@
       ? `<ul class="lda-aspect-list">${aspectos.slice(0, 8).map(as => `<li><strong>${as.a} en ${as.tipo} con ${as.b}</strong> (orbe ${as.orbe}°): une <em>${PLANETA_TEMA[as.a]}</em> con <em>${PLANETA_TEMA[as.b]}</em>; ${as.txt}.</li>`).join('')}</ul>`
       : `<p>Entre tus planetas principales no aparecen aspectos cerrados de orbe estrecho; eso suele señalar energías más independientes que aprenden a dialogar por tu propia voluntad consciente.</p>`;
 
+    // --- AMPLIACIONES: Quirón, Casas, Numerología del nombre y Revolución Solar ---
+    const nombreVal = nombreInput ? nombreInput.value.trim() : '';
+    const nombreNum = calcNameNumerology(nombreVal);
+
+    const chironL = chironGeoLon(dDays);
+    const chironSign = SIGNOS[Math.floor(chironL / 30)];
+    const chironDeg = (chironL % 30).toFixed(1).replace('.', ',');
+    const saturnObj = planetas.find(p => p.nombre === 'Saturno');
+    const saturnSign = SIGNOS[Math.floor(saturnObj.lon / 30)];
+    const saturnDeg = (saturnObj.lon % 30).toFixed(1).replace('.', ',');
+
+    const nsHouse = getWholeHouse(nsLon, ascL);
+    const nnHouse = getWholeHouse(nnLon, ascL);
+    const saturnHouse = getWholeHouse(saturnObj.lon, ascL);
+    const chironHouse = getWholeHouse(chironL, ascL);
+
+    // Revolución Solar del ciclo vigente (de último cumpleaños a próximo cumpleaños)
+    let srYear = now.getFullYear();
+    const bdayThisYear = new Date(srYear, M - 1, D, HH, MM, 0);
+    if (now < bdayThisYear) srYear -= 1;
+    const jdSR = calcSolarReturnJD(srYear, sunL, M, D);
+    const dSR = jdSR - 2451543.5;
+    const srLocal = jdToLocalParts(jdSR, tzOffset);
+    const srDateObj = new Date(srLocal.year, srLocal.month - 1, srLocal.day, srLocal.hour, srLocal.minute);
+    const srDiaSemana = DIAS_SEMANA[srDateObj.getDay()].n;
+    const srFechaBonita = `${srLocal.day} de ${mesesNombre[srLocal.month - 1]} de ${srLocal.year}`;
+    const srHoraBonita = `${String(srLocal.hour).padStart(2,'0')}:${String(srLocal.minute).padStart(2,'0')}`;
+    const srSunL = sunLongitude(dSR);
+    const srMoonL = moonLongitude(dSR);
+    const srAscL = ascendantLon(jdSR, lat, lon);
+    const srAscSign = SIGNOS[Math.floor(srAscL / 30)];
+    const srAscDeg = (srAscL % 30).toFixed(1).replace('.', ',');
+    const srSunSign = SIGNOS[Math.floor(srSunL / 30)];
+    const srSunDeg = (srSunL % 30).toFixed(1).replace('.', ',');
+    const srSunHouse = getWholeHouse(srSunL, srAscL);
+    const srMoonSign = SIGNOS[Math.floor(srMoonL / 30)];
+    const srMoonDeg = (srMoonL % 30).toFixed(1).replace('.', ',');
+    const srMoonHouse = getWholeHouse(srMoonL, srAscL);
+    const srEndYear = srYear + 1;
+
+    const nombreNumerologiaHTML = nombreNum ? `
+      <h3>Numerología de tu nombre (${nombreVal})</h3>
+      <p>Al añadir tu nombre completo bajamos un escalón más en el detalle de tu partitura personal. En la numerología pitagórica cada letra vibra con un número del 1 al 9: las <strong>vocales</strong> susurran lo que tu alma necesita cuando nadie te mira, las <strong>consonantes</strong> muestran la primera impresión que transmites hacia fuera, y <strong>todas las letras juntas</strong> describen la manera en que pones tus talentos en marcha a lo largo de la vida.</p>
+      <div class="lda-table-wrap">
+        <table class="lda-table">
+          <thead><tr><th>Dimensión del nombre</th><th>Qué revela</th><th>Suma</th><th>Número</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Número del Alma</strong></td><td>Lo que te mueve en silencio por dentro</td><td>Vocales (${nombreNum.vSum})</td><td><strong>${nombreNum.alma}</strong></td></tr>
+            <tr><td><strong>Número de Personalidad</strong></td><td>Cómo te perciben desde fuera</td><td>Consonantes (${nombreNum.cSum})</td><td><strong>${nombreNum.personalidad}</strong></td></tr>
+            <tr><td><strong>Expresión / Destino</strong></td><td>Cómo despliegas tus talentos</td><td>Nombre completo (${nombreNum.tSum})</td><td><strong>${nombreNum.destino}</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lda-cards-grid">
+        <div class="lda-card-mini"><strong>${nombreNum.alma}</strong><span>Número del Alma</span><span>Vocales (${nombreNum.vSum})</span></div>
+        <div class="lda-card-mini"><strong>${nombreNum.personalidad}</strong><span>Personalidad</span><span>Consonantes (${nombreNum.cSum})</span></div>
+        <div class="lda-card-mini"><strong>${nombreNum.destino}</strong><span>Expresión / Destino</span><span>Completo (${nombreNum.tSum})</span></div>
+      </div>
+      <div class="lda-angel-block">
+        <div class="lda-angel-meta">Número del Alma · ${nombreNum.alma} · Lo que buscas en silencio</div>
+        <p style="margin:0">Tu Número del Alma es el <strong>${nombreNum.alma}</strong>: ${ALMA_INFO[nombreNum.alma]}.</p>
+      </div>
+      <div class="lda-angel-block">
+        <div class="lda-angel-meta">Número de Personalidad · ${nombreNum.personalidad} · La imagen que proyectas</div>
+        <p style="margin:0">Tu Número de Personalidad es el <strong>${nombreNum.personalidad}</strong>: ${PERSONALIDAD_INFO[nombreNum.personalidad]}.</p>
+      </div>
+      <div class="lda-angel-block" style="border-left-color:#B08D57">
+        <div class="lda-angel-meta">Número de Expresión / Destino · ${nombreNum.destino} · Tu manera de hacer camino</div>
+        <p style="margin:0">Tu Número de Expresión o Destino es el <strong>${nombreNum.destino}</strong>: ${EXPRESION_INFO[nombreNum.destino]}.</p>
+      </div>
+      <div class="lda-edu-note"><strong>Cómo se entrelaza con tu Camino de Vida ${camino}:</strong> tu fecha te ofrece la gran dirección de vida (<strong>${camino}</strong>), tu Alma te recuerda qué te calma en silencio (<strong>${nombreNum.alma}</strong>), tu Personalidad te presta la presencia con la que caminas el mundo (<strong>${nombreNum.personalidad}</strong>) y tu Destino te regala la forma concreta de volver tus talentos realidad (<strong>${nombreNum.destino}</strong>).</div>
+    ` : '';
+
+    // Textos narrativos personalizados y ampliados para la Radiografía del alma
+    const RADIO_SOL = {
+      Aries: "la chispa valiente que abre camino cuando otros dudan y que no sabe fingir lo que siente",
+      Tauro: "la raíz firme que sostiene en silencio, cuida lo suyo con paciencia y quiere de verdad, con hechos más que con adornos",
+      Géminis: "la mente despierta que escucha, enlaza ideas y encuentra las palabras exactas para aliviar un mal día",
+      Cáncer: "la ternura honda que protege el hogar, guarda la memoria de los suyos y sabe abrigar sin hacer ruido",
+      Leo: "el corazón generoso que da calor de verdad, se entrega entero y sabe hacer sentir importante a quien quiere",
+      Virgo: "el cuidado silencioso que ordena la vida con manos atentas, repara lo que se rompe y no alardea de ello",
+      Libra: "la búsqueda noble de paz, trato limpio y justicia cotidiana en cada pequeña conversación",
+      Escorpio: "la intensidad serena que siente hasta el fondo, huele las medias verdades y siempre sabe levantarse más entera",
+      Sagitario: "la mirada amplia que busca sentido honesto, dice las cosas de frente y nunca pierde del todo la esperanza",
+      Capricornio: "la resistencia callada que aguanta el chaparrón sin quejarse y levanta cimientos firmes paso a paso",
+      Acuario: "el espíritu libre que piensa con luz propia, no traga con moldes injustos y respeta el aire de cada cual",
+      Piscis: "la sensibilidad limpia que nota cómo está alguien antes de que hable y abraza sin juzgar"
+    };
+    const RADIO_NS = {
+      Aries: "hacerte valer por tu cuenta y moverte rápido sin pedir permiso",
+      Tauro: "buscar suelo seguro, aguantar firme y defender lo que te ha costado levantar",
+      Géminis: "pensar mucho las cosas, escuchar varios puntos de vista y adaptarte sobre la marcha",
+      Cáncer: "proteger a los tuyos, recordar lo vivido y llevar por dentro el peso de la familia",
+      Leo: "sostener la alegría alrededor y mostrarte fuerte aunque por dentro te falten fuerzas",
+      Virgo: "estar pendiente de cada detalle, resolver lo que falla y exigirte hacerlo todo bien",
+      Libra: "leer el ambiente al instante, evitar roces innecesarios y callarte cosas por mantener la paz",
+      Escorpio: "estar en guardia, aguantar crisis hondas y no soltar fácilmente lo que duele",
+      Sagitario: "encontrarle un porqué a todo y sostener tus principios incluso cuando nadie te entiende",
+      Capricornio: "cargar responsabilidades antes de tiempo y tirar del carro sin enseñar el cansancio",
+      Acuario: "guardar distancia cuando algo agobia y resolver los problemas desde la cabeza",
+      Piscis: "poner la otra mejilla, comprender demasiado al de enfrente y absorber penas ajenas"
+    };
+    const RADIO_LUNA = {
+      Aries: "moverte a tu ritmo sin que nadie te corte las alas ni te diga cómo debes sentir",
+      Tauro: "calma palpable, una casa tranquila y la certeza sencilla de que hoy todo está bajo control",
+      Géminis: "conversaciones de verdad, aire fresco en la cabeza y sentir que te escuchan sin interrumpir",
+      Cáncer: "un refugio seguro al llegar a casa donde soltar la guardia y dejarte cuidar sin explicaciones",
+      Leo: "sentir cariño sincero, reír sin culpa y notar que se alegran contigo de tus cosas buenas",
+      Virgo: "orden tranquilo alrededor, gestos útiles y un rato real de descanso para el cuerpo cansado",
+      Libra: "calma en el trato, verdad sencilla y un hogar donde no haya que fingir que todo va bien",
+      Escorpio: "lealtad sin máscaras, profundidad real y saber en qué hombro puedes descansar sin miedo",
+      Sagitario: "respirar espacio abierto, recuperar la ilusión y sentir que el mañana todavía guarda cosas buenas",
+      Capricornio: "palabra cumplida, estabilidad seria y el alivio enorme de no llevar todo el peso en silencio",
+      Acuario: "un rincón propio para ser tal cual eres, sin presiones ni papeles que no te representan",
+      Piscis: "silencio reparador, dulzura honesta y permiso para emocionarte sin justificarte"
+    };
+    const RADIO_NN = {
+      Aries: "elegirte a ti sin pedir perdón y confiar en tu propia voz antes de dudar",
+      Tauro: "bajar el ritmo, echar raíces tranquilas y saborear la paz de lo sencillo y real",
+      Géminis: "hacerte preguntas nuevas, escuchar desde otro ángulo y soltar la necesidad de tenerlo todo cerrado",
+      Cáncer: "bajar la armadura en casa, decir cómo te sientes de verdad y dejarte querer sin miedo",
+      Leo: "mostrar tu luz propia con alegría y ocupar tu sitio sin encogerte para no molestar",
+      Virgo: "aterrizar tus sueños en gestos pequeños, claros y constantes que te den paz diaria",
+      Libra: "compartir la vida en equilibrio real, pidiendo también para ti lo mismo que das",
+      Escorpio: "soltar lo que ya terminó su ciclo y confiar en tu fuerza para empezar otra piel",
+      Sagitario: "levantar la mirada hacia un propósito amplio que vuelva a encenderte por dentro",
+      Capricornio: "tomar las riendas con calma madura y construir un futuro que sea realmente tuyo",
+      Acuario: "sumar tu forma distinta de ver la vida a proyectos donde todos respiren más libres",
+      Piscis: "soltar el control de lo que no depende de ti y descansar en la compasión y la fe"
+    };
+    const RADIO_SATURNO_CASA = {
+      1: "confiar en quien eres sin tener que endurecer la cara",
+      2: "reconocer lo que vales más allá de todo lo que resuelves o produces",
+      3: "decir lo que piensas con calma y sin miedo a incomodar",
+      4: "descansar en casa sin sentir que siempre tienes que sostenerla tú",
+      5: "disfrutar y crear sin convertir cada ilusión en una obligación",
+      6: "cuidar tu cuerpo, tus horarios y tu descanso con el mismo esmero que tus tareas",
+      7: "poner límites justos y claros con las personas con las que compartes camino",
+      8: "soltar viejos miedos y aceptar que perder algo no significa perderte tú",
+      9: "dar suelo real a tus creencias sin cerrarte a aprender",
+      10: "asumir tus metas sin olvidarte de vivir mientras llegas",
+      11: "apoyarte en gente afín sin pensar que pedir ayuda es fallar",
+      12: "escuchar tus silencios y darte permiso real para parar"
+    };
+    const RADIO_QUIRON_CASA = {
+      1: "sentir que tu presencia ya es suficiente tal como es",
+      2: "atreverte a merecer estabilidad y trato justo sin culpa",
+      3: "sentirte escuchado de verdad cuando hablas desde el pecho",
+      4: "sanar las memorias antiguas de casa y construir un refugio distinto",
+      5: "volver a disfrutar sin miedo a que te juzguen",
+      6: "dejar de exigirte una perfección que desgasta el cuerpo",
+      7: "recibir en pareja y en amistad el mismo cariño limpio que tú das",
+      8: "perder el miedo a confiar otra vez después de haberlo pasado mal",
+      9: "creer en tu propio camino sin necesitar que nadie te lo valide",
+      10: "valorar tu esfuerzo aunque los resultados tarden en verse",
+      11: "encontrar tu sitio entre gente que suma y no te encoge",
+      12: "abrazar tus heridas silenciosas con paciencia en lugar de esconderlas"
+    };
+    const RADIO_ANIO = {
+      1: "abrir una etapa nueva con valentía tranquila, sin esperar a que todo sea perfecto para dar el paso",
+      2: "cuidar los vínculos, afinar la paciencia y dejar que lo sembrado eche raíces sin forzarlo",
+      3: "recuperar la ligereza, hablar desde el corazón y dejar entrar aire fresco en tus días",
+      4: "poner orden en lo práctico y levantar cimientos firmes que te den calma de verdad",
+      5: "soltar la rutina que aprieta y atreverte a cambiar lo que ya se ha quedado pequeño",
+      6: "mimar tu casa, tu salud y a los tuyos sin olvidarte de ti en el reparto",
+      7: "parar el ruido de fuera, escucharte hondo y descansar la mente antes de decidir",
+      8: "recoger frutos merecidos y defender tu valor con serenidad y firmeza",
+      9: "cerrar con dignidad lo que ya pesa y hacer sitio limpio para lo que llega",
+      11: "confiar en tu intuición despierta aunque otros no entiendan todavía tu paso",
+      22: "aterrizar un sueño grande en pasos reales, constantes y duraderos",
+      33: "querer desde la calma y recordar que cuidarte a ti también forma parte del amor"
+    };
+
     const res = document.getElementById('lda-resultado');
     res.innerHTML = `
       <div class="lda-intro">
@@ -1692,6 +2102,7 @@
         <a href="#lda-s7">7. Numerología</a>
         <a href="#lda-s8">8. Misión de vida</a>
         <a href="#lda-s9">9. Chakras y síntesis</a>
+        <a href="#lda-s10-rs">10. Revolución Solar</a>
         <a href="#lda-s10">Ficha de bolsillo</a>
       </nav>
 
@@ -1876,6 +2287,7 @@
           </tbody>
         </table>
       </div>
+      ${nombreNumerologiaHTML}
 
       <h2 id="lda-s8">8. Tu misión de vida: de dónde vienes y hacia dónde creces</h2>
       <p>Si juntamos todas las pistas de tu cielo —y aprovechamos el cálculo de tus <strong>Nodos Lunares</strong>, la brújula clásica de evolución—, tu misión de vida dibuja un viaje muy claro y muy humano. El <strong>Nodo Sur</strong> señala lo que ya te sale en automático (tu zona de comodidad), y el <strong>Nodo Norte</strong> señala hacia dónde te invita a crecer la vida aunque al principio te cueste un poco más.</p>
@@ -1888,6 +2300,36 @@
         <p style="margin:0">Por eso tu brújula apunta justo en la dirección opuesta: has venido a ${NODOS_INFO[nnSign.n].norte}.</p>
       </div>
       <p>Uniendo este eje de Nodos con tu <strong>Camino de Vida ${camino}</strong>, la constancia de tu <strong>Sol en ${solSign.n}</strong> y el acompañamiento de tu ángel <strong>${a1.nombre}</strong>, tu misión no consiste en encajar en moldes ajenos ni en agotarte cuidándolo todo, sino en <strong>caminar con nobleza, crecer desde tu propia voz y honrar tu propio ritmo</strong>.</p>
+
+      <h3>Astrología kármica y evolutiva: en qué áreas de tu vida se mueven tus aprendizajes</h3>
+      <p>Cuando miramos tu cielo desde una perspectiva evolutiva no buscamos señalar castigos ni escribir un destino cerrado, sino ofrecerte una lámpara amable para tres preguntas muy humanas: qué te sale en automático porque ya lo traes aprendido, dónde aparece la herida o la repetición cuando te exiges demasiado, y en qué escenario concreto de tu vida florece tu madurez con el paso de los años. Gracias a tu <strong>hora de nacimiento (${horaBonita})</strong> y a tu Ascendente en <strong>${ascSign.n}</strong>, podemos ver en qué <strong>casa astrológica</strong> (área de la vida) se mueve cada uno de tus cuatro puntos kármicos principales.</p>
+      <div class="lda-table-wrap">
+        <table class="lda-table">
+          <thead><tr><th>Punto evolutivo</th><th>Signo y grado</th><th>Área de la vida (Casa)</th><th>Qué simboliza en sencillo</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Nodo Sur</strong></td><td>${nsSign.n} · ${nsDeg}°</td><td><strong>${CASAS_INFO[nsHouse].nombre}</strong> (${CASAS_INFO[nsHouse].ambito})</td><td>Memorias repetidas y lo que ya dominas</td></tr>
+            <tr><td><strong>Nodo Norte</strong></td><td>${nnSign.n} · ${nnDeg}°</td><td><strong>${CASAS_INFO[nnHouse].nombre}</strong> (${CASAS_INFO[nnHouse].ambito})</td><td>Tu aprendizaje pendiente y brújula de crecimiento</td></tr>
+            <tr><td><strong>Saturno</strong></td><td>${saturnSign.n} · ${saturnDeg}°</td><td><strong>${CASAS_INFO[saturnHouse].nombre}</strong> (${CASAS_INFO[saturnHouse].ambito})</td><td>La escuela de paciencia y madurez</td></tr>
+            <tr><td><strong>Quirón</strong></td><td>${chironSign.n} · ${chironDeg}°</td><td><strong>${CASAS_INFO[chironHouse].nombre}</strong> (${CASAS_INFO[chironHouse].ambito})</td><td>La herida antigua que se convierte en don</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lda-angel-block">
+        <div class="lda-angel-meta">Memorias repetidas · Nodo Sur en ${nsSign.n} (${nsDeg}°) · ${CASAS_INFO[nsHouse].nombre}</div>
+        <p style="margin:0">Tu Nodo Sur se apoya en <strong>${CASAS_INFO[nsHouse].nombre}</strong>, es decir, en <em>${CASAS_INFO[nsHouse].desc}</em>. En este escenario te resulta natural reaccionar desde la memoria antigua de <strong>${nsSign.n}</strong>: ahí sabes moverte con soltura, pero también es el lugar donde puedes caer en automatismos conocidos cuando vas cansado o buscas sentirte a salvo a toda costa.</p>
+      </div>
+      <div class="lda-angel-block" style="border-left-color:#7B1E2B">
+        <div class="lda-angel-meta">Aprendizaje pendiente · Nodo Norte en ${nnSign.n} (${nnDeg}°) · ${CASAS_INFO[nnHouse].nombre}</div>
+        <p style="margin:0">Tu brújula evolutiva apunta hacia <strong>${CASAS_INFO[nnHouse].nombre}</strong>, el territorio de <em>${CASAS_INFO[nnHouse].desc}</em>. Cada vez que te atreves a dar un paso sincero en esa área de tu vida desde la energía de <strong>${nnSign.n}</strong> —aunque al principio te tiemble un poco la voz o parezca un terreno nuevo—, el alma siente una paz honda de estar en su sitio.</p>
+      </div>
+      <div class="lda-angel-block">
+        <div class="lda-angel-meta">Escuela de madurez · Saturno en ${saturnSign.n} (${saturnDeg}°) · ${CASAS_INFO[saturnHouse].nombre}</div>
+        <p style="margin:0">Saturno señala el lugar donde la vida no regala atajos, pero sí recompensa como nadie la verdad y la constancia. En <strong>${saturnSign.n}</strong>, ${SATURNO_SIGNO_INFO[saturnSign.n]}. Al situarse en tu <strong>${CASAS_INFO[saturnHouse].nombre}</strong> (<em>${CASAS_INFO[saturnHouse].ambito}</em>), te recuerda que precisamente en ese escenario es donde el tiempo te va puliendo hasta volverte un ejemplo sólido y digno de confianza.</p>
+      </div>
+      <div class="lda-angel-block" style="border-left-color:#B08D57">
+        <div class="lda-angel-meta">La herida que se vuelve don · Quirón en ${chironSign.n} (${chironDeg}°) · ${CASAS_INFO[chironHouse].nombre}</div>
+        <p style="margin:0">Quirón representa esa espina discreta que a veces escuece sin saber muy bien por qué, pero que con los años se transforma en sabiduría para acompañar a otros. En <strong>${chironSign.n}</strong> habla de ${QUIRON_SIGNO_INFO[chironSign.n]}. Y al caer en tu <strong>${CASAS_INFO[chironHouse].nombre}</strong> (<em>${CASAS_INFO[chironHouse].ambito}</em>), esa sensibilidad se hace especialmente visible en ese ámbito de tu vida, recordándote que tus cicatrices no son un defecto: son la prueba viva de tu humanidad y de tu capacidad de sanar.</p>
+      </div>
 
       <h2 id="lda-s9">9. Chakras, equilibrio energético y tu ficha de bolsillo</h2>
       <p>Después de mirar el cielo, las lunas, los números y los ángeles, conviene bajar todo eso al cuerpo, porque al final es ahí donde notamos si estamos en paz o si vamos saturados. En las tradiciones orientales se habla de <strong>chakras</strong>: imagínalos simplemente como <strong>pequeños puntos de equilibrio en el cuerpo</strong> que se asocian a los cuatro elementos de la naturaleza (Fuego, Tierra, Aire y Agua).</p>
@@ -1902,6 +2344,33 @@
           <li>Recordando tu runa <strong>${runa[1]} (${runa[0]})</strong> y tu <strong>${chino.animal.n} de ${chino.elem.n}</strong>, ¿en qué aspecto de tu vida puedes aflojar un poco la exigencia sin perder tu nobleza?</li>
         </ol>
       </div>
+
+      <h2 id="lda-s10-rs">10. Tu Revolución Solar: el clima de tu año (${srYear}–${srEndYear})</h2>
+      <p>Cada año, en el instante exacto en que el Sol regresa al mismo grado en el que estaba cuando naciste (<strong>${(sunL % 30).toFixed(1).replace('.', ',')}° de ${solSign.n}</strong>), el cielo abre una nueva «carta del año» que dura desde ese cumpleaños hasta el siguiente. No sustituye a tu carta natal ni borra quién eres: imagínala como el pronóstico del tiempo interior de esa etapa concreta, mostrándote qué clima respiras, qué escenario cobra protagonismo y qué necesita tu corazón para atravesar el año con calma.</p>
+      <p>En tu ciclo vigente (<strong>del ${D} de ${mesesNombre[M - 1]} de ${srYear} al ${D} de ${mesesNombre[M - 1]} de ${srEndYear}</strong>), el Sol regresó a tu grado natal el <strong>${srDiaSemana}, ${srFechaBonita} a las ${srHoraBonita}</strong> (hora local estimada en <strong>${locText}</strong>).</p>
+      <div class="lda-table-wrap">
+        <table class="lda-table">
+          <thead><tr><th>Punto de tu año</th><th>Signo y grado</th><th>Escenario del año (Casa)</th><th>Qué marca hasta ${mesesNombre[M - 1]} de ${srEndYear}</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Ascendente anual</strong></td><td>${srAscSign.n} · ${srAscDeg}°</td><td>Inicio del ciclo</td><td>El tono general y la actitud del año</td></tr>
+            <tr><td><strong>Sol anual</strong></td><td>${srSunSign.n} · ${srSunDeg}°</td><td><strong>${CASAS_INFO[srSunHouse].nombre}</strong> (${CASAS_INFO[srSunHouse].ambito})</td><td>Dónde va tu foco y tu energía vital</td></tr>
+            <tr><td><strong>Luna anual</strong></td><td>${srMoonSign.n} · ${srMoonDeg}°</td><td><strong>${CASAS_INFO[srMoonHouse].nombre}</strong> (${CASAS_INFO[srMoonHouse].ambito})</td><td>Lo que necesitas a nivel emocional</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lda-angel-block">
+        <div class="lda-angel-meta">El tono general del año · Ascendente anual en ${srAscSign.n} (${srAscDeg}°)</div>
+        <p style="margin:0">Tu Ascendente de Revolución Solar en <strong>${srAscSign.n}</strong> dibuja la atmósfera que te acompaña hasta tu próximo cumpleaños: ${RS_ASC_INFO[srAscSign.n]}.</p>
+      </div>
+      <div class="lda-angel-block" style="border-left-color:#7B1E2B">
+        <div class="lda-angel-meta">El escenario protagonista · Sol anual en ${srSunSign.n} (${srSunDeg}°) · ${CASAS_INFO[srSunHouse].nombre}</div>
+        <p style="margin:0">Al situarse el Sol anual en tu <strong>${CASAS_INFO[srSunHouse].nombre}</strong> (<em>${CASAS_INFO[srSunHouse].ambito}</em>), ${RS_SOL_CASA_INFO[srSunHouse]}.</p>
+      </div>
+      <div class="lda-angel-block" style="border-left-color:#B08D57">
+        <div class="lda-angel-meta">Tu clima emocional · Luna anual en ${srMoonSign.n} (${srMoonDeg}°) · ${CASAS_INFO[srMoonHouse].nombre}</div>
+        <p style="margin:0">La Luna anual en <strong>${srMoonSign.n}</strong> dentro de tu <strong>${CASAS_INFO[srMoonHouse].nombre}</strong> (<em>${CASAS_INFO[srMoonHouse].ambito}</em>) te recuerda con dulzura lo que tu pecho pide cuidar este año: ${RS_LUNA_CASA_INFO[srMoonHouse]}.</p>
+      </div>
+      <div class="lda-edu-note"><strong>Consejo para abrazar tu ciclo ${srYear}–${srEndYear}:</strong> camina este año respetando el ritmo que marca tu Ascendente en <strong>${srAscSign.n}</strong>, pon tu atención amorosa en los asuntos de tu <strong>${CASAS_INFO[srSunHouse].nombre}</strong> y escucha sin juzgarte lo que tu corazón necesita en tu <strong>${CASAS_INFO[srMoonHouse].nombre}</strong>.</div>
 
       <div id="lda-s10" class="lda-pocket">
         <div class="lda-pocket-title">Tu ficha de bolsillo · Latidos del Alma</div>
@@ -1920,7 +2389,19 @@
           <div><strong>Misión de vida:</strong> ${nsSign.n} → ${nnSign.n}</div>
           <div><strong>Camino de Vida:</strong> ${camino}</div>
           <div><strong>Año Personal ${yNow} / ${yNext} / ${yAfter}:</strong> ${pNow} / ${pNext} / ${pAfter}</div>
+          <div><strong>Kármico (Casas):</strong> Nodos ${nsSign.n} (C${nsHouse}) → ${nnSign.n} (C${nnHouse}) · Saturno ${saturnSign.n} (C${saturnHouse}) · Quirón ${chironSign.n} (C${chironHouse})</div>
+          <div><strong>Revolución Solar ${srYear}–${srEndYear}:</strong> ASC ${srAscSign.n} · Sol ${srSunSign.n} (C${srSunHouse}) · Luna ${srMoonSign.n} (C${srMoonHouse})</div>
+          ${nombreNum ? `<div><strong>Nombre (Alma / Pers. / Destino):</strong> ${nombreNum.alma} / ${nombreNum.personalidad} / ${nombreNum.destino}</div>` : ''}
         </div>
+      </div>
+
+      <div class="lda-intro" style="margin:22px 0 18px;border-left-color:#B08D57;padding:24px 26px">
+        <div style="font-size:12.5px;color:#7B1E2B;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:14px">Una radiografía de tu alma</div>
+        <p style="margin:0 0 15px;text-align:justify;line-height:1.9">Hay personas que aprenden muy pronto a no dar problemas. Llevas dentro ${RADIO_SOL[solSign.n]} de tu <strong>Sol en ${solSign.n}</strong>, junto a la nobleza viva de tu <strong>${chino.animal.n} de ${chino.elem.n}</strong>. Por eso sabes sostener con las manos lo que importa, incluso en los días en que el cuerpo te pide tregua.</p>
+        <p style="margin:0 0 15px;text-align:justify;line-height:1.9">Tu <strong>Nodo Sur en ${nsSign.n}</strong> explica algo que probablemente ya te ha pasado más de una vez: te sale casi en automático ${RADIO_NS[nsSign.n]}. A veces te has callado tus propias ganas solo para que los demás estén bien, y has cargado con el cansancio en silencio para no preocupar a nadie. No es debilidad ni falta de carácter: es la manera en que aprendiste a querer y a proteger tu mundo.</p>
+        <p style="margin:0 0 15px;text-align:justify;line-height:1.9">Pero la vida no te empuja con prisas ni con gritos, sino con la paciencia seria de <strong>Saturno</strong> y la lección honda de tu <strong>Camino de Vida ${camino}</strong>. No te pide que aguantes más peso ni que te vuelvas más duro. Te pide justo lo contrario: aprender a <em>${RADIO_SATURNO_CASA[saturnHouse]}</em>, quitarte la armadura al llegar a casa y hablarte con la misma ternura que le regalas a todo el mundo. Incluso esa herida discreta que marca tu <strong>Quirón en ${chironSign.n}</strong> te está enseñando a ${RADIO_QUIRON_CASA[chironHouse]}, recordándote que no tienes que ser de hierro para ser fuerte.</p>
+        <p style="margin:0 0 15px;text-align:justify;line-height:1.9">Hoy tu <strong>Luna en ${moonSign.n}</strong> solo pide cosas sencillas y de verdad: ${RADIO_LUNA[moonSign.n]}. Mientras tanto, todo tu cielo señala despacio hacia <strong>${nnSign.n} en tu ${CASAS_INFO[nnHouse].nombre}</strong>, como recordándote que ya tienes permiso para ${RADIO_NN[nnSign.n]}${nombreNum ? `, y para que lo que tu corazón calla desde tu <strong>Alma ${nombreNum.alma}</strong> por fin camine al mismo paso que tu vida real` : ''}.</p>
+        <p style="margin:0;text-align:justify;line-height:1.9;font-style:italic;color:#5A463B">En este <strong>Año Personal ${pNow}</strong>, el tiempo te invita a ${RADIO_ANIO[pNow]}. Y aunque no haga ruido, camina contigo <strong>${a1.nombre}</strong>: suelta la obligación de demostrar nada ni de poder con todo tú solo. Lo más valioso que tienes no es lo que aguantas, sino la luz tranquila que sigues dejando en los demás.</p>
       </div>
 
       <blockquote class="lda-quote">«Naciste bajo un cielo irrepetible para recordar que la verdadera fuerza nunca necesita gritar: solo echar raíces firmes, mantener el corazón despierto y latir con nobleza.»</blockquote>
@@ -1940,6 +2421,7 @@
       fechaInput.value = '';
       horaInput.value = '';
       lugarInput.value = '';
+      if (nombreInput) nombreInput.value = '';
       elegido = null;
       document.getElementById('lda-formulario').style.display = 'block';
       document.getElementById('lda-cielo-contenedor').scrollTo({ top: 0, behavior: 'smooth' });
