@@ -1,0 +1,2430 @@
+<style>
+  #lda-negocio {
+    --fondo: #FAF4EF;
+    --papel: #FFFBF4;
+    --crema: #F6EDE1;
+    --burdeos: #7B1E2B;
+    --burdeos-osc: #631621;
+    --burdeos-tarj: #351C26;
+    --oro: #B08D57;
+    --oro-suave: rgba(176, 141, 87, 0.45);
+    --tinta: #4A3B34;
+    --tinta-fuerte: #3B2416;
+    --tinta-suave: #6B574C;
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 4px 0 24px;
+    background: transparent;
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+    color: var(--tinta);
+    line-height: 1.82;
+    box-sizing: border-box;
+    text-align: left;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  #lda-negocio *, #lda-negocio *::before, #lda-negocio *::after {
+    box-sizing: border-box;
+  }
+
+  #lda-negocio input, #lda-negocio select, #lda-negocio textarea {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  #lda-negocio .card {
+    background: var(--papel);
+    border: 1px solid var(--oro-suave);
+    border-radius: 14px;
+    padding: 30px 28px 34px;
+    box-shadow: 0 6px 22px rgba(59, 36, 22, 0.045);
+    margin-bottom: 22px;
+  }
+
+  #lda-negocio .form-head {
+    text-align: center;
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(176, 141, 87, 0.3);
+  }
+
+  #lda-negocio .form-head .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--oro);
+    margin: 0 0 6px;
+  }
+
+  #lda-negocio .form-head h1 {
+    font-weight: normal;
+    font-style: italic;
+    font-size: 28px;
+    color: var(--burdeos);
+    margin: 0 0 8px;
+    line-height: 1.25;
+  }
+
+  #lda-negocio .form-head p {
+    margin: 0 auto;
+    max-width: 560px;
+    font-size: 15px;
+    color: var(--tinta-suave);
+    text-align: center;
+  }
+
+  /* Guía rápida para principiantes */
+  #lda-negocio .guia-rapida {
+    background: rgba(246, 237, 225, 0.72);
+    border: 1px solid rgba(176, 141, 87, 0.42);
+    border-left: 3px solid var(--burdeos);
+    border-radius: 0 10px 10px 0;
+    padding: 15px 18px;
+    margin: 0 0 24px;
+    font-size: 14.2px;
+    line-height: 1.62;
+  }
+
+  #lda-negocio .guia-rapida .gr-titulo {
+    display: block;
+    color: var(--burdeos);
+    font-style: italic;
+    font-size: 15.5px;
+    margin: 0 0 8px;
+  }
+
+  #lda-negocio .guia-rapida ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+  }
+
+  #lda-negocio .guia-rapida li {
+    margin-bottom: 5px;
+    text-align: left;
+  }
+
+  #lda-negocio .guia-rapida li:last-child {
+    margin-bottom: 0;
+  }
+
+  #lda-negocio .grupo {
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(176, 141, 87, 0.25);
+  }
+
+  #lda-negocio .grupo:first-of-type {
+    margin-top: 4px;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  #lda-negocio .grupo-titulo {
+    color: var(--burdeos);
+    font-size: 17px;
+    font-style: italic;
+    margin: 0 0 4px;
+  }
+
+  #lda-negocio .grupo-desc {
+    font-size: 13.8px;
+    color: var(--tinta-suave);
+    margin: 0 0 14px;
+    line-height: 1.55;
+  }
+
+  #lda-negocio label {
+    display: block;
+    margin: 0 0 6px;
+    color: var(--tinta-fuerte);
+    font-size: 14.5px;
+  }
+
+  #lda-negocio label .opt {
+    color: var(--tinta-suave);
+    font-size: 13px;
+  }
+
+  #lda-negocio input, #lda-negocio select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(176, 141, 87, 0.55);
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: var(--tinta-fuerte);
+    font-family: Georgia, serif;
+    font-size: 15px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  #lda-negocio input:focus, #lda-negocio select:focus {
+    outline: none;
+    border-color: var(--burdeos);
+    box-shadow: 0 0 0 2px rgba(123, 30, 43, 0.12);
+  }
+
+  #lda-negocio .hint {
+    font-size: 12.5px;
+    color: var(--tinta-suave);
+    margin-top: 6px;
+    line-height: 1.48;
+  }
+
+  #lda-negocio .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 18px;
+  }
+
+  #lda-negocio .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px 16px;
+  }
+
+  #lda-negocio .full {
+    grid-column: 1 / -1;
+  }
+
+  #lda-negocio .btn-wrap {
+    text-align: center;
+    margin-top: 30px;
+  }
+
+  #lda-negocio .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--burdeos);
+    color: #FAF4EF;
+    border: 1px solid var(--burdeos);
+    border-radius: 999px;
+    padding: 14px 36px;
+    font-family: Georgia, serif;
+    font-size: 15.5px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+  }
+
+  #lda-negocio .btn:hover {
+    background: var(--burdeos-osc);
+    border-color: var(--burdeos-osc);
+  }
+
+  #lda-negocio .btn:active {
+    transform: scale(0.99);
+  }
+
+  #lda-negocio .btn-sec {
+    background: #FFFFFF;
+    color: var(--burdeos);
+    border: 1px solid var(--oro-suave);
+    padding: 11px 22px;
+    font-size: 14.5px;
+  }
+
+  #lda-negocio .btn-sec:hover {
+    background: var(--crema);
+    border-color: var(--oro);
+  }
+
+  #lda-negocio .err {
+    color: var(--burdeos);
+    font-size: 14px;
+    margin-top: 12px;
+    text-align: center;
+    min-height: 18px;
+  }
+
+  #lda-negocio #n-resultado {
+    display: none;
+    animation: ldaNegFade 0.4s ease;
+  }
+
+  @keyframes ldaNegFade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  #lda-negocio h2 {
+    color: var(--burdeos);
+    font-style: italic;
+    font-weight: normal;
+    font-size: 23px;
+    margin: 42px 0 12px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid rgba(176, 141, 87, 0.42);
+    line-height: 1.3;
+    scroll-margin-top: 18px;
+  }
+
+  #lda-negocio h2:first-child {
+    margin-top: 0;
+  }
+
+  #lda-negocio .sec-sub {
+    display: block;
+    font-style: normal;
+    font-size: 13px;
+    color: var(--tinta-suave);
+    margin-top: 3px;
+  }
+
+  #lda-negocio h3 {
+    color: #8A3F3A;
+    font-weight: normal;
+    font-size: 18px;
+    margin: 24px 0 8px;
+    line-height: 1.35;
+  }
+
+  #lda-negocio p {
+    margin: 0 0 15px;
+    font-size: 15.5px;
+    text-align: justify;
+  }
+
+  #lda-negocio .intro {
+    border-left: 3px solid var(--burdeos);
+    padding: 14px 18px;
+    margin: 8px 0 22px;
+    background: rgba(246, 237, 225, 0.72);
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* Navegación rápida sin hashes (compatible con Carrd) */
+  #lda-negocio .indice-box {
+    margin: 18px 0 8px;
+    text-align: center;
+  }
+
+  #lda-negocio .indice-label {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--tinta-suave);
+    margin-bottom: 8px;
+  }
+
+  #lda-negocio .indice-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    justify-content: center;
+  }
+
+  #lda-negocio .indice-pill {
+    background: #FFFFFF;
+    border: 1px solid rgba(176, 141, 87, 0.55);
+    color: var(--burdeos);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-family: Georgia, serif;
+    font-size: 12.8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  #lda-negocio .indice-pill:hover {
+    background: var(--crema);
+    border-color: var(--burdeos);
+  }
+
+  #lda-negocio .formula {
+    background: #FFFFFF;
+    border: 1px dashed rgba(176, 141, 87, 0.65);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 18px 0;
+    font-size: 14.3px;
+    color: var(--tinta-fuerte);
+    line-height: 1.65;
+  }
+
+  #lda-negocio .formula strong {
+    color: var(--burdeos);
+    font-weight: normal;
+    font-style: italic;
+  }
+
+  #lda-negocio .formula .formula-nota {
+    display: block;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(176, 141, 87, 0.25);
+    font-size: 13px;
+    color: var(--tinta-suave);
+  }
+
+  #lda-negocio .big {
+    text-align: center;
+    padding: 26px 16px;
+    border-top: 1px solid rgba(176, 141, 87, 0.35);
+    border-bottom: 1px solid rgba(176, 141, 87, 0.35);
+    background: linear-gradient(180deg, rgba(246, 237, 225, 0.45) 0%, rgba(255, 251, 244, 0.2) 100%);
+    margin: 20px 0 16px;
+    border-radius: 8px;
+  }
+
+  #lda-negocio .num {
+    font-size: 68px;
+    line-height: 1;
+    color: var(--burdeos);
+    letter-spacing: 0.02em;
+  }
+
+  #lda-negocio .maestro-badge {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: var(--burdeos);
+    color: #FAF4EF;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  #lda-negocio .maestro-nota {
+    margin: 10px auto 0;
+    max-width: 490px;
+    font-size: 13.2px;
+    color: var(--tinta-suave);
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  #lda-negocio .numname {
+    font-style: italic;
+    color: #8A3F3A;
+    font-size: 20px;
+    margin-top: 10px;
+  }
+
+  #lda-negocio .numlema {
+    font-size: 14.5px;
+    color: var(--tinta-suave);
+    margin: 6px auto 0;
+    max-width: 480px;
+    text-align: center;
+  }
+
+  #lda-negocio .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin: 16px 0 8px;
+  }
+
+  #lda-negocio .chip {
+    border: 1px solid rgba(123, 30, 43, 0.28);
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: var(--burdeos);
+    font-size: 13px;
+    padding: 5px 13px;
+  }
+
+  #lda-negocio .ritual-box {
+    background: var(--crema);
+    border: 1px solid rgba(176, 141, 87, 0.45);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 18px 0 8px;
+  }
+
+  #lda-negocio .ritual-box .rt-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+    color: var(--burdeos);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  #lda-negocio .ritual-box p {
+    margin: 0;
+    font-size: 15px;
+    font-style: italic;
+  }
+
+  #lda-negocio .elem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 16px 0;
+  }
+
+  #lda-negocio .elem-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(176, 141, 87, 0.38);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  #lda-negocio .elem-card b {
+    display: block;
+    color: var(--burdeos);
+    font-weight: normal;
+    font-style: italic;
+    font-size: 15.5px;
+    margin-bottom: 6px;
+  }
+
+  #lda-negocio .elem-card p {
+    font-size: 14.5px;
+    margin: 0;
+    text-align: left;
+    line-height: 1.65;
+  }
+
+  #lda-negocio .ayuda-nota {
+    font-size: 13.8px;
+    color: var(--tinta-suave);
+    font-style: italic;
+    margin: -4px 0 12px;
+    line-height: 1.55;
+  }
+
+  /* Guía y mapa interactivo de las 9 áreas (Bagua) */
+  #lda-negocio .pasos-bagua {
+    background: rgba(246, 237, 225, 0.72);
+    border: 1px solid rgba(176, 141, 87, 0.45);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin: 16px 0 20px;
+  }
+
+  #lda-negocio .pasos-bagua .pb-titulo {
+    display: block;
+    color: var(--burdeos);
+    font-style: italic;
+    font-size: 16px;
+    margin: 0 0 10px;
+  }
+
+  #lda-negocio .pasos-bagua ol {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 14.4px;
+    line-height: 1.62;
+  }
+
+  #lda-negocio .pasos-bagua li {
+    margin-bottom: 8px;
+    text-align: left;
+  }
+
+  #lda-negocio .pasos-bagua li:last-child {
+    margin-bottom: 0;
+  }
+
+  #lda-negocio .pasos-bagua .pb-tip {
+    margin: 10px 0 0;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(176, 141, 87, 0.5);
+    font-size: 13.4px;
+    color: var(--tinta-suave);
+    text-align: left;
+    line-height: 1.52;
+  }
+
+  #lda-negocio .bagua-tabs {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 16px 0 12px;
+  }
+
+  #lda-negocio .bagua-tab {
+    background: #FFFFFF;
+    color: var(--tinta-fuerte);
+    border: 1px solid rgba(176, 141, 87, 0.55);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-family: Georgia, serif;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  #lda-negocio .bagua-tab:hover {
+    border-color: var(--burdeos);
+    background: var(--crema);
+  }
+
+  #lda-negocio .bagua-tab.activo {
+    background: var(--burdeos);
+    color: #FAF4EF;
+    border-color: var(--burdeos);
+  }
+
+  #lda-negocio .bagua-modo-desc {
+    text-align: center;
+    font-size: 13.6px;
+    color: var(--tinta-suave);
+    margin: 0 auto 10px;
+    max-width: 600px;
+    line-height: 1.5;
+  }
+
+  #lda-negocio .bagua-eje {
+    text-align: center;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--oro);
+    margin: 6px 0;
+  }
+
+  #lda-negocio .bagua {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 6px 0;
+  }
+
+  #lda-negocio .bagua-celda {
+    appearance: none;
+    -webkit-appearance: none;
+    font-family: Georgia, serif;
+    color: var(--tinta);
+    border: 1px solid rgba(176, 141, 87, 0.45);
+    border-radius: 10px;
+    background: rgba(246, 237, 225, 0.52);
+    padding: 11px 8px 10px;
+    text-align: center;
+    font-size: 12.2px;
+    line-height: 1.38;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2px;
+    transition: transform 0.12s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  #lda-negocio .bagua-celda:hover {
+    background: #FFFFFF;
+    border-color: var(--burdeos);
+  }
+
+  #lda-negocio .bagua-celda .bg-pos {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tinta-suave);
+    margin-bottom: 2px;
+  }
+
+  #lda-negocio .bagua-celda b {
+    display: block;
+    color: var(--burdeos);
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
+  #lda-negocio .bagua-celda .bg-sub {
+    font-size: 11.6px;
+    color: var(--tinta-suave);
+  }
+
+  #lda-negocio .bagua-celda.puerta-ori {
+    border: 1.5px solid var(--burdeos);
+    background: rgba(123, 30, 43, 0.065);
+  }
+
+  #lda-negocio .bagua-celda.rincon-alerta {
+    border: 1.5px dashed #8A3F3A;
+    background: rgba(176, 141, 87, 0.16);
+  }
+
+  #lda-negocio .bagua-celda.activa {
+    background: #FFFFFF;
+    border: 2px solid var(--burdeos);
+    box-shadow: 0 4px 14px rgba(123, 30, 43, 0.14);
+    transform: translateY(-1px);
+  }
+
+  #lda-negocio .bagua-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: center;
+    margin-top: 5px;
+  }
+
+  #lda-negocio .tag-bg {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10px;
+    background: var(--burdeos);
+    color: #FAF4EF;
+    letter-spacing: 0.03em;
+  }
+
+  #lda-negocio .tag-bg.alt {
+    background: #8A3F3A;
+  }
+
+  #lda-negocio .bagua-hint-click {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--tinta-suave);
+    font-style: italic;
+    margin: 6px 0 8px;
+  }
+
+  #lda-negocio .bagua-leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    justify-content: center;
+    font-size: 12.4px;
+    color: var(--tinta-suave);
+    margin: 6px 0 14px;
+  }
+
+  #lda-negocio .bagua-leyenda span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  #lda-negocio .ley-muestra {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  #lda-negocio .ley-muestra.p {
+    border: 1.5px solid var(--burdeos);
+    background: rgba(123, 30, 43, 0.1);
+  }
+
+  #lda-negocio .ley-muestra.a {
+    border: 1.5px dashed #8A3F3A;
+    background: rgba(176, 141, 87, 0.22);
+  }
+
+  #lda-negocio .ley-muestra.s {
+    border: 2px solid var(--burdeos);
+    background: #FFFFFF;
+  }
+
+  #lda-negocio .bagua-detalle {
+    background: #FFFFFF;
+    border: 1px solid rgba(176, 141, 87, 0.55);
+    border-left: 4px solid var(--burdeos);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 18px;
+    margin: 10px 0 22px;
+    box-shadow: 0 4px 14px rgba(59, 36, 22, 0.05);
+  }
+
+  #lda-negocio .bagua-detalle .bd-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 12px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(176, 141, 87, 0.28);
+  }
+
+  #lda-negocio .bagua-detalle .bd-head strong {
+    color: var(--burdeos);
+    font-size: 18px;
+    font-weight: normal;
+    font-style: italic;
+  }
+
+  #lda-negocio .bagua-detalle .bd-head span {
+    font-size: 12.2px;
+    color: var(--tinta-suave);
+  }
+
+  #lda-negocio .bagua-detalle p {
+    margin: 0 0 8px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    text-align: left;
+  }
+
+  #lda-negocio .bagua-detalle p:last-child {
+    margin-bottom: 0;
+  }
+
+  #lda-negocio .bagua-detalle .bd-lbl {
+    color: var(--burdeos);
+    font-style: italic;
+  }
+
+  #lda-negocio .bagua-lista-item {
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed rgba(176, 141, 87, 0.3);
+    text-align: left;
+    font-size: 14.6px;
+    line-height: 1.62;
+  }
+
+  #lda-negocio .bagua-lista-item:last-child {
+    border-bottom: 0;
+    margin-bottom: 6px;
+  }
+
+  #lda-negocio .bagua-lista-item b {
+    color: var(--burdeos);
+    font-weight: normal;
+    font-style: italic;
+  }
+
+  #lda-negocio .bagua-lista-item .bl-gesto {
+    display: block;
+    margin-top: 4px;
+    font-size: 13.8px;
+    color: var(--tinta-fuerte);
+  }
+
+  #lda-negocio ul {
+    margin: 0 0 16px;
+    padding-left: 20px;
+    font-size: 15px;
+  }
+
+  #lda-negocio li {
+    margin-bottom: 10px;
+    text-align: justify;
+  }
+
+  #lda-negocio .plan-lista {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 10px;
+  }
+
+  #lda-negocio .plan-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 13px 15px;
+    margin-bottom: 10px;
+    background: #FFFFFF;
+    border: 1px solid rgba(176, 141, 87, 0.36);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+  }
+
+  #lda-negocio .plan-item:hover {
+    background: rgba(246, 237, 225, 0.65);
+  }
+
+  #lda-negocio .plan-item input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    margin-top: 4px;
+    accent-color: #7B1E2B;
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 0;
+  }
+
+  #lda-negocio .plan-item .plan-texto {
+    font-size: 14.8px;
+    line-height: 1.65;
+    text-align: left;
+  }
+
+  #lda-negocio .plan-item .plan-texto strong {
+    color: var(--burdeos);
+    font-weight: normal;
+    font-style: italic;
+  }
+
+  #lda-negocio .plan-item.hecho {
+    background: rgba(246, 237, 225, 0.5);
+    opacity: 0.72;
+  }
+
+  #lda-negocio .plan-item.hecho .plan-texto {
+    text-decoration: line-through;
+    color: var(--tinta-suave);
+  }
+
+  #lda-negocio .acciones-finales {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(176, 141, 87, 0.35);
+  }
+
+  #lda-negocio .canvas-preview-wrap {
+    margin: 22px auto 6px;
+    text-align: center;
+  }
+
+  #lda-negocio #lda-negocio-canvas {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    border-radius: 14px;
+    box-shadow: 0 10px 26px rgba(53, 28, 38, 0.18);
+    display: block;
+    margin: 0 auto;
+  }
+
+
+
+  /* --- Nuevos bloques integrados --- */
+  #lda-negocio .doble-linea-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 14px 0 18px;
+  }
+
+  #lda-negocio .linea-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(176, 141, 87, 0.44);
+    border-top: 3px solid var(--burdeos);
+    border-radius: 10px;
+    padding: 13px 15px;
+  }
+
+  #lda-negocio .linea-card.interior {
+    border-top-color: var(--oro);
+  }
+
+  #lda-negocio .linea-card .lc-lbl {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--oro);
+    margin-bottom: 4px;
+  }
+
+  #lda-negocio .linea-card .lc-tit {
+    display: block;
+    font-size: 15.5px;
+    font-style: italic;
+    color: var(--burdeos);
+    margin-bottom: 5px;
+  }
+
+  #lda-negocio .linea-card p {
+    margin: 0;
+    font-size: 13.8px;
+    line-height: 1.56;
+    text-align: left;
+  }
+
+  #lda-negocio .trio-lsa {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 18px 0 22px;
+  }
+
+  #lda-negocio .lsa-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(176, 141, 87, 0.4);
+    border-radius: 10px;
+    padding: 13px 14px;
+  }
+
+  #lda-negocio .lsa-card.luz { border-left: 3px solid var(--oro); }
+  #lda-negocio .lsa-card.sombra { border-left: 3px solid #8A3F3A; }
+  #lda-negocio .lsa-card.ajuste { border-left: 3px solid var(--burdeos); }
+
+  #lda-negocio .lsa-card .lsa-lbl {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--burdeos);
+    margin-bottom: 5px;
+  }
+
+  #lda-negocio .lsa-card p {
+    margin: 0;
+    font-size: 13.6px;
+    line-height: 1.55;
+    text-align: left;
+  }
+
+  #lda-negocio .fs-detalles-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 18px 0 12px;
+  }
+
+  #lda-negocio .fs-det-card {
+    background: rgba(246, 237, 225, 0.56);
+    border: 1px solid rgba(176, 141, 87, 0.42);
+    border-radius: 10px;
+    padding: 13px 15px;
+  }
+
+  #lda-negocio .fs-det-card .fd-lbl {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--burdeos);
+    margin-bottom: 6px;
+  }
+
+  #lda-negocio .fs-det-card p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.58;
+    text-align: left;
+  }
+
+  #lda-negocio .swatches-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+    margin-top: 2px;
+  }
+
+  #lda-negocio .swatch-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.4px;
+    color: var(--tinta-fuerte);
+  }
+
+  #lda-negocio .swatch-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid rgba(59, 36, 22, 0.25);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  #lda-negocio .recibidor-box {
+    background: #FFFFFF;
+    border: 1px solid rgba(176, 141, 87, 0.52);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin: 18px 0 22px;
+  }
+
+  #lda-negocio .recibidor-box .rb-head {
+    display: block;
+    color: var(--burdeos);
+    font-style: italic;
+    font-size: 17px;
+    margin: 0 0 4px;
+  }
+
+  #lda-negocio .recibidor-box .rb-sub {
+    display: block;
+    font-size: 13.4px;
+    color: var(--tinta-suave);
+    margin: 0 0 12px;
+  }
+
+  #lda-negocio .recibidor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  #lda-negocio .rec-col {
+    background: rgba(246, 237, 225, 0.48);
+    border: 1px solid rgba(176, 141, 87, 0.34);
+    border-radius: 9px;
+    padding: 12px 14px;
+  }
+
+  #lda-negocio .rec-col b {
+    display: block;
+    font-weight: normal;
+    font-style: italic;
+    color: var(--burdeos);
+    font-size: 14.8px;
+    margin-bottom: 5px;
+  }
+
+  #lda-negocio .rec-col p {
+    margin: 0;
+    font-size: 13.9px;
+    line-height: 1.56;
+    text-align: left;
+  }
+
+  #lda-negocio .arcano-box {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(246, 237, 225, 0.85) 0%, #FFFFFF 100%);
+    border: 1px solid rgba(176, 141, 87, 0.58);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 16px 0 18px;
+  }
+
+  #lda-negocio .arcano-medallon {
+    width: 82px;
+    height: 108px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--burdeos-tarj);
+    border: 2px solid var(--oro);
+    box-shadow: inset 0 0 0 4px rgba(216, 192, 148, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: #F7E7B8;
+    text-align: center;
+    padding: 6px;
+  }
+
+  #lda-negocio .arcano-medallon .am-rom {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: #E8D9C5;
+  }
+
+  #lda-negocio .arcano-medallon svg {
+    width: 34px;
+    height: 34px;
+    stroke: #D8B36A;
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  #lda-negocio .arcano-txt .ac-eyebrow {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--oro);
+    margin-bottom: 3px;
+  }
+
+  #lda-negocio .arcano-txt h3 {
+    margin: 0 0 6px;
+    color: var(--burdeos);
+    font-style: italic;
+    font-size: 19.5px;
+  }
+
+  #lda-negocio .arcano-txt p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.6;
+    text-align: left;
+  }
+
+  #lda-negocio .arcano-txt .ac-nota {
+    display: block;
+    margin-top: 7px;
+    font-size: 12.6px;
+    color: var(--tinta-suave);
+    font-style: italic;
+  }
+
+  #lda-negocio .bendicion-card {
+    position: relative;
+    background: #FFFFFF;
+    border: 1px solid rgba(176, 141, 87, 0.65);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin: 18px 0;
+    text-align: center;
+    box-shadow: inset 0 0 0 4px rgba(246, 237, 225, 0.72);
+  }
+
+  #lda-negocio .bendicion-card .bc-lbl {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--oro);
+    margin-bottom: 8px;
+  }
+
+  #lda-negocio .bendicion-card p {
+    margin: 0;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.62;
+    color: var(--burdeos);
+    text-align: center;
+  }
+
+  #lda-negocio .escucha-box {
+    background: rgba(246, 237, 225, 0.68);
+    border: 1px solid rgba(176, 141, 87, 0.45);
+    border-left: 3px solid var(--oro);
+    border-radius: 0 10px 10px 0;
+    padding: 15px 18px;
+    margin: 16px 0 8px;
+  }
+
+  #lda-negocio .escucha-box .eb-lbl {
+    display: block;
+    font-size: 11.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--burdeos);
+    margin-bottom: 6px;
+  }
+
+  #lda-negocio .escucha-box p {
+    margin: 0 0 8px;
+    font-size: 14.4px;
+    line-height: 1.6;
+    text-align: left;
+  }
+
+  #lda-negocio .escucha-box p:last-child {
+    margin-bottom: 0;
+  }
+
+  #lda-negocio .gesto-unico-box {
+    background: #FFFFFF;
+    border: 1.5px solid rgba(123, 30, 43, 0.36);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 14px 0 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  #lda-negocio .gesto-unico-box:hover {
+    background: rgba(246, 237, 225, 0.5);
+    border-color: var(--burdeos);
+  }
+
+  #lda-negocio .gesto-unico-row {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  #lda-negocio .gesto-unico-box input[type="checkbox"] {
+    width: 21px;
+    height: 21px;
+    margin-top: 3px;
+    accent-color: #7B1E2B;
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 0;
+  }
+
+  #lda-negocio .gesto-unico-box .gu-motivo {
+    display: block;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--oro);
+    margin-bottom: 4px;
+  }
+
+  #lda-negocio .gesto-unico-box .gu-tit {
+    display: block;
+    font-size: 17px;
+    font-style: italic;
+    color: var(--burdeos);
+    margin-bottom: 6px;
+  }
+
+  #lda-negocio .gesto-unico-box p {
+    margin: 0;
+    font-size: 14.8px;
+    line-height: 1.62;
+    text-align: left;
+  }
+
+  #lda-negocio .gesto-unico-box .gu-estado {
+    display: block;
+    margin-top: 10px;
+    font-size: 12.8px;
+    color: var(--tinta-suave);
+    font-style: italic;
+  }
+
+  #lda-negocio .gesto-unico-box.hecho {
+    background: rgba(246, 237, 225, 0.6);
+    border-color: var(--oro);
+  }
+
+  #lda-negocio .gesto-unico-box.hecho .gu-estado {
+    color: var(--burdeos);
+  }
+
+  #lda-negocio .momento-formula {
+    background: #FFFFFF;
+    border: 1px dashed rgba(176, 141, 87, 0.6);
+    border-radius: 9px;
+    padding: 10px 14px;
+    margin: 8px 0 16px;
+    font-size: 13.6px;
+    color: var(--tinta-fuerte);
+  }
+
+  #lda-negocio .momento-formula strong {
+    color: var(--burdeos);
+    font-weight: normal;
+    font-style: italic;
+  }
+
+
+  #lda-negocio .lda-pie {
+    text-align: center;
+    margin-top: 22px;
+    padding-top: 12px;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--tinta-suave);
+  }
+  #lda-negocio .lda-pie a {
+    color: var(--burdeos);
+    text-decoration: none;
+    border-bottom: 1.5px dotted var(--burdeos);
+    padding-bottom: 1px;
+  }
+  #lda-negocio .lda-pie a:hover {
+    color: var(--burdeos-osc);
+    border-bottom-color: var(--burdeos-osc);
+  }
+
+  @media (max-width: 600px) {
+    #lda-negocio .doble-linea-box,
+    #lda-negocio .trio-lsa,
+    #lda-negocio .fs-detalles-grid,
+    #lda-negocio .recibidor-grid {
+      grid-template-columns: 1fr;
+    }
+    #lda-negocio .arcano-box {
+      flex-direction: column;
+      text-align: center;
+      padding: 16px 14px;
+    }
+    #lda-negocio .arcano-txt p,
+    #lda-negocio .arcano-txt .ac-nota {
+      text-align: left;
+    }
+  }
+
+  @media (max-width: 600px) {
+    #lda-negocio .grid, #lda-negocio .grid-3, #lda-negocio .elem-grid {
+      grid-template-columns: 1fr;
+    }
+    #lda-negocio .card {
+      padding: 22px 16px 26px;
+    }
+    #lda-negocio p, #lda-negocio li {
+      text-align: left;
+    }
+    #lda-negocio .bagua {
+      gap: 6px;
+    }
+    #lda-negocio .bagua-celda {
+      padding: 9px 4px 8px;
+      font-size: 11px;
+    }
+    #lda-negocio .bagua-celda .bg-pos {
+      font-size: 9px;
+    }
+    #lda-negocio .bagua-celda b {
+      font-size: 12px;
+    }
+    #lda-negocio .bagua-celda .bg-sub {
+      font-size: 10.2px;
+    }
+    #lda-negocio .num {
+      font-size: 56px;
+    }
+    #lda-negocio .acciones-finales .btn {
+      width: 100%;
+    }
+  }
+
+  @media print {
+    html, body {
+      background: #FFFFFF !important;
+      padding: 0 !important;
+    }
+    #lda-negocio .no-print, #lda-negocio-form, #lda-negocio .indice-box, #lda-negocio .bagua-tabs, #lda-negocio .bagua-hint-click {
+      display: none !important;
+    }
+    #lda-negocio .card {
+      box-shadow: none !important;
+      border: 0 !important;
+      padding: 0 !important;
+      background: #FFFFFF !important;
+    }
+    #lda-negocio #n-resultado {
+      display: block !important;
+    }
+    #lda-negocio {
+      max-width: 100% !important;
+      color: #222 !important;
+    }
+  }
+</style>
+
+<div id="lda-negocio">
+  <div class="card" id="lda-negocio-form">
+    <div class="guia-rapida">
+      <span class="gr-titulo">¿Primera vez aquí? No hace falta saber nada</span>
+      <ul>
+        <li><strong>Solo tardas 10 segundos:</strong> basta con poner el nombre de tu negocio o el número de tu local. El resto de preguntas son opcionales y solo añaden más detalle.</li>
+        <li><strong>Sin sustos ni supersticiones:</strong> no existen negocios «malditos» ni locales gafes; solo ambientes que agradecen luz, aire, orden y un escaparate que cuente algo.</li>
+        <li><strong>Todo te lo explicamos en sencillo:</strong> mezclamos numerología (el sentido simbólico de los números) y feng shui suave (trucos prácticos de puerta, escaparate, caja y descanso del equipo).</li>
+      </ul>
+    </div>
+
+    <div class="grupo">
+      <p class="grupo-titulo">1. Los datos de tu negocio</p>
+      <p class="grupo-desc">Imagina que llegas a tu local antes de abrir. Levantas la persiana, enciendes la luz y, por un momento, antes de que entre el primer cliente, el negocio está solo contigo. En ese silencio se nota todo: si el sitio respira o está cansado, si invita a entrar o se esconde, si el dinero se mueve o se queda quieto en un rincón. Con el nombre y el número ya podemos sacar tu lectura; si además rellenas calle, planta o código postal, te contamos también cómo se ve desde fuera y el aire del barrio.</p>
+      <div class="grid">
+        <div>
+          <label for="n-nombre">Nombre comercial de tu negocio</label>
+          <input id="n-nombre" type="text" placeholder="Ej. Panadería La Espiga" autocomplete="off">
+          <div class="hint">El nombre que ve la gente en el rótulo, tal cual lo escribes. Es lo que pronuncian al recomendarte.</div>
+        </div>
+        <div>
+          <label for="n-numero">Número del local</label>
+          <input id="n-numero" type="text" placeholder="Ej. 27, 12 bis o 0" autocomplete="off">
+          <div class="hint">El número de la calle donde está tu local. Admite letras (14A, 12 bis) y «0» o «s/n» si no tiene número o trabajas online.</div>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top:16px;">
+        <div>
+          <label for="n-calle">Nombre de la calle <span class="opt">(opcional)</span></label>
+          <input id="n-calle" type="text" placeholder="Ej. Calle Mayor" autocomplete="off">
+          <div class="hint">Solo el nombre; si no quieres ponerlo, déjalo vacío.</div>
+        </div>
+        <div>
+          <label for="n-puerta">Planta o puerta <span class="opt">(opcional)</span></label>
+          <input id="n-puerta" type="text" placeholder="Ej. bajo, 1º B" autocomplete="off">
+          <div class="hint">Si estás en un centro, una galería o un edificio de despachos.</div>
+        </div>
+        <div>
+          <label for="n-cp">Código postal <span class="opt">(opcional)</span></label>
+          <input id="n-cp" type="text" inputmode="numeric" placeholder="Ej. 08001" autocomplete="off">
+          <div class="hint">Sirve para leer el aire del barrio.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grupo">
+      <p class="grupo-titulo">2. Tu historia con este negocio <span style="font-size:13px;font-style:normal;color:var(--tinta-suave);">(todo opcional)</span></p>
+      <p class="grupo-desc">Si rellenas algo aquí, comparamos tu carácter con el de tu negocio y vemos qué etapa toca este año. Si no sabes o no quieres, pasa al punto 3.</p>
+      <div class="grid">
+        <div>
+          <label for="n-nacimiento">Tu fecha de nacimiento <span class="opt">(opcional)</span></label>
+          <input id="n-nacimiento" type="date">
+          <div class="hint">Opcional · para ver qué te ayuda a florecer en este negocio y qué puede chocar un poco.</div>
+        </div>
+        <div>
+          <label for="n-apertura">Fecha de apertura <span class="opt">(opcional)</span></label>
+          <input id="n-apertura" type="date">
+          <div class="hint">Aproximada vale. Es el «nacimiento» de tu negocio: sirve para saber en qué momento de su ciclo de 9 años está.</div>
+        </div>
+        <div>
+          <label for="n-tipo">Tipo de negocio</label>
+          <select id="n-tipo">
+            <option value="">Prefiero no decirlo</option>
+            <option value="tienda">Tienda o comercio</option>
+            <option value="bar">Bar, cafetería o restaurante</option>
+            <option value="taller">Taller o reparaciones</option>
+            <option value="consulta">Consulta o terapias</option>
+            <option value="belleza">Peluquería o estética</option>
+            <option value="oficina">Oficina o despacho</option>
+            <option value="online">Online, sin local</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+        <div>
+          <label for="n-llegada">¿Cómo llegó este local a ti?</label>
+          <select id="n-llegada">
+            <option value="">Prefiero no decirlo</option>
+            <option value="abri">Lo abrí yo desde cero</option>
+            <option value="traspaso">Lo cogí en traspaso</option>
+            <option value="herencia">Es un negocio familiar</option>
+            <option value="alquiler">Alquilé un local que ya existía</option>
+            <option value="anos">Llevamos muchos años en el mismo sitio</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="n-antes">¿Qué hubo antes en este local?</label>
+          <select id="n-antes">
+            <option value="">No lo sé</option>
+            <option value="mismo">Un negocio parecido al mío</option>
+            <option value="distinto">Un negocio muy distinto</option>
+            <option value="cerrado">Estuvo cerrado mucho tiempo</option>
+            <option value="vivienda">Era una vivienda</option>
+            <option value="nuevo">Es un local nuevo, nada antes</option>
+          </select>
+          <div class="hint">Las paredes guardan memoria. Saber qué hubo antes ayuda a entender qué aire te encontraste al llegar.</div>
+        </div>
+        <div class="full">
+          <label for="n-vive">¿Vives donde trabajas?</label>
+          <select id="n-vive">
+            <option value="">Prefiero no decirlo</option>
+            <option value="mismo">Sí, en el mismo sitio</option>
+            <option value="encima">Vivo encima o al lado del local</option>
+            <option value="separado">No, tengo el local separado de casa</option>
+            <option value="casa">Trabajo desde casa, sin local</option>
+          </select>
+          <div class="hint">Para gente que vive y trabaja bajo el mismo techo, como los artesanos de antes.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grupo">
+      <p class="grupo-titulo">3. El aire de tu local</p>
+      <p class="grupo-desc">Esto es feng shui en versión cotidiana: mirar la luz, la puerta, el escaparate y dónde se mueve el dinero. Responde a ojo con lo que primero te venga; si no sabes algo, déjalo en «No lo sé».</p>
+      <div class="grid">
+        <div>
+          <label for="n-orientacion">¿Hacia dónde mira la puerta de tu local?</label>
+          <select id="n-orientacion">
+            <option value="">No lo sé</option>
+            <option value="norte">Norte</option>
+            <option value="sur">Sur</option>
+            <option value="este">Este</option>
+            <option value="oeste">Oeste</option>
+            <option value="noreste">Noreste</option>
+            <option value="sureste">Sureste</option>
+            <option value="suroeste">Suroeste</option>
+            <option value="noroeste">Noroeste</option>
+          </select>
+          <div class="hint">Truco: abre la app de brújula del móvil, ponte de pie en la puerta mirando hacia la calle, y lee el punto cardinal que marca arriba.</div>
+        </div>
+        <div>
+          <label for="n-sol">¿Por dónde entra el sol principal en tu local?</label>
+          <select id="n-sol">
+            <option value="">No lo sé</option>
+            <option value="manana">Por la mañana, al abrir</option>
+            <option value="mediodia">A mediodía, sol alto y largo</option>
+            <option value="tarde">Por la tarde, veo ponerse el sol</option>
+            <option value="nunca">Casi nunca entra sol directo</option>
+          </select>
+          <div class="hint">No pasa nada si es distinto a la puerta: en muchos locales la fachada mira a un lado y el escaparate a otro.</div>
+        </div>
+        <div>
+          <label for="n-escaparate">Tu escaparate o entrada es…</label>
+          <select id="n-escaparate">
+            <option value="">Prefiero no decirlo</option>
+            <option value="invita">Se ve e invita a entrar</option>
+            <option value="pasa">La gente pasa de largo</option>
+            <option value="cargado">Está muy cargado de cosas</option>
+            <option value="sin">No tengo escaparate</option>
+          </select>
+        </div>
+        <div>
+          <label for="n-caja">La caja o el mostrador está…</label>
+          <select id="n-caja">
+            <option value="">Prefiero no decirlo</option>
+            <option value="fondo">Al fondo, se ve la puerta</option>
+            <option value="puerta">Junto a la puerta</option>
+            <option value="espalda">De espaldas a la puerta</option>
+            <option value="sin">No tengo caja como tal</option>
+          </select>
+        </div>
+        <div>
+          <label for="n-preocupa">Lo que hoy más te preocupa es…</label>
+          <select id="n-preocupa">
+            <option value="">Prefiero no decirlo</option>
+            <option value="entran">Entran, pero no compran</option>
+            <option value="noentran">No entra gente</option>
+            <option value="dinero">Mucho trabajo y poco dinero</option>
+            <option value="temporada">Temporadas muertas muy largas</option>
+            <option value="equipo">El equipo o el ambiente</option>
+          </select>
+        </div>
+        <div>
+          <label for="n-rincon">Si tuvieras que elegir un rincón que hoy se siente peor…</label>
+          <select id="n-rincon">
+            <option value="">Ninguno en especial, el local se siente bien</option>
+            <option value="entrada">La entrada o el escaparate</option>
+            <option value="fondo">El fondo del local</option>
+            <option value="almacen">El almacén o la trastienda</option>
+            <option value="bano">El baño</option>
+            <option value="caja">La zona de la caja</option>
+          </select>
+          <div class="hint">Te lo marcaremos luego en el mapa de las 9 áreas y en tu gesto de 5 minutos de hoy para que sepas por dónde empezar.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-wrap">
+      <button class="btn" id="n-btn" type="button">Descubrir la vibración de mi negocio</button>
+    </div>
+    <div class="err" id="n-err"></div>
+    <div class="hint" style="text-align:center;margin-top:14px;">Privacidad: todo se calcula en tu propio móvil u ordenador. Los datos de tu negocio no salen de aquí ni se guardan en ningún servidor.</div>
+  </div>
+
+  <div class="card" id="n-resultado"></div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var raiz = $('lda-negocio');
+
+  var NEGOCIOS = {
+    "1": { nombre: "El negocio que abre camino", elemento: "Fuego", lema: "Aquí la vida te empuja a ser el primero de la calle en algo, con paso firme.",
+      regalo: ["Hay negocios que nacen para ser los primeros de la calle en algo. El tuyo lleva esa chispa: el 1 no espera a que le den permiso, levanta la persiana y dice «aquí estoy». Imagina la mañana en que abriste por primera vez, o esa otra en la que decidiste cambiar el rótulo, el horario o la forma de hacer las cosas sin pedir opinión a nadie. Esa decisión, esa primera luz encendida cuando aún no había clientes, es la energía que este número guarda y te devuelve cada día.",
+        "Su don es la iniciativa y la identidad propia. La gente lo reconoce por su nombre, no por parecerse a otros. En numerología, el 1 es el número del comienzo y de la voluntad: un negocio así atrae a quien busca a alguien que sepa lo que hace y no tiemble al decirlo. Si tú te lo crees, la calle se lo cree."],
+      sombra: ["Su sombra es hacerlo todo solo y cansarse en silencio. El dueño de un negocio 1 suele ser el que abre, el que cierra, el que resuelve y el que no pide ayuda hasta que el cuerpo se la exige. También puede cambiar de rumbo cada vez que duda, y la clientela, que necesita saber qué esperar de ti, se despista.",
+        "Cuando este número se desequilibra, el local se vuelve un espejo de tu prisa: todo urge, nada se delega y el descanso parece un lujo que hay que ganarse. No es que el negocio vaya mal; es que lleva tu ritmo sin freno."],
+      convivencia: "Convivir con un negocio 1 es aprender a mandar sin endurecerse. Te pide una identidad clara —una sola cosa que te diferencie, visible desde la puerta— y a la vez te recuerda que no tienes que demostrar nada cada mañana. El día que delegas una tarea y el mundo no se cae, el negocio respira y tú también.",
+      ajuste: "El ajuste es pequeño y concreto: elige esta semana una sola cosa que te diferencie y ponla donde se vea al entrar. Y delega una tarea, solo una, aunque la hagan distinto a como la harías tú. Tu negocio no está roto, solo necesita un ajuste.",
+      ritual: "Antes de abrir, quédate un minuto en la puerta mirando la calle, con la llave en la mano, y di en silencio qué quieres que pase hoy en tu negocio. Solo eso. El 1 escucha muy bien las intenciones dichas en voz baja." },
+    "2": { nombre: "El negocio que acoge", elemento: "Agua", lema: "Aquí la gente entra por el producto y se queda por el trato.",
+      regalo: ["Hay negocios donde la gente entra por el producto y se queda por el trato. El 2 vibra así: escucha, recuerda el nombre del cliente, pregunta por la madre, por el niño, por aquel encargo de la semana pasada. Imagina la escena de siempre: entra alguien con prisa y cara de mal día, y sale diez minutos después más despacio, como si le hubieran bajado el volumen por dentro. Eso hace un negocio 2 sin proponérselo.",
+        "Su don es la clientela fiel, la que vuelve y trae a otros de la mano. En numerología, el 2 es el número de la escucha, la diplomacia y el vínculo: no gana por gritar más fuerte que el de al lado, gana porque la gente se siente tenida en cuenta. Ese boca a boca no se compra con publicidad."],
+      sombra: ["Su sombra es decir que sí a todo. Cobrar de menos por no incomodar, aceptar encargos imposibles, absorber el mal humor ajeno como si fuera propio. El negocio 2 puede llenarse de favores que no se cobran y de clientes que lo quieren mucho pero lo exprimen sin darse cuenta.",
+        "Cuando se desequilibra, el ambiente se carga: se nota en el aire al entrar, aunque todo esté ordenado. Es el cansancio de quien sostiene a todos y no se sostiene a sí mismo."],
+      convivencia: "Convivir con un negocio 2 es aprender que poner un límite también es una forma de cuidar. Un horario claro, un precio dicho sin pedir perdón, un «esto ya no lo hago» pronunciado con cariño: nada de eso espanta a tu clientela de verdad. Al contrario, la ordena y la tranquiliza.",
+      ajuste: "El ajuste es poner esta semana un solo límite amable y claro, y sostenerlo sin dar explicaciones de más. Tu negocio no está roto, solo necesita un ajuste.",
+      ritual: "Al cerrar, da las gracias en silencio a tres clientes del día, por su nombre si lo sabes. El 2 crece cuando el agradecimiento se nombra." },
+    "3": { nombre: "El negocio que alegra la calle", elemento: "Fuego", lema: "Aquí se oye la vida antes de verse: color, palabra y movimiento.",
+      regalo: ["Hay negocios que se oyen antes de verse: música, colores, conversación, vida. El 3 es expresión pura, y un local así levanta el ánimo de quien pasa por delante. Imagina tu escaparate un sábado por la mañana, la puerta abierta, alguien riéndose dentro, un niño señalando algo en el cristal. Esa escena, repetida, es tu mejor anuncio y no cuesta dinero.",
+        "Su don es atraer miradas y crear ambiente. La gente entra por curiosidad y se queda por alegría. En numerología, el 3 es el número de la creatividad y la palabra: un negocio así vende también lo que cuenta, cómo lo cuenta y la sonrisa con la que lo entrega."],
+      sombra: ["Su sombra es dispersarse: mil ideas, mil productos, mil carteles, y ninguno terminado de cuidar. El escaparate se llena, la trastienda se llena, la cabeza se llena, y el cliente no sabe qué mirar primero. Cuando todo grita, nada se escucha.",
+        "También puede gastar en lo vistoso antes que en lo necesario, y confundir movimiento con avance. Mucho ruido no siempre es mucha venta."],
+      convivencia: "Convivir con un negocio 3 es darle un escenario con orden: pocas cosas, bien puestas, y una historia clara que contar. Tu creatividad no necesita más espacio; necesita un marco. Cuando eliges, tu alegría se vuelve contagiosa en vez de agotadora.",
+      ajuste: "El ajuste es elegir esta semana una sola cosa para lucir en el escaparate y retirar todo lo que ya no dice nada. Deja aire alrededor: el aire también vende. Tu negocio no está roto, solo necesita un ajuste.",
+      ritual: "Pon una canción que te guste antes de abrir y deja que suene entera mientras preparas el local. El 3 se enciende con música y con palabra amable." },
+    "4": { nombre: "El negocio que construye", elemento: "Tierra", lema: "Aquí la palabra se cumple y mañana también estará abierto.",
+      regalo: ["Hay negocios que son como una casa bien hecha: orden, constancia y palabra cumplida. El 4 no promete humo; promete que mañana también estará abierto, a la misma hora, con la misma calidad, y eso hoy vale oro. Imagina al cliente de años que entra sin mirar el horario porque sabe que estás, que le guardas lo suyo, que si dijiste el jueves, el jueves está. Esa confianza se construye despacio y no se cae con una mala temporada.",
+        "Su don es la clientela de años, la que no cambia de sitio por nada. En numerología, el 4 es el número de la estructura, el oficio y el suelo firme: un negocio así es el ancla de su calle, el que da sensación de barrio de verdad."],
+      sombra: ["Su sombra es la rigidez: miedo a cambiar un precio que lleva años igual, un horario que ya no encaja, una costumbre que funcionó en otro tiempo. El negocio 4 puede quedarse mirando cómo la calle cambia a su alrededor sin atreverse a moverse un palmo.",
+        "También carga el cuerpo: muchas horas de pie, poca pausa, y la sensación de que si paras tú, para todo. La constancia sin descanso se convierte en desgaste."],
+      convivencia: "Convivir con un negocio 4 es honrar lo construido sin convertirlo en jaula. Lo que te trajo hasta aquí merece respeto, y a la vez merece revisión: un precio, un proveedor, un rincón del local. Cambiar una cosa pequeña no traiciona tu historia; la mantiene viva.",
+      ajuste: "El ajuste es revisar esta semana un solo papel o un solo gasto, sin prisa, y dejarlo ordenado. Y sentarte diez minutos al día sin hacer nada útil. Tu negocio no está roto, solo necesita un ajuste.",
+      ritual: "Ordena un solo cajón o una sola estantería antes de cerrar, dejándolo mejor de como estaba. El 4 se calma viendo el orden crecer por partes." },
+    "5": { nombre: "El negocio que se mueve", elemento: "Madera", lema: "Aquí la vida entra y sale: novedades, temporadas y calle con paso.",
+      regalo: ["Hay negocios que viven del movimiento: gente que entra y sale, novedades, temporadas, calle con paso. El 5 respira cambio, y cuando se queda quieto, se apaga. Imagina una mañana de mercado, la puerta sin parar, alguien preguntando por lo nuevo, tú recolocando el escaparate porque ayer se te ocurrió otra forma. Esa electricidad es tu combustible.",
+        "Su don es adaptarse rápido y atraer clientela nueva sin esfuerzo aparente. En numerología, el 5 es el número de la libertad, el viaje y los sentidos: un negocio así detecta antes que nadie qué quiere la calle y se lo ofrece sin miedo a probar."],
+      sombra: ["Su sombra es la inconstancia: horarios que cambian, ideas que empiezan y no cuajan, dinero que entra con alegría y se escapa sin saber por dónde. El cliente que vuelve buscando aquello que le gustó y ya no está, aprende a no fiarse del todo.",
+        "También puede aburrirse de lo que funciona y cambiarlo justo cuando empezaba a dar fruto. El movimiento sin eje se convierte en mareo."],
+      convivencia: "Convivir con un negocio 5 es darle un eje fijo para que pueda girar sin caerse: una rutina sagrada, un producto que siempre está, una hora que siempre se cumple. Con ese centro, tu capacidad de cambio se vuelve ventaja y no desorden.",
+      ajuste: "El ajuste es fijar una sola rutina diaria y cumplirla una semana entera, pase lo que pase. Todo lo demás puede moverse. Tu negocio no está roto, solo necesita un ajuste.",
+      ritual: "Abre la puerta de par en par cinco minutos al empezar el día y deja que entre aire nuevo de verdad. El 5 piensa mejor con el aire circulando." },
+    "6": { nombre: "El negocio que cuida", elemento: "Tierra", lema: "Aquí el barrio entra como quien entra en casa de la familia.",
+      regalo: ["Hay negocios que son un segundo hogar para el barrio. El 6 cuida: del cliente, del equipo y del detalle. Imagina la escena: entra la vecina de siempre, le preguntas por su marido que estaba pachucho, le preparas lo de siempre sin que lo pida, y al salir te dice «menos mal que estáis aquí». Esa frase, repetida por mucha gente, es el patrimonio invisible de un negocio 6.",
+        "Su don es la fidelidad y el boca a boca de familia, el más fuerte de todos. En numerología, el 6 es el número del hogar, la responsabilidad amorosa y la belleza cotidiana: un negocio así no compite por precio, compite por pertenencia, y ahí casi nadie le gana."],
+      sombra: ["Su sombra es cargar con todo: los problemas del equipo, los favores sin cobrar, la culpa cuando algo sale mal aunque no sea tuya. El dueño de un negocio 6 se convierte en padre o madre de medio barrio, y se olvida de que también tiene una casa y un cuerpo que cuidar.",
+        "Cuando se desequilibra, el local huele a cansancio aunque esté limpio. Es el peso de cuidar sin recibir."],
+      convivencia: "Convivir con un negocio 6 es aprender a recibir también: aceptar ayuda, cobrar lo justo, descansar sin sentir que abandonas a nadie. Tu clientela no te quiere agotado; te quiere ahí muchos años. Cuidarte es parte del negocio, no un premio para cuando sobre tiempo.",
+      ajuste: "El ajuste es reservarte diez minutos al día, dentro del horario, para ti y sin culpa. Y cobrar un favor que llevas tiempo regalando. Tu negocio no está roto, solo necesita un ajuste.",
+      ritual: "Pon una planta viva cerca de la caja y riégala tú, despacio, una vez por semana. El 6 entiende el lenguaje de cuidar algo que crece." },
+    "7": { nombre: "El negocio que guarda el oficio", elemento: "Agua", lema: "Aquí se nota la mano de quien sabe, aunque hable bajito.",
+      regalo: ["Hay negocios de oficio profundo, donde se nota la mano de quien sabe. El 7 no necesita gritar: su calidad habla bajito y la gente la escucha. Imagina al cliente que cruza media ciudad porque «solo tú lo haces así», o el que entra recomendado por alguien que le dijo «ve ahí, que saben». Esa reputación no se anuncia; se transmite de persona a persona, como los secretos buenos.",
+        "Su don es la especialización y el respeto. En numerología, el 7 es el número del estudio, la intuición y lo invisible bien hecho: un negocio así atrae a quien busca justo eso y no otra cosa, y ese cliente no regatea porque sabe lo que vale."],
+      sombra: ["Su sombra es esconderse: no mostrarse, no explicar lo que hace, no poner ni un cartel, y que solo le conozcan los de siempre. El oficio guardado en un cajón no alimenta a nadie, por bueno que sea.",
+        "También puede volverse desconfiado con lo nuevo y quedarse solo con su manera de hacer las cosas, mientras la calle aprende a buscar en otra parte."],
+      convivencia: "Convivir con un negocio 7 es encontrar tu manera tranquila de mostrarte: no hace falta gritar ni bailar en redes, basta contar una cosa de tu oficio con orgullo sereno, en el escaparate o a un cliente. Lo que se nombra, se encuentra.",
+      ajuste: "El ajuste es contar esta semana una sola cosa de tu oficio, visible desde la puerta, con palabras sencillas. Tu negocio no está roto, solo necesita un ajuste.",
+      ritual: "Antes de abrir, toca tus herramientas o tu mostrador un momento en silencio, como quien saluda. El 7 trabaja mejor cuando empieza desde dentro." },
+    "8": { nombre: "El negocio que prospera", elemento: "Tierra", lema: "Aquí el trabajo se convierte en resultado y el dinero se mueve con orden.",
+      regalo: ["Hay negocios con vocación de crecer y de que el dinero se mueva con orden. El 8 es abundancia con estructura: cuentas claras, ambición sana y la sensación de que cada esfuerzo deja algo. Imagina el día en que miras los números y, por fin, cuadran con lo que has trabajado; o esa oportunidad que llega porque alguien te vio serio, capaz, de fiar. Ese reconocimiento es el idioma natural de este número.",
+        "Su don es convertir el trabajo en resultado y atraer oportunidades de más nivel. En numerología, el 8 es el número del poder bien usado, la gestión y la cosecha: un negocio así inspira confianza a clientes, proveedores y bancos, porque se nota que hay mando y hay orden."],
+      sombra: ["Su sombra es trabajar solo por el número y perder el alma del negocio, o apretar tanto —al equipo, a los precios, a ti mismo— que algo se rompe. El 8 desequilibrado convierte cada día en una examen y cada cliente en una cifra.",
+        "También puede costarle delegar el dinero y vivir con la libreta en la cabeza a todas horas, incluso en casa, incluso de noche."],
+      convivencia: "Convivir con un negocio 8 es recordar para qué quieres prosperar. El dinero es un medio que da calma y opciones, no un juez. Cuando miras las cuentas una vez por semana con serenidad, en vez de cada hora con angustia, el negocio y tú volvéis a ser equipo.",
+      ajuste: "El ajuste es mirar los números una vez esta semana, con calma y a una hora fija, y agradecer en voz alta lo que sí ha entrado. Tu negocio no está roto, solo necesita un ajuste.",
+      ritual: "Deja la caja ordenada y contada antes de cerrar, sin prisa, como quien cierra bien una puerta. El 8 descansa cuando el dinero queda en su sitio." },
+    "9": { nombre: "El negocio que sirve", elemento: "Fuego", lema: "Aquí la gente llega con un problema y se va más ligera.",
+      regalo: ["Hay negocios que existen para ayudar: la gente llega con un problema y se va más ligera. El 9 es servicio y corazón grande, y eso se nota desde la puerta. Imagina a esa clienta que entró casi llorando por un apuro y salió respirando, diciendo «gracias por tratarme así». Esas escenas no salen en la contabilidad, pero son las que sostienen un negocio cuando vienen las temporadas malas.",
+        "Su don es la recomendación sincera y una clientela que le defiende como a uno de la familia. En numerología, el 9 es el número de la compasión, el cierre de ciclos y lo universal: un negocio así tiene sentido más allá de vender, y la gente lo percibe aunque no sepa explicarlo."],
+      sombra: ["Su sombra es dar de más y cobrar de menos, hasta quedarse sin fuerza para seguir ayudando. El dueño de un negocio 9 regala tiempo, consejo y a veces hasta producto, y luego se pregunta por qué a fin de mes no llega.",
+        "También le cuesta cerrar etapas: productos que ya no, clientes que drenan, costumbres que cumplieron. Soltar le parece traicionar."],
+      convivencia: "Convivir con un negocio 9 es entender que cobrar lo justo no apaga tu luz; la mantiene encendida. Tu trabajo también merece latir, y tu familia también merece que llegues a casa con algo más que cansancio.",
+      ajuste: "El ajuste es cobrar esta semana, sin pedir perdón, algo que llevas tiempo haciendo gratis. Y soltar una sola cosa que ya cumplió. Tu negocio no está roto, solo necesita un ajuste.",
+      ritual: "Al cerrar, piensa en una persona a la que hoy hayas ayudado de verdad y deséale bien en silencio. El 9 se recarga recordando para qué está." },
+    "11": { nombre: "El negocio que inspira", elemento: "Metal", lema: "Aquí la gente sale pensando algo nuevo, casi sin saber por qué.",
+      regalo: ["Hay negocios que iluminan un poco a quien entra, casi sin proponérselo. El 11 es intuición y mensaje: la gente sale pensando algo nuevo. Imagina una conversación breve en tu mostrador que le cambia el día a alguien, o ese detalle en tu local —una frase, una luz, un orden especial— que hace que la gente se quede un poco más de lo previsto. Eso no es decoración; es tu frecuencia.",
+        "Su don es atraer a quien busca algo más que un producto: busca sentido. En numerología, el 11 es un número maestro, el del mensajero y la inspiración: un negocio así puede convertirse en referencia de su calle sin hacer ruido, solo siendo coherente."],
+      sombra: ["Su sombra es la sensibilidad extrema: días de mucha luz y días de querer cerrar la persiana y desaparecer. El dueño de un negocio 11 percibe el ambiente antes que nadie, y eso cansa si no hay un rincón donde bajar el volumen.",
+        "También puede dudar de su propio mensaje y esconder justo lo que le hace distinto, por miedo a parecer raro."],
+      convivencia: "Convivir con un negocio 11 es proteger tu sensibilidad como se protege una herramienta fina: menos estímulos, un rincón de calma, y permiso para no estar disponible para todo el mundo a todas horas. Tu diferencia no es un defecto; es tu escaparate verdadero.",
+      ajuste: "El ajuste es bajar el ruido del local esta semana: menos carteles, menos estímulos, y un rincón tranquilo para ti. Tu negocio no está roto, solo necesita un ajuste.",
+      ritual: "Enciende una luz cálida pequeña al abrir, siempre la misma, como quien enciende un faro. El 11 se orienta con símbolos sencillos y repetidos." },
+    "22": { nombre: "El negocio que levanta algo grande", elemento: "Tierra", lema: "Aquí una idea pequeña tiene vocación de obra mayor.",
+      regalo: ["Hay negocios que nacen pequeños con vocación de obra mayor. El 22 construye a lo grande, paso a paso, sin perder el suelo. Imagina tu local hoy y, superpuesta, la imagen de lo que puede llegar a ser: más equipo, más espacio, un nombre que la gente de otros barrios conoce. Esa visión no es fantasía; es el plano que este número trae de fábrica.",
+        "Su don es convertir una idea en algo sólido que da trabajo y deja huella en el barrio. En numerología, el 22 es un número maestro, el del constructor: une la inspiración del 11 con la estructura del 4, y por eso puede levantar cosas que duran generaciones."],
+      sombra: ["Su sombra es exigirse como si ya fuera grande y frustrarse con el tamaño de hoy. El dueño de un negocio 22 se compara con empresas de otro nivel y se olvida de que toda obra grande empezó con un primer ladrillo puesto sin prisa.",
+        "También puede cargar sobre sus hombros el sueño entero y no repartirlo, hasta que el peso le quita las ganas que lo empezaron."],
+      convivencia: "Convivir con un negocio 22 es dividir el sueño en pasos de semana y celebrar cada uno. No necesitas ser grande hoy; necesitas avanzar hoy. La obra se levanta igual que se levantó tu local: un día, una decisión, un paso.",
+      ajuste: "El ajuste es elegir un solo paso del sueño grande y hacerlo esta semana, aunque sea pequeño. Y celebrarlo al hacerlo. Tu negocio no está roto, solo necesita un ajuste.",
+      ritual: "Escribe en un papel, a mano, cómo quieres ver tu negocio dentro de un año, y guárdalo en un cajón del mostrador. El 22 trabaja mejor con el plano cerca." },
+    "33": { nombre: "El negocio que abraza al barrio", elemento: "Fuego", lema: "Aquí se cuentan las penas y las alegrías: es corazón del barrio.",
+      regalo: ["Hay negocios que son corazón del barrio: ahí se cuentan las penas y las alegrías. El 33 une servicio y amor, y la gente lo siente como casa. Imagina tu local en una mañana cualquiera, con la vecina que viene a por pan y se queda a contar, el jubilado que tiene su hora, la madre primeriza que encuentra consejo y calma. Ese tejido invisible es tu verdadera facturación de fondo.",
+        "Su don es una comunidad fiel que le sostiene en las temporadas malas. En numerología, el 33 es un número maestro, el del maestro que cuida: un negocio así enseña sin dar clases, solo con su manera de tratar a la gente."],
+      sombra: ["Su sombra es olvidarse de sí mismo por cuidar a todos los demás. El dueño de un negocio 33 puede terminar siendo el sostén emocional de medio barrio y llegar a casa vacío, sin que nadie le pregunte cómo está él.",
+        "También le cuesta poner precios y límites, porque todo le parece familia. Y la familia, a veces, también tiene que aprender a respetar la puerta."],
+      convivencia: "Convivir con un negocio 33 es dejarte cuidar también: aceptar ayuda, cobrar lo justo y descansar sin culpa. El barrio te quiere bien y te quiere muchos años; tu descanso forma parte del servicio.",
+      ajuste: "El ajuste es aceptar esta semana una ayuda que te ofrezcan, sin devolverla al instante. Recibir también es parte del latido. Tu negocio no está roto, solo necesita un ajuste.",
+      ritual: "Deja cada mañana un detalle bonito en la entrada —una flor, una pizarra con una frase amable, la puerta bien abierta— como quien pone la mesa para los suyos." }
+  };
+
+  var EXTRAS = {
+    "1": { luz: "Claridad, empuje, identidad propia y valentía para abrir etapa nueva.", sombra: "Prisa constante, dificultad para pedir ayuda y no saber parar.", ajuste: "Una sola cosa que te diferencie, visible desde la puerta, y delegar una tarea esta semana.",
+      tonos: [{ nombre: "Crema cálido", hex: "#F5ECE0" }, { nombre: "Terracota suave", hex: "#C27D65" }, { nombre: "Arena tostada", hex: "#D8C1A0" }],
+      materiales: "Cerámica mate, madera cálida, algodón grueso y un toque discreto de latón.", planta: "Sansevieria o romero en maceta de barro, cerca de la entrada", aroma: "Naranja dulce con una pizca de romero",
+      poner: "Un rótulo claro que se lea de lejos, una lámpara de luz cálida y algo vertical que invite a entrar con calma.", evitar: "Listas de recados a la vista, papeles acumulados en el mostrador o una luz blanca demasiado fría nada más abrir.",
+      gesto: "Apoya el móvil en la trastienda, despeja el mostrador y respira hondo tres veces antes de abrir. Empieza el día mandando tú, no las prisas.",
+      arcano_num: "I", arcano_nombre: "El Mago", arcano_simbolo: "mago", arcano_msg: "El guardián simbólico de tu puerta te recuerda que en este negocio ya tienes herramientas de sobra para empezar de nuevo: no hace falta esperar al lunes ni a tenerlo todo perfecto.",
+      micro: "Enciende una vela blanca pequeña cinco minutos antes de abrir (siempre vigilada) y di en silencio qué etapa quieres abrir con paso sereno.",
+      bendicion: ["Que esta puerta guarde mi calma y mi rumbo,", "que quien entre encuentre claridad,", "y que mi trabajo florezca sin prisa."],
+      florecer: "Te ayuda a florecer sentir que decides: tu horario, tu manera, tu nombre bien puesto.", chocar: "Puede chocar la sensación de llevarlo todo solo y de no poder bajar la guardia ni en casa." },
+    "2": { luz: "Escucha, confianza y clientela fiel que trae a otros de la mano.", sombra: "Decir que sí a todo, cobrar de menos y absorber el mal humor ajeno.", ajuste: "Un límite amable y claro, sostenido sin dar explicaciones de más.",
+      tonos: [{ nombre: "Rosa empolvado", hex: "#E8CFC8" }, { nombre: "Verde salvia", hex: "#B7C4B0" }, { nombre: "Marfil", hex: "#F7F1E3" }],
+      materiales: "Madera clara, lino, cerámica suave y cristal sin estridencias.", planta: "Potos o cuna de Moisés, que agradecen el trato diario", aroma: "Lavanda suave o flor de azahar",
+      poner: "Un detalle que diga «aquí se te escucha»: un banco o silla cómoda, agua o caramelos para quien espera.", evitar: "Carteles con demasiadas normas y prohibiciones nada más entrar; tu fuerza es la acogida, no el reglamento.",
+      gesto: "Escribe en un papel un límite que llevas tiempo queriendo poner y déjalo a la vista solo para ti hoy. Mañana lo dices en voz alta.",
+      arcano_num: "II", arcano_nombre: "La Sacerdotisa", arcano_simbolo: "luna", arcano_msg: "La guardiana simbólica de tu negocio te recuerda que tu intuición con la gente es tu mejor herramienta: escúchala antes que al ruido de fuera.",
+      micro: "Antes de abrir, quédate un minuto en silencio dentro del local y escucha cómo suena vacío. Ese silencio es tu punto de partida.",
+      bendicion: ["Que quien entre se sienta escuchado,", "que mi trato sea puente y no carga,", "y que la confianza vuelva cada día."],
+      florecer: "Te ayuda a florecer el vínculo: conocer a tu gente y que te conozcan.", chocar: "Puede chocar cargar con los problemas de todos y olvidarte de los tuyos." },
+    "3": { luz: "Alegría, color, palabra viva y un escaparate que se oye antes de verse.", sombra: "Dispersión: mil ideas y mil carteles, y nada terminado de cuidar.", ajuste: "Una sola cosa luciendo en el escaparate, con aire alrededor.",
+      tonos: [{ nombre: "Amarillo miel", hex: "#E9C46A" }, { nombre: "Coral suave", hex: "#E9A08B" }, { nombre: "Verde hoja", hex: "#9DBE8C" }],
+      materiales: "Madera pintada, fibras naturales, papel bonito y algún toque de color vivo.", planta: "Una planta con flor o de hoja alegre junto al escaparate", aroma: "Limón y hierbabuena, fresco y despierto",
+      poner: "Un solo mensaje grande y claro en el cristal, y música suave que se oiga desde la puerta.", evitar: "Diez carteles pequeños compitiendo entre sí; cuando todo grita, nada se escucha.",
+      gesto: "Retira hoy tres cosas del escaparate y deja respirar lo que quede. Mira el resultado desde la acera de enfrente.",
+      arcano_num: "III", arcano_nombre: "La Emperatriz", arcano_simbolo: "flor", arcano_msg: "La guardiana simbólica de tu negocio te recuerda que tu creatividad es abundancia: lo que creas con alegría, la calle lo recibe con alegría.",
+      micro: "Cambia un solo detalle del escaparate hoy, aunque sea mover una pieza de sitio, y obsérvalo como si fueras un cliente nuevo.",
+      bendicion: ["Que mi puerta tenga color y palabra buena,", "que la alegría entre antes que la prisa,", "y que mi creatividad encuentre su marco."],
+      florecer: "Te ayuda a florecer expresarte: contar lo que haces a tu manera.", chocar: "Puede chocar dispersarte en mil frentes y no cerrar ninguno." },
+    "4": { luz: "Constancia, palabra cumplida y clientela de años que no cambia de sitio.", sombra: "Rigidez y miedo a cambiar un precio, un horario o una costumbre.", ajuste: "Revisar un solo papel o un solo gasto, sin prisa, y sentarte diez minutos al día.",
+      tonos: [{ nombre: "Tierra cocida", hex: "#B07A5B" }, { nombre: "Verde musgo", hex: "#7D8C6F" }, { nombre: "Hueso", hex: "#EFE6D8" }],
+      materiales: "Madera maciza, piedra, hierro forjado y tejidos gruesos que duran.", planta: "Una planta resistente y longeva, como un ficus o una sansevieria grande", aroma: "Cedro o sándalo suave, a taller y a raíz",
+      poner: "El horario bien visible y cumplido, y un rincón ordenado que hable de tu oficio.", evitar: "Cambios bruscos de imagen cada dos meses; tu clientela te busca por tu estabilidad.",
+      gesto: "Ordena un solo cajón o una sola estantería dejándolo mejor de como estaba. El orden por partes también es progreso.",
+      arcano_num: "IV", arcano_nombre: "El Emperador", arcano_simbolo: "torre", arcano_msg: "El guardián simbólico de tu negocio te recuerda que tu estructura es tu tesoro: lo que has construido con constancia no lo tumba una mala temporada.",
+      micro: "Apoya la mano en tu mostrador o tu mesa de trabajo un momento y agradece los años que lleva sosteniéndote.",
+      bendicion: ["Que mi palabra valga y se cumpla,", "que mi suelo sea firme y mi paso sereno,", "y que lo construido me sostenga muchos años."],
+      florecer: "Te ayuda a florecer la rutina bien hecha y ver el fruto del tiempo.", chocar: "Puede chocar el miedo a cambiar lo que ya no funciona." },
+    "5": { luz: "Movimiento, adaptación rápida y clientela nueva que llega sola.", sombra: "Inconstancia: horarios que cambian y dinero que entra y se escapa.", ajuste: "Una rutina sagrada diaria que se cumpla pase lo que pase.",
+      tonos: [{ nombre: "Azul aire", hex: "#A8C3CF" }, { nombre: "Blanco roto", hex: "#F4EFE6" }, { nombre: "Ocre claro", hex: "#D9B380" }],
+      materiales: "Materiales ligeros y móviles: mimbre, cristal, metal fino, muebles que se recolocan fácil.", planta: "Una planta colgante o trepadora, que se mueve y crece a su aire", aroma: "Menta o eucalipto, aire nuevo en el local",
+      poner: "Un rincón de novedades que cambie cada semana: tu clientela viene a ver qué hay de nuevo.", evitar: "Dejar el escaparate igual meses enteros; tu negocio se apaga cuando nada se mueve.",
+      gesto: "Abre la puerta de par en par cinco minutos y ventila el local entero. Aire nuevo, ideas nuevas.",
+      arcano_num: "V", arcano_nombre: "El Hierofante", arcano_simbolo: "llave", arcano_msg: "El guardián simbólico de tu negocio te recuerda que tu experiencia vale: lo que has aprendido moviéndote puede enseñar a otros y darte un sitio propio.",
+      micro: "Recoloca hoy una sola pieza del local a un sitio mejor y observa cómo cambia el recorrido de quien entra.",
+      bendicion: ["Que el aire circule y traiga gente buena,", "que mi cambio tenga un eje firme,", "y que cada temporada me encuentre despierto."],
+      florecer: "Te ayuda a florecer la novedad y el contacto con gente distinta cada día.", chocar: "Puede chocar la rutina larga y sentirte encerrado en tu propio negocio." },
+    "6": { luz: "Cuidado, pertenencia y el boca a boca de familia, el más fuerte de todos.", sombra: "Cargar con todo: favores sin cobrar y culpa cuando algo sale mal.", ajuste: "Diez minutos al día para ti, sin culpa, y cobrar un favor regalado.",
+      tonos: [{ nombre: "Rosa cálido", hex: "#E3B7A7" }, { nombre: "Verde suave", hex: "#A9BFA5" }, { nombre: "Crema", hex: "#F6EDE1" }],
+      materiales: "Madera cálida, tejidos suaves, cerámica artesana y luz de sobremesa.", planta: "Una planta que florezca o dé fruto, cerca de la caja", aroma: "Vainilla suave o manzana y canela, a casa",
+      poner: "Un detalle de hogar en la entrada: una planta cuidada, una foto bonita, algo que diga «aquí se cuida».", evitar: "Convertir el mostrador en mesa de favores y recados de todo el barrio sin límite.",
+      gesto: "Riega despacio la planta de la caja y quédate ese minuto sin mirar el móvil. Cuidar también es parar.",
+      arcano_num: "VI", arcano_nombre: "Los Enamorados", arcano_simbolo: "corazon", arcano_msg: "El guardián simbólico de tu negocio te recuerda que tu fuerza es el vínculo: la gente vuelve porque se siente querida, y eso no tiene precio ni copia.",
+      micro: "Deja hoy una nota amable escrita a mano en un pedido o una bolsa. El detalle pequeño es tu firma.",
+      bendicion: ["Que mi negocio sea casa para quien entra,", "que yo también reciba cuidado,", "y que el barrio me sostenga como yo lo sostengo."],
+      florecer: "Te ayuda a florecer sentirte parte de una comunidad que te conoce.", chocar: "Puede chocar olvidarte de ti por cuidar a todos los demás." },
+    "7": { luz: "Oficio profundo, especialización y una reputación que viaja de persona a persona.", sombra: "Esconderse: no mostrarse ni explicar lo que se hace.", ajuste: "Contar una cosa de tu oficio, visible desde la puerta, en palabras sencillas.",
+      tonos: [{ nombre: "Azul profundo suave", hex: "#7E93A8" }, { nombre: "Gris perla", hex: "#CFC8BE" }, { nombre: "Marfil", hex: "#F7F1E3" }],
+      materiales: "Madera oscura, cuero, papel, herramientas bien cuidadas a la vista.", planta: "Una planta discreta y elegante, sin estridencias", aroma: "Incienso muy suave o madera de cedro",
+      poner: "Una muestra de tu oficio bien presentada, con una frase breve que explique qué haces y por qué así.", evitar: "Esconder tu trabajo tras una puerta sin rótulo claro; lo que no se nombra, no se encuentra.",
+      gesto: "Escribe en una tarjeta, a mano, una frase sobre tu oficio y ponla hoy en el escaparate o el mostrador.",
+      arcano_num: "VII", arcano_nombre: "El Carro", arcano_simbolo: "estrella", arcano_msg: "El guardián simbólico de tu negocio te recuerda que tu rumbo es tuyo: avanza a tu ritmo, con las riendas en la mano, sin compararte con la calle entera.",
+      micro: "Trabaja hoy diez minutos en silencio total, sin radio ni móvil, solo tú y tu oficio. Ahí está tu centro.",
+      bendicion: ["Que mi oficio hable por mí,", "que quien me busque me encuentre,", "y que mi silencio sea raíz, no escondite."],
+      florecer: "Te ayuda a florecer profundizar: formarte, especializarte, hacer mejor lo tuyo.", chocar: "Puede chocar tener que venderte y mostrarte más de lo que te apetece." },
+    "8": { luz: "Resultado, gestión clara y oportunidades de más nivel.", sombra: "Trabajar solo por el número y apretar hasta que algo se rompe.", ajuste: "Mirar las cuentas una vez por semana, con calma y a hora fija.",
+      tonos: [{ nombre: "Dorado suave", hex: "#C9A86A" }, { nombre: "Burdeos", hex: "#7B1E2B" }, { nombre: "Crema", hex: "#F6EDE1" }],
+      materiales: "Madera noble, latón, cuero y detalles que digan solvencia sin ostentación.", planta: "Una planta frondosa y sana en el fondo izquierda del local", aroma: "Canela y naranja, cálido y próspero",
+      poner: "Precios claros y visibles, y la caja ordenada: la claridad con el dinero atrae dinero.", evitar: "Precios escondidos o «ya te digo» que generan desconfianza en quien entra.",
+      gesto: "Cuenta y ordena la caja despacio antes de cerrar, agradeciendo en voz alta lo que hoy ha entrado.",
+      arcano_num: "VIII", arcano_nombre: "La Fuerza", arcano_simbolo: "sol", arcano_msg: "La guardiana simbólica de tu negocio te recuerda que tu verdadera fuerza es serena: no aprieta, sostiene. Así se prospera sin romperse.",
+      micro: "Revisa hoy un solo precio que lleve años igual y pregúntate, sin miedo, si sigue siendo justo.",
+      bendicion: ["Que mi trabajo se convierta en fruto,", "que el dinero se mueva con orden y calma,", "y que prosperar no me cueste el alma."],
+      florecer: "Te ayuda a florecer ver resultados y sentir que avanzas de nivel.", chocar: "Puede chocar vivir pendiente del número y no desconectar nunca." },
+    "9": { luz: "Servicio, corazón grande y una clientela que te defiende como familia.", sombra: "Dar de más y cobrar de menos, hasta quedarse sin fuerza.", ajuste: "Cobrar sin pedir perdón algo que hacías gratis, y soltar una cosa que ya cumplió.",
+      tonos: [{ nombre: "Violeta suave", hex: "#B7A6C9" }, { nombre: "Rosa empolvado", hex: "#E8CFC8" }, { nombre: "Dorado pálido", hex: "#DCC08F" }],
+      materiales: "Tejidos naturales, madera clara, velas y detalles hechos a mano.", planta: "Una planta generosa, de hoja grande, que dé sensación de abrazo", aroma: "Rosa suave o sándalo, cálido y humano",
+      poner: "Un rincón amable para quien espera, con algo que leer o mirar que haga bien.", evitar: "Regalar tu tiempo sin límite hasta quedarte vacío; ayudar también necesita reserva.",
+      gesto: "Piensa en una persona a la que hoy hayas ayudado y deséale bien en silencio antes de cerrar.",
+      arcano_num: "IX", arcano_nombre: "El Ermitaño", arcano_simbolo: "lampara", arcano_msg: "El guardián simbólico de tu negocio te recuerda que tu luz guía a otros, y que también necesitas tu propio farol: recárgate en silencio de vez en cuando.",
+      micro: "Retira hoy del local una sola cosa que ya cumplió su etapa y dale las gracias al sacarla.",
+      bendicion: ["Que quien entre salga más ligero,", "que mi ayuda tenga también su precio justo,", "y que mi luz no se apague por darla."],
+      florecer: "Te ayuda a florecer sentir que tu trabajo sirve y deja huella en la gente.", chocar: "Puede chocar cobrar y poner límites a quien quieres ayudar." },
+    "11": { luz: "Inspiración, intuición y una diferencia que la gente percibe sin saber explicarla.", sombra: "Sensibilidad extrema: días de luz y días de querer desaparecer.", ajuste: "Bajar el ruido del local y crear un rincón de calma para ti.",
+      tonos: [{ nombre: "Blanco cálido", hex: "#FAF4EF" }, { nombre: "Dorado suave", hex: "#C9A86A" }, { nombre: "Azul niebla", hex: "#B9C8D4" }],
+      materiales: "Cristal, madera clara, papel, luz cálida en capas suaves.", planta: "Una planta de hoja fina y luminosa cerca de una ventana", aroma: "Azahar o jazmín muy suave",
+      poner: "Una frase o imagen que diga tu mensaje sin explicarlo todo; tu diferencia es tu escaparate.", evitar: "Saturar el local de estímulos, carteles y ruido que tapen tu frecuencia.",
+      gesto: "Apaga un minuto todas las luces menos una cálida y quédate en tu local en silencio. Escucha lo que te dice.",
+      arcano_num: "XI", arcano_nombre: "La Justicia", arcano_simbolo: "balanza", arcano_msg: "La guardiana simbólica de tu negocio te recuerda que tu equilibrio interior es tu mejor escaparate: cuando tú estás en tu centro, la gente lo nota al entrar.",
+      micro: "Escribe en una tarjeta la frase que resume para qué existe tu negocio y déjala donde solo la veas tú.",
+      bendicion: ["Que mi diferencia sea mi faro,", "que mi sensibilidad encuentre su rincón,", "y que quien busque sentido me encuentre."],
+      florecer: "Te ayuda a florecer ser coherente con tu mensaje, aunque no todo el mundo lo entienda.", chocar: "Puede chocar el ruido, la prisa y tener que estar disponible siempre." },
+    "22": { luz: "Visión grande con pies en la tierra: una obra que puede durar generaciones.", sombra: "Exigirse como si ya fuera grande y frustrarse con el tamaño de hoy.", ajuste: "Un solo paso del sueño grande, esta semana, celebrado al hacerlo.",
+      tonos: [{ nombre: "Piedra", hex: "#CBBFA9" }, { nombre: "Burdeos", hex: "#7B1E2B" }, { nombre: "Dorado suave", hex: "#C9A86A" }],
+      materiales: "Piedra, madera maciza, hierro y materiales que envejezcan con dignidad.", planta: "Un árbol pequeño o planta de porte, que crezca contigo", aroma: "Cedro y cuero, a obra bien hecha",
+      poner: "Algo que hable de tu historia y tu rumbo: una foto del primer día, tu nombre bien puesto.", evitar: "Compararte en el escaparate con empresas de otro tamaño; tu obra tiene su propio ritmo.",
+      gesto: "Escribe a mano cómo quieres ver tu negocio en un año y guarda el papel en un cajón del mostrador.",
+      arcano_num: "XXI", arcano_nombre: "El Mundo", arcano_simbolo: "mundo", arcano_msg: "El guardián simbólico de tu negocio te recuerda que tu obra forma parte de algo mayor: cada paso pequeño, bien puesto, acerca el círculo completo.",
+      micro: "Haz hoy una sola llamada o un solo papel de esos que acercan el sueño grande. Solo uno.",
+      bendicion: ["Que mi obra crezca paso a paso,", "que mi visión tenga suelo firme,", "y que celebre cada ladrillo bien puesto."],
+      florecer: "Te ayuda a florecer construir algo que deje huella y dé trabajo a otros.", chocar: "Puede chocar la impaciencia por ser ya lo que aún estás levantando." },
+    "33": { luz: "Comunidad fiel, trato de familia y un negocio que es corazón del barrio.", sombra: "Olvidarse de uno mismo por cuidar a todos los demás.", ajuste: "Aceptar una ayuda sin devolverla al instante; recibir también es latir.",
+      tonos: [{ nombre: "Rosa cálido", hex: "#E3B7A7" }, { nombre: "Dorado pálido", hex: "#DCC08F" }, { nombre: "Crema", hex: "#F6EDE1" }],
+      materiales: "Madera cálida, tejidos suaves, cerámica artesana y luz de hogar.", planta: "Una planta con flor en la entrada, cuidada a diario", aroma: "Vainilla y flor de azahar, a casa y a abrazo",
+      poner: "Un detalle de bienvenida cada mañana: una flor, una pizarra amable, la puerta bien abierta.", evitar: "Que todo el mundo tenga llave de tu tiempo; hasta la familia respeta una puerta.",
+      gesto: "Acepta hoy un gracias, un café o una ayuda sin devolverla al instante. Solo recibe y sonríe.",
+      arcano_num: "XVII", arcano_nombre: "La Estrella", arcano_simbolo: "estrella", arcano_msg: "La guardiana simbólica de tu negocio te recuerda que tu luz es de las que orientan a un barrio entero, y que las estrellas también descansan de día.",
+      micro: "Deja una nota amable en la puerta o el escaparate para quien pase, aunque no entre a comprar.",
+      bendicion: ["Que mi negocio abrace sin agotarse,", "que yo también sea cuidado,", "y que el barrio y yo sigamos latiendo juntos."],
+      florecer: "Te ayuda a florecer sentirte sostenido por la comunidad que has creado.", chocar: "Puede chocar no saber decir que no a quien sientes familia." }
+  };
+
+  var NOMBRE_CAPA = {
+    "1": "El nombre de tu negocio vibra en 1: suena a quien abre camino. Al pronunciarlo, la gente espera a alguien con criterio propio, que no copia al de al lado. Es una firma sonora de independencia; cuídala no pareciéndote a nadie.",
+    "2": "El nombre de tu negocio vibra en 2: suena amable, cercano, de trato personal. Al pronunciarlo, la gente espera escucha y confianza. Es una firma sonora de vínculo; tu nombre ya promete que ahí se trata bien a las personas.",
+    "3": "El nombre de tu negocio vibra en 3: suena alegre, expresivo, fácil de recordar y de contar. Al pronunciarlo, la gente sonríe un poco. Es una firma sonora de vida; tu nombre ya hace medio escaparate.",
+    "4": "El nombre de tu negocio vibra en 4: suena serio, sólido, de los de toda la vida. Al pronunciarlo, la gente espera palabra cumplida y oficio bien hecho. Es una firma sonora de confianza; no la abarates con promesas que no puedas sostener.",
+    "5": "El nombre de tu negocio vibra en 5: suena a movimiento, a novedad, a sitio donde siempre pasa algo. Al pronunciarlo, la gente espera sorpresas. Es una firma sonora de aire fresco; renuévala para que no se quede vieja.",
+    "6": "El nombre de tu negocio vibra en 6: suena a casa, a cuidado, a familia. Al pronunciarlo, la gente espera trato cercano y detalle. Es una firma sonora de hogar; tu nombre ya abraza antes de abrir la puerta.",
+    "7": "El nombre de tu negocio vibra en 7: suena a oficio, a especialización, a «ahí saben». Al pronunciarlo, la gente espera calidad sin ruido. Es una firma sonora de respeto; explícala un poco más para que te encuentren.",
+    "8": "El nombre de tu negocio vibra en 8: suena a solvencia, a nivel, a sitio donde las cosas se hacen bien y se cobran bien. Al pronunciarlo, la gente espera resultado. Es una firma sonora de prosperidad; respáldala con orden visible.",
+    "9": "El nombre de tu negocio vibra en 9: suena a ayuda, a corazón, a sitio donde te entienden. Al pronunciarlo, la gente espera humanidad. Es una firma sonora de servicio; cuida que también te sostenga a ti.",
+    "11": "El nombre de tu negocio vibra en 11, número maestro: suena distinto, con mensaje. Al pronunciarlo, la gente percibe que ahí hay algo más que un producto. Es una firma sonora de inspiración; no la escondas por miedo a parecer raro.",
+    "22": "El nombre de tu negocio vibra en 22, número maestro: suena a obra grande, a proyecto con futuro. Al pronunciarlo, la gente espera solidez y ambición sana. Es una firma sonora de constructor; dale pasos pequeños y constantes.",
+    "33": "El nombre de tu negocio vibra en 33, número maestro: suena a abrazo, a barrio, a casa de todos. Al pronunciarlo, la gente espera cariño. Es una firma sonora de comunidad; deja que también te cuide a ti."
+  };
+
+  var NUMERO_CAPA = {
+    "1": "El número de tu local vibra en 1: la calle te presenta como negocio independiente y con presencia clara. Desde fuera proyectas decisión; quien busca a alguien que sepa lo que hace, se para en tu puerta.",
+    "2": "El número de tu local vibra en 2: la calle te presenta como negocio amable y cercano. Desde fuera proyectas trato personal; quien busca confianza antes que prisa, entra en tu puerta.",
+    "3": "El número de tu local vibra en 3: la calle te presenta como negocio alegre y visible. Desde fuera proyectas vida; quien pasa por curiosidad, se queda por ambiente.",
+    "4": "El número de tu local vibra en 4: la calle te presenta como negocio serio y de fiar. Desde fuera proyectas constancia; quien busca lo de siempre bien hecho, no cambia de puerta.",
+    "5": "El número de tu local vibra en 5: la calle te presenta como negocio en movimiento. Desde fuera proyectas novedad; quien busca algo distinto cada vez, vuelve a tu puerta.",
+    "6": "El número de tu local vibra en 6: la calle te presenta como negocio de barrio, casi de familia. Desde fuera proyectas cuidado; quien busca sentirse en casa, elige tu puerta.",
+    "7": "El número de tu local vibra en 7: la calle te presenta como negocio de oficio. Desde fuera proyectas especialización; quien busca justo eso, cruza la ciudad hasta tu puerta.",
+    "8": "El número de tu local vibra en 8: la calle te presenta como negocio solvente y con nivel. Desde fuera proyectas resultado; quien busca seriedad, llama a tu puerta.",
+    "9": "El número de tu local vibra en 9: la calle te presenta como negocio humano y servicial. Desde fuera proyectas corazón; quien llega con un problema, entra en tu puerta.",
+    "11": "El número de tu local vibra en 11, número maestro: la calle te presenta como negocio con mensaje. Desde fuera proyectas algo distinto; quien busca sentido, se detiene en tu puerta.",
+    "22": "El número de tu local vibra en 22, número maestro: la calle te presenta como negocio con vocación grande. Desde fuera proyectas solidez; quien busca futuro, apuesta por tu puerta.",
+    "33": "El número de tu local vibra en 33, número maestro: la calle te presenta como corazón del barrio. Desde fuera proyectas abrazo; quien busca comunidad, entra en tu puerta."
+  };
+
+  var CALLE_CAPA = {
+    "1": "un pulso de impulso y decisión que te recuerda empezar sin miedo cada vez que escribes tu dirección.",
+    "2": "un matiz de cercanía y trato personal que suaviza tu puerta.",
+    "3": "un aire alegre y comunicativo que ayuda a que te nombren y te recuerden.",
+    "4": "una base de constancia y barrio de toda la vida que te da suelo.",
+    "5": "un movimiento de paso y novedad que trae caras nuevas a tu puerta.",
+    "6": "un ambiente de familia y cuidado que hace clientela fiel.",
+    "7": "un tono de oficio y respeto que atrae a quien busca calidad.",
+    "8": "un aire de prosperidad y comercio con nivel que empuja hacia arriba.",
+    "9": "una energía de servicio y humanidad que hace que te recomienden con cariño.",
+    "11": "un toque de inspiración que hace tu dirección fácil de recordar.",
+    "22": "una vocación de obra grande que respalda tu crecimiento.",
+    "33": "un abrazo de barrio que convierte clientes en comunidad."
+  };
+
+  var BARRIO_CAPA = {
+    "1": "Tu código postal suma 1: estás en una zona con empuje, donde se valora la iniciativa, el comercio nuevo y los proyectos que se atreven. Es un barrio que premia al que se mueve primero.",
+    "2": "Tu código postal suma 2: estás en una zona de trato cercano, donde la confianza y el conocimiento personal pesan más que la publicidad. Es un barrio que premia al que escucha.",
+    "3": "Tu código postal suma 3: estás en una zona viva y comunicativa, de paso, conversación y escaparates que se miran. Es un barrio que premia al que se muestra con alegría.",
+    "4": "Tu código postal suma 4: estás en una zona estable y trabajadora, de clientela fiel y costumbres arraigadas. Es un barrio que premia la constancia y la palabra cumplida.",
+    "5": "Tu código postal suma 5: estás en una zona de movimiento y cambio, con gente de paso y gustos que se renuevan. Es un barrio que premia al que se adapta rápido.",
+    "6": "Tu código postal suma 6: estás en una zona familiar y residencial, donde el negocio de barrio es casi un miembro más de la casa. Es un barrio que premia el cuidado.",
+    "7": "Tu código postal suma 7: estás en una zona que valora el oficio y la especialización, donde la reputación viaja de persona a persona. Es un barrio que premia saber hacer.",
+    "8": "Tu código postal suma 8: estás en una zona de comercio con nivel y poder adquisitivo que busca resultado. Es un barrio que premia la solvencia y el orden.",
+    "9": "Tu código postal suma 9: estás en una zona humana y solidaria, donde el trato y el servicio se recomiendan con el corazón. Es un barrio que premia ayudar bien."
+  };
+
+  var ELEMENTOS_INFO = {
+    "Madera": { cualidad: "Crecimiento, aire fresco, impulso creativo y movimiento hacia la luz.", alimenta: "Agua", alimenta_txt: "El agua alimenta a la madera: un detalle de agua o de tonos azules cerca de la entrada ayuda a que tu negocio crezca sin forzar.", calma: "Metal", calma_txt: "El metal poda la madera: si tu negocio crece desordenado, un poco de orden, estructura y cuentas claras lo calma.", materiales: "Madera natural, plantas vivas, fibras vegetales, tonos verdes y formas verticales que inviten a subir la mirada." },
+    "Fuego": { cualidad: "Visibilidad, alegría, pasión por el oficio y ganas de mostrarse.", alimenta: "Madera", alimenta_txt: "La madera alimenta al fuego: plantas sanas y materiales naturales cerca del escaparate mantienen tu chispa sin quemarte.", calma: "Agua", calma_txt: "El agua calma el fuego: si el ambiente se calienta de más, tonos azules, cristal y un rincón sereno bajan el volumen.", materiales: "Luz cálida, velas vigiladas, tonos rojos y terracota con medida, formas triangulares y un escaparate que se vea de lejos." },
+    "Tierra": { cualidad: "Estabilidad, confianza, constancia y clientela que echa raíces.", alimenta: "Fuego", alimenta_txt: "El fuego alimenta a la tierra: un toque cálido y visible en la entrada despierta tu negocio sin quitarle suelo.", calma: "Madera", calma_txt: "La madera mueve la tierra: si tu negocio se siente estancado, una planta nueva o un cambio verde en el escaparate lo pone en marcha.", materiales: "Cerámica, piedra, madera maciza, tonos arena y tierra, formas cuadradas y muebles que parezcan de siempre." },
+    "Metal": { cualidad: "Precisión, orden, claridad en los precios y una imagen impecable.", alimenta: "Tierra", alimenta_txt: "La tierra alimenta al metal: tonos cálidos y materiales naturales evitan que tu negocio se sienta frío o distante.", calma: "Fuego", calma_txt: "El fuego funde el metal: si el ambiente se vuelve rígido, luz cálida y un detalle humano en el mostrador lo ablandan.", materiales: "Metal pulido con medida, cristal, tonos blancos, grises y dorados suaves, formas redondas y todo en su sitio." },
+    "Agua": { cualidad: "Escucha, intuición, flujo de clientela y trato que se adapta a cada persona.", alimenta: "Metal", alimenta_txt: "El metal alimenta al agua: orden y claridad en la caja y los precios ayudan a que tu flujo no se disperse.", calma: "Tierra", calma_txt: "La tierra contiene el agua: si tu negocio se desborda en favores y horarios, estructura y límites amables lo encauzan.", materiales: "Cristal, espejos bien puestos, tonos azules y negros suaves, formas onduladas y algún detalle que recuerde al agua en movimiento." }
+  };
+
+  var CICLOS = {
+    "1": { titulo: "Año de comienzo y siembra", texto: "Este año tu negocio entra en una energía nueva de arranque. Tras cerrar una etapa anterior, toca sembrar: un producto nuevo, un horario nuevo, una idea que llevaba tiempo en un cajón. Lo que siembres este año marcará el ciclo entero de nueve años, así que elige semillas que de verdad quieras ver crecer.", consejo: "Atrévete con un comienzo claro y visible: que la calle note que algo nuevo ha empezado en tu puerta.", evitar: "Evita dispersarte en cinco comienzos a la vez; uno bien sembrado vale más que cinco a medias." },
+    "2": { titulo: "Año de paciencia y vínculos", texto: "Este año tu negocio pide cuidar relaciones: proveedores, clientela fiel, equipo. No es año de forzar el crecimiento, sino de enraizar. Lo que hoy parece lento está creando la confianza que sostendrá los años de cosecha.", consejo: "Dedica tiempo a tu gente: una llamada a un proveedor, un detalle a un cliente de siempre, una conversación tranquila con tu equipo.", evitar: "Evita impacientarte y cambiar de rumbo por compararte con el negocio de al lado." },
+    "3": { titulo: "Año de expresión y visibilidad", texto: "Este año tu negocio pide mostrarse: escaparate nuevo, contar lo que haces, boca a boca. Lo que cuentes de tu negocio este año se escucha más que otros años, así que merece la pena cuidar el mensaje y la alegría con que lo das.", consejo: "Renueva tu escaparate o tu forma de presentarte y cuenta una historia clara de tu oficio.", evitar: "Evita gastar en imagen lo que necesitas para lo básico; lucir sí, aparentar no." },
+    "4": { titulo: "Año de orden y estructura", texto: "Este año tu negocio pide papeles, cuentas y estructura. Aburrido por fuera, decisivo por dentro: lo que ordenes ahora te sostiene años. Es buen momento para revisar gastos, contratos y la trastienda que nadie ve.", consejo: "Pon orden en una sola área grande: cuentas, almacén o horarios. Al terminarla, sentirás el suelo más firme.", evitar: "Evita endeudarte por impulso o firmar sin leer; este año la letra pequeña importa." },
+    "5": { titulo: "Año de movimiento y cambio", texto: "Este año tu negocio pide cambios: de producto, de forma de trabajar, quizá de local o de horario. No te aferres a lo que ya no funciona solo porque un día funcionó. El movimiento bien elegido este año abre puertas que llevaban años cerradas.", consejo: "Prueba un cambio concreto y dale tres meses para juzgarlo, sin tocarlo cada semana.", evitar: "Evita cambiarlo todo a la vez por inquietud; el cambio con eje prospera, el mareo no." },
+    "6": { titulo: "Año de casa, equipo y clientela", texto: "Este año tu negocio pide cuidar: al equipo, a la clientela de siempre y al propio local, como quien arregla su casa. Lo familiar manda, y también puede tocar decidir temas de responsabilidad y compromiso a largo plazo.", consejo: "Arregla ese rincón del local que llevas años mirando y cuida un detalle para tu equipo o tu clientela fiel.", evitar: "Evita cargar con problemas ajenos que no te corresponden; cuidar no es rescatar a todo el mundo." },
+    "7": { titulo: "Año de oficio y profundidad", texto: "Este año tu negocio pide profundizar: formarte, especializarte, revisar qué haces mejor que nadie. Menos ruido y más raíz. Puede parecer un año quieto por fuera, pero por dentro se está afilando la herramienta que usarás los próximos años.", consejo: "Invierte en tu oficio: un curso, una técnica, una mejora de calidad que tu clientela note.", evitar: "Evita esconderte del todo; profundizar no es desaparecer de la calle." },
+    "8": { titulo: "Año de cosecha y resultados", texto: "Este año tu negocio pide cobrar lo sembrado. Es momento de resultados, de negociar y de poner precios en su sitio. Lo que has trabajado en silencio los años anteriores puede convertirse ahora en reconocimiento y en números que por fin cuadran.", consejo: "Revisa precios y condiciones con calma y sin pedir perdón; este año tu trabajo se paga mejor si tú lo valoras primero.", evitar: "Evita apretar al equipo o a la clientela por ambición; la cosecha se recoge, no se arranca." },
+    "9": { titulo: "Año de cierre y soltar", texto: "Este año tu negocio pide soltar lo que ya cumplió: productos, costumbres o clientes que drenan. Cerrar bien una etapa prepara el ciclo nuevo que empieza el año que viene. Lo que sueltes con gratitud deja hueco limpio para lo que viene.", consejo: "Haz inventario honesto: qué se queda, qué se va y qué merece una despedida agradecida.", evitar: "Evita aferrarte a lo que ya no da fruto solo por costumbre o por miedo al hueco." }
+  };
+
+  var MOMENTO = {
+    "1": { titulo: "Abrir etapa nueva", texto: "Este año empuja a estrenar costumbres distintas dentro del negocio: cambiar un rincón, un horario, una forma de recibir. Lo nuevo que empieces ahora tiene viento a favor.", mover: "Mueve el escaparate o la entrada: que se note desde la calle que algo ha empezado.", calma: "Calma la prisa de querer resultados el primer mes; lo sembrado ahora se ve en otoño." },
+    "2": { titulo: "Cuidar los vínculos", texto: "Este año empuja a cuidar relaciones: clientela, proveedores y equipo. La confianza que siembres ahora vuelve en forma de fidelidad cuando vengan temporadas flojas.", mover: "Mueve tu agenda: reserva tiempo para tu gente, no solo para tus tareas.", calma: "Calma la impaciencia; este año crece por dentro antes que por fuera." },
+    "3": { titulo: "Mostrarte y contar", texto: "Este año empuja a mostrarte: tu negocio se escucha más si cuentas bien lo que haces. Alegría y palabra clara son tu mejor publicidad ahora.", mover: "Mueve tu mensaje: un escaparate nuevo o una historia bien contada de tu oficio.", calma: "Calma la dispersión; un mensaje claro vale más que diez carteles." },
+    "4": { titulo: "Ordenar la casa por dentro", texto: "Este año empuja a ordenar: cuentas, almacén, papeles y horarios. Lo que pongas en su sitio ahora te dará una tranquilidad que se nota hasta en la cara con que recibes.", mover: "Mueve papeles y cajas: la trastienda ordenada aclara la cabeza entera.", calma: "Calma la rigidez; ordenar no es encerrar, es dar suelo para crecer." },
+    "5": { titulo: "Cambiar lo que ya no funciona", texto: "Este año empuja a cambiar: un producto, un horario, una forma de trabajar que se quedó vieja. El cambio elegido con calma abre clientela nueva.", mover: "Mueve un mueble o una zona entera del local y observa cómo cambia el recorrido.", calma: "Calma el mareo: un cambio cada vez, juzgado a los tres meses." },
+    "6": { titulo: "Arreglar y cuidar el local", texto: "Este año empuja a cuidar el espacio y a las personas: arreglos pendientes, equipo atendido y clientela de siempre mimada. Tu negocio se siente casa, y eso se vende solo.", mover: "Mueve ese arreglo que llevas años posponiendo; este año por fin toca.", calma: "Calma la culpa: cuidarte tú también forma parte del arreglo." },
+    "7": { titulo: "Profundizar en el oficio", texto: "Este año empuja a afilar tu herramienta: formación, especialización y calidad. Menos ruido fuera y más raíz dentro; tu reputación crece en silencio.", mover: "Mueve tu saber: aprende una cosa nueva de tu oficio y aplícala en el local.", calma: "Calma el escondite; profundizar no es desaparecer de la calle." },
+    "8": { titulo: "Cobrar lo sembrado", texto: "Este año empuja a recoger resultados: negociar, revisar precios y poner en valor lo trabajado. Tu negocio puede dar un paso de nivel si tú te lo crees primero.", mover: "Mueve tus precios y condiciones, con calma y sin pedir perdón.", calma: "Calma la ambición que aprieta; la cosecha se recoge, no se arranca." },
+    "9": { titulo: "Soltar y cerrar bien", texto: "Este año empuja a soltar lo que cumplió: productos, costumbres o clientes que drenan. Cerrar con gratitud deja el hueco limpio para el ciclo que viene.", mover: "Mueve fuera del local lo que ya no tiene sitio en tu negocio.", calma: "Calma el miedo al hueco; el hueco limpio es donde entra lo nuevo." }
+  };
+
+  var ORIENT = {
+    norte: ["Norte · Agua", "La puerta al norte recibe la luz más serena. En feng shui se asocia al camino y a la clientela que llega buscando justo lo que ofreces, sin ruido. Cuida que la entrada esté despejada y bien iluminada, porque tu luz natural es escasa y tu escaparate necesita ayuda para contar lo que hay dentro. Un detalle de cristal o tonos azules suaves junto a la puerta refuerza su flujo."],
+    noreste: ["Noreste · Tierra", "La puerta al noreste habla de estudio y oficio bien hecho. Es una orientación de constancia: lo que construyas aquí, dura. Un detalle de piedra, cerámica o tonos tierra en la entrada le sienta bien, y tu clientela valora más la seriedad que el espectáculo."],
+    este: ["Este · Madera", "La puerta al este recibe el sol de la mañana: empuje, salud y comienzos. Ideal para negocios que abren temprano y viven del arranque del día. Una planta sana junto a la entrada refuerza su fuerza de crecimiento, y tu escaparate trabaja solo en las primeras horas."],
+    sureste: ["Sureste · Madera", "La puerta al sureste es, en feng shui, la orientación de la prosperidad que crece despacio, como una planta bien cuidada. Luz de mañana y aire de crecimiento: cuida una planta viva cerca de la caja y no tapes la luz que entra, que es tu aliada silenciosa."],
+    sur: ["Sur · Fuego", "La puerta al sur es visibilidad y fama: el sol entra con fuerza y el negocio se ve desde lejos. Aprovéchalo con un escaparate claro y no tapes la luz; tu escaparate es tu mejor anuncio. Cuida solo el deslumbramiento en las horas centrales para que quien entre no entre cegado."],
+    suroeste: ["Suroeste · Tierra", "La puerta al suroeste habla de relaciones y clientela fiel, de trato cercano y confianza que se construye visita a visita. Es orientación de palabra cumplida: lo que aquí se promete, se cumple. Tonos cálidos y un detalle de hogar en la entrada ayudan a que la gente se quede."],
+    oeste: ["Oeste · Metal", "La puerta al oeste recibe el sol de la tarde: creatividad y clientela que llega al final del día, con más calma para mirar y decidir. Cuida el deslumbramiento en el escaparate y deja que la luz dorada haga su trabajo; a esa hora tu local puede ser el más bonito de la calle."],
+    noroeste: ["Noroeste · Metal", "La puerta al noroeste se asocia a la ayuda que llega de fuera: proveedores, contactos, gente que echa una mano cuando hace falta. Mantén la entrada ordenada y el rótulo impecable, que tu imagen es tu aval ante quien puede abrirte puertas nuevas."]
+  };
+
+  var SOL = {
+    manana: "El sol de la mañana en el local es arranque y clientela temprana: aprovecha esas horas para lo que quieres que se vea, porque la luz de la mañana vende sin decir nada. Si abres temprano, tu escaparate ya está trabajando antes que tú.",
+    mediodia: "El sol de mediodía da visibilidad máxima: tu escaparate trabaja solo a esa hora y la calle entera te ve. No lo tapes con carteles; deja que la luz entre y enseñe lo que tienes. Cuida solo que el calor no incomode a quien entra.",
+    tarde: "El sol de la tarde trae la clientela del final del día y una luz dorada que vende sola. Cuida el deslumbramiento con una cortina ligera o recolocando lo más brillante, y deja que esa luz cálida haga tu local acogedor justo cuando la gente sale de trabajar.",
+    nunca: "Si casi nunca entra sol, la luz artificial es tu sol: cálida, encendida desde que abres y sin rincones oscuros. Un local oscuro parece cerrado aunque esté abierto, y la gente no entra donde parece que no hay nadie. Invierte en buena luz antes que en casi cualquier otra cosa."
+  };
+
+  var TIPO = {
+    tienda: "En una tienda, el recorrido manda: que el cliente pueda entrar, girar y descubrir sin tropezar. Lo que se ve al entrar es lo que más se vende; pon ahí lo que quieres que lata, y deja el fondo para lo que merece el paseo. Un pasillo bloqueado es una venta que se da la vuelta.",
+    bar: "En un bar o restaurante, el alma está en el ambiente: luz cálida, mesas que invitan a quedarse y una barra ordenada. La gente vuelve donde se ha sentido bien, más que donde ha comido bien. Cuida el primer vistazo desde la puerta: que se vea vida, orden y sitio para uno más.",
+    taller: "En un taller, el orden es confianza: herramientas en su sitio y un rincón limpio para recibir al cliente. Quien deja algo suyo en tus manos necesita sentir que ahí se cuida. Un mostrador despejado y un presupuesto claro valen tanto como tu destreza.",
+    consulta: "En una consulta, la calma es el producto: entrada serena, espera cómoda y ningún ruido que rompa la confianza. Quien entra nervioso tiene que bajar los hombros al cruzar la puerta. Tu espacio ya está tratando antes de que digas la primera palabra.",
+    belleza: "En peluquería o estética, el espejo y la luz lo son todo: que la clienta se vea bien desde el primer minuto. El detalle bonito en la entrada promete el cuidado de dentro, y el orden visible promete higiene sin tener que decirlo.",
+    oficina: "En una oficina, el orden visible es tu tarjeta: mesa despejada y un rincón que hable de ti. El cliente decide si confía en los primeros diez segundos, antes de escuchar tu propuesta. Que tu espacio diga solvencia y calma a la vez.",
+    online: "Sin local, tu escaparate es la pantalla: la primera imagen que se ve de ti hace de puerta. Cuídala como cuidarías un rótulo, y ten un rincón físico ordenado desde donde trabajar, aunque sea una mesa. Tu negocio también necesita un sitio donde respirar, aunque la clientela no lo vea.",
+    otro: "Sea cual sea tu oficio, la entrada manda: que al cruzar la puerta se entienda qué haces y se sienta que ahí se trabaja con cariño. Tres segundos bastan para que la calle decida si entra o sigue andando."
+  };
+
+  var LLEGADA = {
+    abri: "Abriste tú desde cero, y eso se nota: el local lleva tu energía de origen, sin capas de nadie. Lo que construyas aquí es tuyo de raíz, y también es tu responsabilidad mantenerlo vivo. Los negocios que nacen de una persona tienen su carácter; cuida que el tuyo se parezca a ti en lo bueno.",
+    traspaso: "Lo cogiste en traspaso, y un traspaso trae dos historias: la de quien se fue y la tuya que empieza. Conviene marcar el cambio con un gesto claro: pintar una pared, cambiar el rótulo o mover la caja de sitio, para que el local sepa quién manda ahora. Sin ese gesto, el sitio sigue esperando al dueño anterior.",
+    herencia: "Es un negocio familiar, y eso es raíz y peso a la vez. Honra a quienes lo levantaron —una foto, una herramienta guardada, una receta o una manera de saludar— pero date permiso para adaptarlo a tu manera: la tradición que no respira, se apaga. Tu familia te dejó un negocio, no una jaula.",
+    alquiler: "Alquilaste un local que ya existía. Las paredes guardan el eco de lo anterior, así que tu primer trabajo es hacerlo tuyo: luz, olor y un detalle que sea solo de tu negocio. Cuando el sitio huele a ti y se ve como tú, la clientela empieza a nombrarte en vez de decir «el local de antes».",
+    anos: "Lleváis muchos años en el mismo sitio, y eso es un tesoro: el barrio os conoce de memoria y vuestra puerta forma parte de su paisaje. El riesgo no es la clientela, es dormirse; un cambio pequeño cada temporada mantiene el latido sin asustar a los de siempre."
+  };
+
+  var ANTES = {
+    mismo: "Antes hubo un negocio parecido al tuyo. Eso deja clientela acostumbrada a venir a esta puerta, una ventaja que no hay que despreciar; pero también comparaciones constantes con quien estaba. Marca tu diferencia con un detalle visible y no intentes ser la copia de tu antecesor: la calle respeta más a quien tiene nombre propio.",
+    distinto: "Antes hubo un negocio muy distinto. La gente aún puede entrar buscando lo de antes, y eso despista a todos. Tu rótulo y tu escaparate tienen que contar muy claro qué hay ahora, sin dar por hecho que el barrio ya lo sabe. Cada cliente que entra por error y sale bien tratado es publicidad gratuita.",
+    cerrado: "El local estuvo cerrado mucho tiempo, y un cierre largo deja el aire quieto y la calle acostumbrada a pasar de largo. Antes de nada: ventilar a fondo, luz encendida muchas horas y movimiento, aunque sea mover muebles. Hay que despertar el sitio y volver a enseñar a la calle que esa puerta está viva.",
+    vivienda: "Antes fue una vivienda, y eso le da un aire de casa que puede ser tu encanto: trato cercano y ambiente cálido, de los que hacen que la gente se quede. Cuida solo que la entrada se lea como negocio y no como portal, para que quien pasa se atreva a entrar sin pedir permiso.",
+    nuevo: "Es un local nuevo, sin historia anterior. Todo lo que pase aquí empezará contigo: elige bien el primer detalle que pongas, porque será la semilla de la memoria del sitio. Los negocios nuevos tienen la ventaja de no cargar con nadie y el reto de crear costumbre desde cero."
+  };
+
+  var ESCAPARATE = {
+    invita: "Tu escaparate invita a entrar, y eso ya es media venta. Manténlo vivo: un cambio pequeño cada semana le dice a la calle que dentro hay latido. La gente que pasa a diario nota los cambios aunque no entre, y el día que necesite lo tuyo, sabrá dónde está tu puerta.",
+    pasa: "Si la gente pasa de largo, casi nunca es por el producto: es porque la entrada no cuenta nada en tres segundos. Un solo mensaje claro y grande vale más que diez carteles pequeños. Sal a la acera, mira tu negocio como un desconocido y pregúntate qué se entiende sin saber nada de ti.",
+    cargado: "Un escaparate muy cargado cansa la vista y la gente no entra a descifrarlo. Quita la mitad de las cosas y deja respirar lo que quede: el aire también vende. Lo que se ve con calma se desea; lo que se amontona se ignora.",
+    sin: "Sin escaparate, tu puerta y tu rótulo hacen todo el trabajo. Que se lea de lejos qué haces y que la entrada esté siempre limpia e iluminada. Una puerta cuidada dice «aquí se trabaja bien» antes de que abras la boca."
+  };
+
+  var CAJA = {
+    fondo: "La caja al fondo, viendo la puerta, es la posición clásica del feng shui de negocios: ves quién entra, el cliente recorre el local y el dinero queda protegido. Bien puesto. Cuida que el camino hasta ella esté despejado y sea agradable de recorrer.",
+    puerta: "La caja junto a la puerta es cómoda, pero el dinero «sale» con la misma facilidad con la que entra, y el cliente no recorre el local. Si puedes, retrásala un poco o pon una planta entre la caja y la puerta, como un pequeño dique amable que frene la salida.",
+    espalda: "Trabajar de espaldas a la puerta cansa sin darte cuenta: el cuerpo está siempre en alerta, escuchando si entra alguien. Un espejo que te deje ver la entrada, o girar el mostrador, cambia el día entero y tu manera de recibir.",
+    sin: "Sin caja como tal, el punto donde cobras o cierras el trato es tu caja simbólica. Tenlo ordenado y con un detalle bonito: ahí se sella la confianza y ahí se decide si el cliente vuelve."
+  };
+
+  var RINCON = {
+    entrada: "Si la entrada o el escaparate es el rincón que peor se siente, ahí está la clave: es la boca del negocio, por donde entra el aire, la gente y el dinero. Despejar, iluminar y poner algo vivo junto a la puerta cambia todo lo demás sin tocar nada más.",
+    fondo: "El fondo del local es donde la energía se duerme si nadie llega. Luz cálida y algo que merezca el paseo hasta allí reactivan ese rincón. Un fondo muerto hace que el negocio parezca más pequeño y más cansado de lo que es.",
+    almacen: "El almacén guarda lo que no se ve, y si está revuelto, el negocio lo nota en forma de desorden mental y de cosas que no se encuentran cuando hacen falta. Diez minutos de orden ahí aclaran más que una mañana de papeles.",
+    bano: "El baño habla del cuidado invisible del negocio. Limpio, con buen olor y la tapa bajada: en feng shui, el agua que se va por ahí es dinero que se escapa si no se cuida. La clientela juzga tu higiene por ese rincón aunque no lo diga.",
+    caja: "Si la zona de la caja es la que peor se siente, ahí se atasca el dinero: papeles, cables, cosas sin sitio. Despejar el mostrador y dejar solo lo necesario hace que cobrar sea un momento limpio y que el cliente se vaya con buena sensación."
+  };
+
+  var PREOCUPA = {
+    entran: "Si entran pero no compran, el local atrae pero no cierra. Suele faltar una de tres cosas: precio claro a la vista, alguien que salude en los primeros segundos, o un producto estrella fácil de llevarse sin pensar mucho. Revisa esas tres antes de tocar nada más.",
+    noentran: "Si no entra gente, el problema está en la puerta, no dentro: visibilidad, rótulo, luz y un mensaje que se entienda pasando. La calle decide en tres segundos y no entra a investigar. Sal fuera, mira tu negocio con ojos de desconocido y arregla lo primero que chirríe.",
+    dinero: "Mucho trabajo y poco dinero es la señal clásica de dar de más: precios que no se han revisado en años o favores que se han vuelto costumbre. Revisa un precio esta semana, solo uno, sin miedo. Tu trabajo también merece latir y tu casa también merece que llegues con algo más que cansancio.",
+    temporada: "Las temporadas muertas largas se atraviesan mejor con algo sembrado antes: clientela fiel cuidada en temporada buena y un gasto fijo revisado en la mala. El negocio también tiene invierno, y no es un fracaso; es un ritmo. Aprovecha el valle para ordenar, formarte y preparar la subida.",
+    equipo: "Si preocupa el equipo, mira el espacio común: donde comen, donde dejan sus cosas, cómo se les recibe al llegar. Un equipo cuidado en lo pequeño sostiene el negocio en lo grande, y un equipo descuidado se nota en la cara con que atiende."
+  };
+
+  var GESTO_RINCON = {
+    entrada: { motivo: "Elegido por tu entrada", titulo: "Despeja el primer metro al abrir la puerta", texto: "Dedica 5 minutos a dejar libre y limpio el primer metro tras la puerta: fuera cajas, carteles caídos y trastos. Enciende todas las luces un minuto y mira tu negocio desde la calle, como un cliente que pasa por primera vez. Lo primero que te chirríe, eso es el ajuste. Solo eso." },
+    fondo: { motivo: "Elegido por el fondo de tu local", titulo: "Enciende y despeja el fondo", texto: "Dedica 5 minutos al fondo del local: luz cálida encendida, camino despejado y una sola cosa bonita o útil que merezca el paseo hasta allí. Un fondo vivo hace el negocio más grande sin mover una pared." },
+    almacen: { motivo: "Elegido por tu almacén", titulo: "Diez minutos de orden donde nadie mira", texto: "Dedica 5 minutos al almacén o la trastienda: una sola estantería, dejándola mejor de como estaba, y una bolsa de cosas que ya no sirven fuera del local. El orden invisible aclara la cabeza visible." },
+    bano: { motivo: "Elegido por tu baño", titulo: "El cuidado invisible, en 5 minutos", texto: "Dedica 5 minutos al baño: limpio, buen olor, tapa bajada y un detalle amable para quien lo use. Es el rincón que la clientela juzga en silencio; hoy lo dejas diciendo bien de ti." },
+    caja: { motivo: "Elegido por tu caja", titulo: "Despeja el mostrador donde se sella la confianza", texto: "Dedica 5 minutos a dejar la caja o el mostrador solo con lo necesario: fuera papeles, cables y cosas sin sitio. Cobrar en un sitio limpio hace que el dinero se mueva con otra calma." },
+    general: { motivo: "Tu gesto de hoy", titulo: "Mira tu negocio desde la calle", texto: "Hoy, antes de cerrar, haz solo esto: despeja la entrada por completo, enciende todas las luces un minuto y mira tu negocio desde la acera de enfrente, como un cliente que pasa por primera vez. Lo primero que te chirríe, eso es el ajuste. Solo eso. Mañana, otro latido." }
+  };
+
+  var BAGUA_AREAS = [
+    { key: "prosperidad", ori: "sureste", ori_label: "Sureste", pos_puerta: "Fondo izquierda", nombre: "Prosperidad", sub: "abundancia que crece", elem: "Madera", que: "Es la zona del dinero que crece despacio y con raíces, como una planta bien cuidada. En un negocio, aquí conviene lo vivo y lo que se mueve: una planta sana, luz y nada de trastos dormidos.", gesto: "Pon o cuida una planta viva en esta zona y retira cualquier caja o papel acumulado que lleve semanas sin moverse." },
+    { key: "fama", ori: "sur", ori_label: "Sur", pos_puerta: "Fondo centro", nombre: "Fama", sub: "reputación y nombre", elem: "Fuego", que: "Es la zona de cómo te conoce la calle: tu rótulo, tu reputación y lo que se dice de ti cuando no estás. En un negocio, aquí conviene luz y algo que represente tu mejor trabajo.", gesto: "Coloca o renueva algo que hable bien de ti: una foto de tu mejor trabajo, un diploma, una reseña bonita enmarcada." },
+    { key: "relaciones", ori: "suroeste", ori_label: "Suroeste", pos_puerta: "Fondo derecha", nombre: "Relaciones", sub: "clientela fiel y equipo", elem: "Tierra", que: "Es la zona de los vínculos: la clientela que vuelve, el equipo que sostiene y los proveedores que cumplen. En un negocio, aquí conviene calidez y detalles de hogar.", gesto: "Deja en esta zona un detalle cálido y pensado para las personas: una silla cómoda, una foto del equipo, algo que diga «aquí se cuida»." },
+    { key: "familia", ori: "este", ori_label: "Este", pos_puerta: "Centro izquierda", nombre: "Familia", sub: "raíz y equipo de siempre", elem: "Madera", que: "Es la zona de la raíz: de dónde vienes, quién te sostuvo y el equipo de siempre. En un negocio, aquí conviene honrar la historia sin quedarte encerrado en ella.", gesto: "Pon un detalle de tu historia —una foto del primer día, una herramienta antigua— y a su lado algo nuevo que mire hacia adelante." },
+    { key: "salud", ori: "centro", ori_label: "Centro", pos_puerta: "Centro", nombre: "Salud", sub: "el corazón del local", elem: "Tierra", que: "Es el corazón del local: si el centro respira, todo el negocio respira. En un negocio, el centro bloqueado con cajas o muebles hace que todo se sienta pesado, aunque no sepas por qué.", gesto: "Despeja el centro del local aunque sea un poco y deja que se pueda cruzar sin rodeos. El aire que circula ordena las ideas." },
+    { key: "creatividad", ori: "oeste", ori_label: "Oeste", pos_puerta: "Centro derecha", nombre: "Creatividad", sub: "ideas y novedades", elem: "Metal", que: "Es la zona de las ideas nuevas y de lo que está por nacer en tu negocio. En un local, aquí conviene lo que se está probando: novedades, muestras, el rincón que cambia.", gesto: "Reserva esta zona para una novedad pequeña esta semana y obsérvala: las ideas necesitan un sitio físico donde existir." },
+    { key: "saber", ori: "noreste", ori_label: "Noreste", pos_puerta: "Puerta izquierda", nombre: "Saber", sub: "oficio y formación", elem: "Tierra", que: "Es la zona del oficio bien aprendido y de la calma para pensar. En un negocio, aquí conviene lo que te hace mejor: libros, herramientas finas, un rincón tranquilo para cuentas y decisiones.", gesto: "Deja en esta zona algo de tu oficio que te recuerde lo que sabes, y úsalo hoy aunque sean cinco minutos." },
+    { key: "camino", ori: "norte", ori_label: "Norte", pos_puerta: "Puerta centro", nombre: "Camino", sub: "la entrada y la clientela", elem: "Agua", que: "Es la zona de la puerta y del camino de la clientela hacia ti. En un negocio, esta zona manda: si la entrada está despejada, iluminada y clara, todo lo demás tiene oportunidad de pasar.", gesto: "Despeja e ilumina la entrada hoy mismo: primer metro libre, rótulo legible y puerta que se abre sin esfuerzo." },
+    { key: "ayuda", ori: "noroeste", ori_label: "Noroeste", pos_puerta: "Puerta derecha", nombre: "Ayuda", sub: "proveedores y contactos", elem: "Metal", que: "Es la zona de la ayuda que llega de fuera: proveedores, contactos, mentores y gente que echa una mano en el momento justo. En un negocio, aquí conviene orden e imagen impecable.", gesto: "Ordena hoy un solo papel o contacto importante —un proveedor, una factura, una llamada pendiente— y déjalo cerrado." }
+  ];
+
+  var CAMINO_PERFIL = {
+    "1": "necesitas sentir que decides: tu horario, tu manera y tu nombre bien puesto, sin sentirte mandado por tu propio negocio",
+    "2": "necesitas vínculo y calma: conocer a tu gente, que te conozcan, y un ambiente donde no haya que gritar para ser escuchado",
+    "3": "necesitas expresarte y que tu trabajo se vea, se cuente y se celebre un poco cada día",
+    "4": "necesitas suelo firme: rutinas claras, cuentas ordenadas y la sensación de que lo construido se sostiene",
+    "5": "necesitas movimiento y aire nuevo: gente distinta, novedades y no sentirte encerrado en tu propio local",
+    "6": "necesitas sentirte parte de una comunidad que te conoce y a la que cuidas, como una segunda familia",
+    "7": "necesitas profundidad y respeto por tu oficio, con ratos de silencio para pensar y hacer bien lo tuyo",
+    "8": "necesitas ver resultados y sentir que avanzas de nivel, con el dinero moviéndose con orden",
+    "9": "necesitas sentir que tu trabajo sirve y deja huella en la gente que pasa por tu puerta",
+    "11": "necesitas coherencia con tu mensaje, aunque no todo el mundo lo entienda, y un rincón donde bajar el volumen",
+    "22": "necesitas construir algo que deje huella y dé trabajo a otros, paso a paso y sin perder el suelo",
+    "33": "necesitas sentirte sostenido por la comunidad que has creado, y dejarte cuidar también a ti"
+  };
+
+  function svgArcano(tipo) {
+    var paths = {
+      mago: '<path d="M17 4v18M8 10l9-6 9 6M8 26h18"/><circle cx="17" cy="30" r="2"/>',
+      luna: '<path d="M24 4a13 13 0 1 0 6 22A15 15 0 0 1 24 4z"/>',
+      flor: '<circle cx="17" cy="17" r="4"/><path d="M17 4c3 4 3 8 0 9-3-1-3-5 0-9zM17 30c-3-4-3-8 0-9 3 1 3 5 0 9zM4 17c4-3 8-3 9 0-1 3-5 3-9 0zM30 17c-4 3-8 3-9 0 1-3 5-3 9 0z"/>',
+      torre: '<path d="M10 30V12l7-6 7 6v18M10 30h14M17 30v-8"/>',
+      llave: '<circle cx="12" cy="12" r="6"/><path d="M16 16L29 29M24 24l4-4M27 27l3-3"/>',
+      corazon: '<path d="M17 29S5 20 5 12a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 8-12 17-12 17z"/>',
+      estrella: '<path d="M17 3l3.5 9.5L30 14l-7 6.5L25 30l-8-5-8 5 2-9.5L4 14l9.5-1.5z"/>',
+      sol: '<circle cx="17" cy="17" r="6"/><path d="M17 3v5M17 26v5M3 17h5M26 17h5M7 7l3.5 3.5M23.5 23.5L27 27M27 7l-3.5 3.5M10.5 23.5L7 27"/>',
+      lampara: '<path d="M12 6h10l3 8H9zM17 14v10M11 30h12M17 24v6"/>',
+      balanza: '<path d="M17 4v24M8 30h18M17 8H7m10 0h10M7 8l-4 8h8zM27 8l-4 8h8z"/>',
+      mundo: '<circle cx="17" cy="17" r="13"/><path d="M4 17h26M17 4c4 4 4 22 0 26-4-4-4-22 0-26z"/>'
+    };
+    return '<svg viewBox="0 0 34 34" aria-hidden="true">' + (paths[tipo] || paths.estrella) + '</svg>';
+  }
+
+  var LETRAS = { a:1,b:2,c:3,d:4,e:5,f:6,g:7,h:8,i:9,j:1,k:2,l:3,m:4,n:5,'ñ':5,o:6,p:7,q:8,r:9,s:1,t:2,u:3,v:4,w:5,x:6,y:7,z:8 };
+  function limpiarTexto(t) { return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function valorTexto(t) {
+    var s = limpiarTexto(t), total = 0;
+    for (var i = 0; i < s.length; i++) {
+      if (LETRAS[s[i]]) total += LETRAS[s[i]];
+      else if (/\d/.test(s[i])) total += +s[i];
+    }
+    return total;
+  }
+  function sumaDigitos(str) {
+    return String(str || '').replace(/\D/g, '').split('').reduce(function (a, c) { return a + +c; }, 0);
+  }
+  function reducir(n, maestro) {
+    while (n > 9) {
+      if (maestro && (n === 11 || n === 22 || n === 33)) return n;
+      n = String(n).split('').reduce(function (a, c) { return a + +c; }, 0);
+    }
+    return n;
+  }
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function parrafos(arr) { return arr.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join(''); }
+  function elementoDe(n) { return (NEGOCIOS[String(n)] || {}).elemento || 'Tierra'; }
+
+  $('n-btn').addEventListener('click', function () {
+    var nombre = $('n-nombre').value.trim();
+    var numeroRaw = $('n-numero').value.trim();
+    var esSinNum = /^(s\/n|sn|sin\s*n[uú]mero)$/i.test(numeroRaw);
+    if (!nombre && (!numeroRaw || (!esSinNum && !/[0-9]/.test(numeroRaw)))) {
+      $('n-err').textContent = 'Escribe al menos el nombre de tu negocio o el número de tu local (o «0» / «s/n» si no tiene número).';
+      $('n-nombre').focus();
+      return;
+    }
+    $('n-err').textContent = '';
+
+    var calle = $('n-calle').value.trim();
+    var puertaRaw = $('n-puerta').value.trim();
+    var cp = $('n-cp').value.trim();
+    var nacimiento = $('n-nacimiento').value;
+    var apertura = $('n-apertura').value;
+    var tipo = $('n-tipo').value;
+    var llegada = $('n-llegada').value;
+    var antes = $('n-antes').value;
+    var vive = $('n-vive').value;
+    var orientacion = $('n-orientacion').value;
+    var sol = $('n-sol').value;
+    var escaparate = $('n-escaparate').value;
+    var caja = $('n-caja').value;
+    var preocupa = $('n-preocupa').value;
+    var rincon = $('n-rincon').value;
+
+    var vNombre = nombre ? reducir(valorTexto(nombre), true) : null;
+    var vNumero = numeroRaw && !esSinNum ? reducir(sumaDigitos(numeroRaw) + valorTexto(numeroRaw.replace(/\d/g, '')), true) : null;
+    var vPuerta = puertaRaw ? reducir(sumaDigitos(puertaRaw) + valorTexto(puertaRaw.replace(/\d/g, '')), true) : null;
+    var vCalle = calle ? reducir(valorTexto(calle), true) : null;
+    var vCP = cp ? reducir(sumaDigitos(cp), false) : null;
+
+    var sumaTotal = (vNombre || 0) + (vNumero || 0) + (vPuerta || 0);
+    var total = reducir(sumaTotal, true);
+    var info = NEGOCIOS[String(total)] || NEGOCIOS[String(reducir(total, false))];
+    var extra = EXTRAS[String(total)] || EXTRAS[String(reducir(total, false))];
+    var anoActual = new Date().getFullYear();
+    var momentoNum = reducir(reducir(total, false) + sumaDigitos(String(anoActual)), false);
+    var momento = MOMENTO[String(momentoNum)];
+
+    var camino = null;
+    if (nacimiento) {
+      var pn = nacimiento.split('-');
+      camino = reducir(sumaDigitos(pn[0] + pn[1] + pn[2]), true);
+    }
+    var cicloNum = null, ciclo = null;
+    if (apertura) {
+      var pa = apertura.split('-');
+      cicloNum = reducir(sumaDigitos(pa[1] + pa[2]) + sumaDigitos(String(anoActual)), false);
+      ciclo = CICLOS[String(cicloNum)];
+    }
+
+    var secciones = [
+      { id: 'sec-neg-num', label: 'Tu vibración' },
+      { id: 'sec-neg-capas', label: 'Capa por capa' },
+      { id: 'sec-neg-elem', label: 'Elemento' }
+    ];
+    if (camino) secciones.push({ id: 'sec-neg-tu', label: 'Tú y tu negocio' });
+    if (vive === 'mismo' || vive === 'encima' || vive === 'casa') secciones.push({ id: 'sec-neg-techo', label: 'Bajo el mismo techo' });
+    secciones.push({ id: 'sec-neg-momento', label: 'Momento actual' });
+    if (ciclo) secciones.push({ id: 'sec-neg-ciclo', label: 'Tu ciclo' });
+    if (llegada || antes) secciones.push({ id: 'sec-neg-memoria', label: 'Memoria del local' });
+    secciones.push({ id: 'sec-neg-fs', label: 'Cómo respira' });
+    secciones.push({ id: 'sec-neg-bagua', label: '9 áreas' });
+    secciones.push({ id: 'sec-neg-espiritual', label: 'Sello espiritual' });
+    secciones.push({ id: 'sec-neg-gesto', label: 'Gesto de 5 min' });
+
+    var html = '';
+    html += '<div class="form-head"><p class="eyebrow">Latidos del Alma · El taller</p><h1>La vibración de tu negocio</h1><p>El latido de tu negocio, leído con calma, como quien escucha un corazón a través de la puerta.</p></div>';
+    html += '<div class="intro">Respira. Esto es lo que vibra en ' + (nombre ? '<b>' + esc(nombre) + '</b>' : 'tu negocio') + '. En numerología se lee así: no es una sentencia ni una promesa de ventas, es un espejo simbólico para mirarte con otros ojos. Quédate con lo que te toque y suelta lo demás.</div>';
+
+    html += '<div class="indice-box no-print"><span class="indice-label">Saltar directamente a:</span><div class="indice-pills">';
+    secciones.forEach(function (it) {
+      html += '<button type="button" class="indice-pill" data-sec="' + it.id + '">' + esc(it.label) + '</button>';
+    });
+    html += '</div></div>';
+
+    /* --- Vibración total --- */
+    html += '<h2 id="sec-neg-num">La vibración total de tu negocio<span class="sec-sub">El número que resume cómo late tu puerta cada mañana</span></h2>';
+    var formulaPartes = [];
+    if (vNombre) formulaPartes.push('nombre <strong>' + vNombre + '</strong>');
+    if (vNumero) formulaPartes.push('número del local <strong>' + vNumero + '</strong>');
+    if (vPuerta) formulaPartes.push('planta o puerta <strong>' + vPuerta + '</strong>');
+    html += '<div class="formula">Tu vibración total sale de sumar ' + formulaPartes.join(' + ') + ' = <strong>' + sumaTotal + '</strong>' + (sumaTotal !== total ? ', que se reduce a <strong>' + total + '</strong>' : '') + '.<span class="formula-nota">En numerología, cada letra y cada dígito tienen un valor; al sumarlos y reducirlos aparece el número que resume el carácter de tu negocio.</span></div>';
+    html += '<div class="big"><div class="num">' + total + '</div>';
+    if (total === 11 || total === 22 || total === 33) {
+      html += '<span class="maestro-badge">Número maestro</span><p class="maestro-nota">Los números maestros no se reducen: guardan una exigencia y un don mayores que los demás. No es mejor ni peor; es más intenso, y pide más cuidado.</p>';
+    }
+    html += '<div class="numname">' + esc(info.nombre) + '</div><p class="numlema">' + esc(info.lema) + '</p>';
+    html += '<div class="chips"><span class="chip">Elemento ' + esc(info.elemento) + '</span><span class="chip">Guardián: ' + esc(extra.arcano_num) + ' · ' + esc(extra.arcano_nombre) + '</span><span class="chip">Momento ' + anoActual + ': ' + momentoNum + '</span></div></div>';
+
+    html += '<div class="doble-linea-box">';
+    html += '<div class="linea-card"><span class="lc-lbl">Desde la calle</span><span class="lc-tit">Lo que la gente percibe al pasar</span><p>' + esc(vNumero && NUMERO_CAPA[String(vNumero)] ? NUMERO_CAPA[String(vNumero)] : 'Tu negocio se presenta sobre todo por su nombre y su escaparate: eso es lo que la calle lee en tres segundos.') + '</p></div>';
+    html += '<div class="linea-card interior"><span class="lc-lbl">De puertas para adentro</span><span class="lc-tit">Lo que se vive trabajando dentro</span><p>' + esc(extra.luz) + ' ' + esc(info.convivencia) + '</p></div>';
+    html += '</div>';
+
+    html += '<div class="trio-lsa">';
+    html += '<div class="lsa-card luz"><span class="lsa-lbl">Su luz</span><p>' + esc(extra.luz) + '</p></div>';
+    html += '<div class="lsa-card sombra"><span class="lsa-lbl">Su sombra</span><p>' + esc(extra.sombra) + '</p></div>';
+    html += '<div class="lsa-card ajuste"><span class="lsa-lbl">Su ajuste</span><p>' + esc(extra.ajuste) + '</p></div>';
+    html += '</div>';
+
+    html += '<h3>Su don</h3>' + parrafos(info.regalo);
+    html += '<h3>Su sombra, dicha con cariño</h3>' + parrafos(info.sombra);
+    html += '<h3>Convivir con este negocio</h3><p>' + esc(info.convivencia) + '</p>';
+    html += '<div class="ritual-box"><span class="rt-label">El ajuste de fondo</span><p>' + esc(info.ajuste) + '</p></div>';
+    html += '<div class="ritual-box"><span class="rt-label">Un micro-ritual para tu puerta</span><p>' + esc(info.ritual) + '</p></div>';
+
+    /* --- Capa por capa --- */
+    html += '<h2 id="sec-neg-capas">Tu negocio, capa por capa<span class="sec-sub">Cómo se ve desde fuera frente a cómo se vive por dentro</span></h2>';
+    html += '<p>Un negocio no es un solo número, igual que una persona no es un solo rasgo. El nombre es tu firma sonora, el número del local es lo que la calle aporta, la planta o puerta es tu rincón concreto, la calle es el aire que te rodea y el código postal, el tono del barrio. Miradas juntas, las capas cuentan una historia más completa que cualquier número suelto.</p>';
+    if (vNombre) html += '<h3>El nombre: ' + esc(nombre) + ' · vibra en ' + vNombre + '</h3><p>' + esc(NOMBRE_CAPA[String(vNombre)] || '') + '</p>';
+    if (vNumero) html += '<h3>El número del local: ' + esc(numeroRaw) + ' · vibra en ' + vNumero + '</h3><p>' + esc(NUMERO_CAPA[String(vNumero)] || '') + '</p>';
+    if (vPuerta) html += '<h3>La planta o puerta: ' + esc(puertaRaw) + ' · vibra en ' + vPuerta + '</h3><p>Tu rincón concreto dentro del edificio vibra en ' + vPuerta + ' (' + esc((NEGOCIOS[String(vPuerta)] || {}).nombre || '') + '). Es el matiz íntimo de tu negocio, lo que nadie ve desde la acera: cómo se siente trabajar ahí dentro cada día. Cuando el total y la puerta se parecen, el negocio se siente coherente; cuando difieren, hay una parte de ti que trabaja en un registro y otra que se presenta en otro, y conviene escuchar a las dos.</p>';
+    if (vCalle) html += '<h3>La calle: ' + esc(calle) + ' · vibra en ' + vCalle + '</h3><p>El nombre de tu calle aporta ' + esc(CALLE_CAPA[String(vCalle)] || CALLE_CAPA[String(reducir(vCalle, false))] || '') + ' No lo elegiste tú, pero te acompaña en cada factura, cada tarjeta y cada vez que alguien dice dónde estás.</p>';
+    if (vCP) html += '<h3>El barrio: código postal ' + esc(cp) + ' · vibra en ' + vCP + '</h3><p>' + esc(BARRIO_CAPA[String(vCP)] || '') + '</p>';
+    if (!vCalle && !vCP) html += '<p class="ayuda-nota">Si otro día rellenas la calle y el código postal, esta lectura añadirá el aire de tu barrio capa a capa.</p>';
+
+    /* --- Elemento --- */
+    var elem = ELEMENTOS_INFO[info.elemento];
+    html += '<h2 id="sec-neg-elem">El elemento de tu negocio: ' + esc(info.elemento) + '<span class="sec-sub">Cómo equilibrar el ambiente con detalles cotidianos</span></h2>';
+    html += '<p>En feng shui suave, cada negocio respira sobre todo en un elemento. El tuyo es <b>' + esc(info.elemento) + '</b>: ' + esc(elem.cualidad) + ' No se trata de redecorar entero ni de gastar dinero, sino de darle a ese elemento lo que le alimenta y calmarlo cuando se pasa de rosca, con detalles que ya tienes a mano.</p>';
+    html += '<div class="elem-grid">';
+    html += '<div class="elem-card"><b>Lo que lo alimenta · ' + esc(elem.alimenta) + '</b><p>' + esc(elem.alimenta_txt) + '</p></div>';
+    html += '<div class="elem-card"><b>Lo que lo calma · ' + esc(elem.calma) + '</b><p>' + esc(elem.calma_txt) + '</p></div>';
+    html += '<div class="elem-card"><b>Materiales y formas</b><p>' + esc(elem.materiales) + '</p></div>';
+    html += '<div class="elem-card"><b>Planta y aroma aliados</b><p>' + esc(extra.planta) + '. Aroma: ' + esc(extra.aroma) + '.</p></div>';
+    html += '</div>';
+    html += '<h3>Tonos que le sientan bien</h3><div class="swatches-row">';
+    extra.tonos.forEach(function (t) {
+      html += '<span class="swatch-item"><span class="swatch-dot" style="background:' + esc(t.hex) + '"></span>' + esc(t.nombre) + '</span>';
+    });
+    html += '</div><p class="ayuda-nota">No hace falta pintar el local: un detalle en estos tonos en la entrada o el escaparate ya cambia cómo se siente al entrar.</p>';
+
+    html += '<div class="recibidor-box"><span class="rb-head">Tu entrada, en concreto</span><span class="rb-sub">La boca de tu negocio: por donde entra el aire, la gente y el dinero</span><div class="recibidor-grid">';
+    html += '<div class="rec-col"><b>Poner o cuidar</b><p>' + esc(extra.poner) + '</p></div>';
+    html += '<div class="rec-col"><b>Evitar o retirar</b><p>' + esc(extra.evitar) + '</p></div>';
+    html += '</div></div>';
+
+    /* --- Tú y tu negocio --- */
+    if (camino) {
+      html += '<h2 id="sec-neg-tu">Tú y tu negocio<span class="sec-sub">Cómo encaja tu forma de ser con este negocio</span></h2>';
+      html += '<p>Tu Camino de Vida, calculado con tu fecha de nacimiento, es el <b>' + camino + '</b>' + (CAMINO_PERFIL[String(camino)] ? ': ' + esc(CAMINO_PERFIL[String(camino)]) + '.' : '.') + ' Tu negocio vibra en el <b>' + total + '</b> (' + esc(info.nombre) + '). Mirados juntos, cuentan cómo os lleváis tú y tu puerta cada mañana.</p>';
+      var sintonia;
+      if (reducir(camino, false) === reducir(total, false)) {
+        sintonia = 'Tu Camino de Vida y tu negocio vibran en el mismo número: os entendéis sin hablar, y el riesgo es confundiros, que el negocio se coma a la persona y llegues a casa con la persiana aún en la cabeza. Ponle un horario de cierre también a tu pensamiento: al salir, un gesto breve que marque «hasta mañana».';
+      } else if (Math.abs(reducir(camino, false) - reducir(total, false)) <= 2) {
+        sintonia = 'Tu Camino de Vida y tu negocio se llevan bien: tú aportas una cosa y el negocio otra, y entre los dos hacéis equipo. Cuando dudes una decisión, pregúntate qué necesita él y qué necesitas tú, que no siempre es lo mismo, y busca el punto donde los dos respiráis.';
+      } else {
+        sintonia = 'Tu Camino de Vida y tu negocio vibran distinto, y eso no es malo: es complementario. Tú le das lo que a él le falta y él te enseña lo que a ti te cuesta. La clave es no obligarle a ser como tú ni obligarte a ser como él; los negocios que duran suelen ser un matrimonio entre dos caracteres, no un espejo.';
+      }
+      html += '<p>' + esc(sintonia) + '</p>';
+      html += '<div class="elem-grid">';
+      html += '<div class="elem-card"><b>Lo que te ayuda a florecer aquí</b><p>' + esc(extra.florecer) + '</p></div>';
+      html += '<div class="elem-card"><b>Lo que puede chocar un poco</b><p>' + esc(extra.chocar) + '</p></div>';
+      html += '</div>';
+    }
+
+    /* --- Casa y negocio bajo el mismo techo --- */
+    if (vive === 'mismo' || vive === 'encima' || vive === 'casa') {
+      html += '<h2 id="sec-neg-techo">Tu casa y tu negocio bajo el mismo techo<span class="sec-sub">Cuando el taller y el hogar comparten puerta, mesa y pensamientos</span></h2>';
+      if (vive === 'mismo') {
+        html += '<p>Imagina la escena, porque seguro que la conoces: has cerrado, o crees que has cerrado. La persiana está bajada o la puerta entornada, pero en la mesa de la cocina quedan papeles, en el sofá descansa una caja que mañana hay que entregar y, mientras cenas, un cliente sigue sentado en tu cabeza, repasando contigo la conversación de la tarde. Nadie ha entrado en tu casa, y sin embargo el negocio está dentro, respirando con la familia.</p>';
+        html += '<p>Eso es vivir y trabajar en el mismo sitio: la energía del trabajo no siempre se apaga al terminar la jornada, porque no hay un camino de vuelta que la vaya soltando. Quien tiene el local lejos cierra, camina, llega a casa y, sin darse cuenta, cambia de piel por el camino. Tú cambias de habitación, y a veces ni eso. Por eso hay días en que la casa parece una trastienda y días en que el negocio parece invadido por la vida de casa: la lavadora que se oye, un niño que cruza, el olor de la comida llegando hasta donde atiendes. No es desorden tuyo; es que dos latidos comparten el mismo pecho y necesitan turnos para sonar.</p>';
+        html += '<h3>La ventaja que nadie cuenta</h3>';
+        html += '<p>Y sin embargo, hay una fuerza antigua en lo tuyo que conviene honrar antes de corregir nada. Los artesanos de antes vivían sobre el taller: abajo el oficio, arriba la familia, y entre los dos una misma raíz. La casa sostiene al negocio, porque le da techo, calma y un motivo; y el negocio da de comer a la casa, porque convierte tus manos en sustento sin salir de tu calle. Raíz y sustento en el mismo sitio. Cuando un cliente entra en un lugar así, aunque no sepa explicarlo, nota que ahí no hay una empresa fría: hay una vida entera detrás del mostrador. Esa cercanía es tu tesoro; no la escondas, solo protégela con un límite amable.</p>';
+        html += '<p>Si tienes una habitación de trabajo, márcala como territorio del negocio sin convertirla en una oficina extraña: una puerta que se cierra, un detalle que solo exista ahí, un orden que al entrar te diga «aquí se trabaja» y al salir te suelte. Y si no tienes habitación, crea un rincón con principio y fin: una mesa que se abre y se recoge, una caja donde duermen los papeles, una luz que solo se enciende para trabajar. El rincón no necesita ser grande; necesita ser claro. Lo que la casa no perdona no es el trabajo, es el trabajo esparcido sin fronteras, ocupando la mesa de comer y la cabeza de todos.</p>';
+        html += '<div class="ritual-box"><span class="rt-label">El ajuste pequeño: un ritual de cierre</span><p>Cada día, al terminar, haz un gesto breve y siempre el mismo: cambiarte de ropa, cerrar la puerta del cuarto de trabajo, apagar una luz concreta o guardar los papeles en su caja y decir en voz baja «hasta mañana». Parece poca cosa, pero el cuerpo entiende los gestos mejor que los propósitos. Con ese ritual le enseñas que el taller ha cerrado y la casa ha abierto, aunque entre los dos solo haya tres pasos de pasillo. Y a la familia le regalas lo mismo: la certeza de que, a partir de ese momento, estás de verdad en casa.</p></div>';
+      } else if (vive === 'encima') {
+        html += '<p>Imagina la escena: bajas a abrir en zapatillas, con el café aún en la mano, y en dos minutos estás en el local. Por la noche subes, cenas, y desde el sofá casi puedes oír si la persiana ha quedado bien bajada. Vivir encima o al lado del negocio es vivir con la puerta del trabajo a un suspiro, y eso tiene una dulzura que quien cruza media ciudad cada mañana envidiaría: nada de atascos, nada de madrugones para llegar, la casa y el sustento abrazados en la misma manzana.</p>';
+        html += '<p>Pero esa cercanía tiene su trampa silenciosa: la tentación de bajar «un momento». Un momento a por un papel, un momento a atender a ese cliente que ha llamado fuera de hora, un momento a terminar lo que quedó a medias. Y ese momento, repetido, convierte la casa en una sala de espera del negocio y a ti en alguien que nunca termina de llegar a casa, aunque duerma justo encima. La escalera que te separa del local es corta, pero tiene que funcionar como una frontera de verdad.</p>';
+        html += '<h3>La escalera como umbral</h3>';
+        html += '<p>Trata esos escalones como trataban los artesanos de antes el umbral entre el taller y la vivienda: un paso que se cruza con intención. Al bajar por la mañana, eres la persona del negocio; al subir por la noche, eres la persona de casa, y entre una y otra hay un gesto que lo marca. La ventaja de tu cercanía es enorme —la casa sostiene al negocio y el negocio alimenta a la casa sin perder horas por el camino—, pero solo rinde si el límite existe. Sin límite, la proximidad se vuelve invasión; con límite, se vuelve raíz.</p>';
+        html += '<div class="ritual-box"><span class="rt-label">El ajuste pequeño: hora de cierre y puerta que se cierra</span><p>Pon una hora de cierre y respétala como si vivieras lejos: a esa hora, persiana bajada, luces apagadas y subida a casa sin «un momento» más. Si algo queda pendiente, apúntalo en un papel que se quede abajo, en el local, para que no suba contigo a cenar. Y al cruzar tu puerta, un gesto breve —cambiarte de ropa, lavarte las manos, encender la luz cálida del salón— que le diga al cuerpo: el taller ha cerrado, la casa ha abierto.</p></div>';
+      } else if (vive === 'casa') {
+        html += '<p>Imagina la escena: no hay persiana que levantar ni rótulo en la calle. Tu negocio amanece cuando abres el portátil o enciendes la luz de tu rincón, y tu escaparate es una pantalla: la primera imagen que alguien ve de ti hace de puerta, de rótulo y de saludo. Trabajar desde casa, sin local, es una forma de artesanía moderna, y tiene ventajas que conviene nombrar sin vergüenza: no pagas un alquiler que te ahogue, no pierdes horas en desplazamientos y tu casa, que te conoce, te sostiene mientras trabajas.</p>';
+        html += '<p>El riesgo también lo conoces: si el negocio no tiene un sitio, se esparce por todos. Papeles en la mesa de comer, llamadas desde el sofá, la cabeza repasando mensajes a la hora de dormir y la familia sin saber nunca si estás trabajando o estás con ellos. Cuando no hay local, la frontera no la pone una pared: la tienes que dibujar tú, cada día, con gestos pequeños y claros.</p>';
+        html += '<h3>Un rincón con principio y fin</h3>';
+        html += '<p>Elige un rincón y dale principio y fin: una mesa, una silla, una luz que solo se encienda para trabajar y una caja donde duerma todo lo del negocio al terminar. No importa que sea pequeño; importa que al sentarte ahí tu cuerpo entienda «ahora trabajo» y al levantarte entienda «ahora estoy en casa». Y pide a quienes viven contigo que respeten ese rincón como se respeta una puerta cerrada: no es frialdad, es el acuerdo que permite que la casa siga siendo casa y el negocio, negocio. La pantalla es tu escaparate, sí, pero el rincón es tu taller, y todo taller merece su umbral.</p>';
+        html += '<div class="ritual-box"><span class="rt-label">El ajuste pequeño: cerrar la pantalla y cerrar el día</span><p>Al terminar, haz un ritual breve y siempre el mismo: cerrar el portátil, apagar la luz de tu rincón, guardar los papeles en su caja y cambiarte de ropa o dar una vuelta corta a la manzana, como quien vuelve del trabajo aunque no haya salido. Ese paseo de cinco minutos es tu camino de vuelta a casa. Con él, el cuerpo aprende que el taller ha cerrado y la casa ha abierto, aunque entre los dos solo haya una silla de distancia.</p></div>';
+      }
+      html += '<p><i>Tu casa y tu negocio no están rotos, solo necesitan un ajuste… y una puerta que sepa cerrarse.</i></p>';
+      html += '<p class="ayuda-nota">Si quieres leer también la vibración de tu hogar, la tienes aquí: <a href="https://apps.latidosdelalma.com/#casa" target="_blank" rel="noopener">La vibración de tu casa</a>. Las dos lecturas se dan la mano, como tu casa y tu negocio.</p>';
+    }
+
+    /* --- Momento actual --- */
+    html += '<h2 id="sec-neg-momento">El momento actual de tu negocio en ' + anoActual + '<span class="sec-sub">Qué mueve este año en tu puerta (' + reducir(total, false) + ' + ' + anoActual + ' = ' + momentoNum + ')</span></h2>';
+    html += '<div class="momento-formula">Tu vibración <strong>' + reducir(total, false) + '</strong> sumada al año <strong>' + anoActual + '</strong> da un momento <strong>' + momentoNum + ' · ' + esc(momento.titulo) + '</strong>.</div>';
+    html += '<p>' + esc(momento.texto) + '</p>';
+    html += '<div class="fs-detalles-grid">';
+    html += '<div class="fs-det-card"><span class="fd-lbl">Qué mover este año</span><p>' + esc(momento.mover) + '</p></div>';
+    html += '<div class="fs-det-card"><span class="fd-lbl">Qué calmar este año</span><p>' + esc(momento.calma) + '</p></div>';
+    html += '</div>';
+
+    /* --- Ciclo desde la apertura --- */
+    if (ciclo) {
+      var pa2 = apertura.split('-');
+      html += '<h2 id="sec-neg-ciclo">Tu ciclo personal desde la apertura (' + anoActual + ')<span class="sec-sub">Calculado con la fecha en que nació tu negocio</span></h2>';
+      html += '<p>Tu negocio nació un ' + pa2[2] + '/' + pa2[1] + '/' + pa2[0] + '. Como las personas, los negocios atraviesan ciclos de nueve años: sembrar, cuidar, mostrarse, ordenar, cambiar, cuidar la casa, profundizar, cosechar y soltar. Este año le toca el <b>' + cicloNum + ' · ' + esc(ciclo.titulo) + '</b>.</p>';
+      html += '<p>' + esc(ciclo.texto) + '</p>';
+      html += '<div class="fs-detalles-grid">';
+      html += '<div class="fs-det-card"><span class="fd-lbl">Consejo de este ciclo</span><p>' + esc(ciclo.consejo) + '</p></div>';
+      html += '<div class="fs-det-card"><span class="fd-lbl">A evitar en este ciclo</span><p>' + esc(ciclo.evitar) + '</p></div>';
+      html += '</div>';
+    }
+
+    /* --- Memoria del local --- */
+    if (llegada || antes) {
+      html += '<h2 id="sec-neg-memoria">La memoria y la historia de tus paredes<span class="sec-sub">Lo que el local recuerda y lo que tú estás escribiendo ahora</span></h2>';
+      html += '<p>Todo local tiene memoria. No en sentido de susto ni de superstición, sino en el sentido sencillo de que las paredes han visto pasar gente, costumbres y temporadas, y la calle se ha acostumbrado a una cierta puerta. Honrar esa historia y a la vez marcar tu etapa es parte del oficio de quedarse.</p>';
+      if (LLEGADA[llegada]) html += '<p>' + esc(LLEGADA[llegada]) + '</p>';
+      if (ANTES[antes]) html += '<p>' + esc(ANTES[antes]) + '</p>';
+      html += '<div class="escucha-box"><span class="eb-lbl">Escuchar el local</span><p>Un día, antes de abrir, quédate un minuto en silencio dentro del negocio vacío y escucha cómo suena sin nadie. Ese sonido —la nevera, la calle, tus pasos— es la voz de fondo de tu local. Si te da calma, vas bien. Si te aprieta el pecho, pregúntate qué rincón lleva tiempo pidiendo atención.</p></div>';
+    }
+
+    /* --- Cómo respira (feng shui) --- */
+    html += '<h2 id="sec-neg-fs">Cómo respira tu local<span class="sec-sub">Consejos prácticos de puerta, escaparate, caja y descanso (feng shui sencillo)</span></h2>';
+    html += '<p>El feng shui que usamos aquí no es el de los amuletos caros ni el de las prohibiciones que asustan. Es el de mirar la luz, el aire y el recorrido de quien entra, como lo miraría un artesano que conoce su taller. Pequeños ajustes, casi siempre gratis, que hacen que la gente entre más a gusto y se quede un poco más.</p>';
+    var fsCards = [];
+    if (ORIENT[orientacion]) fsCards.push(['Orientación de tu puerta', '<b>' + esc(ORIENT[orientacion][0]) + '.</b> ' + esc(ORIENT[orientacion][1])]);
+    if (SOL[sol]) fsCards.push(['El sol de tu local', esc(SOL[sol])]);
+    if (TIPO[tipo]) fsCards.push(['Tu tipo de negocio', esc(TIPO[tipo])]);
+    if (ESCAPARATE[escaparate]) fsCards.push(['Escaparate y entrada', esc(ESCAPARATE[escaparate])]);
+    if (CAJA[caja]) fsCards.push(['Caja y mostrador', esc(CAJA[caja])]);
+    if (RINCON[rincon]) fsCards.push(['El rincón que peor se siente', esc(RINCON[rincon])]);
+    if (PREOCUPA[preocupa]) fsCards.push(['Lo que hoy te preocupa', esc(PREOCUPA[preocupa])]);
+    if (fsCards.length) {
+      html += '<div class="fs-detalles-grid">';
+      fsCards.forEach(function (c) {
+        html += '<div class="fs-det-card"><span class="fd-lbl">' + esc(c[0]) + '</span><p>' + c[1] + '</p></div>';
+      });
+      html += '</div>';
+    } else {
+      html += '<p class="ayuda-nota">Si otro día respondes a las preguntas del punto 3, esta parte se llenará con consejos concretos para tu puerta, tu escaparate y tu caja.</p>';
+    }
+    html += '<p>Recuerda la regla de oro de esta casa: un solo cambio cada vez, observado una semana. Si mueves diez cosas el mismo día, nunca sabrás cuál de ellas hizo que la gente entrara más a gusto.</p>';
+
+    /* --- Bagua 9 áreas --- */
+    html += '<h2 id="sec-neg-bagua">Las 9 áreas de tu negocio (mapa práctico)<span class="sec-sub">En feng shui se llama «mapa Bagua» — te lo explicamos paso a paso</span></h2>';
+    html += '<div class="pasos-bagua"><span class="pb-titulo">Cómo leer este mapa sin saber nada</span><ol>';
+    html += '<li>Ponte de pie en la puerta de tu local, mirando hacia dentro, como si acabaras de entrar.</li>';
+    html += '<li>Imagina tu negocio dividido en nueve zonas iguales, como una tableta de chocolate de 3 por 3.</li>';
+    html += '<li>El mapa de abajo está dibujado así: la fila de arriba es el fondo del local y la de abajo, tu puerta.</li>';
+    html += '<li>Toca cada zona para ver qué significa en un negocio y un gesto de 5 minutos para cuidarla sin gastar.</li>';
+    html += '</ol><p class="pb-tip">Si tu local no es cuadrado, no pasa nada: imagina el rectángulo que mejor lo abarque. Esto es una brújula simbólica, no un plano de arquitecto.</p></div>';
+
+    html += '<div class="bagua-tabs no-print"><button type="button" class="bagua-tab activo" data-modo="puerta">Desde mi puerta</button><button type="button" class="bagua-tab" data-modo="brujula">Por orientación</button></div>';
+    html += '<p class="bagua-modo-desc" id="n-bagua-modo-desc">Mapa pensado desde tu puerta: fondo arriba, entrada abajo. Es la forma más sencilla de usarlo en un local.</p>';
+    html += '<div class="bagua-eje">↑ Fondo del local</div>';
+    html += '<div class="bagua" id="n-bagua-grid">';
+    var rinconArea = { entrada: 'camino', fondo: 'fama', almacen: 'saber', bano: 'salud', caja: 'prosperidad' }[rincon] || '';
+    BAGUA_AREAS.forEach(function (a) {
+      var clases = 'bagua-celda';
+      var tags = '';
+      if (orientacion && a.ori === orientacion) { clases += ' puerta-ori'; tags += '<span class="tag-bg">Tu puerta</span>'; }
+      if (rinconArea && a.key === rinconArea) { clases += ' rincon-alerta'; tags += '<span class="tag-bg alt">Tu rincón</span>'; }
+      html += '<button type="button" class="' + clases + '" data-area="' + a.key + '"><span class="bg-pos">' + esc(a.pos_puerta) + '</span><b>' + esc(a.nombre) + '</b><span class="bg-sub">' + esc(a.sub) + '</span>' + (tags ? '<span class="bagua-tags">' + tags + '</span>' : '') + '</button>';
+    });
+    html += '</div>';
+    html += '<div class="bagua-eje">↓ Tu puerta · la calle</div>';
+    html += '<p class="bagua-hint-click">Toca una zona para ver su detalle y su gesto de 5 minutos.</p>';
+    html += '<div class="bagua-leyenda"><span><span class="ley-muestra p"></span> Orientación de tu puerta</span><span><span class="ley-muestra a"></span> Rincón que peor se siente</span><span><span class="ley-muestra s"></span> Zona elegida</span></div>';
+    html += '<div class="bagua-detalle" id="n-bagua-detalle"></div>';
+
+    html += '<h3>Las 9 áreas, en lista tranquila</h3>';
+    BAGUA_AREAS.forEach(function (a) {
+      html += '<div class="bagua-lista-item"><b>' + esc(a.nombre) + ' · ' + esc(a.pos_puerta) + ' (' + esc(a.ori_label) + ', ' + esc(a.elem) + ')</b> — ' + esc(a.que) + '<span class="bl-gesto"><i>Gesto de 5 minutos:</i> ' + esc(a.gesto) + '</span></div>';
+    });
+
+    /* --- Sello espiritual --- */
+    html += '<h2 id="sec-neg-espiritual">El sello espiritual de tu negocio<span class="sec-sub">Su Arcano guardián, un micro-ritual sencillo, su bendición y cómo escuchar el espacio</span></h2>';
+    html += '<p>Cada negocio, además de números y muebles, tiene un clima. Hay puertas que dan confianza nada más verlas y otras que, sin saber por qué, hacen que la gente acelere el paso. Este sello es nuestra manera sencilla de nombrar ese clima: un Arcano guardián simbólico, un gesto breve y una bendición para tu puerta.</p>';
+    html += '<div class="arcano-box"><div class="arcano-medallon"><span class="am-rom">' + esc(extra.arcano_num) + '</span>' + svgArcano(extra.arcano_simbolo) + '<span class="am-rom">' + esc(extra.arcano_nombre) + '</span></div>';
+    html += '<div class="arcano-txt"><span class="ac-eyebrow">Guardián simbólico de tu puerta</span><h3>' + esc(extra.arcano_num) + ' · ' + esc(extra.arcano_nombre) + '</h3><p>' + esc(extra.arcano_msg) + '</p><span class="ac-nota">Es un símbolo para reflexionar, no una predicción. Quédate con lo que te ayude a abrir mañana con mejor ánimo.</span></div></div>';
+    html += '<div class="ritual-box"><span class="rt-label">Micro-ritual sencillo</span><p>' + esc(extra.micro) + '</p></div>';
+    html += '<div class="bendicion-card"><span class="bc-lbl">Bendición para tu negocio</span><p>«' + extra.bendicion.map(esc).join('<br>') + '»</p></div>';
+    html += '<div class="escucha-box"><span class="eb-lbl">Cómo escuchar tu negocio</span><p>Una vez por semana, antes de abrir, recorre tu local despacio sin hacer nada: solo mirar. Dónde se te va la vista, dónde te apetece quedarte, dónde pasas de largo. Tu negocio te habla en ese recorrido más claro que en cualquier número. El primer rincón que te pida algo, atiéndelo con un gesto pequeño ese mismo día.</p><p>Tu negocio no está roto, solo necesita un ajuste. Y casi siempre, el ajuste empieza por escuchar.</p></div>';
+
+    /* --- Gesto único --- */
+    var gesto = GESTO_RINCON[rincon] || GESTO_RINCON.general;
+    html += '<h2 id="sec-neg-gesto">Un único gesto de 5 minutos hoy<span class="sec-sub">Sin listas largas: solo una acción corta que sí apetece hacer</span></h2>';
+    html += '<p>De todo lo leído, quédate solo con esto hoy. Un gesto hecho vale más que diez apuntados. Mañana, si te apetece, vuelves y eliges otro.</p>';
+    html += '<div class="gesto-unico-box" id="n-gesto-box"><div class="gesto-unico-row"><input type="checkbox" id="n-gesto-chk"><div><span class="gu-motivo">' + esc(gesto.motivo) + ' · 5 minutos · sin gastar</span><span class="gu-tit">' + esc(gesto.titulo) + '</span><p>' + esc(gesto.texto) + '</p><span class="gu-estado" id="n-gesto-estado">Toca aquí cuando lo hayas hecho hoy.</span></div></div></div>';
+
+    /* --- Acciones finales --- */
+    var textoWa = 'La vibración de mi negocio es el ' + total + ' · ' + info.nombre + ' (elemento ' + info.elemento + ').\n' +
+      'Guardián simbólico: ' + extra.arcano_num + ' · ' + extra.arcano_nombre + '\n\n' +
+      '«' + extra.bendicion.join(' ') + '»\n\n' +
+      'Descubre la vibración de tu negocio, gratis y sin registro, en https://apps.latidosdelalma.com/#negocio';
+    html += '<div class="acciones-finales no-print">';
+    html += '<a class="btn" id="n-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(textoWa) + '">Compartir por WhatsApp</a>';
+    html += '<button type="button" class="btn btn-sec" id="n-otra">Consultar otro negocio</button>';
+    html += '</div>';
+    html += '<div class="lda-pie no-print">Creado con calma para <a href="https://apps.latidosdelalma.com" target="_blank" rel="noopener">apps.latidosdelalma.com</a> · Latidos del Alma</div>';
+
+    var r = $('n-resultado');
+    r.innerHTML = html;
+    r.style.display = 'block';
+
+    /* Índice rápido sin hashes (compatible con Carrd) */
+    r.querySelectorAll('.indice-pill').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var destino = r.querySelector('#' + btn.getAttribute('data-sec'));
+        if (destino) destino.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    /* Bagua interactivo */
+    function buscarArea(k) {
+      for (var i = 0; i < BAGUA_AREAS.length; i++) if (BAGUA_AREAS[i].key === k) return BAGUA_AREAS[i];
+      return BAGUA_AREAS[0];
+    }
+    function pintarDetalleBagua(a) {
+      $('n-bagua-detalle').innerHTML =
+        '<div class="bd-head"><strong>' + esc(a.nombre) + '</strong><span>' + esc(a.pos_puerta) + ' · ' + esc(a.ori_label) + ' · Elemento ' + esc(a.elem) + '</span></div>' +
+        '<p>' + esc(a.que) + '</p>' +
+        '<p><span class="bd-lbl">Un gesto de 5 minutos (sin gastar):</span> ' + esc(a.gesto) + '</p>';
+    }
+    var areaInicial = buscarArea(rinconArea || 'prosperidad');
+    pintarDetalleBagua(areaInicial);
+    r.querySelectorAll('.bagua-celda').forEach(function (cel) {
+      if (cel.getAttribute('data-area') === areaInicial.key) cel.classList.add('activa');
+      cel.addEventListener('click', function () {
+        r.querySelectorAll('.bagua-celda').forEach(function (c) { c.classList.remove('activa'); });
+        cel.classList.add('activa');
+        pintarDetalleBagua(buscarArea(cel.getAttribute('data-area')));
+      });
+    });
+    r.querySelectorAll('.bagua-tab').forEach(function (tb) {
+      tb.addEventListener('click', function () {
+        r.querySelectorAll('.bagua-tab').forEach(function (t) { t.classList.remove('activo'); });
+        tb.classList.add('activo');
+        var modo = tb.getAttribute('data-modo');
+        r.querySelectorAll('.bagua-celda').forEach(function (cel) {
+          var a = buscarArea(cel.getAttribute('data-area'));
+          var pos = cel.querySelector('.bg-pos');
+          if (pos) pos.textContent = modo === 'brujula' ? a.ori_label : a.pos_puerta;
+        });
+        $('n-bagua-modo-desc').textContent = modo === 'brujula'
+          ? 'Mapa por orientación: cada zona lleva su punto cardinal. Úsalo si conoces hacia dónde mira tu puerta.'
+          : 'Mapa pensado desde tu puerta: fondo arriba, entrada abajo. Es la forma más sencilla de usarlo en un local.';
+      });
+    });
+
+    /* Gesto único */
+    var gBox = $('n-gesto-box'), gChk = $('n-gesto-chk'), gEst = $('n-gesto-estado');
+    function actualizarGesto() {
+      gBox.classList.toggle('hecho', gChk.checked);
+      gEst.textContent = gChk.checked
+        ? 'Hecho. Tu negocio ya lo ha notado, aunque sea un poco. Mañana, otro latido.'
+        : 'Toca aquí cuando lo hayas hecho hoy.';
+    }
+    gBox.addEventListener('click', function (ev) {
+      if (ev.target !== gChk) gChk.checked = !gChk.checked;
+      actualizarGesto();
+    });
+
+    /* Consultar otro negocio */
+    $('n-otra').addEventListener('click', function () {
+      r.style.display = 'none';
+      r.innerHTML = '';
+      $('lda-negocio-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      $('n-nombre').focus();
+    });
+
+    r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  ['copy', 'cut', 'contextmenu', 'dragstart'].forEach(function (ev) {
+    raiz.addEventListener(ev, function (e) {
+      if (!e.target.closest('input, select, textarea')) e.preventDefault();
+    });
+  });
+})();
+</script>
