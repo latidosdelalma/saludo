@@ -1091,6 +1091,16 @@
     margin: 16px 0 18px;
   }
 
+  #lda-negocio .arcano-img {
+    width: 110px;
+    max-width: 150px;
+    height: auto;
+    flex-shrink: 0;
+    border-radius: 10px;
+    border: 2px solid var(--oro);
+    box-shadow: 0 4px 14px rgba(59, 36, 22, 0.18);
+  }
+
   #lda-negocio .arcano-medallon {
     width: 82px;
     height: 108px;
@@ -1441,6 +1451,18 @@
           <div class="hint">Sirve para leer el aire del barrio.</div>
         </div>
       </div>
+      <div class="grid" style="margin-top:16px;">
+        <div>
+          <label for="n-telefono">Teléfono del negocio <span class="opt">(opcional)</span></label>
+          <input id="n-telefono" type="tel" placeholder="Ej. 612 345 678" autocomplete="off">
+          <div class="hint">El que ve la gente para llamarte o escribirte.</div>
+        </div>
+        <div>
+          <label for="n-web">Web o Instagram del negocio <span class="opt">(opcional)</span></label>
+          <input id="n-web" type="text" placeholder="Ej. latidosdelalma.com o @tunegocio" autocomplete="off">
+          <div class="hint">Solo el nombre, sin https://</div>
+        </div>
+      </div>
     </div>
 
     <div class="grupo">
@@ -1504,6 +1526,23 @@
             <option value="casa">Trabajo desde casa, sin local</option>
           </select>
           <div class="hint">Para gente que vive y trabaja bajo el mismo techo, como los artesanos de antes.</div>
+        </div>
+        <div class="full" id="n-socios">
+          <div class="grid socio-bloque">
+            <div>
+              <label>Nombre de tu socio o socia <span class="opt">(opcional)</span></label>
+              <input id="n-socio-nombre" class="socio-nombre" type="text" placeholder="Ej. Marta" autocomplete="off">
+              <div class="hint">Solo si lleváis el negocio entre varios. Puedes añadir hasta 6 socios.</div>
+            </div>
+            <div>
+              <label>Su fecha de nacimiento <span class="opt">(opcional)</span></label>
+              <input id="n-socio-nacimiento" class="socio-nacimiento" type="date">
+              <div class="hint">Para ver qué aporta cada uno y dónde puede rozar la sociedad.</div>
+            </div>
+          </div>
+        </div>
+        <div class="full">
+          <button class="btn btn-sec" id="n-anadir-socio" type="button">+ Añadir otro socio</button>
         </div>
       </div>
     </div>
@@ -1994,6 +2033,37 @@
     { key: "ayuda", ori: "noroeste", ori_label: "Noroeste", pos_puerta: "Puerta derecha", nombre: "Ayuda", sub: "proveedores y contactos", elem: "Metal", que: "Es la zona de la ayuda que llega de fuera: proveedores, contactos, mentores y gente que echa una mano en el momento justo. En un negocio, aquí conviene orden e imagen impecable.", gesto: "Ordena hoy un solo papel o contacto importante —un proveedor, una factura, una llamada pendiente— y déjalo cerrado." }
   ];
 
+  var TELEFONO_TXT = {
+    "1": { titulo: "Suena a quien decide", texto: "Imagina a alguien dudando entre dos negocios parecidos, con el móvil en la mano. Tu número, leído en numerología, suena a voz propia: quien llama espera encontrar a una persona con criterio, que no se esconde detrás de un mostrador ni copia al de al lado. Es un teléfono de iniciativa, de «llama y lo resolvemos», y atrae a clientela que busca a alguien que se haga cargo. Su sombra es sonar un poco tajante o inaccesible cuando estás ocupado: si no contestas, la gente puede leerlo como distancia y no como trabajo.", ajuste: "Graba un saludo breve y cálido en el contestador o deja una respuesta rápida de WhatsApp con tu nombre. Que quien llame oiga a una persona, no a una persiana." },
+    "2": { titulo: "Suena a cercanía", texto: "Hay números que se marcan sin miedo. El tuyo vibra en cercanía: quien llama siente que al otro lado habrá escucha, paciencia y trato de tú a tú. Es el teléfono de la clientela que vuelve, de la que pregunta «¿puedo consultarte una cosa?» y se queda porque se siente atendida como persona. Su sombra es que te llamen para todo y a todas horas, y que te cueste poner horario al teléfono por no parecer frío.", ajuste: "Pon tu horario de atención en el perfil de WhatsApp y respétalo con cariño. La cercanía no es estar siempre disponible; es contestar bien cuando contestas." },
+    "3": { titulo: "Suena a alegría y movimiento", texto: "Tu número tiene chispa: suena a negocio vivo, a conversación fácil, a gente que llama para reservar, preguntar novedades o contar que viene con amigos. En numerología es el teléfono que se comparte en voz alta, el que pasa de boca en boca porque cae simpático antes incluso de descolgar. Su sombra es el ruido: llamadas que se alargan, mensajes que se dispersan y días en que el teléfono manda más que tú.", ajuste: "Deja una respuesta guardada para lo que más te preguntan —horario, dirección, cómo reservar— y gana minutos de calma cada día sin perder la alegría." },
+    "4": { titulo: "Suena a confianza y orden", texto: "Quien marca tu número espera, sin saber por qué, que al otro lado haya seriedad: que se cumpla lo dicho, que la cita sea a su hora y que el precio sea el hablado. Es un teléfono de confianza antigua, de clientela que no cambia de sitio por nada y que recomienda diciendo «llama ahí, que son de fiar». Su sombra es sonar demasiado serio o burocrático a quien llega por primera vez y aún no te conoce.", ajuste: "Contesta con tu nombre y una frase amable, siempre la misma. Esa pequeña ceremonia convierte la seriedad en confianza desde el primer segundo." },
+    "5": { titulo: "Suena a movimiento", texto: "Tu número vibra en movimiento: llamadas que entran y salen, gente nueva, temporadas que cambian, clientela que llega por una recomendación y mañana trae a otra. Es un teléfono inquieto, de negocio que se adapta y no se duerme, y suele atraer a quien busca algo distinto cada vez. Su sombra es la dispersión: mensajes sin responder entre tanto ir y venir, y la sensación de que el teléfono nunca se calla del todo.", ajuste: "Reserva dos momentos al día para responder mensajes en bloque, en vez de vivir pegado a cada aviso. El movimiento necesita un eje para no marear." },
+    "6": { titulo: "Suena a casa", texto: "Hay teléfonos que suenan a familia. El tuyo es de esos: quien llama siente que entra en un sitio donde le conocen, donde se acuerdan de su nombre y de lo de la última vez. En numerología es el número del cuidado, y crea una clientela fiel que defiende tu negocio como si fuera suyo. Su sombra es cargar con las penas de todos: llamadas largas, favores por teléfono y la culpa cuando no puedes atender a alguien.", ajuste: "Aprende una frase amable para cerrar llamadas largas sin culpa: «te lo dejo apuntado y mañana lo miramos con calma». Cuidar también es cuidar tu tiempo." },
+    "7": { titulo: "Suena a oficio y reserva", texto: "Tu número suena a especialista: quien llama no busca lo más barato, busca a quien sabe. Es un teléfono de respeto y de cierta reserva, que atrae a clientela que valora la calidad y no necesita que le vendan humo. Su sombra es parecer distante o difícil de alcanzar a quien aún no sabe lo bueno que eres en lo tuyo; el silencio, mal leído, puede sonar a desinterés.", ajuste: "Deja claro en tu perfil qué haces exactamente y en qué horario respondes. Al oficio callado le viene bien una puerta bien señalizada." },
+    "8": { titulo: "Suena a negocio serio que prospera", texto: "Tu número vibra en resultado: suena a empresa que funciona, a presupuestos claros y a dinero que se mueve con orden. Quien llama espera profesionalidad y suele venir ya decidido o recomendado por alguien que quedó contento. Es un teléfono que atrae oportunidades de más nivel, si el trato acompaña. Su sombra es sonar frío o demasiado comercial a la clientela pequeña, la del barrio, que también sostiene el negocio en los meses flojos.", ajuste: "Cuida que el primer saludo sea humano antes que comercial: tu nombre, una sonrisa en la voz y luego ya el presupuesto. La prosperidad también se escucha amable." },
+    "9": { titulo: "Suena a ayuda", texto: "Hay números a los que se llama cuando hay un problema y se necesita a alguien de corazón grande. El tuyo es así: suena a servicio, a «llama ahí que te ayudan», y mucha gente llegará a ti en un momento delicado, buscando más que un producto. Esa confianza es un tesoro y se recomienda sola. Su sombra es que te llamen solo para pedir favores y que acabes dando por teléfono lo que deberías cobrar en el local.", ajuste: "Ten clara una frase para derivar lo gratuito a lo justo: «eso lo miramos en el local y te digo precio sin compromiso». Ayudar y cobrar pueden ir en la misma frase." },
+    "11": { titulo: "Suena a inspiración", texto: "Tu número es de los que se recuerdan: vibra en intuición y mensaje, y quien llama suele llegar buscando algo más que un servicio, aunque no sepa decirlo. Es un teléfono que atrae a gente sensible, que nota el ambiente y valora que al otro lado haya una persona despierta. Su sombra es la intensidad: días de muchas llamadas con carga emocional y días de querer apagar el móvil y desaparecer un rato.", ajuste: "Pon un horario de silencio telefónico cada día, aunque sea una hora. Tu sensibilidad es tu herramienta; también necesita descansar." },
+    "22": { titulo: "Suena a obra grande y fiable", texto: "Tu número suena a estructura: a negocio que construye, que cumple plazos y que puede con encargos grandes. Quien llama espera solidez, y esa expectativa bien atendida se convierte en clientela de años y en recomendaciones de peso. Su sombra es imponer un poco a quien viene con algo pequeño, que puede pensar «esto es demasiado grande para mí» y no atreverse a llamar.", ajuste: "Deja una frase en tu perfil que abra la puerta a lo pequeño: «encargos grandes y pequeños, pregunta sin compromiso». La solidez también sabe agacharse." },
+    "33": { titulo: "Suena a abrazo de barrio", texto: "Tu número vibra en comunidad: suena a sitio donde la gente se conoce, donde llamar es casi como asomarse a la puerta de un vecino de confianza. Atrae clientela que se queda, que trae a la familia y que en las temporadas malas sostiene el negocio como se sostiene a uno de los suyos. Su sombra es olvidarte de ti entre tanto cuidar: el teléfono siempre para los demás y nunca un rato en silencio para ti.", ajuste: "Guarda un rato al día con el teléfono en silencio y sin culpa. El corazón del barrio también late mejor descansado." }
+  };
+
+  var WEB_TXT = {
+    "1": { titulo: "Se encuentra como quien abre camino", texto: "Tu web o tu Instagram, leídos en numerología, suenan a marca con nombre propio: se recuerdan porque no se parecen a los demás. Quien te encuentra espera criterio, una manera tuya de hacer las cosas, y eso en internet vale oro, porque casi todo se parece a todo. Su sombra es que, si dejas de publicar o de cuidar la página, la gente lo nota más: quien abre camino tiene que seguir caminando.", ajuste: "Deja una sola frase clara en tu perfil que diga qué haces y para quién. Que quien llegue entienda en tres segundos por qué eres distinto." },
+    "2": { titulo: "Se encuentra como un trato cercano", texto: "Tu nombre en internet suena a cercanía: quien te encuentra siente que detrás hay una persona, no una empresa fría, y eso invita a escribir el primer mensaje. Es una vibración de confianza y de clientela que vuelve, de comentarios amables y recomendaciones en voz baja. Su sombra es pasar desapercibido entre tanto ruido si no te muestras un poco: la timidez digital también se nota.", ajuste: "Pon tu cara o tu nombre en el perfil, aunque sea en pequeño. La gente escribe antes a una persona que a un logo." },
+    "3": { titulo: "Se encuentra con alegría", texto: "Tu web o tu Instagram tienen chispa: se comparten fácil, caen simpáticos y la gente llega por curiosidad y se queda por el ambiente. En numerología es la vibración de expresarse, y en internet eso se traduce en que tu contenido, cuando lo cuidas, viaja solo. Su sombra es dispersarte: publicar de todo, sin hilo, hasta que quien llega no sabe muy bien qué haces.", ajuste: "Elige un solo tema para repetir cada semana y deja que la gente te reconozca por eso. La alegría con hilo se recuerda; sin hilo, se olvida." },
+    "4": { titulo: "Se encuentra como un sitio de fiar", texto: "Tu nombre en internet suena a orden y a palabra cumplida: quien te busca encuentra lo que espera, sin sorpresas raras, y eso en un mundo de páginas abandonadas ya es una ventaja. Es la vibración de la confianza construida despacio, de la clientela que guarda tu enlace y vuelve. Su sombra es parecer un poco serio o antiguo si la página no se renueva nunca.", ajuste: "Revisa hoy solo tres cosas: que el horario esté bien, que el teléfono se vea y que la última foto no sea de hace dos años. Orden que se nota." },
+    "5": { titulo: "Se encuentra en movimiento", texto: "Tu web o tu Instagram vibran en movimiento: novedades, temporadas, gente nueva que llega por un enlace compartido y mañana trae a otra. Es una presencia inquieta, que se adapta y prueba, y suele atraer a quien busca algo distinto. Su sombra es la inconstancia: rachas de publicar mucho y meses de silencio que hacen dudar de si sigues abierto.", ajuste: "Deja un mensaje fijado con tu horario y cómo contactarte, para que aunque publiques poco, quien llegue sepa que estás y cómo entrar." },
+    "6": { titulo: "Se encuentra como una segunda casa", texto: "Tu nombre en internet suena a hogar: quien te encuentra siente que entra en un sitio cuidado, donde la gente es tratada como familia. Es la vibración de la comunidad fiel, de los comentarios que defienden tu negocio y de las recomendaciones que llegan con cariño. Su sombra es cargar también en digital con todo el mundo: responder a cualquier hora y sentir culpa si tardas.", ajuste: "Pon tu horario de respuesta en el perfil y cúmplelo sin pedir perdón. Una casa también cierra la puerta por la noche." },
+    "7": { titulo: "Se encuentra como un oficio profundo", texto: "Tu web o tu Instagram suenan a especialista: quien te encuentra no busca lo más barato, busca a quien sabe de verdad. Es una vibración de respeto y de contenido con fondo, que atrae a poca gente pero muy convencida. Su sombra es esconderte: publicar tan poco o tan técnico que solo te entiendan los que ya te conocen.", ajuste: "Cuenta una sola cosa de tu oficio en lenguaje sencillo, como se la contarías a un vecino. El saber que se explica se comparte." },
+    "8": { titulo: "Se encuentra como un negocio que prospera", texto: "Tu nombre en internet suena a resultado: a empresa que funciona, a precios claros y a trabajo bien cobrado. Quien te encuentra espera profesionalidad y suele llegar ya casi decidido. Es la vibración de crecer con estructura también en digital. Su sombra es sonar demasiado comercial y perder el alma artesana que te diferencia de las grandes empresas.", ajuste: "Deja visible algo humano junto a lo profesional: tu nombre, tu taller, tus manos trabajando. La prosperidad con cara se recomienda más." },
+    "9": { titulo: "Se encuentra como una ayuda", texto: "Tu web o tu Instagram suenan a servicio: mucha gente te encontrará buscando ayuda en un momento delicado, y sentirá que detrás hay corazón, no solo un escaparate. Es la vibración de dejar huella y de que te recomienden con gratitud. Su sombra es dar tanto contenido gratis que la gente se acostumbre a no pagar nunca por lo que sabes.", ajuste: "Deja claro, con cariño, qué es gratis y qué es tu trabajo. Ayudar mucho y cobrar lo justo pueden convivir en la misma página." },
+    "11": { titulo: "Se encuentra como una luz pequeña", texto: "Tu nombre en internet vibra en inspiración: quien te encuentra suele estar buscando algo más que un producto, aunque no sepa nombrarlo, y tu presencia le orienta un poco. Es la vibración del faro discreto, que no grita pero se ve desde lejos. Su sombra es la irregularidad: rachas de mucha luz y silencios largos que desconciertan a quien te sigue.", ajuste: "Publica poco pero con ritmo, aunque sea una vez por semana. Un faro no parpadea al azar; alumbra a su hora." },
+    "22": { titulo: "Se encuentra como una obra sólida", texto: "Tu web o tu Instagram suenan a construcción grande y bien hecha: quien te encuentra espera estructura, plazos cumplidos y un negocio que va a seguir ahí dentro de años. Es la vibración de dejar huella también en digital. Su sombra es imponer a quien viene con algo pequeño o pensar que tu página tiene que ser perfecta antes de mostrarla.", ajuste: "Muestra el proceso, no solo el resultado: una foto del taller a medias humaniza la obra grande y acerca a la clientela pequeña." },
+    "33": { titulo: "Se encuentra como el corazón del barrio", texto: "Tu nombre en internet vibra en comunidad: suena a sitio donde la gente se conoce, se saluda en los comentarios y recomienda tu negocio como se recomienda a un vecino de confianza. Es la vibración del abrazo, y crea una clientela que sostiene en las temporadas malas. Su sombra es olvidarte de ti entre tanto cuidar también en digital.", ajuste: "Reserva un día sin publicar ni responder, y que se sepa. La comunidad también respeta a quien descansa." }
+  };
+
+
   var CAMINO_PERFIL = {
     "1": "necesitas sentir que decides: tu horario, tu manera y tu nombre bien puesto, sin sentirte mandado por tu propio negocio",
     "2": "necesitas vínculo y calma: conocer a tu gente, que te conozcan, y un ambiente donde no haya que gritar para ser escuchado",
@@ -2072,6 +2142,14 @@
     var llegada = $('n-llegada').value;
     var antes = $('n-antes').value;
     var vive = $('n-vive').value;
+    var telefono = $('n-telefono').value.trim();
+    var web = $('n-web').value.trim();
+    var sociosRaw = [];
+    raiz.querySelectorAll('.socio-bloque').forEach(function (bloque) {
+      var sn = bloque.querySelector('.socio-nombre');
+      var sf = bloque.querySelector('.socio-nacimiento');
+      sociosRaw.push({ nombre: sn ? sn.value.trim() : '', nacimiento: sf ? sf.value : '' });
+    });
     var orientacion = $('n-orientacion').value;
     var sol = $('n-sol').value;
     var escaparate = $('n-escaparate').value;
@@ -2084,6 +2162,8 @@
     var vPuerta = puertaRaw ? reducir(sumaDigitos(puertaRaw) + valorTexto(puertaRaw.replace(/\d/g, '')), true) : null;
     var vCalle = calle ? reducir(valorTexto(calle), true) : null;
     var vCP = cp ? reducir(sumaDigitos(cp), false) : null;
+    var vTelefono = telefono && /\d/.test(telefono) ? reducir(sumaDigitos(telefono), true) : null;
+    var vWeb = web && valorTexto(web) ? reducir(valorTexto(web), true) : null;
 
     var sumaTotal = (vNombre || 0) + (vNumero || 0) + (vPuerta || 0);
     var total = reducir(sumaTotal, true);
@@ -2098,6 +2178,13 @@
       var pn = nacimiento.split('-');
       camino = reducir(sumaDigitos(pn[0] + pn[1] + pn[2]), true);
     }
+    var socios = [];
+    sociosRaw.forEach(function (s) {
+      if (s.nacimiento) {
+        var ps = s.nacimiento.split('-');
+        socios.push({ nombre: s.nombre, camino: reducir(sumaDigitos(ps[0] + ps[1] + ps[2]), true) });
+      }
+    });
     var cicloNum = null, ciclo = null;
     if (apertura) {
       var pa = apertura.split('-');
@@ -2107,10 +2194,12 @@
 
     var secciones = [
       { id: 'sec-neg-num', label: 'Tu vibración' },
-      { id: 'sec-neg-capas', label: 'Capa por capa' },
-      { id: 'sec-neg-elem', label: 'Elemento' }
+      { id: 'sec-neg-capas', label: 'Capa por capa' }
     ];
+    if (vTelefono || vWeb) secciones.push({ id: 'sec-neg-contacto', label: 'Teléfono y web' });
+    secciones.push({ id: 'sec-neg-elem', label: 'Elemento' });
     if (camino) secciones.push({ id: 'sec-neg-tu', label: 'Tú y tu negocio' });
+    if (socios.length) secciones.push({ id: 'sec-neg-equipo', label: 'Tu equipo' });
     if (vive === 'mismo' || vive === 'encima' || vive === 'casa') secciones.push({ id: 'sec-neg-techo', label: 'Bajo el mismo techo' });
     secciones.push({ id: 'sec-neg-momento', label: 'Momento actual' });
     if (ciclo) secciones.push({ id: 'sec-neg-ciclo', label: 'Tu ciclo' });
@@ -2121,7 +2210,6 @@
     secciones.push({ id: 'sec-neg-gesto', label: 'Gesto de 5 min' });
 
     var html = '';
-    html += '<div class="form-head"><p class="eyebrow">Latidos del Alma · El taller</p><h1>La vibración de tu negocio</h1><p>El latido de tu negocio, leído con calma, como quien escucha un corazón a través de la puerta.</p></div>';
     html += '<div class="intro">Respira. Esto es lo que vibra en ' + (nombre ? '<b>' + esc(nombre) + '</b>' : 'tu negocio') + '. En numerología se lee así: no es una sentencia ni una promesa de ventas, es un espejo simbólico para mirarte con otros ojos. Quédate con lo que te toque y suelta lo demás.</div>';
 
     html += '<div class="indice-box no-print"><span class="indice-label">Saltar directamente a:</span><div class="indice-pills">';
@@ -2171,6 +2259,26 @@
     if (vCP) html += '<h3>El barrio: código postal ' + esc(cp) + ' · vibra en ' + vCP + '</h3><p>' + esc(BARRIO_CAPA[String(vCP)] || '') + '</p>';
     if (!vCalle && !vCP) html += '<p class="ayuda-nota">Si otro día rellenas la calle y el código postal, esta lectura añadirá el aire de tu barrio capa a capa.</p>';
 
+
+    /* --- Teléfono y web: cómo te encuentra la gente --- */
+    if (vTelefono || vWeb) {
+      html += '<h2 id="sec-neg-contacto">Cómo te encuentra la gente<span class="sec-sub">Tu teléfono y tu web también vibran</span></h2>';
+      html += '<p>Antes de cruzar tu puerta, casi todo el mundo te ha encontrado ya de otra manera: ha marcado tu número, te ha escrito un mensaje o ha tecleado tu nombre en una pantalla. Ese primer contacto también tiene su latido. En numerología, los dígitos de un teléfono y las letras de una web se suman igual que un nombre, y cuentan cómo suenas antes de que digas una palabra: cercano o distante, de fiar o difícil de alcanzar, fácil de recordar o fácil de olvidar. No es una sentencia sobre tu negocio; es un espejo pequeño para cuidar cómo te encuentra la gente.</p>';
+      if (vTelefono) {
+        var telTxt = TELEFONO_TXT[String(vTelefono)] || TELEFONO_TXT[String(reducir(vTelefono, false))];
+        html += '<h3>Tu teléfono · vibra en ' + vTelefono + ' · ' + esc(telTxt.titulo) + '</h3>';
+        html += '<p>' + esc(telTxt.texto) + '</p>';
+        html += '<div class="ritual-box"><span class="rt-label">El ajuste pequeño</span><p>' + esc(telTxt.ajuste) + '</p></div>';
+      }
+      if (vWeb) {
+        var webTxt = WEB_TXT[String(vWeb)] || WEB_TXT[String(reducir(vWeb, false))];
+        html += '<h3>Tu web o Instagram: ' + esc(web) + ' · vibra en ' + vWeb + ' · ' + esc(webTxt.titulo) + '</h3>';
+        html += '<p>' + esc(webTxt.texto) + '</p>';
+        html += '<div class="ritual-box"><span class="rt-label">El ajuste pequeño</span><p>' + esc(webTxt.ajuste) + '</p></div>';
+      }
+      html += '<p class="ayuda-nota">Tu teléfono y tu web no salen de tu dispositivo: todo se calcula aquí, con la misma privacidad con la que yo trabajo.</p>';
+    }
+
     /* --- Elemento --- */
     var elem = ELEMENTOS_INFO[info.elemento];
     html += '<h2 id="sec-neg-elem">El elemento de tu negocio: ' + esc(info.elemento) + '<span class="sec-sub">Cómo equilibrar el ambiente con detalles cotidianos</span></h2>';
@@ -2211,6 +2319,74 @@
       html += '</div>';
     }
 
+
+    /* --- Tú y tu equipo --- */
+    if (socios.length) {
+     socios.forEach(function (socioObj, socioIdx) {
+      var socio = socioObj.nombre || 'tu socio';
+      var caminoSocio = socioObj.camino;
+      var elemSocio = elementoDe(caminoSocio);
+      var rolPorElemento = {
+        'Fuego': 'abrir camino, vender y poner la chispa cuando el negocio se apaga',
+        'Agua': 'escuchar a la clientela, cuidar el ambiente y notar lo que no se dice en voz alta',
+        'Tierra': 'llevar el orden, las cuentas y la constancia de cada día',
+        'Madera': 'traer movimiento, novedades y aire nuevo cuando todo se queda quieto',
+        'Metal': 'cuidar la imagen, la calidad y el detalle fino que la gente recuerda'
+      };
+      if (socioIdx === 0) {
+        html += '<h2 id="sec-neg-equipo">' + (socios.length > 1 ? 'Tú y tu equipo<span class="sec-sub">Varios caracteres, un mismo mostrador</span>' : 'Tú y tu socio<span class="sec-sub">Dos caracteres, un mismo mostrador</span>') + '</h2>';
+      }
+      if (socios.length > 1) {
+        html += '<h3>Con ' + esc(socio) + '</h3>';
+      }
+      if (socioIdx === 0) {
+      html += '<p>Imagina la escena, porque seguro que la conoces: un día flojo, la caja que no cuadra o un cliente difícil, y en vez de mirarte al espejo te miras el uno al otro. Llevar un negocio entre dos es una de las formas más bonitas y más delicadas de trabajar: se comparte el sustento, las decisiones y también los miedos. Cuando la sociedad funciona, cada uno sostiene lo que al otro le flaquea; cuando roza, casi nunca es por el dinero primero, es por dos maneras distintas de entender el mismo negocio.</p>';
+      }
+      if (camino) {
+        var elemTu = elementoDe(camino);
+        html += '<p>Tu Camino de Vida es el <b>' + camino + '</b>' + (CAMINO_PERFIL[String(camino)] ? ': ' + esc(CAMINO_PERFIL[String(camino)]) : '') + '. El de ' + esc(socio) + ' es el <b>' + caminoSocio + '</b>' + (CAMINO_PERFIL[String(caminoSocio)] ? ': ' + esc(CAMINO_PERFIL[String(caminoSocio)]) : '') + '. Mirados juntos, cuentan qué trae cada uno a la mesa antes de hablar de tareas.</p>';
+        if (reducir(camino, false) === reducir(caminoSocio, false)) {
+          html += '<p>Vibráis en el mismo número, y eso se nota en que os entendéis sin hablar: soléis querer lo mismo para el negocio y a la misma velocidad. La fricción, cuando llega, viene de ahí mismo: los dos queréis llevar la misma parte, o los dos evitáis la misma conversación incómoda, y nadie pone el contrapeso. Vuestro ajuste no es parecerse menos, es repartiros a propósito lo que los dos haríais igual.</p>';
+        } else if (elemTu === elemSocio) {
+          html += '<p>Compartís elemento, ' + esc(elemTu) + ', aunque vuestros números sean distintos: habláis el mismo idioma de fondo y eso da mucha confianza. La fricción aparece cuando ese elemento se pasa de rosca en los dos a la vez, porque ninguno de los dos trae el freno contrario. Os viene bien acordar quién baja el volumen cuando el ambiente se calienta.</p>';
+        } else if (Math.abs(reducir(camino, false) - reducir(caminoSocio, false)) <= 2) {
+          html += '<p>Vuestros números están cerca y vuestros elementos, ' + esc(elemTu) + ' y ' + esc(elemSocio) + ', se complementan sin pelearse: soléis llegar a acuerdos sin grandes batallas. La fricción, si aparece, será por ritmo más que por fondo: uno quiere decidir hoy y el otro quiere dormirlo una noche. Nombrar ese ritmo en voz alta os ahorrará más de un malentendido.</p>';
+        } else {
+          html += '<p>Vibráis distinto, ' + esc(elemTu) + ' y ' + esc(elemSocio) + ', y eso no es un problema: es justamente lo que hace que la sociedad sume. Cada uno ve lo que el otro no ve. La fricción llega cuando uno intenta que el otro trabaje a su manera, en vez de dejar que cada uno aporte desde la suya. Los negocios entre dos que duran no son un espejo; son un matrimonio entre dos caracteres que se respetan el territorio.</p>';
+        }
+        html += '<div class="elem-grid">';
+        html += '<div class="elem-card"><b>Lo que traes tú · ' + esc(elemTu) + '</b><p>Tu parte natural en la sociedad es ' + esc(rolPorElemento[elemTu] || '') + '. Ahí rindes sin forzarte, y ahí es donde ' + esc(socio) + ' más te necesita, aunque a veces no lo diga.</p></div>';
+        html += '<div class="elem-card"><b>Lo que trae ' + esc(socio) + ' · ' + esc(elemSocio) + '</b><p>Su parte natural es ' + esc(rolPorElemento[elemSocio] || '') + '. Cuando le dejas ese territorio sin corregírselo todo, el negocio respira mejor y tú descansas de lo que no es lo tuyo.</p></div>';
+        html += '</div>';
+      } else {
+        html += '<p>Como no has puesto tu fecha de nacimiento, comparamos a ' + esc(socio) + ' con el negocio mismo: su Camino de Vida es el <b>' + caminoSocio + '</b>' + (CAMINO_PERFIL[String(caminoSocio)] ? ': ' + esc(CAMINO_PERFIL[String(caminoSocio)]) : '') + ', y tu negocio vibra en el <b>' + total + '</b> (' + esc(info.nombre) + '). Si otro día añades tu fecha, esta lectura comparará vuestros dos caracteres directamente.</p>';
+        if (reducir(caminoSocio, false) === reducir(total, false)) {
+          html += '<p>' + esc(socio) + ' y el negocio vibran en el mismo número: se entienden sin hablar, y el riesgo es que el negocio se le coma a la persona. Le viene bien un horario de cierre también para la cabeza.</p>';
+        } else if (Math.abs(reducir(caminoSocio, false) - reducir(total, false)) <= 2) {
+          html += '<p>' + esc(socio) + ' y el negocio se llevan bien: aporta una cosa y el negocio pide otra, y entre los dos se hace equipo. La fricción, si aparece, será de ritmo: decidir hoy o dormirlo una noche.</p>';
+        } else {
+          html += '<p>' + esc(socio) + ' y el negocio vibran distinto, y eso suma: trae justo lo que a la puerta le falta. La clave es no obligarle a trabajar contra su manera, sino darle el territorio donde su carácter rinde.</p>';
+        }
+        html += '<div class="elem-grid">';
+        html += '<div class="elem-card"><b>Lo que trae ' + esc(socio) + ' · ' + esc(elemSocio) + '</b><p>Su parte natural en la sociedad es ' + esc(rolPorElemento[elemSocio] || '') + '. Ahí es donde más aporta sin forzarse.</p></div>';
+        html += '<div class="elem-card"><b>Lo que pide el negocio · ' + esc(info.elemento) + '</b><p>Tu negocio respira en ' + esc(info.elemento) + ' y pide ' + esc(rolPorElemento[info.elemento] || '') + '. Mirad entre los dos quién cubre eso cada semana, sin darlo por supuesto.</p></div>';
+        html += '</div>';
+      }
+     });
+      if (socios.length > 1) {
+        var elemsEquipo = [];
+        if (camino) elemsEquipo.push({ quien: 'tú', elem: elementoDe(camino) });
+        socios.forEach(function (s) { elemsEquipo.push({ quien: s.nombre || 'tu socio', elem: elementoDe(s.camino) }); });
+        var presentes = [], faltan = [];
+        ['Fuego','Agua','Tierra','Madera','Metal'].forEach(function (e) {
+          if (elemsEquipo.some(function (x) { return x.elem === e; })) presentes.push(e); else faltan.push(e);
+        });
+        html += '<h3>El equipo en conjunto</h3>';
+        html += '<p>Entre todos traéis ' + esc(presentes.join(', ')) + '. ' + elemsEquipo.map(function (x) { return esc(x.quien) + ' aporta ' + esc(x.elem); }).join('; ') + '. ' + (faltan.length ? 'Lo que no trae nadie de natural es ' + esc(faltan.join(', ')) + ': eso tendréis que cuidarlo a propósito, repartiéndolo en voz alta para que no quede huérfano.' : 'Tenéis los cinco elementos en la mesa: un equipo completo, si cada uno ocupa su territorio.') + '</p>';
+      }
+      html += '<div class="ritual-box"><span class="rt-label">El ajuste pequeño: repartir en voz alta</span><p>Una vez al mes, con un café y sin clientes delante, decid en voz alta tres cosas: qué lleva cada uno, qué decisión es de quién y qué conversación lleváis evitando. Parece poca cosa, pero las sociedades no se rompen por un mal mes; se rompen por lo no dicho acumulado. Repartir en voz alta es el mantenimiento invisible de llevar un negocio entre dos, igual que barrer la puerta cada mañana.</p></div>';
+    }
+
     /* --- Casa y negocio bajo el mismo techo --- */
     if (vive === 'mismo' || vive === 'encima' || vive === 'casa') {
       html += '<h2 id="sec-neg-techo">Tu casa y tu negocio bajo el mismo techo<span class="sec-sub">Cuando el taller y el hogar comparten puerta, mesa y pensamientos</span></h2>';
@@ -2239,24 +2415,44 @@
     }
 
     /* --- Momento actual --- */
-    html += '<h2 id="sec-neg-momento">El momento actual de tu negocio en ' + anoActual + '<span class="sec-sub">Qué mueve este año en tu puerta (' + reducir(total, false) + ' + ' + anoActual + ' = ' + momentoNum + ')</span></h2>';
-    html += '<div class="momento-formula">Tu vibración <strong>' + reducir(total, false) + '</strong> sumada al año <strong>' + anoActual + '</strong> da un momento <strong>' + momentoNum + ' · ' + esc(momento.titulo) + '</strong>.</div>';
-    html += '<p>' + esc(momento.texto) + '</p>';
-    html += '<div class="fs-detalles-grid">';
-    html += '<div class="fs-det-card"><span class="fd-lbl">Qué mover este año</span><p>' + esc(momento.mover) + '</p></div>';
-    html += '<div class="fs-det-card"><span class="fd-lbl">Qué calmar este año</span><p>' + esc(momento.calma) + '</p></div>';
-    html += '</div>';
+    html += '<h2 id="sec-neg-momento">El momento actual de tu negocio en 2026, 2027 y 2028<span class="sec-sub">Qué mueve cada año en tu puerta, contado en sencillo</span></h2>';
+    html += '<p>Un negocio no vive un año suelto, como quien arranca una hoja del calendario y empieza de cero. Los años vienen en temporadas, igual que en el campo: hay años de sembrar, años de cuidar lo sembrado, años de recoger y años de soltar lo que ya cumplió para dejar sitio a lo nuevo. Por eso aquí no miramos solo este año: miramos tres seguidos, para que veas en qué punto del ciclo estás y qué viene después, sin sustos y sin prisas.</p>';
+    var vibMomento = reducir(total, false);
+    var anosMomento = [2026, 2027, 2028].map(function (ano) {
+      var sumaAno = sumaDigitos(String(ano));
+      var num = reducir(vibMomento + sumaAno, false);
+      var dif = ano - anoActual;
+      var etiqueta = dif === 0 ? 'este año' : dif === 1 ? 'el año que viene' : dif === 2 ? 'dentro de dos años' : dif === -1 ? 'el año pasado' : 'en ' + ano;
+      return { ano: ano, sumaAno: sumaAno, num: num, m: MOMENTO[String(num)], etiqueta: etiqueta };
+    });
+    var ej = anosMomento[0];
+    var sumaEj = vibMomento + ej.sumaAno;
+    html += '<div class="momento-formula">¿De dónde sale el número de cada año? En sencillo: se suman los dígitos del año y se añade tu vibración. Por ejemplo, en <strong>' + ej.ano + '</strong>: ' + String(ej.ano).split('').join('+') + ' = <strong>' + ej.sumaAno + '</strong>; tu vibración es <strong>' + vibMomento + '</strong>, así que ' + vibMomento + ' + ' + ej.sumaAno + ' = <strong>' + sumaEj + '</strong>' + (sumaEj > 9 ? ', y como pasa de 9 se vuelve a sumar dígito a dígito, ' + String(sumaEj).split('').join('+') + ' = <strong>' + ej.num + '</strong>' : '') + '. Ese <strong>' + ej.num + '</strong> es el momento de ' + ej.ano + ': <strong>' + esc(ej.m.titulo) + '</strong>. Con 2027 y 2028 se hace la misma cuenta.</div>';
+    html += '<p><strong>En resumen:</strong> ' + anosMomento.map(function (a) { return a.ano + ' te pide <strong>' + esc(a.m.titulo.charAt(0).toLowerCase() + a.m.titulo.slice(1)) + '</strong>'; }).join(', ') + '. Tres años, un solo ciclo: si entiendes el orden, cada temporada deja de parecer un capricho y empieza a tener sentido.</p>';
+    anosMomento.forEach(function (a) {
+      html += '<h3>' + a.ano + ' · ' + a.etiqueta + ' · ' + a.num + ' · ' + esc(a.m.titulo) + '</h3>';
+      html += '<p>' + esc(a.m.texto) + '</p>';
+      html += '<div class="fs-detalles-grid">';
+      html += '<div class="fs-det-card"><span class="fd-lbl">Qué mover en ' + a.ano + '</span><p>' + esc(a.m.mover) + '</p></div>';
+      html += '<div class="fs-det-card"><span class="fd-lbl">Qué calmar en ' + a.ano + '</span><p>' + esc(a.m.calma) + '</p></div>';
+      html += '</div>';
+    });
 
     /* --- Ciclo desde la apertura --- */
     if (ciclo) {
       var pa2 = apertura.split('-');
-      html += '<h2 id="sec-neg-ciclo">Tu ciclo personal desde la apertura (' + anoActual + ')<span class="sec-sub">Calculado con la fecha en que nació tu negocio</span></h2>';
-      html += '<p>Tu negocio nació un ' + pa2[2] + '/' + pa2[1] + '/' + pa2[0] + '. Como las personas, los negocios atraviesan ciclos de nueve años: sembrar, cuidar, mostrarse, ordenar, cambiar, cuidar la casa, profundizar, cosechar y soltar. Este año le toca el <b>' + cicloNum + ' · ' + esc(ciclo.titulo) + '</b>.</p>';
-      html += '<p>' + esc(ciclo.texto) + '</p>';
-      html += '<div class="fs-detalles-grid">';
-      html += '<div class="fs-det-card"><span class="fd-lbl">Consejo de este ciclo</span><p>' + esc(ciclo.consejo) + '</p></div>';
-      html += '<div class="fs-det-card"><span class="fd-lbl">A evitar en este ciclo</span><p>' + esc(ciclo.evitar) + '</p></div>';
-      html += '</div>';
+      html += '<h2 id="sec-neg-ciclo">Tu ciclo personal desde la apertura (2026, 2027 y 2028)<span class="sec-sub">Calculado con la fecha en que nació tu negocio</span></h2>';
+      html += '<p>Tu negocio nació un ' + pa2[2] + '/' + pa2[1] + '/' + pa2[0] + '. Como las personas, los negocios atraviesan ciclos de nueve años: sembrar, cuidar, mostrarse, ordenar, cambiar, cuidar la casa, profundizar, cosechar y soltar.</p>';
+      [2026, 2027, 2028].forEach(function (ano) {
+        var cNum = reducir(sumaDigitos(pa2[1] + pa2[2]) + sumaDigitos(String(ano)), false);
+        var c = CICLOS[String(cNum)];
+        html += '<h3>' + ano + (ano === anoActual ? ' · este año' : '') + ' · ' + cNum + ' · ' + esc(c.titulo) + '</h3>';
+        html += '<p>' + esc(c.texto) + '</p>';
+        html += '<div class="fs-detalles-grid">';
+        html += '<div class="fs-det-card"><span class="fd-lbl">Consejo de este ciclo en ' + ano + '</span><p>' + esc(c.consejo) + '</p></div>';
+        html += '<div class="fs-det-card"><span class="fd-lbl">A evitar en este ciclo en ' + ano + '</span><p>' + esc(c.evitar) + '</p></div>';
+        html += '</div>';
+      });
     }
 
     /* --- Memoria del local --- */
@@ -2325,7 +2521,8 @@
     /* --- Sello espiritual --- */
     html += '<h2 id="sec-neg-espiritual">El sello espiritual de tu negocio<span class="sec-sub">Su Arcano guardián, un micro-ritual sencillo, su bendición y cómo escuchar el espacio</span></h2>';
     html += '<p>Cada negocio, además de números y muebles, tiene un clima. Hay puertas que dan confianza nada más verlas y otras que, sin saber por qué, hacen que la gente acelere el paso. Este sello es nuestra manera sencilla de nombrar ese clima: un Arcano guardián simbólico, un gesto breve y una bendición para tu puerta.</p>';
-    html += '<div class="arcano-box"><div class="arcano-medallon"><span class="am-rom">' + esc(extra.arcano_num) + '</span>' + svgArcano(extra.arcano_simbolo) + '<span class="am-rom">' + esc(extra.arcano_nombre) + '</span></div>';
+    var arcanoImg = { 'I': '01-el-mago.jpg', 'II': '02-la-sacerdotisa.jpg', 'III': '03-la-emperatriz.jpg', 'IV': '04-el-emperador.jpg', 'V': '05-el-hierofante.jpg', 'VI': '06-los-enamorados.jpg', 'VII': '07-el-carro.jpg', 'VIII': '08-la-fuerza.jpg', 'IX': '09-el-ermitano.jpg', 'XI': '11-la-justicia.jpg', 'XVII': '17-la-estrella.jpg', 'XXI': '21-el-mundo.jpg' }[extra.arcano_num];
+    html += '<div class="arcano-box">' + (arcanoImg ? '<img class="arcano-img" src="https://latidosdelalma.github.io/saludo/' + arcanoImg + '" alt="' + esc(extra.arcano_num) + ' · ' + esc(extra.arcano_nombre) + '" loading="lazy" onerror="this.style.display=\'none\'">' : '') + '<div class="arcano-medallon"><span class="am-rom">' + esc(extra.arcano_num) + '</span>' + svgArcano(extra.arcano_simbolo) + '<span class="am-rom">' + esc(extra.arcano_nombre) + '</span></div>';
     html += '<div class="arcano-txt"><span class="ac-eyebrow">Guardián simbólico de tu puerta</span><h3>' + esc(extra.arcano_num) + ' · ' + esc(extra.arcano_nombre) + '</h3><p>' + esc(extra.arcano_msg) + '</p><span class="ac-nota">Es un símbolo para reflexionar, no una predicción. Quédate con lo que te ayude a abrir mañana con mejor ánimo.</span></div></div>';
     html += '<div class="ritual-box"><span class="rt-label">Micro-ritual sencillo</span><p>' + esc(extra.micro) + '</p></div>';
     html += '<div class="bendicion-card"><span class="bc-lbl">Bendición para tu negocio</span><p>«' + extra.bendicion.map(esc).join('<br>') + '»</p></div>';
@@ -2351,6 +2548,7 @@
     var r = $('n-resultado');
     r.innerHTML = html;
     r.style.display = 'block';
+    $('lda-negocio-form').style.display = 'none';
 
     /* Índice rápido sin hashes (compatible con Carrd) */
     r.querySelectorAll('.indice-pill').forEach(function (btn) {
@@ -2414,12 +2612,32 @@
     $('n-otra').addEventListener('click', function () {
       r.style.display = 'none';
       r.innerHTML = '';
+      $('lda-negocio-form').style.display = '';
       $('lda-negocio-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
       $('n-nombre').focus();
     });
 
     r.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+
+  var btnAnadirSocio = $('n-anadir-socio');
+  if (btnAnadirSocio) {
+    btnAnadirSocio.addEventListener('click', function () {
+      var cont = $('n-socios');
+      if (!cont || cont.querySelectorAll('.socio-bloque').length >= 6) return;
+      var bloque = document.createElement('div');
+      bloque.className = 'grid socio-bloque';
+      bloque.innerHTML = '<div><label>Nombre de otro socio o socia <span class="opt">(opcional)</span></label><input class="socio-nombre" type="text" placeholder="Ej. Marta" autocomplete="off"></div>' +
+        '<div><label>Su fecha de nacimiento <span class="opt">(opcional)</span></label><input class="socio-nacimiento" type="date"></div>' +
+        '<div class="full"><button class="btn btn-sec socio-quitar" type="button">Quitar</button></div>';
+      bloque.querySelector('.socio-quitar').addEventListener('click', function () {
+        bloque.remove();
+        btnAnadirSocio.style.display = '';
+      });
+      cont.appendChild(bloque);
+      if (cont.querySelectorAll('.socio-bloque').length >= 6) btnAnadirSocio.style.display = 'none';
+    });
+  }
 
   ['copy', 'cut', 'contextmenu', 'dragstart'].forEach(function (ev) {
     raiz.addEventListener(ev, function (e) {
