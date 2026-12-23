@@ -1,0 +1,2603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La vibración de tu casa · Latidos del Alma</title>
+<style>
+  html, body {
+    background: #FAF4EF;
+    margin: 0;
+    padding: 18px 12px 36px;
+  }
+</style>
+</head>
+<body>
+<!-- COPIAR DESDE AQUÍ SI LO PEGAS EN CARRD (Embed -> Code -> Inline) -->
+<style>
+  #lda-casa {
+    --fondo: #FAF4EF;
+    --papel: #FFFBF4;
+    --crema: #F6EDE1;
+    --burdeos: #7B1E2B;
+    --burdeos-osc: #631621;
+    --burdeos-tarj: #351C26;
+    --oro: #B08D57;
+    --oro-suave: rgba(176, 141, 87, 0.45);
+    --tinta: #4A3B34;
+    --tinta-fuerte: #3B2416;
+    --tinta-suave: #6B574C;
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 4px 0 24px;
+    background: transparent;
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+    color: var(--tinta);
+    line-height: 1.82;
+    box-sizing: border-box;
+    text-align: left;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  #lda-casa *, #lda-casa *::before, #lda-casa *::after {
+    box-sizing: border-box;
+  }
+
+  #lda-casa input, #lda-casa select, #lda-casa textarea {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  #lda-casa .card {
+    background: var(--papel);
+    border: 1px solid var(--oro-suave);
+    border-radius: 14px;
+    padding: 30px 28px 34px;
+    box-shadow: 0 6px 22px rgba(59, 36, 22, 0.045);
+    margin-bottom: 22px;
+  }
+
+  #lda-casa .form-head {
+    text-align: center;
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(176, 141, 87, 0.3);
+  }
+
+  #lda-casa .form-head .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--oro);
+    margin: 0 0 6px;
+  }
+
+  #lda-casa .form-head h1 {
+    font-weight: normal;
+    font-style: italic;
+    font-size: 28px;
+    color: var(--burdeos);
+    margin: 0 0 8px;
+    line-height: 1.25;
+  }
+
+  #lda-casa .form-head p {
+    margin: 0 auto;
+    max-width: 560px;
+    font-size: 15px;
+    color: var(--tinta-suave);
+    text-align: center;
+  }
+
+  /* Guía rápida para principiantes */
+  #lda-casa .guia-rapida {
+    background: rgba(246, 237, 225, 0.72);
+    border: 1px solid rgba(176, 141, 87, 0.42);
+    border-left: 3px solid var(--burdeos);
+    border-radius: 0 10px 10px 0;
+    padding: 15px 18px;
+    margin: 0 0 24px;
+    font-size: 14.2px;
+    line-height: 1.62;
+  }
+
+  #lda-casa .guia-rapida .gr-titulo {
+    display: block;
+    color: var(--burdeos);
+    font-style: italic;
+    font-size: 15.5px;
+    margin: 0 0 8px;
+  }
+
+  #lda-casa .guia-rapida ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+  }
+
+  #lda-casa .guia-rapida li {
+    margin-bottom: 5px;
+    text-align: left;
+  }
+
+  #lda-casa .guia-rapida li:last-child {
+    margin-bottom: 0;
+  }
+
+  #lda-casa .grupo {
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(176, 141, 87, 0.25);
+  }
+
+  #lda-casa .grupo:first-of-type {
+    margin-top: 4px;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  #lda-casa .grupo-titulo {
+    color: var(--burdeos);
+    font-size: 17px;
+    font-style: italic;
+    margin: 0 0 4px;
+  }
+
+  #lda-casa .grupo-desc {
+    font-size: 13.8px;
+    color: var(--tinta-suave);
+    margin: 0 0 14px;
+    line-height: 1.55;
+  }
+
+  #lda-casa label {
+    display: block;
+    margin: 0 0 6px;
+    color: var(--tinta-fuerte);
+    font-size: 14.5px;
+  }
+
+  #lda-casa label .opt {
+    color: var(--tinta-suave);
+    font-size: 13px;
+  }
+
+  #lda-casa input, #lda-casa select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(176, 141, 87, 0.55);
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: var(--tinta-fuerte);
+    font-family: Georgia, serif;
+    font-size: 15px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  #lda-casa input:focus, #lda-casa select:focus {
+    outline: none;
+    border-color: var(--burdeos);
+    box-shadow: 0 0 0 2px rgba(123, 30, 43, 0.12);
+  }
+
+  #lda-casa .hint {
+    font-size: 12.5px;
+    color: var(--tinta-suave);
+    margin-top: 6px;
+    line-height: 1.48;
+  }
+
+  #lda-casa .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 18px;
+  }
+
+  #lda-casa .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px 16px;
+  }
+
+  #lda-casa .full {
+    grid-column: 1 / -1;
+  }
+
+  #lda-casa .btn-wrap {
+    text-align: center;
+    margin-top: 30px;
+  }
+
+  #lda-casa .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--burdeos);
+    color: #FAF4EF;
+    border: 1px solid var(--burdeos);
+    border-radius: 999px;
+    padding: 14px 36px;
+    font-family: Georgia, serif;
+    font-size: 15.5px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+  }
+
+  #lda-casa .btn:hover {
+    background: var(--burdeos-osc);
+    border-color: var(--burdeos-osc);
+  }
+
+  #lda-casa .btn:active {
+    transform: scale(0.99);
+  }
+
+  #lda-casa .btn-sec {
+    background: #FFFFFF;
+    color: var(--burdeos);
+    border: 1px solid var(--oro-suave);
+    padding: 11px 22px;
+    font-size: 14.5px;
+  }
+
+  #lda-casa .btn-sec:hover {
+    background: var(--crema);
+    border-color: var(--oro);
+  }
+
+  #lda-casa .err {
+    color: var(--burdeos);
+    font-size: 14px;
+    margin-top: 12px;
+    text-align: center;
+    min-height: 18px;
+  }
+
+  #lda-casa #resultado {
+    display: none;
+    animation: ldaFade 0.4s ease;
+  }
+
+  @keyframes ldaFade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  #lda-casa h2 {
+    color: var(--burdeos);
+    font-style: italic;
+    font-weight: normal;
+    font-size: 23px;
+    margin: 42px 0 12px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid rgba(176, 141, 87, 0.42);
+    line-height: 1.3;
+    scroll-margin-top: 18px;
+  }
+
+  #lda-casa h2:first-child {
+    margin-top: 0;
+  }
+
+  #lda-casa .sec-sub {
+    display: block;
+    font-style: normal;
+    font-size: 13px;
+    color: var(--tinta-suave);
+    margin-top: 3px;
+  }
+
+  #lda-casa h3 {
+    color: #8A3F3A;
+    font-weight: normal;
+    font-size: 18px;
+    margin: 24px 0 8px;
+    line-height: 1.35;
+  }
+
+  #lda-casa p {
+    margin: 0 0 15px;
+    font-size: 15.5px;
+    text-align: justify;
+  }
+
+  #lda-casa .intro {
+    border-left: 3px solid var(--burdeos);
+    padding: 14px 18px;
+    margin: 8px 0 22px;
+    background: rgba(246, 237, 225, 0.72);
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* Navegación rápida sin hashes (compatible con Carrd) */
+  #lda-casa .indice-box {
+    margin: 18px 0 8px;
+    text-align: center;
+  }
+
+  #lda-casa .indice-label {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--tinta-suave);
+    margin-bottom: 8px;
+  }
+
+  #lda-casa .indice-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    justify-content: center;
+  }
+
+  #lda-casa .indice-pill {
+    background: #FFFFFF;
+    border: 1px solid rgba(176, 141, 87, 0.55);
+    color: var(--burdeos);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-family: Georgia, serif;
+    font-size: 12.8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  #lda-casa .indice-pill:hover {
+    background: var(--crema);
+    border-color: var(--burdeos);
+  }
+
+  #lda-casa .formula {
+    background: #FFFFFF;
+    border: 1px dashed rgba(176, 141, 87, 0.65);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 18px 0;
+    font-size: 14.3px;
+    color: var(--tinta-fuerte);
+    line-height: 1.65;
+  }
+
+  #lda-casa .formula strong {
+    color: var(--burdeos);
+    font-weight: normal;
+    font-style: italic;
+  }
+
+  #lda-casa .formula .formula-nota {
+    display: block;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(176, 141, 87, 0.25);
+    font-size: 13px;
+    color: var(--tinta-suave);
+  }
+
+  #lda-casa .big {
+    text-align: center;
+    padding: 26px 16px;
+    border-top: 1px solid rgba(176, 141, 87, 0.35);
+    border-bottom: 1px solid rgba(176, 141, 87, 0.35);
+    background: linear-gradient(180deg, rgba(246, 237, 225, 0.45) 0%, rgba(255, 251, 244, 0.2) 100%);
+    margin: 20px 0 16px;
+    border-radius: 8px;
+  }
+
+  #lda-casa .num {
+    font-size: 68px;
+    line-height: 1;
+    color: var(--burdeos);
+    letter-spacing: 0.02em;
+  }
+
+  #lda-casa .maestro-badge {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: var(--burdeos);
+    color: #FAF4EF;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  #lda-casa .maestro-nota {
+    margin: 10px auto 0;
+    max-width: 490px;
+    font-size: 13.2px;
+    color: var(--tinta-suave);
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  #lda-casa .numname {
+    font-style: italic;
+    color: #8A3F3A;
+    font-size: 20px;
+    margin-top: 10px;
+  }
+
+  #lda-casa .numlema {
+    font-size: 14.5px;
+    color: var(--tinta-suave);
+    margin: 6px auto 0;
+    max-width: 480px;
+    text-align: center;
+  }
+
+  #lda-casa .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin: 16px 0 8px;
+  }
+
+  #lda-casa .chip {
+    border: 1px solid rgba(123, 30, 43, 0.28);
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: var(--burdeos);
+    font-size: 13px;
+    padding: 5px 13px;
+  }
+
+  #lda-casa .ritual-box {
+    background: var(--crema);
+    border: 1px solid rgba(176, 141, 87, 0.45);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 18px 0 8px;
+  }
+
+  #lda-casa .ritual-box .rt-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+    color: var(--burdeos);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  #lda-casa .ritual-box p {
+    margin: 0;
+    font-size: 15px;
+    font-style: italic;
+  }
+
+  #lda-casa .elem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 16px 0;
+  }
+
+  #lda-casa .elem-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(176, 141, 87, 0.38);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  #lda-casa .elem-card b {
+    display: block;
+    color: var(--burdeos);
+    font-weight: normal;
+    font-style: italic;
+    font-size: 15.5px;
+    margin-bottom: 6px;
+  }
+
+  #lda-casa .elem-card p {
+    font-size: 14.5px;
+    margin: 0;
+    text-align: left;
+    line-height: 1.65;
+  }
+
+  #lda-casa .ayuda-nota {
+    font-size: 13.8px;
+    color: var(--tinta-suave);
+    font-style: italic;
+    margin: -4px 0 12px;
+    line-height: 1.55;
+  }
+
+  /* Guía y mapa interactivo de las 9 áreas (Bagua) */
+  #lda-casa .pasos-bagua {
+    background: rgba(246, 237, 225, 0.72);
+    border: 1px solid rgba(176, 141, 87, 0.45);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin: 16px 0 20px;
+  }
+
+  #lda-casa .pasos-bagua .pb-titulo {
+    display: block;
+    color: var(--burdeos);
+    font-style: italic;
+    font-size: 16px;
+    margin: 0 0 10px;
+  }
+
+  #lda-casa .pasos-bagua ol {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 14.4px;
+    line-height: 1.62;
+  }
+
+  #lda-casa .pasos-bagua li {
+    margin-bottom: 8px;
+    text-align: left;
+  }
+
+  #lda-casa .pasos-bagua li:last-child {
+    margin-bottom: 0;
+  }
+
+  #lda-casa .pasos-bagua .pb-tip {
+    margin: 10px 0 0;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(176, 141, 87, 0.5);
+    font-size: 13.4px;
+    color: var(--tinta-suave);
+    text-align: left;
+    line-height: 1.52;
+  }
+
+  #lda-casa .bagua-tabs {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 16px 0 12px;
+  }
+
+  #lda-casa .bagua-tab {
+    background: #FFFFFF;
+    color: var(--tinta-fuerte);
+    border: 1px solid rgba(176, 141, 87, 0.55);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-family: Georgia, serif;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  #lda-casa .bagua-tab:hover {
+    border-color: var(--burdeos);
+    background: var(--crema);
+  }
+
+  #lda-casa .bagua-tab.activo {
+    background: var(--burdeos);
+    color: #FAF4EF;
+    border-color: var(--burdeos);
+  }
+
+  #lda-casa .bagua-modo-desc {
+    text-align: center;
+    font-size: 13.6px;
+    color: var(--tinta-suave);
+    margin: 0 auto 10px;
+    max-width: 600px;
+    line-height: 1.5;
+  }
+
+  #lda-casa .bagua-eje {
+    text-align: center;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--oro);
+    margin: 6px 0;
+  }
+
+  #lda-casa .bagua {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 6px 0;
+  }
+
+  #lda-casa .bagua-celda {
+    appearance: none;
+    -webkit-appearance: none;
+    font-family: Georgia, serif;
+    color: var(--tinta);
+    border: 1px solid rgba(176, 141, 87, 0.45);
+    border-radius: 10px;
+    background: rgba(246, 237, 225, 0.52);
+    padding: 11px 8px 10px;
+    text-align: center;
+    font-size: 12.2px;
+    line-height: 1.38;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2px;
+    transition: transform 0.12s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  #lda-casa .bagua-celda:hover {
+    background: #FFFFFF;
+    border-color: var(--burdeos);
+  }
+
+  #lda-casa .bagua-celda .bg-pos {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tinta-suave);
+    margin-bottom: 2px;
+  }
+
+  #lda-casa .bagua-celda b {
+    display: block;
+    color: var(--burdeos);
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
+  #lda-casa .bagua-celda .bg-sub {
+    font-size: 11.6px;
+    color: var(--tinta-suave);
+  }
+
+  #lda-casa .bagua-celda.puerta-ori {
+    border: 1.5px solid var(--burdeos);
+    background: rgba(123, 30, 43, 0.065);
+  }
+
+  #lda-casa .bagua-celda.rincon-alerta {
+    border: 1.5px dashed #8A3F3A;
+    background: rgba(176, 141, 87, 0.16);
+  }
+
+  #lda-casa .bagua-celda.activa {
+    background: #FFFFFF;
+    border: 2px solid var(--burdeos);
+    box-shadow: 0 4px 14px rgba(123, 30, 43, 0.14);
+    transform: translateY(-1px);
+  }
+
+  #lda-casa .bagua-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: center;
+    margin-top: 5px;
+  }
+
+  #lda-casa .tag-bg {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10px;
+    background: var(--burdeos);
+    color: #FAF4EF;
+    letter-spacing: 0.03em;
+  }
+
+  #lda-casa .tag-bg.alt {
+    background: #8A3F3A;
+  }
+
+  #lda-casa .bagua-hint-click {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--tinta-suave);
+    font-style: italic;
+    margin: 6px 0 8px;
+  }
+
+  #lda-casa .bagua-leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    justify-content: center;
+    font-size: 12.4px;
+    color: var(--tinta-suave);
+    margin: 6px 0 14px;
+  }
+
+  #lda-casa .bagua-leyenda span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  #lda-casa .ley-muestra {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  #lda-casa .ley-muestra.p {
+    border: 1.5px solid var(--burdeos);
+    background: rgba(123, 30, 43, 0.1);
+  }
+
+  #lda-casa .ley-muestra.a {
+    border: 1.5px dashed #8A3F3A;
+    background: rgba(176, 141, 87, 0.22);
+  }
+
+  #lda-casa .ley-muestra.s {
+    border: 2px solid var(--burdeos);
+    background: #FFFFFF;
+  }
+
+  #lda-casa .bagua-detalle {
+    background: #FFFFFF;
+    border: 1px solid rgba(176, 141, 87, 0.55);
+    border-left: 4px solid var(--burdeos);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 18px;
+    margin: 10px 0 22px;
+    box-shadow: 0 4px 14px rgba(59, 36, 22, 0.05);
+  }
+
+  #lda-casa .bagua-detalle .bd-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 12px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(176, 141, 87, 0.28);
+  }
+
+  #lda-casa .bagua-detalle .bd-head strong {
+    color: var(--burdeos);
+    font-size: 18px;
+    font-weight: normal;
+    font-style: italic;
+  }
+
+  #lda-casa .bagua-detalle .bd-head span {
+    font-size: 12.2px;
+    color: var(--tinta-suave);
+  }
+
+  #lda-casa .bagua-detalle p {
+    margin: 0 0 8px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    text-align: left;
+  }
+
+  #lda-casa .bagua-detalle p:last-child {
+    margin-bottom: 0;
+  }
+
+  #lda-casa .bagua-detalle .bd-lbl {
+    color: var(--burdeos);
+    font-style: italic;
+  }
+
+  #lda-casa .bagua-lista-item {
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed rgba(176, 141, 87, 0.3);
+    text-align: left;
+    font-size: 14.6px;
+    line-height: 1.62;
+  }
+
+  #lda-casa .bagua-lista-item:last-child {
+    border-bottom: 0;
+    margin-bottom: 6px;
+  }
+
+  #lda-casa .bagua-lista-item b {
+    color: var(--burdeos);
+    font-weight: normal;
+    font-style: italic;
+  }
+
+  #lda-casa .bagua-lista-item .bl-gesto {
+    display: block;
+    margin-top: 4px;
+    font-size: 13.8px;
+    color: var(--tinta-fuerte);
+  }
+
+  #lda-casa ul {
+    margin: 0 0 16px;
+    padding-left: 20px;
+    font-size: 15px;
+  }
+
+  #lda-casa li {
+    margin-bottom: 10px;
+    text-align: justify;
+  }
+
+  #lda-casa .plan-lista {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 10px;
+  }
+
+  #lda-casa .plan-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 13px 15px;
+    margin-bottom: 10px;
+    background: #FFFFFF;
+    border: 1px solid rgba(176, 141, 87, 0.36);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+  }
+
+  #lda-casa .plan-item:hover {
+    background: rgba(246, 237, 225, 0.65);
+  }
+
+  #lda-casa .plan-item input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    margin-top: 4px;
+    accent-color: #7B1E2B;
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 0;
+  }
+
+  #lda-casa .plan-item .plan-texto {
+    font-size: 14.8px;
+    line-height: 1.65;
+    text-align: left;
+  }
+
+  #lda-casa .plan-item .plan-texto strong {
+    color: var(--burdeos);
+    font-weight: normal;
+    font-style: italic;
+  }
+
+  #lda-casa .plan-item.hecho {
+    background: rgba(246, 237, 225, 0.5);
+    opacity: 0.72;
+  }
+
+  #lda-casa .plan-item.hecho .plan-texto {
+    text-decoration: line-through;
+    color: var(--tinta-suave);
+  }
+
+  #lda-casa .acciones-finales {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(176, 141, 87, 0.35);
+  }
+
+  #lda-casa .canvas-preview-wrap {
+    margin: 22px auto 6px;
+    text-align: center;
+  }
+
+  #lda-casa #lda-casa-canvas {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    border-radius: 14px;
+    box-shadow: 0 10px 26px rgba(53, 28, 38, 0.18);
+    display: block;
+    margin: 0 auto;
+  }
+
+
+
+  /* --- Nuevos bloques integrados --- */
+  #lda-casa .doble-linea-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 14px 0 18px;
+  }
+
+  #lda-casa .linea-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(176, 141, 87, 0.44);
+    border-top: 3px solid var(--burdeos);
+    border-radius: 10px;
+    padding: 13px 15px;
+  }
+
+  #lda-casa .linea-card.interior {
+    border-top-color: var(--oro);
+  }
+
+  #lda-casa .linea-card .lc-lbl {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--oro);
+    margin-bottom: 4px;
+  }
+
+  #lda-casa .linea-card .lc-tit {
+    display: block;
+    font-size: 15.5px;
+    font-style: italic;
+    color: var(--burdeos);
+    margin-bottom: 5px;
+  }
+
+  #lda-casa .linea-card p {
+    margin: 0;
+    font-size: 13.8px;
+    line-height: 1.56;
+    text-align: left;
+  }
+
+  #lda-casa .trio-lsa {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 18px 0 22px;
+  }
+
+  #lda-casa .lsa-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(176, 141, 87, 0.4);
+    border-radius: 10px;
+    padding: 13px 14px;
+  }
+
+  #lda-casa .lsa-card.luz { border-left: 3px solid var(--oro); }
+  #lda-casa .lsa-card.sombra { border-left: 3px solid #8A3F3A; }
+  #lda-casa .lsa-card.ajuste { border-left: 3px solid var(--burdeos); }
+
+  #lda-casa .lsa-card .lsa-lbl {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--burdeos);
+    margin-bottom: 5px;
+  }
+
+  #lda-casa .lsa-card p {
+    margin: 0;
+    font-size: 13.6px;
+    line-height: 1.55;
+    text-align: left;
+  }
+
+  #lda-casa .fs-detalles-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 18px 0 12px;
+  }
+
+  #lda-casa .fs-det-card {
+    background: rgba(246, 237, 225, 0.56);
+    border: 1px solid rgba(176, 141, 87, 0.42);
+    border-radius: 10px;
+    padding: 13px 15px;
+  }
+
+  #lda-casa .fs-det-card .fd-lbl {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--burdeos);
+    margin-bottom: 6px;
+  }
+
+  #lda-casa .fs-det-card p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.58;
+    text-align: left;
+  }
+
+  #lda-casa .swatches-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+    margin-top: 2px;
+  }
+
+  #lda-casa .swatch-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.4px;
+    color: var(--tinta-fuerte);
+  }
+
+  #lda-casa .swatch-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid rgba(59, 36, 22, 0.25);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  #lda-casa .recibidor-box {
+    background: #FFFFFF;
+    border: 1px solid rgba(176, 141, 87, 0.52);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin: 18px 0 22px;
+  }
+
+  #lda-casa .recibidor-box .rb-head {
+    display: block;
+    color: var(--burdeos);
+    font-style: italic;
+    font-size: 17px;
+    margin: 0 0 4px;
+  }
+
+  #lda-casa .recibidor-box .rb-sub {
+    display: block;
+    font-size: 13.4px;
+    color: var(--tinta-suave);
+    margin: 0 0 12px;
+  }
+
+  #lda-casa .recibidor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  #lda-casa .rec-col {
+    background: rgba(246, 237, 225, 0.48);
+    border: 1px solid rgba(176, 141, 87, 0.34);
+    border-radius: 9px;
+    padding: 12px 14px;
+  }
+
+  #lda-casa .rec-col b {
+    display: block;
+    font-weight: normal;
+    font-style: italic;
+    color: var(--burdeos);
+    font-size: 14.8px;
+    margin-bottom: 5px;
+  }
+
+  #lda-casa .rec-col p {
+    margin: 0;
+    font-size: 13.9px;
+    line-height: 1.56;
+    text-align: left;
+  }
+
+  #lda-casa .arcano-box {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(246, 237, 225, 0.85) 0%, #FFFFFF 100%);
+    border: 1px solid rgba(176, 141, 87, 0.58);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 16px 0 18px;
+  }
+
+  #lda-casa .arcano-medallon {
+    width: 82px;
+    height: 108px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--burdeos-tarj);
+    border: 2px solid var(--oro);
+    box-shadow: inset 0 0 0 4px rgba(216, 192, 148, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: #F7E7B8;
+    text-align: center;
+    padding: 6px;
+  }
+
+  #lda-casa .arcano-medallon .am-rom {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: #E8D9C5;
+  }
+
+  #lda-casa .arcano-medallon svg {
+    width: 34px;
+    height: 34px;
+    stroke: #D8B36A;
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  #lda-casa .arcano-txt .ac-eyebrow {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--oro);
+    margin-bottom: 3px;
+  }
+
+  #lda-casa .arcano-txt h3 {
+    margin: 0 0 6px;
+    color: var(--burdeos);
+    font-style: italic;
+    font-size: 19.5px;
+  }
+
+  #lda-casa .arcano-txt p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.6;
+    text-align: left;
+  }
+
+  #lda-casa .arcano-txt .ac-nota {
+    display: block;
+    margin-top: 7px;
+    font-size: 12.6px;
+    color: var(--tinta-suave);
+    font-style: italic;
+  }
+
+  #lda-casa .bendicion-card {
+    position: relative;
+    background: #FFFFFF;
+    border: 1px solid rgba(176, 141, 87, 0.65);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin: 18px 0;
+    text-align: center;
+    box-shadow: inset 0 0 0 4px rgba(246, 237, 225, 0.72);
+  }
+
+  #lda-casa .bendicion-card .bc-lbl {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--oro);
+    margin-bottom: 8px;
+  }
+
+  #lda-casa .bendicion-card p {
+    margin: 0;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.62;
+    color: var(--burdeos);
+    text-align: center;
+  }
+
+  #lda-casa .escucha-box {
+    background: rgba(246, 237, 225, 0.68);
+    border: 1px solid rgba(176, 141, 87, 0.45);
+    border-left: 3px solid var(--oro);
+    border-radius: 0 10px 10px 0;
+    padding: 15px 18px;
+    margin: 16px 0 8px;
+  }
+
+  #lda-casa .escucha-box .eb-lbl {
+    display: block;
+    font-size: 11.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--burdeos);
+    margin-bottom: 6px;
+  }
+
+  #lda-casa .escucha-box p {
+    margin: 0 0 8px;
+    font-size: 14.4px;
+    line-height: 1.6;
+    text-align: left;
+  }
+
+  #lda-casa .escucha-box p:last-child {
+    margin-bottom: 0;
+  }
+
+  #lda-casa .gesto-unico-box {
+    background: #FFFFFF;
+    border: 1.5px solid rgba(123, 30, 43, 0.36);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 14px 0 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  #lda-casa .gesto-unico-box:hover {
+    background: rgba(246, 237, 225, 0.5);
+    border-color: var(--burdeos);
+  }
+
+  #lda-casa .gesto-unico-row {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  #lda-casa .gesto-unico-box input[type="checkbox"] {
+    width: 21px;
+    height: 21px;
+    margin-top: 3px;
+    accent-color: #7B1E2B;
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 0;
+  }
+
+  #lda-casa .gesto-unico-box .gu-motivo {
+    display: block;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--oro);
+    margin-bottom: 4px;
+  }
+
+  #lda-casa .gesto-unico-box .gu-tit {
+    display: block;
+    font-size: 17px;
+    font-style: italic;
+    color: var(--burdeos);
+    margin-bottom: 6px;
+  }
+
+  #lda-casa .gesto-unico-box p {
+    margin: 0;
+    font-size: 14.8px;
+    line-height: 1.62;
+    text-align: left;
+  }
+
+  #lda-casa .gesto-unico-box .gu-estado {
+    display: block;
+    margin-top: 10px;
+    font-size: 12.8px;
+    color: var(--tinta-suave);
+    font-style: italic;
+  }
+
+  #lda-casa .gesto-unico-box.hecho {
+    background: rgba(246, 237, 225, 0.6);
+    border-color: var(--oro);
+  }
+
+  #lda-casa .gesto-unico-box.hecho .gu-estado {
+    color: var(--burdeos);
+  }
+
+  #lda-casa .momento-formula {
+    background: #FFFFFF;
+    border: 1px dashed rgba(176, 141, 87, 0.6);
+    border-radius: 9px;
+    padding: 10px 14px;
+    margin: 8px 0 16px;
+    font-size: 13.6px;
+    color: var(--tinta-fuerte);
+  }
+
+  #lda-casa .momento-formula strong {
+    color: var(--burdeos);
+    font-weight: normal;
+    font-style: italic;
+  }
+
+
+  #lda-casa .lda-pie {
+    text-align: center;
+    margin-top: 22px;
+    padding-top: 12px;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--tinta-suave);
+  }
+  #lda-casa .lda-pie a {
+    color: var(--burdeos);
+    text-decoration: none;
+    border-bottom: 1.5px dotted var(--burdeos);
+    padding-bottom: 1px;
+  }
+  #lda-casa .lda-pie a:hover {
+    color: var(--burdeos-osc);
+    border-bottom-color: var(--burdeos-osc);
+  }
+
+  @media (max-width: 600px) {
+    #lda-casa .doble-linea-box,
+    #lda-casa .trio-lsa,
+    #lda-casa .fs-detalles-grid,
+    #lda-casa .recibidor-grid {
+      grid-template-columns: 1fr;
+    }
+    #lda-casa .arcano-box {
+      flex-direction: column;
+      text-align: center;
+      padding: 16px 14px;
+    }
+    #lda-casa .arcano-txt p,
+    #lda-casa .arcano-txt .ac-nota {
+      text-align: left;
+    }
+  }
+
+  @media (max-width: 600px) {
+    #lda-casa .grid, #lda-casa .grid-3, #lda-casa .elem-grid {
+      grid-template-columns: 1fr;
+    }
+    #lda-casa .card {
+      padding: 22px 16px 26px;
+    }
+    #lda-casa p, #lda-casa li {
+      text-align: left;
+    }
+    #lda-casa .bagua {
+      gap: 6px;
+    }
+    #lda-casa .bagua-celda {
+      padding: 9px 4px 8px;
+      font-size: 11px;
+    }
+    #lda-casa .bagua-celda .bg-pos {
+      font-size: 9px;
+    }
+    #lda-casa .bagua-celda b {
+      font-size: 12px;
+    }
+    #lda-casa .bagua-celda .bg-sub {
+      font-size: 10.2px;
+    }
+    #lda-casa .num {
+      font-size: 56px;
+    }
+    #lda-casa .acciones-finales .btn {
+      width: 100%;
+    }
+  }
+
+  @media print {
+    html, body {
+      background: #FFFFFF !important;
+      padding: 0 !important;
+    }
+    #lda-casa .no-print, #lda-casa-form, #lda-casa .indice-box, #lda-casa .bagua-tabs, #lda-casa .bagua-hint-click {
+      display: none !important;
+    }
+    #lda-casa .card {
+      box-shadow: none !important;
+      border: 0 !important;
+      padding: 0 !important;
+      background: #FFFFFF !important;
+    }
+    #lda-casa #resultado {
+      display: block !important;
+    }
+    #lda-casa {
+      max-width: 100% !important;
+      color: #222 !important;
+    }
+  }
+</style>
+
+<div id="lda-casa">
+  <div class="card" id="lda-casa-form">
+<div class="guia-rapida">
+      <span class="gr-titulo">¿Primera vez aquí? No hace falta saber nada</span>
+      <ul>
+        <li><strong>Solo tardas 10 segundos:</strong> basta con poner el número de tu calle. El resto de preguntas son opcionales y solo añaden más detalle.</li>
+        <li><strong>Sin sustos ni supersticiones:</strong> no existen casas «malas» ni maldiciones; solo ambientes que agradecen luz, aire y orden.</li>
+        <li><strong>Todo te lo explicamos en sencillo:</strong> mezclamos numerología (el sentido simbólico de los números) y feng shui (trucos prácticos de luz, orden y descanso).</li>
+      </ul>
+    </div>
+
+    <div class="grupo">
+      <p class="grupo-titulo">1. Los datos de tu dirección</p>
+      <p class="grupo-desc">Con el número de la calle ya podemos sacar tu lectura. Si además rellenas piso, puerta o código postal, te contamos también cómo se siente por dentro y el aire del barrio.</p>
+      <div class="grid">
+        <div>
+          <label for="c-numero">Número de la calle</label>
+          <input id="c-numero" type="text" placeholder="Ej. 27, 12 bis o 0" autocomplete="off">
+          <div class="hint">El número de tu fachada o buzón. Admite letras (14A, 12 bis) y «0» o «s/n» si tu casa no tiene número.</div>
+        </div>
+        <div>
+          <label for="c-calle">Nombre de la calle <span class="opt">(opcional)</span></label>
+          <input id="c-calle" type="text" placeholder="Ej. Calle de la Luna" autocomplete="off">
+          <div class="hint">Solo el nombre; si no quieres ponerlo, déjalo vacío.</div>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top:16px;">
+        <div>
+          <label for="c-piso">Piso <span class="opt">(0 si es bajo)</span></label>
+          <input id="c-piso" type="text" inputmode="numeric" placeholder="Ej. 3 o 0" autocomplete="off">
+          <div class="hint">Casa entera sin piso: vacío o 0.</div>
+        </div>
+        <div>
+          <label for="c-puerta">Puerta <span class="opt">(número o letra)</span></label>
+          <input id="c-puerta" type="text" placeholder="Ej. B o 2ª" autocomplete="off">
+          <div class="hint">Si no tienes letra ni número, vacío.</div>
+        </div>
+        <div>
+          <label for="c-cp">Código postal <span class="opt">(opcional)</span></label>
+          <input id="c-cp" type="text" inputmode="numeric" placeholder="Ej. 08001" autocomplete="off">
+          <div class="hint">Sirve para leer el aire del barrio.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grupo">
+      <p class="grupo-titulo">2. Tu historia con esta casa <span style="font-size:13px;font-style:normal;color:var(--tinta-suave);">(todo opcional)</span></p>
+      <p class="grupo-desc">Si rellenas algo aquí, comparamos tu carácter con el de la casa y vemos qué etapa toca este año. Si no sabes o no quieres, pasa al punto 3.</p>
+      <div class="grid">
+        <div>
+          <label for="c-nacimiento">Tu fecha de nacimiento <span class="opt">(opcional)</span></label>
+          <input id="c-nacimiento" type="date">
+          <div class="hint">Opcional · para ver qué te ayuda a florecer en esta casa y qué puede chocar un poco.</div>
+        </div>
+        <div>
+          <label for="c-mudanza">Fecha en que entraste a vivir <span class="opt">(opcional)</span></label>
+          <input id="c-mudanza" type="date">
+          <div class="hint">Aproximada vale. Sirve para saber en qué momento del ciclo de 9 años está tu hogar.</div>
+        </div>
+        <div>
+          <label for="c-historia">¿Cómo llegó esta casa a ti?</label>
+          <select id="c-historia">
+            <option value="">Prefiero no decirlo</option>
+            <option value="comprada">La compré yo / la elegimos</option>
+            <option value="alquiler">Es de alquiler</option>
+            <option value="familia">Viene de mi familia</option>
+            <option value="pareja">Viene de la familia de mi pareja</option>
+          </select>
+        </div>
+        <div>
+          <label for="c-generaciones">¿Cuántas generaciones han vivido aquí?</label>
+          <select id="c-generaciones">
+            <option value="">No lo sé</option>
+            <option value="1">Solo la mía</option>
+            <option value="2">Dos generaciones (ej. padres y yo)</option>
+            <option value="3">Tres generaciones (abuelos, padres y yo)</option>
+            <option value="4">Cuatro o más</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="grupo">
+      <p class="grupo-titulo">3. Cómo se siente tu casa por dentro</p>
+      <p class="grupo-desc">Esto es feng shui en versión cotidiana: mirar la luz, el aire y el descanso. Responde a ojo con lo que primero te venga; si no sabes algo, déjalo en «No lo sé».</p>
+      <div class="grid">
+        <div>
+          <label for="c-orientacion">¿Hacia dónde mira tu puerta de entrada?</label>
+          <select id="c-orientacion">
+            <option value="">No lo sé</option>
+            <option value="norte">Norte</option>
+            <option value="sur">Sur</option>
+            <option value="este">Este</option>
+            <option value="oeste">Oeste</option>
+            <option value="noreste">Noreste</option>
+            <option value="sureste">Sureste</option>
+            <option value="suroeste">Suroeste</option>
+            <option value="noroeste">Noroeste</option>
+          </select>
+          <div class="hint">Truco: abre la app de brújula del móvil, apoya la espalda en tu puerta desde dentro mirando hacia el rellano o la calle, y lee el punto cardinal que marca arriba.</div>
+        </div>
+        <div>
+          <label for="c-sol">¿Por dónde entra el sol principal en tus estancias?</label>
+          <select id="c-sol">
+            <option value="">No lo sé</option>
+            <option value="manana">Por la mañana, al despertar</option>
+            <option value="mediodia">A mediodía, sol alto y largo</option>
+            <option value="tarde">Por la tarde, veo ponerse el sol</option>
+            <option value="nunca">Casi nunca entra sol directo</option>
+          </select>
+          <div class="hint">No pasa nada si es distinto a la puerta de entrada: en muchos pisos el portal mira a un lado y el salón a otro.</div>
+        </div>
+        <div>
+          <label for="c-entrada">Tu entrada o recibidor es…</label>
+          <select id="c-entrada">
+            <option value="">Prefiero no decirlo</option>
+            <option value="luminosa">Luminosa y despejada</option>
+            <option value="oscura">Oscura o con trastos / zapatos</option>
+            <option value="ventana">Al entrar se ve una ventana o balcón de frente</option>
+          </select>
+        </div>
+        <div>
+          <label for="c-dormitorio">En tu dormitorio…</label>
+          <select id="c-dormitorio">
+            <option value="">Prefiero no decirlo</option>
+            <option value="bien">Duermo bien y en calma</option>
+            <option value="espejo">Hay un espejo frente a la cama</option>
+            <option value="puerta">La cama queda en línea recta con la puerta</option>
+            <option value="mal">Me cuesta descansar o me despierto cansado</option>
+          </select>
+        </div>
+        <div>
+          <label for="c-cocina">Tu cocina y tu baño…</label>
+          <select id="c-cocina">
+            <option value="">Prefiero no decirlo</option>
+            <option value="bien">Están separados y ventilan bien</option>
+            <option value="frente">Están frente a frente</option>
+            <option value="centro">El baño está en el centro de la casa</option>
+            <option value="oscura">La cocina es oscura o muy pequeña</option>
+          </select>
+        </div>
+        <div>
+          <label for="c-luz">Luz, plantas y ambiente…</label>
+          <select id="c-luz">
+            <option value="">Prefiero no decirlo</option>
+            <option value="sol">Entra sol y hay plantas vivas</option>
+            <option value="poca">Entra poca luz natural</option>
+            <option value="sinplantas">No hay plantas</option>
+            <option value="ruido">Se oye mucho ruido o tráfico</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="c-rincon">Si tuvieras que elegir un rincón que hoy se siente peor…</label>
+          <select id="c-rincon">
+            <option value="">Ninguno en especial, la casa se siente bien</option>
+            <option value="entrada">La entrada o recibidor</option>
+            <option value="dormitorio">El dormitorio</option>
+            <option value="cocina">La cocina</option>
+            <option value="bano">El baño</option>
+            <option value="salon">El salón</option>
+            <option value="pasillo">El pasillo o un cuarto trastero</option>
+          </select>
+          <div class="hint">Te lo marcaremos luego en el mapa de las 9 áreas y en tu gesto de 5 minutos de hoy para que sepas por dónde empezar.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-wrap">
+      <button class="btn" id="c-btn" type="button">Descubrir la vibración de mi casa</button>
+    </div>
+    <div class="err" id="c-err"></div>
+    <div class="hint" style="text-align:center;margin-top:14px;">Privacidad: todo se calcula en tu propio móvil u ordenador. Tu dirección no sale de aquí ni se guarda en ningún servidor.</div>
+  </div>
+
+  <div class="card" id="resultado"></div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  var CASAS = {"1": {"nombre": "La casa que comienza", "elemento": "Fuego", "lema": "Aquí la vida te empuja a empezar de nuevo con paso firme.", "regalo": ["Imagina llegar a casa después de un día torcido, girar la llave y, al cerrar la puerta detrás de ti, sentir que algo dentro de la espalda se endereza solo. Eso hace una casa 1. Tiene una energía de arranque, de claridad y de identidad muy nítida: empuja a tomar decisiones que llevabas tiempo aplazando, a confiar en tu propio criterio y a decir «esto lo saco yo adelante» sin esperar el permiso de nadie.", "No suele ser casualidad aterrizar en una casa 1 en una etapa de cambio. Muchas personas estrenan proyecto, recomienzan tras una ruptura, ganan independencia o se reencuentran consigo mismas viviendo entre estas paredes. El hogar actúa como un pequeño taller de valentía cotidiana: te recuerda quién eres cuando te quitas las expectativas ajenas."], "sombra": ["Su otra cara también se nota en el cuerpo, casi sin darte cuenta: prisa al hacer las cosas cotidianas, hombros ligeramente subidos, dificultad para delegar y esa manía silenciosa de querer cargar con todo a pulso antes de pedir una mano. En una casa 1 puede costar sentarse a no hacer nada sin sentir un pequeño pinchazo de culpa.", "Cuando esa energía se pasa de rosca, la casa se vuelve un poco impaciente: los silencios incomodan, las conversaciones se apuran y las pequeñas frustraciones saltan como chispas. No significa que tu casa tenga algo malo; es simplemente el precio de vivir en un lugar que siempre está encendiendo motores."], "convivencia": "En la convivencia diaria, una casa 1 favorece la autonomía de cada persona que vive en ella. Cada cual necesita su pequeño territorio y su forma de hacer las cosas. Si todos empujan a la vez hacia lados distintos, aparecen roces por ver quién lleva el mando; en cambio, cuando se respetan los tiempos y los espacios propios, es un hogar donde se crece muy rápido y con mucho respeto.", "ajuste": "El ajuste es sencillo y cambia el clima de la casa en pocos días: reserva un rincón sin pantallas ni tareas pendientes, pon una luz cálida y baja en la entrada para frenar el ritmo en cuanto llegues, y evita llenar todas las paredes de recordatorios o listas. A una casa 1 le sienta de maravilla aprender que estar quieto también es avanzar.", "ritual": "Al cruzar la puerta de vuelta a casa, apoya las llaves siempre en el mismo plato pequeño, apoya un segundo las palmas en una pared o en la mesa y suelta el aire largo tres veces antes de mirar el móvil o ponerte a ordenar."}, "2": {"nombre": "La casa que acoge", "elemento": "Agua", "lema": "Aquí la fuerza se demuestra en lo suave y en el vínculo.", "regalo": ["Imagina una cocina con la luz templada al caer la tarde, dos tazas calientes sobre la mesa y una de esas conversaciones pausadas que te recolocan la semana entera. Eso es una casa 2. Su corazón late alrededor del encuentro, la escucha paciente y la ternura cotidiana: favorece el cuidado en pareja, las amistades de verdad y el sentirse comprendido sin tener que levantar la voz.", "Quien habita un 2 descubre que la suavidad también sostiene. Es una casa especialmente amable con los detalles pequeños: una manta doblada en el sofá, el olor de algo cocinado despacio, recordar cómo le gusta el café a quien quieres. Aquí las palabras sinceras suelen encontrar su camino con más facilidad que en otros lugares."], "sombra": ["Como toda casa de agua sensible, su sombra aparece en el ambiente emocional: una mala cara se siente en las cuatro esquinas, los silencios cargados pesan más de la cuenta y los disgustos pequeños crecen por dentro si nadie los nombra. Cuando el agua de una casa 2 se estanca, la casa parece ligeramente espesa o nostálgica.", "También existe la tentación de ceder siempre para evitar discusiones. Quien vive aquí puede volverse demasiado pendiente de cómo están los demás y olvidar qué necesita para estar tranquilo consigo mismo."], "convivencia": "Es una de las mejores vibraciones para la vida en pareja, con familia o con compañeros con quienes quieres construir confianza. Eso sí, pide honestidad temprana: guardar las cosas «para no estropear el ambiente» acaba enturbiando ese mismo ambiente. Las parejas y familias de una casa 2 brillan cuando aprenden a hablar con calma el mismo día.", "ajuste": "Cuida la frescura del agua y la circulación del aire. Cambia el agua de los floreros con frecuencia, abre las ventanas cada mañana aunque sea diez minutos, evita acumular recuerdos de discusiones pasadas y procura que haya objetos de dos en dos (dos cojines, dos sillas, dos tazas bonitas) para honrar el vínculo sin ahogar el espacio.", "ritual": "Una vez por semana, limpia el espejo o la mesa principal con un paño húmedo y unas gotas de agua limpia mientras agradeces en silencio un buen momento vivido en casa esos días."}, "3": {"nombre": "La casa que celebra", "elemento": "Fuego", "lema": "Aquí la vida pide luz, palabra viva y alegría con raíz.", "regalo": ["Imagina risas saliendo del salón, música suave mientras alguien prepara la cena, una idea apuntada en la servilleta de la sobremesa y esa sensación acogedora de que en esta casa siempre hay vida. Eso es una casa 3. Es un hogar creativo, expresivo y abierto, donde nacen proyectos, conversaciones memorables y ganas de compartir.", "Vivir en un 3 suele aligerar la seriedad excesiva. Despierta el sentido del humor, invita a crear con las manos, a escribir, a cocinar distinto, a recibir visitas sin tanto protocolo y a recuperar ese punto de curiosidad tranquila que a veces perdemos con las obligaciones."], "sombra": ["Su sombra es la dispersión y el cansancio escondido detrás de tanto movimiento. En una casa 3 se empiezan diez planes y cuesta rematar tres; los rincones tienden a llenarse de papeles, proyectos a medias y pequeños cacharros porque la cabeza va siempre un paso por delante del cuerpo.", "A veces también cuesta bajar la persiana emocional: uno puede sentir que siempre debe estar animado o disponible para charlar, cuando lo que el cuerpo pide a gritos es silencio, orden sencillo y una noche temprana."], "convivencia": "Es un hogar donde las palabras vuelan deprisa. La convivencia se disfruta mucho cuando se mezclan las risas y las ganas de hacer cosas juntos, pero conviene vigilar las conversaciones a medias o las bromas que esconden algo que sí importa. Darle un turno real al silencio hace que las charlas ganen profundidad.", "ajuste": "La casa 3 no necesita apagarse, sino enmarcarse: una cesta bonita para recoger los proyectos en marcha, un horario suave para bajar luces y ruido por la noche, y un rincón despejado donde solo se descanse. Cuando la alegría tiene un suelo firme, dura mucho más tiempo y no agota.", "ritual": "Al caer la tarde, elige una sola esquina visual —la mesa de centro o la encimera—, recógela en dos minutos, enciende una luz templada y regálate diez minutos de silencio antes de cenar."}, "4": {"nombre": "La casa que sostiene", "elemento": "Tierra", "lema": "Aquí se construye despacio lo que está pensado para durar.", "regalo": ["Imagina cerrar la puerta y sentir inmediatamente el suelo firme bajo los pies, como si las propias paredes te dijeran en voz baja: «aquí estás a salvo, aquí podemos construir». Eso es una casa 4. Es refugio de cimiento, paciencia, orden realista y constancia. Favorece ahorrar, sacar adelante proyectos a largo plazo, cuidar la salud mediante rutinas estables y hacer bien las cosas sin atajos.", "Quien habita una casa 4 acaba valorando el oficio de lo sencillo: una herramienta guardada en su sitio, una comida preparada con cariño, una palabra que se cumple. Es una energía honesta y protectora que resulta oro puro cuando fuera hay demasiada inestabilidad."], "sombra": ["Su sombra aparece cuando el sostén se convierte en rigidez. En un 4 cuesta cambiar un mueble de sitio, deshacerse de cosas que «algún día servirán» o improvisar sobre la marcha. Poco a poco, la sensación de seguridad puede volverse algo pesada, como una rutina cómoda que no deja entrar aire nuevo.", "En el plano mental, también puede despertar demasiada autoexigencia: fijarse siempre en lo que falta por arreglar o pintar en lugar de disfrutar todo lo que ya funciona."], "convivencia": "En el día a día favorece la responsabilidad compartida, el respeto a los acuerdos y la sensación de equipo. Si la casa se vuelve demasiado estricta con los horarios o el orden, quienes viven en ella pueden sentirse ahogados; cuando se deja un pequeño hueco para la risa y lo imprevisto, se convierte en un hogar envidiablemente sólido y cálido.", "ajuste": "A la tierra le hace bien respirar. Abre bien las ventanas cada mañana para mover el aire, introduce algún detalle de color cálido o verde vivo que rompa la sobriedad y haz un pequeño cambio visual cada cambio de estación: un cojín distinto, un ramo sencillo, un cuadro cambiado de pared. Lo firme no se rompe por flexibilizarse un poco.", "ritual": "Un día a la semana, mueve aunque sea tres objetos pequeños de su sitio habitual y ventila la estancia más usada mientras miras el cielo un instante antes de volver a tu rutina."}, "5": {"nombre": "La casa que se mueve", "elemento": "Madera", "lema": "Aquí la vida respira cambio, aire libre y aprendizaje constante.", "regalo": ["Imagina una vivienda con aire fresco, libros empezados, un mapa o una mochila cerca de la puerta, visitas que llegan de improviso y la sensación viva de que siempre hay algo nuevo por descubrir. Eso es una casa 5. Su energía pertenece al movimiento, la curiosidad, los viajes, las mudanzas mentales y la libertad. Es una vibración estupenda para etapas en las que quieres reinventarte, aprender un oficio nuevo o abrirte a experiencias distintas.", "Su elemento, la Madera (en su lado más ligero, de rama alta que se mece con la brisa), empuja a crecer hacia afuera y a no quedarte encogido en el miedo. Quien vive en un 5 suele volverse más despierto, más adaptable y menos aferrado a cómo «tendrían» que ser las cosas."], "sombra": ["Su sombra es la inquietud difícil de calmar. A veces cuesta dormir hondo, cuesta terminar tareas aburridas o cuesta quedarse una tarde entera en casa sin sentir que te estás perdiendo algo fuera. El movimiento constante puede convertirse, sin quererlo, en una forma elegante de esquivar lo que pide ser sentido.", "También es habitual que el desorden aparezca rápido —objetos que vienen y van sin lugar fijo— y que la sensación de raíz o pertenencia tarde un poco más en asentarse."], "convivencia": "Convivir en una casa 5 resulta estimulante y ligero, pero funciona mejor cuando existe un mínimo de acuerdos claros sobre horarios, llaves, dinero y descanso. Si cada uno va por libre sin puntos de encuentro, la casa corre el riesgo de parecer más un hotel bien puesto que un hogar donde descansar de verdad.", "ajuste": "A esta casa no le conviene la rigidez, sino un ancla bonita y tranquila: una butaca siempre despejada, un rincón de noche sin ruidos, una planta resistente que te espere al volver de cualquier salida y una hora semanal fija para sentarse a charlar con calma. Libertad con raíz es su mejor versión.", "ritual": "Antes de irte a dormir, pon siempre las llaves, el móvil y lo que lleves en los bolsillos en un punto fijo lejos de la cama, como diciéndole a la casa: «por hoy ya hemos vuelto»."}, "6": {"nombre": "La casa que abraza", "elemento": "Tierra", "lema": "Aquí el cariño se demuestra en lo cotidiano y la mesa une.", "regalo": ["Imagina entrar en casa y notar al instante olor a café o a comida recién hecha, escuchar el paso tranquilo de quienes quieres —personas o animales— y sentir esa certeza mansa de que aquí tienes sitio incluso en tus días torcidos. Eso es una casa 6, el hogar clásico por excelencia. Vibra con la familia, la belleza sencilla, el cuidado del cuerpo y la armonía visual.", "Quien habita un 6 aprende a quererse mejor en los gestos que no hacen ruido: preparar la cena a gusto, remendar lo que vale la pena, poner una mesa bonita un martes cualquiera y convertir un techo en un abrigo de verdad."], "sombra": ["Su sombra es tan generosa como tramposa: cargar con las necesidades de todos hasta quedarse vacío. Quien lleva el timón en una casa 6 suele anteponer el bienestar de la familia, las visitas o los asuntos domésticos por encima del propio descanso, y acaba notando un cansancio callado o un pequeño resentimiento difícil de explicar.", "También puede deslizarse hacia el perfeccionismo doméstico: preocuparse demasiado por cómo luce la casa para los demás en vez de disfrutar cómo se siente para quienes viven en ella."], "convivencia": "Es una vibración preciosa para criar hijos, cuidar animales y sostener lazos profundos. Su único reto es repartir el cuidado para que no recaiga siempre en los mismos hombros. Cuando cada miembro aporta su grano pequeño y nadie se convierte en el salvador permanente de los demás, una casa 6 es un auténtico bálsamo.", "ajuste": "Crea un pequeño territorio exclusivamente tuyo —una silla, una mesa de trabajo, una estantería o una hora tranquila al día— donde no te toque atender ni resolver nada para nadie. Cuidar a los tuyos con limpieza empieza siempre por no desaparecer tú del mapa.", "ritual": "Dedica diez minutos a la semana a cuidar algo vivo de tu casa (una planta, tu rincón de lectura, tu taza favorita) pensando únicamente en tu propio gusto, sin que sirva para nadie más."}, "7": {"nombre": "La casa refugio", "elemento": "Agua", "lema": "Aquí baja el volumen del mundo y se escucha lo esencial.", "regalo": ["Imagina cerrar la puerta tras una jornada ruidosa y sentir cómo, de golpe, la casa baja la voz para dejarte pensar y descansar por dentro. Eso es una casa 7. Es hogar de silencio fértil, estudio profundo, lectura, introspección y calma espiritual vivida sin exageraciones. En estas paredes es más fácil notar qué piensas de verdad, qué ya no encaja en tu vida y qué te devuelve la paz.", "Las personas que atraviesan una casa 7 suelen madurar muchísimo por dentro. Es ideal para escribir, investigar, practicar calma, estudiar o recuperarse tras épocas de demasiado desgaste social."], "sombra": ["Su sombra es el encierro silencioso. El refugio puede volverse poco a poco una cueva si cuesta abrir la puerta, contestar mensajes o pedir apoyo cuando algo pesa. A veces uno se acostumbra tanto a la soledad tranquila que cualquier imprevisto social parece un estorbo enorme.", "En el cuerpo y la mente, una casa 7 excesiva puede alimentar darle demasiadas vueltas a las cosas en privado, analizando cada detalle hasta agotarse sin compartirlo con nadie de confianza."], "convivencia": "Funciona estupendamente cuando cada habitante respeta la necesidad de silencio y ratos a solas del otro sin tomárselo como falta de cariño. El cuidado aquí consiste en tender puentes breves y cálidos: una merienda tranquila, una pregunta sincera o sentarse juntos en la misma habitación sin necesidad de llenar el silencio.", "ajuste": "Conserva tu santuario de silencio, pero recuerda dejar abierta una pequeña ventana al mundo: luz cálida cerca de la entrada, una cortina que se abre cada mañana y una invitación sencilla de vez en cuando a alguien que te haga bien. Silencio sí, aislamiento no.", "ritual": "Cada mañana al levantarte, abre las cortinas y deja entrar luz natural antes de revisar pantallas, como una señal suave de que el refugio también dialoga con la vida de fuera."}, "8": {"nombre": "La casa que prospera", "elemento": "Metal", "lema": "Aquí el esfuerzo ordenado encuentra reconocimiento y fruto.", "regalo": ["Imagina entrar en una casa despejada donde las cuentas están claras, los proyectos avanzan con seriedad y flota una sensación serena de capacidad: «aquí las cosas salen». Eso es una casa 8. Su vibración de Metal ordena, enfoca y multiplica el fruto del trabajo bien hecho. Favorece la estabilidad económica, los negocios propios, el criterio para tomar decisiones grandes y la dignidad de cobrar y valorar lo que haces.", "Vivir en un 8 suele despertar el sentido de la responsabilidad adulta y la capacidad de organizar el tiempo y los recursos. Es una gran aliada cuando quieres sacar adelante una etapa profesional importante o sanar tu relación con el dinero."], "sombra": ["Su sombra es convertir el hogar en una prolongación de la oficina. Sin darte cuenta, la mesa del salón se llena de facturas o trabajo, las conversaciones giran siempre alrededor de dinero o productividad y cuesta muchísimo desconectar antes de dormir. El cuerpo lo nota en tensión cervical, apretar la mandíbula y cansancio mental acumulado.", "También puede volver el ambiente algo frío si el orden y el control pesan más que el afecto sencillo o las ganas de jugar."], "convivencia": "Favorece familias y parejas que comparten metas claras y se apoyan en lo práctico. Para que no se endurezca, conviene separar muy bien los asuntos de gestión (cuentas, horarios, reparaciones) de los momentos de intimidad y descanso. El hogar prospera mucho más cuando el corazón también tiene silla a la mesa.", "ajuste": "Marca una frontera física entre trabajar y habitar: guarda papeles y dispositivos en un cajón cerrado al acabar la jornada, introduce texturas suaves (madera cálida, lino, mantas, plantas) para templar el Metal y evita tener el dormitorio lleno de cosas pendientes o documentos.", "ritual": "Al terminar tu jornada, haz siempre un pequeño gesto de cierre —cambiarte de ropa, guardar el portátil fuera de la vista o encender una lámpara cálida— para avisarle a tu cuerpo de que ahora manda el descanso."}, "9": {"nombre": "La casa que entrega", "elemento": "Fuego", "lema": "Aquí el corazón se ensancha, se suelta lo viejo y se aprende a cerrar.", "regalo": ["Imagina una casa con una mesa donde siempre cabe una silla más, donde la gente se siente escuchada al momento y donde cuesta juzgar a quien llega con problemas. Eso es una casa 9. Es una vibración de compasión madura, amplitud de miras y cierre de ciclos. Suele ayudar a perdonar, a comprender historias familiares complejas y a conectar con un propósito más grande que el día a día.", "Quien vive en un 9 suele notar que las etapas importantes de su vida encuentran allí un cierre digno y natural: se aprende a agradecer lo vivido, soltar lo que ya cumplió y hacer sitio para una etapa más honesta."], "sombra": ["Su sombra se acumula en los armarios y en el pecho: objetos guardados por nostalgia o por «pena de tirarlos», favores que te agotan porque no sabes decir que no, y duelos o historias antiguas que siguen ocupando espacio aunque ya hayan terminado hace años.", "Cuando una casa 9 da demasiado sin reponerse, aparece una sensación de agotamiento silencioso o de estar siempre sosteniendo las penas del resto."], "convivencia": "Es un hogar tremendamente generoso y abierto al mundo. Funciona mejor cuando se aprende a distinguir entre acompañar con cariño y cargar con la vida ajena. Poner límites amables no vuelve fría a una casa 9: le da el oxígeno que necesita para seguir dando sin quemarse.", "ajuste": "Vacía y ventila con cariño. Cada cierto tiempo, revisa un cajón o una balda y saca aquello que pertenece a un capítulo que ya cerraste (regálalo, dónalo o despídelo). Pon plantas vivas y luz fresca donde antes había pesadez: el fuego generoso también necesita leña nueva.", "ritual": "El primer domingo de cada mes, saca de casa al menos tres cosas que ya cumplieron su ciclo dándoles mentalmente las gracias, y abre todas las ventanas cinco minutos para renovar el aire."}, "11": {"nombre": "La casa que ilumina", "elemento": "Madera", "lema": "Una casa maestra donde la intuición, la sensibilidad y la inspiración hablan alto.", "regalo": ["Imagina cruzar un umbral y notar, incluso sin explicación lógica, que allí dentro las ideas llegan más limpias, las corazonadas se afinan y la vida interior respira distinto. Eso es una casa 11, una vibración maestra apoyada sobre la sensibilidad del 2. Es un hogar con antena fina: inspira el arte, la escucha profunda, la enseñanza, la escritura y cualquier camino en el que haga falta mirar más allá de la superficie.", "Quien habita un 11 suele sentir una conexión especial con su propia intuición. Mucha gente nota que en estas paredes sueña con más nitidez, encuentra palabras más certeras y comprende situaciones que en otro lugar le costaba ver."], "sombra": ["Tener una antena tan sensible trae consigo el cansancio de captarlo todo. El ruido excesivo, la luz muy fría, las visitas constantes o las emociones tensas de quienes llegan se quedan flotando en el ambiente más tiempo que en otras casas. Si no se cuida, puede generar nerviosismo, sueño ligero o sensación de saturación.", "Debajo del 11 late también el aprendizaje del 2: mantener la calma y el vínculo sin absorber los estados de ánimo ajenos como si fueran propios."], "convivencia": "Pide respeto por los ritmos de luz, sonido y privacidad. Una casa 11 se disfruta muchísimo cuando quienes viven allí se cuidan del exceso de ruido (pantallas a todo volumen, discusiones a última hora) y convierten los espacios comunes en lugares templados y sinceros.", "ajuste": "Cuida la suavidad sensorial: bombillas cálidas, textiles naturales, plantas de interior que filtren el ambiente y un rincón tranquilo donde no lleguen notificaciones. Proteger tu antena no es encerrarte en una burbuja; es cuidarla para que siga alumbrando con claridad.", "ritual": "Al final de un día cargado o tras una visita intensa, abre dos ventanas en lados opuestos un par de minutos para crear corriente nueva y baja las luces principales a una lámpara suave."}, "22": {"nombre": "La casa que construye legado", "elemento": "Tierra", "lema": "Una casa maestra donde lo que levantas con paciencia está hecho para perdurar.", "regalo": ["Imagina una casa que parece tener vocación de puente entre generaciones, un sitio donde cada reforma, cada comida compartida y cada costumbre buena echa raíces hondas. Eso es una casa 22, vibración maestra construida sobre la firmeza práctica del 4. Empuja a pasar de los sueños a los hechos concretos, a ordenar proyectos ambiciosos y a levantar obras que beneficien tanto a ti como a quienes vendrán detrás.", "Vivir en un 22 invita a pensar en grande sin perder los pies en la tierra: unir visión y constancia, idea y ladrillo, sueño y presupuesto realista."], "sombra": ["Su sombra es el peso silencioso de la responsabilidad. Quien habita un 22 puede sentir a veces que nunca hace suficiente, que todo depende de su esfuerzo o que cualquier error tiene consecuencias enormes. Así, una casa hecha para sostener acaba volviéndose exigente e impidiendo disfrutar de lo ya logrado.", "Debajo del 22 siempre conviene recordar la lección del 4: descansar, flexibilizar y permitir que los demás también colaboren en la obra."], "convivencia": "Es un hogar estupendo para proyectos familiares o vitales compartidos. Su reto consiste en no sacrificar el presente —la tarde sencilla, la risa sin agenda, la cena tranquila— en nombre de los grandes planes futuros.", "ajuste": "Celebra cada paso pequeño que ya está hecho y pon límites claros al trabajo doméstico o profesional. Introduce belleza sin utilidad práctica (una flor, un cuadro querido, un sillón cómodo donde solo descansar) para recordarte que un hogar no es solo una obra: es un lugar donde se vive.", "ritual": "Cada viernes por la tarde, escribe o di en voz alta tres cosas pequeñas que ya has sacado adelante esa semana y deja el resto de la lista aparcado hasta el lunes."}, "33": {"nombre": "La casa maestra que cuida y eleva", "elemento": "Agua", "lema": "Una casa maestra donde el cuidado cotidiano se convierte en abrigo y ejemplo.", "regalo": ["Imagina entrar en una vivienda en la que incluso el silencio parece tener brazos abiertos: un lugar pensado no solo para dormir, sino para sanar cansancios viejos, acompañar a otros y recordar qué merece de verdad la pena. Eso es una casa 33, la vibración maestra más tierna y poco frecuente, sostenida sobre la base protectora del 6. Es un hogar de vocación, servicio honesto, docencia, cuidado familiar y calidez profunda.", "Quienes viven en un 33 suelen notar que su casa se convierte naturalmente en punto de referencia para familiares o amigos que buscan consejo o consuelo. Aquí las pequeñas atenciones dejan una huella duradera en quienes cruzan la puerta."], "sombra": ["Su sombra es olvidarse de uno mismo por completo. Como la casa 33 irradia tanto cuidado, es fácil acabar absorbiendo los problemas de todo el entorno, sintiendo culpa al decir «hoy no puedo» o cargando con expectativas desmedidas de bondad perfecta.", "Debajo del 33 late siempre el recordatorio del 6: el amor que sostiene a otros solo es sano cuando incluye un espacio protegido, descanso real y límites claros para quien lo ofrece."], "convivencia": "Es una casa profundamente amorosa para crecer y compartir en familia. Su equilibrio llega cuando todos aprenden a cuidar y dejarse cuidar por igual, evitando que una sola persona lleve el papel de pilar eterno.", "ajuste": "Cuida tu descanso como si fuera el corazón mismo de la vivienda. Mantén un rincón sagrado de calma, usa luz muy templada al anochecer, rodea tu vida de agua limpia y plantas sanas, y recuerda decir «no» con serenidad cuando te falte energía.", "ritual": "Una vez por semana, haz una pequeña comida o infusión bonita exclusivamente para ti, sin encargar nada más ni atender mensajes mientras te la tomas."}};
+  var CALLE_CAPA = {"1": "El número de tu calle muestra cómo se presenta tu vivienda ante el barrio. Un 1 proyecta independencia, presencia clara y facilidad para ser encontrada o recordada. Hacia afuera transmite que aquí vive gente con criterio propio que abre su propio camino, aunque no siempre busque mezclarse con el bullicio del vecindario.", "2": "Hacia la calle, el 2 le da a tu puerta un aire amable y cercano. Quien se acerca a tu edificio suele percibir un entorno propicio para el saludo amable, los tratos cordiales con vecinos y la sensación de no estar completamente aislado dentro de la ciudad.", "3": "En la fachada y el portal, un 3 atrae movimiento, visitas, conversaciones en el rellano y cierta vida social alrededor. Es una calle o entrada que invita a entrar con buen ánimo y donde cuesta pasar completamente desapercibido.", "4": "El 4 en el número exterior aporta seriedad, solidez y sensación de orden desde el primer vistazo. La gente que llega suele sentir que entra en una finca estable, de rutinas claras y cimientos confiables.", "5": "Un 5 hacia afuera significa paso constante, cambios en el vecindario, ir y venir de gente y buena conexión con el movimiento de fuera. Rara vez es una fachada aburrida: suele estar ligada a la vida activa y a la variedad.", "6": "Desde la calle, el 6 suaviza el entorno con aire de barrio familiar, vecindario atento y sensación de acogida. Es un número muy favorable para quienes desean que su puerta transmita calor doméstico ya desde la acera.", "7": "El 7 en la numeración exterior tiende a dar discreción y cierta sensación de resguardo. Aunque la calle tenga ruido, la propia puerta invita a bajar el ritmo, a no alardear y a reservar lo importante para quien es invitado a pasar.", "8": "Hacia el exterior, un 8 imprime fuerza, presencia firme y buena conexión con lo profesional y lo práctico. Es un número que suele apoyar a quienes trabajan desde casa o reciben clientes y buscan una imagen seria.", "9": "El 9 en el número de calle habla de una puerta abierta a realidades muy distintas. Suele atraer visitas variadas, vecindarios con mucha historia mezclada y una vibra de generosidad que se percibe desde fuera."};
+  var INTIMA_CAPA = {"1": "Dentro de casa —en el piso y la puerta, que es lo que nadie ve desde la acera— el 1 despierta la necesidad de mandar sobre el propio ritmo. Quienes duermen aquí necesitan sentirse dueños de su tiempo, tomar decisiones sin presiones y contar con espacio para sus iniciativas personales.", "2": "En el clima íntimo del piso y la puerta, el 2 suaviza las formas: la convivencia se mueve por gestos finos, miradas y complicidades. Aquí pesan más el tono de voz con el que se habla por la noche y los pequeños gestos de atención que cualquier lujo material.", "3": "De puertas adentro, el 3 da chispa y capacidad de expresión. Es un interior donde las ideas fluyen en la cocina, se cuenta el día con detalle y conviene cuidar que el entusiasmo no impida bajar el volumen cuando llega la hora de dormir.", "4": "El 4 en la capa íntima ordena la vida doméstica alrededor de costumbres que dan paz: la cena a una hora similar, cada cosa en su sitio, tareas repartidas y seguridad tangible en lo cotidiano.", "5": "Por dentro, el 5 trae ganas de variar, de no encerrarse en la monotonía y de que la casa siga acompañando los cambios personales. Agradece espacios versátiles que puedan cambiar de uso sin complicaciones.", "6": "El 6 en el interior llena las habitaciones de vocación cuidadora. Invita a comer bien, a mimar los tejidos, a escuchar los desahogos del día y a hacer de los espacios compartidos el centro afectivo de la familia.", "7": "En la vida íntima, un 7 convierte cada dormitorio en un verdadero rincón de recogimiento. Aquí se respeta el silencio, la lectura, la siesta tranquila y la necesidad de recargar a solas sin que nadie se ofenda.", "8": "De puertas adentro, el 8 busca eficacia, claridad en los gastos y sensación de avance. Favorece mantener los armarios ordenados y cuidar que las preocupaciones laborales no se cuelen en la cama.", "9": "El 9 en el interior invita a cerrar cada día soltando rencores pequeños. Es una vibración muy sensible a las despedidas, a la empatía y al orden que deja sitio libre para lo nuevo."};
+  var BARRIO_CAPA = {"1": "Tu código postal suma 1: vives en un entorno con empuje, donde se valora la iniciativa personal, el comercio o los proyectos nuevos. El barrio empuja a no quedarse quieto.", "2": "El código postal vibra en 2: el entorno tiende a ser cooperativo, más dado al trato cercano, a los paseos tranquilos o a apoyarse en comercios de toda la vida.", "3": "Tu zona suma 3: alrededor hay vida, conversación, niños, terrazas o mezcla cultural. El barrio alimenta la curiosidad y los encuentros espontáneos.", "4": "El código postal suma 4: es un entorno de aire práctico y trabajado, de rutinas marcadas y gente que construye poco a poco su estabilidad.", "5": "Con un 5 en el código postal, vives en una zona de tránsito, bien conectada o en evolución constante. Ayuda a mantener la mente abierta y lista para adaptarse.", "6": "El código postal 6 tiñe el barrio de aire residencial, cuidado por los parques, escuelas y pequeñas costumbres familiares que dan sensación de pueblo o comunidad.", "7": "Tu zona suma 7: incluso dentro de una ciudad, el código postal favorece el recogimiento, la observación tranquila y las zonas verdes o discretas para desconectar.", "8": "El código postal vibra en 8: es un entorno propicio para el comercio, el esfuerzo visible y las metas materiales, recordándote equilibrar el trabajo con el disfrute.", "9": "Con un 9 en el barrio, habitas un entorno diverso, con historia larga y mezcla de generaciones o culturas que invita a mirar la vida con mayor amplitud."};
+  var NOMBRE_CALLE_CAPA = {"1": "un pulso de impulso y decisión que te recuerda empezar sin miedo cada vez que escribes tu dirección.", "2": "un matiz de encuentro y delicadeza, invitando a la escucha y a la cooperación en lo cercano.", "3": "una nota de luz, comunicación y alegría cotidiana que acompaña tu nombre cada vez que recibes una carta.", "4": "una raíz firme de constancia y seguridad, reforzando el suelo bajo los pies.", "5": "un aire de cambio, movimiento y apertura a experiencias nuevas.", "6": "una vibración doméstica y protectora, muy ligada al cariño familiar.", "7": "una llamada discreta al silencio, al criterio propio y a la reflexión tranquila.", "8": "una nota de capacidad, orden y prosperidad trabajada con seriedad.", "9": "un eco de generosidad, madurez y cierre sereno de etapas."};
+  var ELEMENTOS_INFO = {"Madera": {"cualidad": "Crecimiento, aire fresco, impulso creativo y movimiento hacia la luz.", "alimenta": "Agua", "alimenta_txt": "Si sientes la casa apagada, sin ideas o estancada, añade gestos de Agua: un jarrón con agua limpia y fresca, tonos azul suave o gris humo, una fuente discreta o simplemente ventilar y limpiar cristales.", "calma": "Fuego", "calma_txt": "Si notas demasiado nerviosismo, dispersión o dificultad para terminar lo empezado, introduce un toque medido de Fuego o Tierra cálida: iluminación templada, velas encendidas con cabeza, tonos terracota y muebles que asienten.", "materiales": "Maderas naturales, plantas verdes de hoja viva, mimbre, lino, algodón fresco, tonos verdes, aguamarina y toques de luz clara."}, "Fuego": {"cualidad": "Calor, entusiasmo, claridad para actuar, alegría y fuerza que transforma.", "alimenta": "Madera", "alimenta_txt": "Si notas la casa fría, desganada o algo triste, aliméntala con Madera: plantas sanas, estanterías con libros, objetos de madera natural y tonos verdes que den aliento y ganas.", "calma": "Tierra", "calma_txt": "Si hay prisa excesiva, roces o cansancio por estar siempre encendidos, introduce Tierra: cerámica mate, tonos crema, beige o barro cocido, alfombras cómodas y rincones bajos para reposar.", "materiales": "Lámparas de luz cálida, velas, tonos burdeos, ocre, coral o arcilla, chimenea o cocina cuidada y texturas que abriguen."}, "Tierra": {"cualidad": "Sostén, calma en el cuerpo, estabilidad, orden real y abrazo doméstico.", "alimenta": "Fuego", "alimenta_txt": "Si la casa se siente pesada, lenta o demasiado seria, dale una chispa de Fuego: una lámpara encendida al atardecer, colores cálidos en cojines o flores, una cocina más activa y ratos de risa.", "calma": "Metal", "calma_txt": "Si el exceso de cosas, rutinas o preocupaciones domésticas abruma, aligera con Metal: despejar superficies, tonos blanco roto o gris claro, formas limpias y algún detalle metálico sobrio.", "materiales": "Barro, cerámica, piedra, textiles gruesos, tonos arena, crema, mostaza suave y terracota; muebles estables y cómodos."}, "Metal": {"cualidad": "Orden, claridad mental, foco, precisión, respeto a los límites y prosperidad.", "alimenta": "Tierra", "alimenta_txt": "Si sientes la casa algo dura o poco acogedora, nútrela con Tierra: madera cálida, cojines suaves, tonos crema, loza artesanal y presencia de cocina casera.", "calma": "Agua", "calma_txt": "Si el control, la exigencia o la tensión profesional se sienten excesivos, ablanda con Agua: líneas curvas, espejos sin ángulos duros, cortinas vaporosas, tonos azules suaves y música calma.", "materiales": "Tonos blanco, gris perla, latón o dorado suave, marcos limpios, bandejas ordenadas, vidrio y objetos bien cuidados y pocos."}, "Agua": {"cualidad": "Escucha, descanso hondo, fluidez, intimidad, intuición y reparación emocional.", "alimenta": "Metal", "alimenta_txt": "Si la casa se vuelve algo dispersa, nostálgica o falta de dirección, apóyala en Metal: orden claro en la entrada, tonos claros y luminosos, marcos sencillos y rutinas de limpieza suaves.", "calma": "Madera", "calma_txt": "Si la sensibilidad pesa demasiado o el ambiente se estanca, despiértala con Madera: plantas verdes llenas de vida, madera natural, ventanas abiertas cada día y proyectos creativos sencillos.", "materiales": "Textiles fluidos, vidrio limpio, espejos bien colocados, tonos azul petróleo suave, gris agua, crema y piedra lisa; buena ventilación y orden en baños."}};
+  var CICLOS = {"1": {"titulo": "Año de comienzo y siembra", "texto": "Este año tu hogar entra en una energía nueva de arranque. Tras cerrar una etapa anterior, las paredes invitan a iniciar costumbres distintas: estrenar un rincón con un propósito nuevo, cambiar la distribución de una estancia importante o tomar decisiones que llevabas tiempo dando vueltas respecto a cómo quieres vivir.", "consejo": "No intentes cambiarlo todo la primera semana. Elige un solo cambio visible y con sentido, y deja que sea el primer paso de una etapa de nueve años más fiel a lo que necesitas hoy.", "evitar": "Quedarte aferrado por costumbre a distribuciones o hábitos que ya no te sirven."}, "2": {"titulo": "Año de vínculo y paciencia", "texto": "Después del impulso del arranque, tu casa entra en un tiempo más callado y relacional. Es un año estupendo para mejorar la convivencia, escuchar con más calma a quienes comparten el techo contigo y cuidar los detalles suaves que hacen que una casa sea de verdad un lugar donde apearse del estrés.", "consejo": "Da prioridad a las conversaciones pausadas en la mesa, a los pequeños arreglos silenciosos y a rodearte de compañía que te aporte paz.", "evitar": "Forzar decisiones rápidas, mudanzas precipitadas o discutir en caliente cuando el cuerpo pide pausa."}, "3": {"titulo": "Año de expresión y alegría", "texto": "Tu hogar se anima este año y pide aire, color, vida social y ganas de crear. Es una etapa ideal para invitar a amigos o familia sin tanta formalidad, dar un toque de alegría a las paredes, empezar un proyecto creativo en casa o recuperar tardes de música, juegos y risas.", "consejo": "Abre la casa a lo bueno y celebra también los logros pequeños. El ánimo que cultives ahora alimentará varios años de luz.", "evitar": "Llenar las mesas de diez proyectos a medias y descuidar las horas básicas de descanso."}, "4": {"titulo": "Año de cimiento y orden", "texto": "Este ciclo invita a arremangarse con cariño. Tu casa pide estructura, reparaciones pendientes, limpieza profunda, revisar armarios, poner en orden facturas o seguros del hogar y consolidar hábitos cotidianos que den estabilidad a largo plazo.", "consejo": "No hace falta gastar mucho dinero: arreglar una bisagra que chirría, ordenar el trastero o despejar cajones multiplica la paz de la mente.", "evitar": "Posponer pequeños arreglos hasta que se conviertan en problemas mayores o volverte demasiado rígido con quienes viven contigo."}, "5": {"titulo": "Año de movimiento y cambio", "texto": "Entras en un año movido dentro del hogar: cambios de muebles, renovaciones prácticas, entradas y salidas de personas, viajes, replantearse el uso de una habitación o incluso pensar en mudanzas o ajustes laborales desde casa. El aire circula rápido.", "consejo": "Acepta el movimiento con cabeza. Cambia lo que realmente te dé oxígeno, y mantén siempre un pequeño rincón fijo que te sirva de ancla.", "evitar": "Tomar decisiones drásticas por puro aburrimiento o dejarte llevar por el desorden constante."}, "6": {"titulo": "Año de hogar, familia y cuidado", "texto": "Es el año más propiamente doméstico del ciclo de nueve años. Las paredes se vuelcan en el cuidado de los tuyos, la belleza sencilla, la comodidad diaria, la salud y el fortalecimiento de los lazos familiares. También favorece embellecer el espacio donde pasas más horas.", "consejo": "Cuida tu cocina, tu descanso y tu relación con quienes comparten techo. Es un gran año para renovar textiles, poner plantas y hacer más cálido el salón.", "evitar": "Cargar tú solo con todas las tareas y responsabilidades de la casa hasta agotarte."}, "7": {"titulo": "Año de pausa y refugio interior", "texto": "Tu casa baja el ritmo este año y pide convertirse en un verdadero santuario. Es un momento excelente para descansar hondo, leer, estudiar, cuidar tu mundo interior, meditar o simplemente disfrutar de tardes tranquilas sin necesidad de llenarlo todo de visitas.", "consejo": "Simplifica lo visual, reduce el ruido de fondo y respeta tus horas de silencio. Las mejores respuestas de este año llegan cuando paras.", "evitar": "Forzar demasiada vida social dentro de casa o ignorar el cansancio que te está avisando el cuerpo."}, "8": {"titulo": "Año de cosecha y prosperidad", "texto": "Este ciclo recoge frutos de todo lo ordenado y trabajado antes. Favorece la mejora económica del hogar, proyectos profesionales desarrollados desde casa, inversiones prácticas o poner valor real a tu tiempo y tu espacio. Es tiempo de equilibrio entre esfuerzo y recompensa.", "consejo": "Revisa con realismo tus cuentas y tu espacio de trabajo, hazlo cómodo y digno, y date permiso para disfrutar los resultados sin culpa.", "evitar": "Permitir que el trabajo y los asuntos de dinero ocupen las conversaciones de toda la casa a todas horas."}, "9": {"titulo": "Año de cierre y limpieza profunda", "texto": "Llega el final de un ciclo de nueve años en tu hogar. Es un año para soltar con gratitud lo que ya cumplió su función: trastos guardados por inercia, recuerdos que pesan más de lo que acompañan, muebles heredados que no te hacen bien o costumbres viejas que ya no encajan con quien eres hoy.", "consejo": "Haz limpieza poco a poco, habitación por habitación, dando las gracias por lo vivido. Cuanto más espacio limpies ahora, más ligero será el año 1 que viene después.", "evitar": "Aferrarte a todo por miedo al vacío o iniciar grandes compras sin haber vaciado primero."}};
+  var CAMINO_PERFIL = {"1": "necesitas sentir espacio para decidir, respirar sin sentirte mandado y tener un lugar donde encender tus propios proyectos", "2": "buscas un refugio amable donde la convivencia sea suave, se escuche sin gritar y los gestos pequeños abracen el día", "3": "necesitas luz, espacio para expresarte, recibir gente querida y sentir que el día a día tiene vida y chispa", "4": "valoras la estabilidad, el orden claro, un techo que te dé paz real y saber que lo que cuidas dura", "5": "necesitas aire, cambio, luz natural, puertas abiertas a lo nuevo y un hogar que nunca te resulte una jaula", "6": "buscas calor de hogar verdadero, mesa compartida, belleza sencilla y un sitio seguro donde cuidar a los tuyos", "7": "necesitas silencio fértil, un rincón donde pensar sin interrupciones y un ambiente discreto que respete tu mundo interior", "8": "valoras la estructura, la dignidad del espacio, la claridad práctica y un hogar que sostenga tus metas materiales sin ahogar el corazón", "9": "buscas amplitud de alma, un sitio donde quepan tus ideales, compasión real y libertad para ir cerrando etapas con paz", "11": "tienes una sensibilidad fina que nota enseguida la luz, el ruido y el clima emocional de cualquier habitación antes incluso de hablar", "22": "tienes vocación de construir cosas duraderas y necesitas una base firme desde la que ordenar tus proyectos más grandes", "33": "llevas una gran capacidad de cuidado y acompañamiento, y necesitas un hogar donde tú también te sientas abrigado y no solo el sostén de los demás"};
+  var BAGUA_AREAS = [{"key": "prosperidad", "ori": "sureste", "ori_label": "Sureste", "pos_puerta": "Fondo izquierda", "nombre": "Prosperidad", "sub": "abundancia y fluidez", "texto": "Representa la sensación de que el esfuerzo rinde y la vida no falta. No va solo de dinero: habla de tiempo, salud y oportunidades.", "que_es": "Sentir que lo que trabajas da fruto y que no vives siempre con el agua al cuello (en dinero, tiempo o ganas).", "senal": "Suelen acumularse cosas rotas que nadie arregla, facturas sin abrir, cajones imposibles o una planta seca.", "gesto": "Tira o aparta un objeto roto, recoge los papeles sueltos y pon una planta verde sana o un vaso limpio de agua.", "rincones": ["cocina", "salon"]}, {"key": "reconocimiento", "ori": "sur", "ori_label": "Sur", "pos_puerta": "Fondo centro", "nombre": "Reconocimiento", "sub": "ser visto con verdad", "texto": "Habla de tu dignidad y de sentir que el mundo reconoce lo que haces sin necesidad de presumir.", "que_es": "Que te valoren por quien eres, en casa y fuera, sin tener que ir pidiendo aplausos ni esconderte.", "senal": "Uno siente que pasa invisible o le cuesta poner en valor lo que hace; el rincón suele estar apagado o lleno de cosas viejas que ya no te representan.", "gesto": "Quita lo que ya no encaja contigo, limpia el polvo y pon una luz cálida o un objeto/foto que te haga sentir orgulloso.", "rincones": ["salon"]}, {"key": "amor", "ori": "suroeste", "ori_label": "Suroeste", "pos_puerta": "Fondo derecha", "nombre": "Amor y vínculo", "sub": "pareja y cuidado mutuo", "texto": "Sostiene las relaciones íntimas, empezando por el trato que te das a ti mismo.", "que_es": "Cómo cuidas tus relaciones de pareja o más cercanas —y, antes que nada, cómo te tratas tú cuando nadie mira.", "senal": "Recuerdos de exparejas guardados en cajones, fotos tristes o solitarias, desorden en la mesilla o cosas sueltas sin pareja.", "gesto": "Guarda recuerdos que te duelan y pon algo de dos en dos (dos cojines, dos tazas bonitas o dos lámparas) con luz suave.", "rincones": ["dormitorio"]}, {"key": "familia", "ori": "este", "ori_label": "Este", "pos_puerta": "Medio izquierda", "nombre": "Familia y salud", "sub": "raíces y vitalidad", "texto": "Recoge el sostén de quienes vinieron antes, la convivencia cercana y la salud física.", "que_es": "La convivencia diaria con los tuyos, el recuerdo de tu familia y las ganas de levantarte con energía.", "senal": "Cansancio que no se va, roces repetidos en casa o una estancia descuidada con recuerdos que en realidad te pesan.", "gesto": "Abre la ventana diez minutos para que entre aire nuevo, cuida una planta verde o deja a la vista una foto familiar que te saque una sonrisa.", "rincones": ["cocina", "salon"]}, {"key": "centro", "ori": "centro", "ori_label": "Centro", "pos_puerta": "Centro de la casa", "nombre": "Centro", "sub": "equilibrio del hogar", "texto": "Es el corazón desde el que se reparte la energía a todas las demás estancias.", "que_es": "El punto de equilibrio de toda la vivienda. Si el corazón está agobiado, se nota aunque el resto esté bonito.", "senal": "Un pasillo o sala de paso atestada de cajas, ropa tirada, humedad o poca luz.", "gesto": "Despeja el suelo aunque sea un metro cuadrado, pasa la fregona o la escoba y deja respirar esa zona.", "rincones": ["pasillo", "bano"]}, {"key": "creatividad", "ori": "oeste", "ori_label": "Oeste", "pos_puerta": "Medio derecha", "nombre": "Creatividad", "sub": "proyectos, hijos y juego", "texto": "Mueve el entusiasmo, la fertilidad de ideas, el disfrute cotidiano y la relación con niños y jóvenes.", "que_es": "Las ganas de disfrutar, inventar, empezar proyectos nuevos y compartir ratos alegres (especialmente si hay niños).", "senal": "Sensación de rutina gris, de estar siempre serio o con proyectos que nunca pasan de idea.", "gesto": "Deja a la vista algo que disfrutes hacer (un cuaderno, pintura, música o juego) y quita cosas rotas o sin gracia.", "rincones": ["salon", "dormitorio"]}, {"key": "conocimiento", "ori": "noreste", "ori_label": "Noreste", "pos_puerta": "Entrada izquierda", "nombre": "Conocimiento", "sub": "calma, estudio e intuición", "texto": "Guarda la sabiduría práctica, la claridad al decidir y la calma de aprender sin prisas.", "que_es": "Tener la cabeza clara para pensar, leer, aprender cosas nuevas y decidir sin ir dando bandazos.", "senal": "Cuesta concentrarse o desconectar la mente por la noche; suele haber libros apilados sin orden o un rincón oscuro.", "gesto": "Coloca un libro querido en una mesa despejada, pon una lámpara de lectura cómoda y evita llenar ese rincón de pantallas.", "rincones": ["dormitorio"]}, {"key": "trabajo", "ori": "norte", "ori_label": "Norte", "pos_puerta": "Entrada centro", "nombre": "Trabajo y camino", "sub": "vocación y rumbo", "texto": "Conecta con tu camino vital y la facilidad con que avanzas hacia lo que necesitas.", "que_es": "Tu trabajo, tu rumbo y sentir que las puertas se abren sin tener que empujar siempre cuesta arriba.", "senal": "Zapatos amontonados en la entrada, abrigos sin sitio, bombilla fundida o puertas que chirrían y rozan.", "gesto": "Recoge el suelo de la entrada, cambia cualquier bombilla fundida y deja que la puerta abra bien del todo sin tropiezos.", "rincones": ["entrada", "pasillo"]}, {"key": "viajes", "ori": "noroeste", "ori_label": "Noroeste", "pos_puerta": "Entrada derecha", "nombre": "Viajes y ayuda", "sub": "personas que suman", "texto": "Favorece los encuentros oportunos, los apoyos cuando hacen falta y los viajes que te renuevan.", "que_es": "Cruzar caminos con gente buena que echa un cable, sentir que no vas solo y abrir puerta a escapadas o cambios de aire.", "senal": "Sensación de tener que cargarlo todo solo o de que te cuesta moverte de la rutina; rincón olvidado y polvoriento.", "gesto": "Limpia ese rincón, pon una bandeja ordenada o una foto de un sitio que te haga ilusión visitar.", "rincones": ["entrada"]}];
+
+  var CALLE_LINEA = {"1": "Portal independiente y con presencia clara: desde fuera proyecta decisión y camino propio.", "2": "Portal amable y cercano: facilita el saludo cordial y la convivencia tranquila con el vecindario.", "3": "Portal vivo y sociable: suele atraer movimiento, visitas y conversación en el rellano.", "4": "Portal sólido y ordenado: transmite estabilidad, finca cuidada y rutinas claras.", "5": "Portal de paso y cambio: buen movimiento en el edificio y conexión activa con el barrio.", "6": "Portal familiar y acogedor: ambiente de comunidad atenta que abraza ya desde la acera.", "7": "Portal discreto y resguardado: baja el ruido de fuera y protege la intimidad.", "8": "Portal firme y práctico: sostiene bien la seriedad, los proyectos y el trabajo.", "9": "Portal abierto y diverso: mezcla vecinal rica y aire de puerta generosa."};
+  var INTIMA_LINEA = {"1": "De puertas para adentro manda tu ritmo propio: espacio para decidir y arrancar proyectos.", "2": "De puertas para adentro mandan el tono suave, la escucha y los detalles compartidos.", "3": "De puertas para adentro hay chispa, palabra viva y ganas de crear y celebrar.", "4": "De puertas para adentro sostienen las rutinas calmadas, el orden y el suelo firme.", "5": "De puertas para adentro se respira cambio, aire nuevo y necesidad de espacios versátiles.", "6": "De puertas para adentro reina el cuidado cotidiano, la mesa compartida y el abrigo.", "7": "De puertas para adentro el descanso es silencio, lectura y tiempo a solas sin culpa.", "8": "De puertas para adentro se busca eficacia, cuentas claras y frontera sana con el trabajo.", "9": "De puertas para adentro toca soltar lo viejo, perdonar roces y hacer hueco a lo nuevo."};
+  var EXTRAS_CASA = {"1": {"luz_resumen": "Claridad, empuje, autonomía y valentía para abrir etapa nueva.", "sombra_resumen": "Prisa constante, dificultad para pedir ayuda y no saber parar.", "ajuste_resumen": "Reservar un rincón sin pantallas ni tareas pendientes y luz cálida baja en la entrada.", "tonos": [{"nombre": "Crema cálido", "hex": "#F5ECE0"}, {"nombre": "Terracota suave", "hex": "#C27D65"}, {"nombre": "Arena tostada", "hex": "#D8C1A0"}], "materiales": "Cerámica mate, madera cálida, algodón grueso y un toque discreto de latón.", "planta": "Sansevieria (lengua de suegra) o romero en maceta de barro", "aroma": "Naranja dulce con una pizca de romero", "recibidor_poner": "Un plato fijo pequeño para las llaves, una lámpara de luz cálida y algo vertical que invite a entrar con calma.", "recibidor_evitar": "Listas de recados, papeles acumulados o una luz blanca demasiado fría nada más abrir.", "gesto_5min": "Apoya el móvil en otra habitación, despeja el sitio donde dejas las llaves y respira hondo tres veces antes de hacer nada más.", "arcano_num": "I", "arcano_nombre": "El Mago", "arcano_nota": "", "arcano_simbolo": "mago", "arcano_msg": "El guardián simbólico de tu puerta te recuerda que en esta casa ya tienes herramientas de sobra para empezar de nuevo: no hace falta esperar al lunes ni a tenerlo todo perfecto.", "micro_ritual": "Enciende una vela blanca pequeña cinco minutos al caer la tarde (siempre vigilada) y di en silencio qué etapa quieres abrir con paso sereno.", "bendicion": ["Que esta puerta guarde mi calma y mi rumbo,", "y que cada comienzo aquí eche raíces serenas."], "florecer": "Tener un proyecto propio entre manos y un pequeño espacio donde decidir tu ritmo sin prisas ajenas.", "chocar": "Querer sacarlo todo adelante a pulso y sin descanso; suavízalo acordando una hora fija para soltar tareas."}, "2": {"luz_resumen": "Ternura cotidiana, escucha paciente, vínculo honesto y calma suave.", "sombra_resumen": "Cargar silencios pesados o ceder siempre para evitar disgustos.", "ajuste_resumen": "Abrir ventanas a diario, renovar agua fresca y cuidar objetos de dos en dos.", "tonos": [{"nombre": "Blanco roto", "hex": "#F8F4EC"}, {"nombre": "Azul niebla", "hex": "#9DB2BF"}, {"nombre": "Gris perla", "hex": "#CFD4D6"}], "materiales": "Cristal limpio, lino suave, cerámica clara y maderas redondeadas.", "planta": "Espatifilo (cuna de Moisés) o potos en agua", "aroma": "Lavanda suave o manzanilla", "recibidor_poner": "Una pareja de detalles armónicos (dos velas apagadas, dos cuadros pequeños o un jarrón con agua fresca).", "recibidor_evitar": "Recuerdos rotos, objetos sueltos sin pareja o un espejo muy grande directamente pegado al suelo.", "gesto_5min": "Cambia el agua de un florero (o pon un vaso de agua limpia en una repisa) y abre diez centímetros la ventana más cercana.", "arcano_num": "II", "arcano_nombre": "La Sacerdotisa", "arcano_nota": "", "arcano_simbolo": "sacerdotisa", "arcano_msg": "La guardiana simbólica de tu puerta vela por la intuición y el respeto en los silencios. En esta casa las respuestas de verdad llegan cuando bajas el volumen y escuchas.", "micro_ritual": "Pasa un paño húmedo con agua limpia por el pomo de la puerta principal, agradeciendo la paz y los vínculos honestos que entran por ella.", "bendicion": ["Que en esta casa habite la palabra mansa,", "el abrazo sincero y el agua siempre clara."], "florecer": "Conversaciones tranquilas a mesa puesta y pequeños gestos de cuidado mutuo sin acumular reproches.", "chocar": "Guardar incomodidades para no molestar hasta que pesa el aire; suavízalo nombrando pronto y con calma lo que necesitas."}, "3": {"luz_resumen": "Alegría viva, creatividad, palabra cálida y puertas abiertas a compartir.", "sombra_resumen": "Dispersión, diez planes a medias y dificultad para bajar el ritmo de noche.", "ajuste_resumen": "Recoger proyectos en una cesta bonita y bajar luces antes de cenar.", "tonos": [{"nombre": "Mostaza suave", "hex": "#DEC07C"}, {"nombre": "Melocotón claro", "hex": "#EBC2A8"}, {"nombre": "Crema luminoso", "hex": "#FAF2E3"}], "materiales": "Mimbre, madera clara, algodón estampado suave y cristal de color cálido.", "planta": "Potos dorado o cintas (mala madre) cerca de luz indirecta", "aroma": "Mandarina o yerba buena fresca", "recibidor_poner": "Un detalle alegre que te saque una sonrisa (una foto viva, un ramillete pequeño o una bandeja bonita).", "recibidor_evitar": "Correo sin abrir apilado, cajas de proyectos empezados o cables a la vista.", "gesto_5min": "Recoge solo una mesa o encimera llena de papeles, júntalos en una sola cesta y enciende una lámpara cálida.", "arcano_num": "III", "arcano_nombre": "La Emperatriz", "arcano_nota": "", "arcano_simbolo": "emperatriz", "arcano_msg": "La guardiana simbólica de tu puerta cuida la fertilidad de tus ideas, la risa en la cocina y las ganas de disfrutar lo sencillo con manos y corazón.", "micro_ritual": "Hierve una ramita de romero o una piel de mandarina en agua diez minutos para perfumar con dulzura la cocina y renovar el ánimo.", "bendicion": ["Que nunca falten la luz, la risa y las ganas,", "y que la alegría encuentre siempre suelo tranquilo."], "florecer": "Tener un sitio cómodo para crear, escribir, cocinar rico o recibir a gente querida sin formalidades.", "chocar": "Empezar demasiadas cosas a la vez y agotarte antes de acabar; suavízalo terminando un detalle pequeño antes de abrir otro."}, "4": {"luz_resumen": "Cimiento firme, seguridad, paciencia y proyectos hechos para durar.", "sombra_resumen": "Rigidez, exceso de autoexigencia y pesadez por no mover nunca nada.", "ajuste_resumen": "Abrir bien las ventanas y cambiar un pequeño detalle visual cada estación.", "tonos": [{"nombre": "Arena natural", "hex": "#DFD2BF"}, {"nombre": "Verde oliva suave", "hex": "#9CA689"}, {"nombre": "Barro claro", "hex": "#C9A186"}], "materiales": "Barro cocido, piedra lisa, lino natural y madera maciza.", "planta": "Planta de jade (crásula) o ficus resistente", "aroma": "Cedro suave o salvia seca", "recibidor_poner": "Un zapatero cerrado, una alfombra firme y una planta robusta que dé bienvenida verde.", "recibidor_evitar": "Objetos inestables, muebles que estorben el paso o acumulación de cosas que «algún día servirán».", "gesto_5min": "Mueve tres objetos pequeños de su sitio habitual y abre la ventana más grande cinco minutos para cambiar el aire.", "arcano_num": "IV", "arcano_nombre": "El Emperador", "arcano_nota": "", "arcano_simbolo": "emperador", "arcano_msg": "El guardián simbólico de tu puerta protege el techo, el orden realista y las fronteras claras: aquí se cuida lo que vale la pena sostener con paciencia.", "micro_ritual": "Barre suavemente desde el fondo de la casa hacia la puerta de entrada con la intención clara de sacar la rigidez y dejar el suelo ligero.", "bendicion": ["Que estos muros me sostengan sin encerrarme,", "y que el orden sea descanso y no carga."], "florecer": "Rutinas amables que te den tranquilidad, cada cosa en su lugar y avances paso a paso sin prisas.", "chocar": "Querer controlarlo todo y fijarte solo en lo que falta por arreglar; suavízalo dejando espacio para una tarde sin agenda."}, "5": {"luz_resumen": "Aire libre, curiosidad, adaptación y aprendizaje vivo en cada etapa.", "sombra_resumen": "Inquietud difícil de calmar, dispersión y falta de raíz fija.", "ajuste_resumen": "Tener un ancla fija (butaca despejada, sitio único para llaves y rutina de noche).", "tonos": [{"nombre": "Verde salvia", "hex": "#A6BCA7"}, {"nombre": "Aguamarina muy claro", "hex": "#BFD8D2"}, {"nombre": "Crema fresco", "hex": "#F7F3EA"}], "materiales": "Maderas ligeras, mimbre, algodón fresco y cristal transparente.", "planta": "Potos colgante o bambú de la suerte en agua limpia", "aroma": "Eucalipto o menta suave", "recibidor_poner": "Un colgador despejado para chaquetas y mochilas, más un plato fijo para las llaves y una nota de calma.", "recibidor_evitar": "Zapatos tirados en medio del paso o bolsos sin sitio que transmitan sensación de ir siempre con prisa.", "gesto_5min": "Deja llaves, cartera y chaqueta en un único punto fijo y ventila dos minutos el recibidor.", "arcano_num": "V", "arcano_nombre": "El Sumo Sacerdote", "arcano_nota": "", "arcano_simbolo": "hierofante", "arcano_msg": "El guardián simbólico de tu puerta une la libertad con el sentido: todo lo que aprendes y mueves fuera encuentra aquí un hilo que le da raíz.", "micro_ritual": "Pasa un sahumerio suave de romero o palo santo cerca del marco de la entrada con la ventana entreabierta para airear y renovar.", "bendicion": ["Que el aire entre nuevo y los pasos vuelvan ligeros,", "con alas para crecer y raíz para descansar."], "florecer": "Espacios que puedan cambiar contigo, luz natural abundante y libertad para renovar costumbres.", "chocar": "Dormir con la cabeza llena de planes o no parar nunca quieto en casa; suavízalo apagando pantallas una hora antes de acostarte."}, "6": {"luz_resumen": "Calor de hogar, cuidado mutuo, mesa compartida y belleza sencilla.", "sombra_resumen": "Sobrecargarse con responsabilidades ajenas y olvidarse de descansar.", "ajuste_resumen": "Reservar un rincón solo tuyo donde no te toque resolver nada para nadie.", "tonos": [{"nombre": "Hueso cálido", "hex": "#F6EFE5"}, {"nombre": "Rosa empolvado suave", "hex": "#DEC0BA"}, {"nombre": "Ocre miel", "hex": "#D9B982"}], "materiales": "Cerámica artesanal, tejidos de algodón o lana suave, madera cálida y barro.", "planta": "Lavanda (si tiene sol) o calatea / peperomia en interior", "aroma": "Lavanda con vainilla muy suave o flor de azahar", "recibidor_poner": "Un detalle cálido que abrace al entrar: luz ambarina, un felpudo limpio y un aroma suave y acogedor.", "recibidor_evitar": "Abrigos de todo el mundo amontonados, bolsas de la compra olvidadas o una entrada fría y descuidada.", "gesto_5min": "Elige tu silla o rincón favorito, quita todo lo que no sea tuyo y siéntate dos minutos sin atender mensajes.", "arcano_num": "VI", "arcano_nombre": "Los Enamorados", "arcano_nota": "", "arcano_simbolo": "enamorados", "arcano_msg": "El guardián simbólico de tu puerta habla de elegir con amor y de verdad: también hacia ti mismo. Cuidar esta casa empieza por incluirte dentro del cuidado.", "micro_ritual": "Coloca una hoja de laurel seca en una pequeña fuente de la entrada o mesa y agradece un gesto bonito vivido hoy contigo o con los tuyos.", "bendicion": ["Que esta mesa nos abrigue sin pesarme los hombros,", "y que el cariño se reparta siempre en partes iguales."], "florecer": "Vida familiar serena, comidas ricas sin prisa y espacios bonitos hechos para vivir, no para presumir.", "chocar": "Antepor las necesidades de todos hasta acabar agotado; suavízalo aprendiendo a delegar un gesto pequeño cada día."}, "7": {"luz_resumen": "Silencio fértil, descanso profundo, criterio propio y paz interior.", "sombra_resumen": "Encierro silencioso, aislamiento o darle demasiadas vueltas a todo.", "ajuste_resumen": "Mantener el santuario en calma, pero abrir cortinas y luz cálida al mundo.", "tonos": [{"nombre": "Azul grisáceo suave", "hex": "#A9B8C2"}, {"nombre": "Piedra clara", "hex": "#DEDAD2"}, {"nombre": "Crema pálido", "hex": "#F7F5F0"}], "materiales": "Piedra lisa, cristal, madera oscura mate y lino ligero.", "planta": "Helecho suave o zzz (zamioculca) en rincón tranquilo", "aroma": "Salvia blanca suave, incienso de sándalo o romero", "recibidor_poner": "Una lámpara cálida pequeña, un espejo limpio bien situado y un espacio sereno sin ruido visual.", "recibidor_evitar": "Desorden visual al llegar, exceso de adornos recargados o el recibidor convertido en almacén.", "gesto_5min": "Abre del todo las cortinas de la estancia más usada, deja entrar luz natural y guarda un objeto que te distraiga.", "arcano_num": "VII", "arcano_nombre": "El Carro", "arcano_nota": "", "arcano_simbolo": "carro", "arcano_msg": "El guardián simbólico de tu puerta recuerda que el silencio aquí no es estancamiento: es el momento de coger fuerzas y alinear mente y corazón antes de avanzar.", "micro_ritual": "Abre la ventana cinco minutos en silencio, pasa una mano por el marco de la puerta y suelta mentalmente las preocupaciones que traías de fuera.", "bendicion": ["Que el silencio de esta casa me devuelva la voz clara,", "y que la luz siempre encuentre un hueco por donde entrar."], "florecer": "Ratos de lectura, estudio, descanso hondo o escritura sin interrupciones innecesarias.", "chocar": "Aislarte demasiado cuando algo pesa; suavízalo dejando una puerta abierta a una charla breve con alguien de confianza."}, "8": {"luz_resumen": "Orden, enfoque claro, dignidad del trabajo y prosperidad sostenida.", "sombra_resumen": "Convertir el hogar en oficina y endurecer el clima por exceso de control.", "ajuste_resumen": "Guardar papeles/portátiles al acabar y ablandar con madera, lino y plantas.", "tonos": [{"nombre": "Gris cálido", "hex": "#D2CDC6"}, {"nombre": "Blanco marfil", "hex": "#FAF7F2"}, {"nombre": "Dorado viejo suave", "hex": "#C8A96B"}], "materiales": "Metal sobrio o latón mate combinado con madera cálida, vidrio limpio y lino.", "planta": "Pachira (árbol del dinero) o jade bien cuidada", "aroma": "Laurel, cedro o bergamota fresca", "recibidor_poner": "Una bandeja elegante y despejada, buena iluminación clara (no fría) y un detalle metálico sobrio.", "recibidor_evitar": "Facturas, papeles de trabajo o sobres sin abrir visibles nada más cruzar la puerta.", "gesto_5min": "Recoge cualquier papel de trabajo, factura o cable que esté fuera de sitio y guárdalo dentro de un cajón cerrado.", "arcano_num": "VIII", "arcano_nombre": "La Fuerza", "arcano_nota": "Orden tradicional Rider-Waite (VIII · La Fuerza).", "arcano_simbolo": "fuerza", "arcano_msg": "La guardiana simbólica de tu puerta enseña que la fuerza verdadera es serena y amable: sostiene tus metas con constancia sin endurecer la casa.", "micro_ritual": "Limpia suavemente una superficie de la entrada con un paño tibio y unas gotas de limón o laurel, cerrando con gratitud lo que ya has logrado.", "bendicion": ["Que mi esfuerzo encuentre fruto y justo descanso,", "y que el corazón siempre tenga silla en esta mesa."], "florecer": "Metas claras, cuentas en orden y un rincón de trabajo digno bien separado del dormitorio.", "chocar": "Hablar solo de obligaciones y dinero; suavízalo cambiando de ropa y bajando la luz nada más terminar la jornada."}, "9": {"luz_resumen": "Compasión madura, amplitud de corazón y cierres de etapa limpios.", "sombra_resumen": "Guardar objetos por nostalgia y cargar con problemas ajenos.", "ajuste_resumen": "Vaciar cajones poco a poco, ventilar a fondo y poner límites amables.", "tonos": [{"nombre": "Crema sereno", "hex": "#F7F1E8"}, {"nombre": "Malva muy suave", "hex": "#CBBCC9"}, {"nombre": "Burdeos tenue", "hex": "#9E5D64"}], "materiales": "Maderas envejecidas, cerámica artesanal, lino y velas de cera natural.", "planta": "Lavanda, jazmín o espatifilo cerca de luz clara", "aroma": "Laurel, romero o incienso suave de mirra", "recibidor_poner": "Un cuenco limpio, una luz templada y un espacio despejado que invite a dejar atrás el día.", "recibidor_evitar": "Cajas esperando «para regalar», objetos heredados que no te gustan o fotos que traigan pena.", "gesto_5min": "Abre un solo cajón, elige dos cosas que ya cumplieron su ciclo y sácalas hoy mismo de esa habitación.", "arcano_num": "IX", "arcano_nombre": "El Ermitaño", "arcano_nota": "", "arcano_simbolo": "ermitano", "arcano_msg": "El guardián simbólico de tu puerta sostiene un farol discreto: no hace falta correr ni rescatarlo todo, solo alumbrar con calma el siguiente paso honesto.", "micro_ritual": "Quema una hojita de laurel o romero seco en un plato seguro junto a la ventana entreabierta, despidiendo con gracias lo que ya terminó.", "bendicion": ["Que suelte con paz lo que ya cumplió su tiempo,", "y que esta puerta se abra ligera a lo nuevo."], "florecer": "Orden emocional, espacios despejados y generosidad real que no te deje vacío.", "chocar": "Retener recuerdos pesados por pena; suavízalo regalando o despidiendo un objeto pequeño cada mes."}, "11": {"luz_resumen": "Intuición fina, inspiración creativa, lucidez y clima sensible.", "sombra_resumen": "Saturación por ruido, luz fría o absorber el ánimo tenso de otros.", "ajuste_resumen": "Bombillas cálidas, textiles suaves, plantas y silencio tras las visitas.", "tonos": [{"nombre": "Blanco seda", "hex": "#FAF8F3"}, {"nombre": "Verde salvia claro", "hex": "#C2CFC0"}, {"nombre": "Lavanda pálido", "hex": "#D4CEE0"}], "materiales": "Algodón orgánico, madera natural sin barniz brillante, cristal y cerámica mate.", "planta": "Espatifilo o helecho boston que purifica y suaviza", "aroma": "Lavanda, palo santo muy suave o incienso de benjuí", "recibidor_poner": "Una lámpara cálida suave, una planta verde fresca y un espacio muy despejado que actúe de filtro.", "recibidor_evitar": "Campanillas estridentes, acumulación de zapatos, luces led muy blancas o demasiados cuadros juntos.", "gesto_5min": "Abre dos ventanas un par de minutos para crear corriente nueva y cambia cualquier luz fría por una lámpara cálida.", "arcano_num": "XI", "arcano_nombre": "La Justicia", "arcano_nota": "Vibración maestra · Orden tradicional Rider-Waite (XI · La Justicia).", "arcano_simbolo": "justicia", "arcano_msg": "La guardiana simbólica de tu puerta cuida el equilibrio fino entre lo que sientes y lo que dejas entrar: protege tu calma como algo valioso.", "micro_ritual": "Tras una visita intensa, enciende un sahumerio suave de romero o palo santo (con la ventana entreabierta) recorriendo solo el recibidor y el salón.", "bendicion": ["Que solo se quede aquí lo que trae verdad y paz,", "y que mi intuición descanse siempre a salvo."], "florecer": "Ambientes templados, luz amable y momentos tranquilos para escribir, crear o escuchar dentro.", "chocar": "Captarlo todo demasiado y acabar saturado; suavízalo ventilando a diario y bajando el volumen visual antes de dormir."}, "22": {"luz_resumen": "Visión práctica, constancia y capacidad de levantar algo duradero.", "sombra_resumen": "Sentir que todo depende de ti y olvidar disfrutar lo ya logrado.", "ajuste_resumen": "Celebrar avances pequeños y guardar espacio solo para descansar sin producir.", "tonos": [{"nombre": "Tierra clara", "hex": "#DECBB5"}, {"nombre": "Crema piedra", "hex": "#F3ECE1"}, {"nombre": "Verde musgo suave", "hex": "#8D9B7E"}], "materiales": "Madera robusta, piedra natural, barro, latón cálido y tejidos de buena caída.", "planta": "Ficus elástica o olivo pequeño en terraza/ventana luminosa", "aroma": "Cedro, romero o pino suave", "recibidor_poner": "Un mueble sólido y despejado, una planta firme y una foto o detalle que te recuerde por qué construyes.", "recibidor_evitar": "Herramientas tiradas, cajas de obras eternas o objetos rotos esperando reparación meses.", "gesto_5min": "Escribe en un papel tres cosas que ya has sacado adelante en casa, déjalo guardado y siéntate dos minutos sin hacer nada.", "arcano_num": "0 / XXII", "arcano_nombre": "El Loco", "arcano_nota": "Vibración maestra · En el Tarot, El Loco lleva el 0 y el 22: la confianza de dar el paso unida a la base del 4.", "arcano_simbolo": "loco", "arcano_msg": "El guardián simbólico de tu puerta te recuerda que construir en grande también necesita ligereza: da el paso con fe, pero sin cargar una mochila de piedras.", "micro_ritual": "Limpia el felpudo o el umbral exterior barriendo hacia fuera, dando gracias por la base que ya tienes y soltando la prisa.", "bendicion": ["Que lo que levanto con manos pacientes florezca,", "y que nunca me falte tiempo para habitarlo en calma."], "florecer": "Proyectos compartidos a largo plazo con pasos pequeños claros y fines de semana protegidos.", "chocar": "Tomarte cada tarea doméstica como una obra gigante; suavízalo disfrutando una flor o un rincón bonito sin utilidad práctica."}, "33": {"luz_resumen": "Cuidado profundo, abrigo verdadero, enseñanza y calidez sin ruido.", "sombra_resumen": "Desaparecer detrás de las necesidades ajenas hasta quedarse sin fuerzas.", "ajuste_resumen": "Proteger tu propio descanso y decir «hoy no puedo» sin culpa.", "tonos": [{"nombre": "Marfil cálido", "hex": "#FAF4EC"}, {"nombre": "Agua clara", "hex": "#B7CFD1"}, {"nombre": "Ocre suave", "hex": "#DEC089"}], "materiales": "Tejidos suaves y envolventes, cristal limpio, cerámica artesanal y madera clara.", "planta": "Espatifilo o jazmín en zona iluminada sin sol duro", "aroma": "Azahar, lavanda o manzanilla suave", "recibidor_poner": "Un detalle de agua o cristal limpio, luz suave acogedora y algo que te alegre solo a ti.", "recibidor_evitar": "Cargas de otras personas dejadas «por si acaso» o una entrada apagada y desordenada.", "gesto_5min": "Prepárate una infusión o un vaso de agua templada y tómalo sentado en silencio cinco minutos, solo para ti.", "arcano_num": "VI", "arcano_nombre": "Los Enamorados", "arcano_nota": "Octava maestra del 6 · En el Tarot Rider-Waite no hay carta 33 propia, por eso se apoya en Los Enamorados (VI) como espejo del amor y el cuidado consciente.", "arcano_simbolo": "enamorados", "arcano_msg": "El guardián simbólico de tu puerta recuerda que sostener a otros solo es sano cuando tú también te sientas abrazado dentro de tus propias paredes.", "micro_ritual": "Enciende una vela blanca pequeña (siempre vigilada) junto a un vaso de agua limpia y regálate tres minutos de silencio sin pensar en nadie más.", "bendicion": ["Que esta casa abrace con amor limpio y límites claros,", "y que quien cuida aquí también se sienta cuidado."], "florecer": "Acompañar desde la presencia tranquila, rodeado de luz templada, plantas sanas y afecto recíproco.", "chocar": "Absorber las preocupaciones de todo el entorno; suavízalo poniendo una pausa clara al entrar por la puerta."}};
+  var MOMENTO_ANUAL = {"1": {"titulo": "Abrir etapa nueva", "texto": "Este año empuja a estrenar costumbres distintas dentro de casa: cambiar un rincón, arrancar un hábito doméstico nuevo o tomar por fin esa decisión que llevaba meses rondando.", "mover": "Mover un mueble clave, empezar una rutina sencilla de orden o renovar el aspecto de tu rincón favorito.", "calma": "No hace falta cambiarlo todo de golpe; elige una sola cosa clara y sostenla."}, "2": {"titulo": "Cuidar y limpiar vínculos", "texto": "El ritmo baja un punto y pide escucha. Es un año para limar asperezas suaves en la convivencia, poner claridad en lo que se siente y hacer del hogar un lugar aún más amable.", "mover": "Conversaciones sinceras en la mesa, detalles de dos en dos y cuidar lo que te une a los tuyos.", "calma": "Evita forzar decisiones rápidas o guardarte lo que molesta hasta que pese."}, "3": {"titulo": "Dar luz, voz y alegría", "texto": "Tu casa pide menos seriedad y más chispa. Es un momento estupendo para llenar de luz natural las estancias, recibir a gente que te suma y disfrutar proyectos creativos sencillos.", "mover": "Añadir color cálido, música suave, plantas vivas y tardes compartidas sin protocolo.", "calma": "Vigila la dispersión: no llenes cada superficie de planes a medias."}, "4": {"titulo": "Ordenar y afianzar", "texto": "Toca poner pies en tierra con cariño. Este año favorece ordenar armarios, reparar pequeños desperfectos que llevan tiempo pendientes y crear rutinas domésticas que te quiten peso.", "mover": "Arreglos pequeños, revisión de despensa/armarios y orden práctico en cajones y papeles.", "calma": "No conviertas el orden en obsesión ni te vuelvas rígido con quien vive contigo."}, "5": {"titulo": "Ventilar y hacer cambios", "texto": "Entra aire nuevo. Es un año movido que invita a renovar cómo usas cada habitación, desprenderte de costumbres pesadas y adaptarte a novedades sin aferrarte demasiado.", "mover": "Renovar textiles, dar otro uso a un rincón muerto o cambiar de sitio lo que ya estorba.", "calma": "Conserva un rincón tranquilo fijo para no vivir siempre con sensación de mudanza."}, "6": {"titulo": "Abrigar el hogar y cuidarte", "texto": "El foco se vuelve muy doméstico y cercano: la mesa, el descanso, la salud cotidiana, la familia o los animales. Todo lo que haga la casa más cómoda rinde el doble este año.", "mover": "Mejorar la luz cálida, mimar la cocina y hacer más agradable el salón o dormitorio.", "calma": "Reparte las tareas; no cargues tú solo con el bienestar de toda la casa."}, "7": {"titulo": "Descansar y escuchar dentro", "texto": "Tu hogar invita a bajar el ruido y descansar hondo. Es un año ideal para simplificar lo visual, dormir mejor, leer y tomar decisiones desde la calma en vez de desde la prisa.", "mover": "Despejar el dormitorio, crear un rincón de lectura o calma y cuidar el silencio de noche.", "calma": "No te aísles del todo; deja entrar luz cada mañana y abre la puerta a quien te hace bien."}, "8": {"titulo": "Recoger fruto y ordenar recursos", "texto": "Este año apoya la estabilidad práctica: mejorar cómo gestionas el tiempo y el dinero en casa, dignificar tu espacio de trabajo y cuidar que el esfuerzo tenga recompensa real.", "mover": "Organizar facturas y cuentas, despejar tu mesa de trabajo y valorar lo que ya funciona.", "calma": "Separa muy bien las horas de trabajo del descanso para no enfriar el clima familiar."}, "9": {"titulo": "Soltar y limpiar lo viejo", "texto": "Se cierra un ciclo en el hogar antes de abrir el siguiente. Toca hacer limpieza con cariño: sacar cosas rotas, recuerdos que pesan o hábitos antiguos para dejar aire limpio.", "mover": "Vaciar poco a poco baldas y armarios, donar lo que no usas y ventilar a fondo.", "calma": "No compres cosas grandes por impulso sin hacer sitio antes."}};
+  var SINTONIA_DETALLE = {"misma": {"florecer": "Lo que tú necesitas y lo que la casa ofrece van en la misma dirección: te sientes entendido por las paredes desde el primer día y tus talentos naturales salen solos.", "chocar": "Cuando te cansas o te pasas de rosca en tus propios hábitos, la casa los amplifica también. Hacer pausas pequeñas a propósito te devuelve el punto enseguida."}, "complemento": {"florecer": "Os equilibráis de maravilla: cuando fuera llegas acelerado o disperso, la casa compensa esa punta y te devuelve una sensación natural de centro.", "chocar": "Al principio alguna costumbre de la casa puede parecerte lo opuesto a tu impulso (por ejemplo, pedirte calma cuando quieres correr). Tomarlo como ayuda, no como freno, lo cambia todo."}, "cercana": {"florecer": "Hay una sintonía muy cómoda y fácil de llevar en el día a día: los pequeños ajustes de luz, aire y orden bastan para que todo fluya.", "chocar": "Los roces suelen ser mínimos y casi siempre nacen de la rutina acumulada o la falta de ventilación; cambiar un detalle sencillo suele bastar para relajarlos."}, "aprendizaje": {"florecer": "Es una casa maestra para ti: te invita a desarrollar un lado que no siempre sacas fuera, haciéndote crecer con mucha verdad mientras vives aquí.", "chocar": "A veces puedes sentir que la casa pide un ritmo distinto al tuyo. No es rechazo: suavízalo respetando un pequeño rincón 100 % a tu gusto y yendo sin prisas."}};
+  var GESTO_RINCON = {"entrada": {"motivo": "Elegido por tu recibidor", "titulo": "Despeja el primer metro al abrir la puerta", "texto": "Dedica 5 minutos a retirar zapatos, bolsas o correo del recibidor, sacude el felpudo y deja una luz cálida encendida (o las llaves en un sitio fijo)."}, "dormitorio": {"motivo": "Elegido por tu dormitorio", "titulo": "Libera el entorno de tu cama", "texto": "Dedica 5 minutos a quitar papeles, cargadores o ropa de la mesilla y abrir la ventana unos instantes para dejar aire limpio antes de dormir."}, "cocina": {"motivo": "Elegido por tu cocina", "titulo": "Despeja un trozo visible de la encimera", "texto": "Retira botes vacíos o cacharros que no usas, pasa un paño húmedo con agua tibia y deja algo vivo a la vista (una fruta fresca o una ramita aromática)."}, "bano": {"motivo": "Elegido por tu baño", "titulo": "Aire nuevo y orden rápido en el baño", "texto": "Cambia una toalla húmeda por una seca, cierra la tapa del inodoro, ventila unos minutos y recoge los envases vacíos o casi gastados."}, "salon": {"motivo": "Elegido por tu salón", "titulo": "Ahueca cojines y despeja la mesa de centro", "texto": "Retira mantas enredadas, mandos o tazas olvidadas de la mesa central, abre la ventana cinco minutos y deja el sofá invitando a sentarte en calma."}, "pasillo": {"motivo": "Elegido por tu pasillo o trastero", "titulo": "Haz hueco en una sola balda o rincón", "texto": "Sin intentar ordenarlo todo hoy: saca dos objetos rotos o inútiles que estorben el paso, deja ese metro cuadrado despejado y barre ese tramo."}};
+
+  function svgArcano(tipo) {
+    var iconos = {
+      mago: '<line x1="17" y1="5" x2="17" y2="29"/><circle cx="17" cy="8" r="2.5"/><path d="M9 19 C9 15, 25 15, 25 19 C25 23, 9 23, 9 19 Z"/>',
+      sacerdotisa: '<path d="M21 6 A11 11 0 1 0 21 28 A8.5 8.5 0 1 1 21 6 Z"/><line x1="10" y1="17" x2="14" y2="17"/>',
+      emperatriz: '<circle cx="17" cy="13" r="6"/><line x1="17" y1="19" x2="17" y2="29"/><line x1="12" y1="24" x2="22" y2="24"/><path d="M12 6 L17 3 L22 6"/>',
+      emperador: '<rect x="8" y="9" width="18" height="18" rx="2"/><path d="M8 9 L12 4 L17 8 L22 4 L26 9"/><line x1="17" y1="14" x2="17" y2="22"/><line x1="13" y1="18" x2="21" y2="18"/>',
+      hierofante: '<line x1="17" y1="5" x2="17" y2="29"/><line x1="11" y1="10" x2="23" y2="10"/><line x1="9" y1="15" x2="25" y2="15"/><line x1="12" y1="20" x2="22" y2="20"/>',
+      enamorados: '<path d="M17 27 C9 21, 5 16, 5 11.5 C5 8, 8 6, 11 6 C13.5 6, 15.8 7.6, 17 9.8 C18.2 7.6, 20.5 6, 23 6 C26 6, 29 8, 29 11.5 C29 16, 25 21, 17 27 Z"/>',
+      carro: '<rect x="7" y="10" width="20" height="12" rx="2"/><circle cx="11" cy="26" r="3"/><circle cx="23" cy="26" r="3"/><path d="M12 10 L17 5 L22 10"/>',
+      fuerza: '<path d="M9 17 C9 12, 16 12, 17 17 C18 22, 25 22, 25 17 C25 12, 18 12, 17 17 C16 22, 9 22, 9 17 Z"/><circle cx="17" cy="7" r="2.2"/>',
+      ermitano: '<path d="M12 11 L22 11 L24 23 L10 23 Z"/><path d="M13 11 C13 6, 21 6, 21 11"/><polygon points="17,13 18.2,16.2 21.4,17 18.2,17.8 17,21 15.8,17.8 12.6,17 15.8,16.2"/>',
+      justicia: '<line x1="17" y1="6" x2="17" y2="28"/><line x1="7" y1="11" x2="27" y2="11"/><path d="M7 11 L4 19 L10 19 Z"/><path d="M27 11 L24 19 L30 19 Z"/><line x1="12" y1="28" x2="22" y2="28"/>',
+      loco: '<circle cx="17" cy="11" r="4"/><line x1="17" y1="15" x2="17" y2="27"/><path d="M8 22 L17 18 L26 20"/><path d="M17 5 L17 2 M24 7 L26 5 M10 7 L8 5"/>'
+    };
+    return '<svg viewBox="0 0 34 34" aria-hidden="true">' + (iconos[tipo] || iconos.mago) + '</svg>';
+  }
+
+  var LETRAS = {
+    A:1, B:2, C:3, D:4, E:5, F:6, G:7, H:8, I:9,
+    J:1, K:2, L:3, M:4, N:5, O:6, P:7, Q:8, R:9,
+    S:1, T:2, U:3, V:4, W:5, X:6, Y:7, Z:8
+  };
+
+  function limpiarTexto(t) {
+    return String(t || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function valorTexto(t) {
+    var s = 0;
+    limpiarTexto(t).split('').forEach(function (ch) {
+      if (LETRAS[ch]) s += LETRAS[ch];
+      else if (/\d/.test(ch)) s += parseInt(ch, 10);
+    });
+    return s;
+  }
+
+  function desgloseTexto(t) {
+    var piezas = [];
+    var tieneLetras = false;
+    limpiarTexto(t).split('').forEach(function (ch) {
+      if (LETRAS[ch]) {
+        piezas.push(ch + '(' + LETRAS[ch] + ')');
+        tieneLetras = true;
+      } else if (/\d/.test(ch)) {
+        piezas.push(ch);
+      }
+    });
+    return { texto: piezas.join('+'), tieneLetras: tieneLetras, total: valorTexto(t) };
+  }
+
+  function sumaDigitos(str) {
+    var s = 0;
+    String(str || '').replace(/\D/g, '').split('').forEach(function (d) {
+      s += parseInt(d, 10);
+    });
+    return s;
+  }
+
+  function reducir(n, maestro) {
+    n = Math.abs(parseInt(n, 10) || 0);
+    if (n === 0) return 0;
+    while (n > 9) {
+      if (maestro && (n === 11 || n === 22 || n === 33)) break;
+      var s = 0;
+      String(n).split('').forEach(function (d) { s += parseInt(d, 10); });
+      n = s;
+    }
+    return n;
+  }
+
+  function pasosReduccion(n, maestro) {
+    n = Math.abs(parseInt(n, 10) || 0);
+    if (n <= 9) return [n];
+    var cadena = [n];
+    var actual = n;
+    while (actual > 9) {
+      if (maestro && (actual === 11 || actual === 22 || actual === 33)) break;
+      var s = 0;
+      String(actual).split('').forEach(function (d) { s += parseInt(d, 10); });
+      cadena.push(s);
+      actual = s;
+    }
+    return cadena;
+  }
+
+  function esc(t) {
+    return String(t || '').replace(/[&<>"']/g, function (c) {
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+    });
+  }
+
+  function parrafosHTML(arr) {
+    return arr.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('');
+  }
+
+  function partirLineas(ctx, texto, maxWidth) {
+    var palabras = texto.split(' ');
+    var lineas = [];
+    var actual = '';
+    palabras.forEach(function (pal) {
+      var prueba = actual ? actual + ' ' + pal : pal;
+      if (ctx.measureText(prueba).width > maxWidth && actual) {
+        lineas.push(actual);
+        actual = pal;
+      } else {
+        actual = prueba;
+      }
+    });
+    if (actual) lineas.push(actual);
+    return lineas;
+  }
+
+  function dibujarTarjetaResumen(datos) {
+    var canvas = $('lda-casa-canvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width;
+    var H = canvas.height;
+
+    var grad = ctx.createRadialGradient(W / 2, H * 0.36, 50, W / 2, H / 2, H * 0.72);
+    grad.addColorStop(0, '#512B39');
+    grad.addColorStop(1, '#26141B');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = 'rgba(216, 192, 148, 0.78)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(36, 36, W - 72, H - 72);
+    ctx.strokeStyle = 'rgba(216, 192, 148, 0.36)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(50, 50, W - 100, H - 100);
+
+    // Pequeño emblema de techo + corazón kintsugi
+    ctx.save();
+    ctx.translate(W / 2, 162);
+    ctx.strokeStyle = '#D8B36A';
+    ctx.lineWidth = 4;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-76, 10);
+    ctx.lineTo(0, -56);
+    ctx.lineTo(76, 10);
+    ctx.stroke();
+
+    ctx.scale(0.95, 0.95);
+    ctx.translate(0, 32);
+    ctx.beginPath();
+    ctx.moveTo(0, -18);
+    ctx.bezierCurveTo(-16, -42, -48, -28, -48, -2);
+    ctx.bezierCurveTo(-48, 22, -8, 44, 0, 52);
+    ctx.closePath();
+    ctx.fillStyle = '#5B5455';
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(0, -18);
+    ctx.bezierCurveTo(16, -42, 48, -28, 48, -2);
+    ctx.bezierCurveTo(48, 22, 8, 44, 0, 52);
+    ctx.closePath();
+    ctx.fillStyle = '#B8262D';
+    ctx.fill();
+
+    ctx.strokeStyle = '#F7E7B8';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(-18, 12); ctx.lineTo(-6, 12); ctx.lineTo(0, -4); ctx.lineTo(8, 26); ctx.lineTo(15, 6); ctx.lineTo(22, 12); ctx.lineTo(34, 12);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#E8D9C5';
+    ctx.font = '26px Georgia, serif';
+    ctx.fillText('La vibración de mi casa', W / 2, 294);
+
+    ctx.fillStyle = '#FFF9F0';
+    ctx.font = 'bold 144px Georgia, serif';
+    ctx.fillText(String(datos.total), W / 2, 442);
+
+    ctx.fillStyle = '#D8B36A';
+    ctx.font = 'italic 39px Georgia, serif';
+    var lineasNom = partirLineas(ctx, datos.nombre, W - 160);
+    var y = 504;
+    lineasNom.forEach(function (ln) {
+      ctx.fillText(ln, W / 2, y);
+      y += 46;
+    });
+
+    ctx.fillStyle = '#E8D9C5';
+    ctx.font = '24px Georgia, serif';
+    var metaLinea = 'Elemento ' + datos.elemento + (datos.momento ? '  ·  ' + datos.ano + ': año ' + datos.momento : '');
+    ctx.fillText(metaLinea, W / 2, y + 10);
+    y += 50;
+
+    if (datos.arcano) {
+      ctx.fillStyle = '#D8B36A';
+      ctx.font = '23px Georgia, serif';
+      ctx.fillText('Guardián simbólico · ' + datos.arcano, W / 2, y + 6);
+      y += 46;
+    }
+
+    // Separador sutil
+    ctx.strokeStyle = 'rgba(216, 192, 148, 0.42)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(W / 2 - 120, y);
+    ctx.lineTo(W / 2 + 120, y);
+    ctx.stroke();
+    y += 46;
+
+    // Bendición breve en dos líneas (o lema como respaldo)
+    ctx.fillStyle = '#FFF5E6';
+    ctx.font = 'italic 29px Georgia, serif';
+    var textoBend = (datos.bendicion && datos.bendicion.length) ? datos.bendicion : [datos.lema];
+    textoBend.forEach(function (verso, i) {
+      var pref = i === 0 ? '«' : '';
+      var suf = i === textoBend.length - 1 ? '»' : '';
+      var env = partirLineas(ctx, pref + verso + suf, W - 160);
+      env.forEach(function (ln) {
+        ctx.fillText(ln, W / 2, y);
+        y += 42;
+      });
+    });
+
+    // Marca al pie dentro de la lámina
+    var yPie = Math.max(y + 52, 1020);
+    if (yPie > H - 150) yPie = H - 150;
+    ctx.fillStyle = '#D8B36A';
+    ctx.font = 'bold 34px Georgia, serif';
+    ctx.fillText('Latidos del Alma', W / 2, yPie);
+
+    ctx.fillStyle = '#E8D9C5';
+    ctx.font = '23px Georgia, serif';
+    ctx.fillText('Marc · Artesano de la Energía', W / 2, yPie + 42);
+
+    ctx.fillStyle = 'rgba(232, 217, 197, 0.72)';
+    ctx.font = '20px Georgia, serif';
+    ctx.fillText('latidosdelalma.com', W / 2, yPie + 84);
+  }
+
+  $('c-btn').addEventListener('click', function () {
+    var rawNumero = $('c-numero').value.trim();
+    var esTextoSinNum = /^(s\/n|sn|sin\s*n[uú]mero)$/i.test(rawNumero);
+    if (!rawNumero || (!esTextoSinNum && !/[0-9]/.test(rawNumero))) {
+      $('c-err').textContent = 'Escribe al menos el número de tu calle (o «0» / «s/n» si tu casa no tiene número).';
+      $('c-numero').focus();
+      return;
+    }
+    $('c-err').textContent = '';
+
+    var pisoRaw = $('c-piso').value.trim();
+    var puerta = $('c-puerta').value.trim();
+    var calle = $('c-calle').value.trim();
+    var cp = $('c-cp').value.trim();
+    var nac = $('c-nacimiento').value;
+    var mud = $('c-mudanza').value;
+    var hist = $('c-historia').value;
+    var gen = $('c-generaciones').value;
+    var ori = $('c-orientacion').value;
+    var sol = $('c-sol').value;
+    var ent = $('c-entrada').value;
+    var dor = $('c-dormitorio').value;
+    var cocina = $('c-cocina').value;
+    var luz = $('c-luz').value;
+    var rincon = $('c-rincon').value;
+
+    // Cálculo transparente y compatible con "27 bis", "14A", "0" o "s/n"
+    var soloDigNum = esTextoSinNum ? 0 : sumaDigitos(rawNumero);
+    var soloLetNum = esTextoSinNum ? 0 : valorTexto(rawNumero.replace(/\d/g, ''));
+    var sumaCalleBruta = soloDigNum + soloLetNum;
+    var esSinNumero = esTextoSinNum || (sumaCalleBruta === 0);
+    var vCalle = esSinNumero ? 0 : reducir(sumaCalleBruta, false);
+
+    var hayPiso = pisoRaw !== '';
+    var esPlantaBaja = hayPiso && (/^(0+|bajo|b|pb|planta\s*baja)$/i.test(pisoRaw));
+    var sumaPiso = hayPiso ? (esPlantaBaja ? 0 : valorTexto(pisoRaw)) : 0;
+    var sumaPuerta = puerta ? valorTexto(puerta) : 0;
+    var sumaIntimaBruta = sumaPiso + sumaPuerta;
+    var hayDatosIntimos = (hayPiso || !!puerta);
+    var vIntima = sumaIntimaBruta > 0 ? reducir(sumaIntimaBruta, false) : null;
+
+    var sumaTotalBruta = sumaCalleBruta + sumaIntimaBruta;
+    var total = sumaTotalBruta === 0 ? 6 : reducir(sumaTotalBruta, true);
+    var totalBase = reducir(total, false);
+    var esMaestro = (total === 11 || total === 22 || total === 33);
+    var casa = CASAS[total] || CASAS[totalBase];
+    var elemInfo = ELEMENTOS_INFO[casa.elemento];
+
+    var vCP = cp && /\d/.test(cp) ? reducir(sumaDigitos(cp), false) : null;
+    var vNombre = calle ? reducir(valorTexto(calle), false) : null;
+    if (vNombre === 0) vNombre = null;
+
+    var extra = EXTRAS_CASA[total] || EXTRAS_CASA[totalBase];
+    var hoy = new Date();
+    var anoActual = hoy.getFullYear();
+    var sumaAnoBruta = sumaDigitos(anoActual);
+    var anoBase = reducir(sumaAnoBruta, false);
+    var momentoNum = reducir(totalBase + anoBase, false);
+    var momentoInfo = MOMENTO_ANUAL[momentoNum];
+
+    // Índice de navegación adaptado a los bloques visibles
+    var navItems = [
+      { id: 'sec-num', label: 'Tu número' },
+      { id: 'sec-capas', label: 'Por dentro y por fuera' },
+      { id: 'sec-elem', label: 'Elemento' }
+    ];
+    if (nac) navItems.push({ id: 'sec-tu', label: 'Tú y tu casa' });
+    navItems.push({ id: 'sec-momento', label: 'Año ' + anoActual });
+    if (mud) navItems.push({ id: 'sec-ciclo', label: 'Tu ciclo' });
+    if (hist || gen) navItems.push({ id: 'sec-memoria', label: 'Historia' });
+    navItems.push({ id: 'sec-fs', label: 'Luz y orden' });
+    navItems.push({ id: 'sec-bagua', label: 'Las 9 áreas' });
+    navItems.push({ id: 'sec-espiritual', label: 'Sello espiritual' });
+    navItems.push({ id: 'sec-gesto', label: 'Gesto de 5 min' });
+
+    var html = '';
+html += '<p>Cuando decimos <em>vibración</em> no hablamos de nada raro: es simplemente el ambiente o la «personalidad» que transmite un lugar, igual que notas en un segundo si un bar es acogedor o frío. Antes de mirar ningún número, imagina abrir la puerta de casa al final del día: tu cuerpo ya sabe si ese espacio abraza, calma, pesa o acelera. Esta lectura pone palabras sencillas a esa sensación.</p>';
+    html += '<div class="intro"><strong>¿Cómo leer todo esto sin perderte?</strong> No hace falta entender de numerología ni de feng shui. Hemos ordenado la página de lo más general (la personalidad de tu casa) a lo más práctico (un mapa claro, su sello espiritual y un único gesto de 5 minutos para hoy). Puedes ir saltando por los botones de aquí abajo a tu ritmo.</div>';
+
+    html += '<div class="indice-box no-print"><span class="indice-label">Saltar directamente a:</span><div class="indice-pills">';
+    navItems.forEach(function (it) {
+      html += '<button type="button" class="indice-pill" data-sec="' + it.id + '">' + esc(it.label) + '</button>';
+    });
+    html += '</div></div>';
+
+    html += '<div class="big">';
+    html += '<div class="num">' + total + '</div>';
+    if (esMaestro) {
+      html += '<div class="maestro-badge">Número maestro · Base ' + totalBase + '</div>';
+      html += '<p class="maestro-nota">En numerología, cuando una suma da 11, 22 o 33 no se reduce del todo: se llaman «números maestros» porque reúnen un poco más de intensidad, aunque comparten la raíz práctica del ' + totalBase + '.</p>';
+    }
+    html += '<div class="numname">' + esc(casa.nombre) + ' · Elemento ' + esc(casa.elemento) + '</div>';
+    html += '<p class="numlema">«' + esc(casa.lema) + '»</p>';
+    html += '</div>';
+
+    html += '<div class="chips">';
+    html += '<span class="chip">' + (esSinNumero ? 'Por fuera: sin número' : 'Por fuera (calle): ' + vCalle) + '</span>';
+    if (esPlantaBaja && !puerta) {
+      html += '<span class="chip">Planta baja · a pie de calle</span>';
+    } else if (vIntima) {
+      html += '<span class="chip">Por dentro (piso y puerta): ' + vIntima + '</span>';
+    }
+    if (vCP) html += '<span class="chip">Tu barrio (código postal): ' + vCP + '</span>';
+    if (vNombre) html += '<span class="chip">Nombre de la calle: ' + vNombre + '</span>';
+    html += '</div>';
+
+    // Separación en dos líneas muy claras: portal/calle vs. piso y puerta
+    var txtPortal = esSinNumero
+      ? 'Casa sin número: energía independiente y abierta al entorno, menos marcada por el ritmo vecinal.'
+      : CALLE_LINEA[vCalle];
+    var titPortal = esSinNumero ? 'Sin número en la fachada' : 'Número de calle · ' + vCalle;
+    var titIntima, txtIntima;
+    if (esPlantaBaja && !puerta) {
+      titIntima = 'Planta baja · a pie de calle';
+      txtIntima = 'La vida de dentro conecta directo con el exterior: cuida especialmente la privacidad y la calidez de tu entrada.';
+    } else if (vIntima) {
+      titIntima = (esPlantaBaja ? 'Planta baja y puerta · ' : 'Piso y puerta · ') + vIntima;
+      txtIntima = INTIMA_LINEA[vIntima];
+    } else {
+      titIntima = 'Solo pusiste la calle';
+      txtIntima = 'Si añades tu piso o letra de la puerta arriba, diferenciamos también lo que vives de puertas para adentro.';
+    }
+    html += '<div class="doble-linea-box">';
+    html += '<div class="linea-card"><span class="lc-lbl">Edificio o portal · con los vecinos</span><span class="lc-tit">' + esc(titPortal) + '</span><p>' + esc(txtPortal) + '</p></div>';
+    html += '<div class="linea-card interior"><span class="lc-lbl">Piso y puerta · de puertas para adentro</span><span class="lc-tit">' + esc(titIntima) + '</span><p>' + esc(txtIntima) + '</p></div>';
+    html += '</div>';
+
+    // Explicación transparente del cálculo paso a paso
+    var partesCalc = [];
+    var usoLetras = false;
+    if (esSinNumero) {
+      partesCalc.push('calle «' + esc(rawNumero) + '» = 0 (sin número)');
+    } else {
+      var dCalle = desgloseTexto(rawNumero);
+      if (dCalle.tieneLetras) usoLetras = true;
+      partesCalc.push('calle «' + esc(rawNumero) + '»' + (dCalle.texto.indexOf('+') !== -1 || dCalle.tieneLetras ? ' [' + dCalle.texto + '] = ' + dCalle.total : ' = ' + dCalle.total));
+    }
+    if (hayPiso) {
+      if (esPlantaBaja) {
+        partesCalc.push('piso «' + esc(pisoRaw) + '» = 0');
+      } else {
+        var dPiso = desgloseTexto(pisoRaw);
+        if (dPiso.tieneLetras) usoLetras = true;
+        partesCalc.push('piso «' + esc(pisoRaw) + '»' + (dPiso.texto.indexOf('+') !== -1 || dPiso.tieneLetras ? ' [' + dPiso.texto + '] = ' + dPiso.total : ' = ' + dPiso.total));
+      }
+    }
+    if (puerta) {
+      var dPue = desgloseTexto(puerta);
+      if (dPue.tieneLetras) usoLetras = true;
+      partesCalc.push('puerta «' + esc(puerta) + '»' + (dPue.texto.indexOf('+') !== -1 || dPue.tieneLetras ? ' [' + dPue.texto + '] = ' + dPue.total : ' = ' + dPue.total));
+    }
+    var cadenaTotal = pasosReduccion(sumaTotalBruta, true).join(' → ');
+    html += '<div class="formula"><strong>¿De dónde sale tu número? (en sencillo):</strong> ' + partesCalc.join(' + ') + '. ';
+    if (sumaTotalBruta === 0) {
+      html += 'Al ser una vivienda sin número ni piso asignado, usamos el <strong>6</strong>, que es el número clásico del hogar y el refugio.';
+    } else {
+      html += 'Sumando todo y reduciendo cifra a cifra queda: <strong>' + cadenaTotal + '</strong>';
+      if (esMaestro) {
+        html += ' (se queda en ' + total + ' por ser número maestro).';
+      } else {
+        html += '.';
+      }
+    }
+    html += '<span class="formula-nota">Regla básica de numerología: siempre se suman las cifras una a una hasta quedarse con un solo número del 1 al 9 (por ejemplo, el 27 es 2+7 = 9).' + (usoLetras ? ' Cuando hay letras, cada una vale un número siguiendo el abecedario en bloques del 1 al 9 (A=1, B=2… I=9, J=1, K=2…).' : '') + '</span>';
+    html += '</div>';
+
+    // Lectura principal larga
+    html += '<div class="trio-lsa">';
+    html += '<div class="lsa-card luz"><span class="lsa-lbl">En luz</span><p>' + esc(extra.luz_resumen) + '</p></div>';
+    html += '<div class="lsa-card sombra"><span class="lsa-lbl">En sombra (cuando se carga)</span><p>' + esc(extra.sombra_resumen) + '</p></div>';
+    html += '<div class="lsa-card ajuste"><span class="lsa-lbl">Clave de ajuste</span><p>' + esc(extra.ajuste_resumen) + '</p></div>';
+    html += '</div>';
+    html += '<h3>Lo que tu casa te regala</h3>' + parrafosHTML(casa.regalo);
+    html += '<h3>Su lado menos cómodo (la «sombra»)</h3>';
+    html += '<p class="ayuda-nota">No es nada malo ni oscuro: es simplemente lo que suele pasar cuando lo bueno de esta casa se pasa de rosca, como cuando una cualidad en exceso cansa.</p>';
+    html += parrafosHTML(casa.sombra);
+    html += '<h3>En la convivencia y el día a día</h3><p>' + esc(casa.convivencia) + '</p>';
+    html += '<h3>El ajuste pequeño que cambia el pulso</h3><p>' + esc(casa.ajuste) + '</p>';
+    html += '<div class="ritual-box"><span class="rt-label">Tu gesto sencillo al llegar a casa</span><p>' + esc(casa.ritual) + '</p></div>';
+
+    // Capas distintas
+    html += '<h2 id="sec-capas">Tu casa, capa por capa<span class="sec-sub">Cómo se ve desde fuera frente a cómo se vive por dentro</span></h2>';
+    html += '<p>Una misma vivienda tiene varias caras: no transmite lo mismo el portal visto desde la acera que lo que pasa en zapatillas dentro del salón. Aquí separamos cada parte para que se entienda fácil.</p>';
+
+    if (esSinNumero) {
+      html += '<h3>La cara al mundo: casa sin número</h3><p>Vivir en una casa sin numeración fija suele dar sensación de estar ligeramente al margen del ritmo mecánico de la ciudad. El hogar se reconoce más por el paisaje, el nombre o el camino que por una cifra en la fachada, lo que invita a echar raíces a tu propia manera y lejos de las prisas del resto.</p>';
+    } else {
+      html += '<h3>La cara al mundo: calle ' + vCalle + '</h3><p>' + esc(CALLE_CAPA[vCalle]) + '</p>';
+    }
+
+    if (hayDatosIntimos) {
+      if (esPlantaBaja && !puerta) {
+        html += '<h3>La vida íntima: planta baja a pie de calle</h3><p>Vivir a nivel de suelo borra la frontera entre la acera y el salón. La energía de fuera llega más directa, lo que aporta conexión y facilidad para entrar y salir, aunque también pide cuidar especialmente la entrada, las cortinas y la sensación de refugio al caer la tarde.</p>';
+      } else if (vIntima) {
+        html += '<h3>La vida íntima: ' + (esPlantaBaja ? 'planta baja y puerta ' : 'piso y puerta ') + vIntima + '</h3><p>' + esc(INTIMA_CAPA[vIntima]) + (esPlantaBaja ? ' Al estar además a pie de calle, conviene mimar especialmente la privacidad y la calidez de la entrada al caer la tarde.' : '') + '</p>';
+      }
+    }
+
+    if (vCP) {
+      html += '<h3>El barrio que te rodea: código postal ' + vCP + '</h3><p>' + esc(BARRIO_CAPA[vCP]) + '</p>';
+    }
+
+    if (vNombre) {
+      html += '<h3>El nombre de tu calle: «' + esc(calle) + '» (' + vNombre + ')</h3><p>Las palabras que repetimos al escribir nuestra dirección también dejan poso. «' + esc(calle) + '» vibra en ' + vNombre + ', sumando ' + esc(NOMBRE_CALLE_CAPA[vNombre]) + ' No determina tu vida, pero tiñe suavemente la atmósfera cotidiana cada vez que llegas a tu portal o piensas en tu casa.</p>';
+    }
+
+    // Coincidencias / Ecos internos
+    var conteoCapas = {};
+    function registrarEco(num, eti) {
+      if (!num) return;
+      var base = reducir(num, false);
+      if (!conteoCapas[base]) conteoCapas[base] = [];
+      conteoCapas[base].push(eti);
+    }
+    if (!esSinNumero) registrarEco(vCalle, 'el número de calle');
+    if (vIntima) registrarEco(vIntima, 'el piso y puerta');
+    if (vCP) registrarEco(vCP, 'el barrio');
+    if (vNombre) registrarEco(vNombre, 'el nombre de la calle');
+    registrarEco(totalBase, 'el número principal');
+
+    var ecos = Object.keys(conteoCapas).filter(function (k) { return conteoCapas[k].length >= 2; });
+    if (ecos.length) {
+      html += '<h3>Cuando un mismo número se repite</h3>';
+      ecos.forEach(function (k) {
+        var listaE = conteoCapas[k].join(', ').replace(/, ([^,]*)$/, ' y $1');
+        html += '<p>Igual que el estribillo de una canción, en tu dirección coinciden en el <strong>' + k + '</strong> ' + esc(listaE) + '. Cuando una cifra aparece más de una vez, ese rasgo se nota con el doble de claridad —para lo bueno y para lo que conviene equilibrar.</p>';
+      });
+    }
+
+    // Elemento (ciclo coherente de 5 elementos)
+    html += '<h2 id="sec-elem">El elemento de tu hogar: ' + esc(casa.elemento) + '<span class="sec-sub">Cómo equilibrar el ambiente con detalles cotidianos</span></h2>';
+    html += '<p>Tranquilo: no hablamos de si tu casa está hecha de ladrillo, cemento o madera. En la tradición china de los <strong>cinco elementos</strong> (Madera, Fuego, Tierra, Metal y Agua), cada palabra es solo una forma sencilla de describir el carácter del ambiente —igual que decimos que una habitación es «cálida» o «fresca».</p>';
+    html += '<p>A tu hogar le corresponde <strong>' + esc(casa.elemento) + '</strong>: ' + esc(elemInfo.cualidad) + ' Cuando necesites darle un empujón o bajarle un punto el ritmo, mira estos dos recuadros:</p>';
+    html += '<div class="elem-grid">';
+    html += '<div class="elem-card"><b>Si la notas apagada o parada · toque de ' + esc(elemInfo.alimenta) + '</b><p>' + esc(elemInfo.alimenta_txt) + '</p></div>';
+    html += '<div class="elem-card"><b>Si la notas acelerada o cargada · calma con ' + esc(elemInfo.calma) + '</b><p>' + esc(elemInfo.calma_txt) + '</p></div>';
+    html += '</div>';
+    html += '<p><strong>Materiales y colores que le sientan bien:</strong> ' + esc(elemInfo.materiales) + '</p>';
+    var swatchesHTML = extra.tonos.map(function (t) {
+      return '<span class="swatch-item"><i class="swatch-dot" style="background:' + t.hex + ';"></i>' + esc(t.nombre) + '</span>';
+    }).join('');
+    html += '<div class="fs-detalles-grid">';
+    html += '<div class="fs-det-card"><span class="fd-lbl">Tonos que suavizan el ambiente</span><div class="swatches-row">' + swatchesHTML + '</div></div>';
+    html += '<div class="fs-det-card"><span class="fd-lbl">Materiales que le sientan bien</span><p>' + esc(extra.materiales) + '</p></div>';
+    html += '<div class="fs-det-card"><span class="fd-lbl">Planta que encaja</span><p>' + esc(extra.planta) + '</p></div>';
+    html += '<div class="fs-det-card"><span class="fd-lbl">Aroma que acompaña</span><p>' + esc(extra.aroma) + '</p></div>';
+    html += '</div>';
+
+    // Tú y tu casa
+    if (nac) {
+      var sumaNac = sumaDigitos(nac);
+      var cadenaNac = pasosReduccion(sumaNac, true).join(' → ');
+      var camino = reducir(sumaNac, true);
+      var baseCamino = reducir(camino, false);
+      var dif = Math.abs(totalBase - baseCamino);
+      var relacionTitulo, relacionTxt;
+
+      var relTipo = 'aprendizaje';
+      if (camino === total || baseCamino === totalBase) {
+        relTipo = 'misma';
+        relacionTitulo = 'Os reconocéis al momento (muy parecidos)';
+        relacionTxt = 'Cuando tu camino de vida y tu casa comparten la misma raíz, la sensación es inmediata: te entiendes con las paredes casi sin explicarlo. Lo que te sale natural —tus dones y tu forma de querer— se amplifica entre estos muros. Eso sí, también se nota más cuando estás cansado o te pasas de rosca, así que cuidarte un poco te cunde el doble aquí.';
+      } else if ((totalBase + baseCamino === 10) || dif === 3 || dif === 6) {
+        relTipo = 'complemento';
+        relacionTitulo = 'Buen complemento (os equilibráis)';
+        relacionTxt = 'Tu número y el de tu casa encajan como dos piezas distintas que se completan bien. Lo que a ti te sobra a veces —prisa, rigidez, cansancio o ganas de agradar—, el ritmo de la casa te ayuda a compensarlo con naturalidad. Si te dejas llevar un poco por su invitación, notarás cómo ganas equilibrio sin forzarte.';
+      } else if (dif <= 2) {
+        relTipo = 'cercana';
+        relacionTitulo = 'Convivencia cercana y fluida';
+        relacionTxt = 'Hay una relación muy cómoda entre tu manera de andar por la vida y el pulso de tu casa. Los roces son pequeños y suelen resolverse con ajustes domésticos sencillos: un poco de luz, aire y respetar las pausas. Es un lugar favorable para descansar y sentirte acompañado en lo cotidiano.';
+      } else {
+        relacionTitulo = 'Una casa que te enseña algo nuevo';
+        relacionTxt = 'Que tu número y el de tu casa sean muy distintos no significa que no encajes: significa aprendizaje. Seguramente elegiste esta casa —o la vida te trajo a ella— justo cuando necesitabas practicar algo que a ti no siempre te sale solo. Al principio puede costar un poco sentirse del todo cómodo, pero con tiempo y paciencia es una de las combinaciones que más te hace crecer.';
+      }
+
+      html += '<h2 id="sec-tu">Tú y tu casa<span class="sec-sub">Cómo encaja tu forma de ser con este hogar</span></h2>';
+      html += '<p>En numerología, tu <em>camino de vida</em> se calcula sumando los números de tu fecha de nacimiento hasta quedarse con una cifra (la tuya: <strong>' + cadenaNac + '</strong>). Resume a grandes rasgos qué necesitas para sentirte a gusto.</p>';
+      html += '<p>Tú vibras en <strong>' + camino + '</strong>' + (camino > 9 ? ' (número maestro sobre base ' + baseCamino + ')' : '') + ' y tu casa en <strong>' + total + '</strong>. Por tu fecha, tú ' + esc(CAMINO_PERFIL[camino] || CAMINO_PERFIL[baseCamino]) + '.</p>';
+      html += '<h3>' + esc(relacionTitulo) + '</h3>';
+      html += '<p>' + esc(relacionTxt) + '</p>';
+      var sintDet = SINTONIA_DETALLE[relTipo];
+      html += '<div class="elem-grid">';
+      html += '<div class="elem-card"><b>Qué te ayuda a florecer aquí</b><p>' + esc(sintDet.florecer) + ' En una casa ' + total + ', además, suma: ' + esc(extra.florecer) + '</p></div>';
+      html += '<div class="elem-card"><b>Qué puede chocar un poco (y cómo suavizarlo)</b><p>' + esc(sintDet.chocar) + ' Con esta casa vigila: ' + esc(extra.chocar) + '</p></div>';
+      html += '</div>';
+    }
+
+    // Momento actual de la casa (número de la casa + año en curso, siempre visible)
+    var cadenaAno = pasosReduccion(sumaAnoBruta, false).join(' → ');
+    html += '<h2 id="sec-momento">El momento actual de tu casa en ' + anoActual + '<span class="sec-sub">Qué mueve este año en tu hogar (' + total + ' + ' + anoActual + ')</span></h2>';
+    html += '<div class="momento-formula"><strong>Cuenta sencilla:</strong> casa ' + total + (esMaestro ? ' (raíz ' + totalBase + ')' : '') + ' + año ' + anoActual + ' [' + String(anoActual).split('').join('+') + ' = ' + cadenaAno + '] → <strong>' + momentoNum + ' · ' + esc(momentoInfo.titulo) + '</strong>.</div>';
+    html += '<p>' + esc(momentoInfo.texto) + '</p>';
+    html += '<div class="elem-grid">';
+    html += '<div class="elem-card"><b>Qué conviene mover este año</b><p>' + esc(momentoInfo.mover) + '</p></div>';
+    html += '<div class="elem-card"><b>Qué pide calma</b><p>' + esc(momentoInfo.calma) + '</p></div>';
+    html += '</div>';
+
+    // Ciclo del hogar
+    var cicloNum = null;
+    if (mud) {
+      var partes = mud.split('-');
+      var mAno = parseInt(partes[0], 10);
+      var mMes = parseInt(partes[1], 10);
+      var mDia = parseInt(partes[2], 10);
+      var fechaMud = new Date(mAno, mMes - 1, mDia);
+
+      html += '<h2 id="sec-ciclo">Tu ciclo personal desde la mudanza (' + anoActual + ')<span class="sec-sub">Calculado con la fecha en que entraste a vivir</span></h2>';
+      html += '<p class="ayuda-nota">Igual que el año tiene cuatro estaciones, en numerología cada vivienda recorre etapas de 9 años desde el día en que entraste a vivir (año 1, año 2… hasta el 9) y luego vuelve a empezar por el 1.</p>';
+      if (fechaMud > hoy) {
+        html += '<p>La fecha que has puesto todavía está por llegar: tu casa está preparándose para estrenar etapa contigo. El primer año desde la mudanza se vive siempre como un <strong>año 1</strong> de siembra, adaptación y escucha: date margen para descubrir cómo entra la luz en cada estación antes de comprar o decidir todo de golpe.</p>';
+      } else {
+        var anivEsteAno = new Date(anoActual, mMes - 1, mDia);
+        var anoReferencia = (hoy >= anivEsteAno) ? anoActual : (anoActual - 1);
+        cicloNum = reducir(mDia + mMes + sumaDigitos(anoReferencia), false);
+        var proximoCiclo = cicloNum === 9 ? 1 : cicloNum + 1;
+        var infoCiclo = CICLOS[cicloNum];
+        var estadoAniv = (hoy >= anivEsteAno)
+          ? 'Ya pasaste el aniversario de tu entrada en ' + anoActual + ', así que llevas dentro de este ciclo los últimos meses.'
+          : 'Todavía no has cumplido el aniversario de este año (llegará el ' + mDia + '/' + mMes + '), así que estás en el tramo final antes de pasar al año ' + proximoCiclo + '.';
+
+        html += '<p>Ahora mismo tu hogar camina por su <strong>año ' + cicloNum + ' — ' + esc(infoCiclo.titulo) + '</strong>. ' + esc(estadoAniv) + '</p>';
+        html += '<p>' + esc(infoCiclo.texto) + '</p>';
+        html += '<div class="elem-grid">';
+        html += '<div class="elem-card"><b>Lo que pide ahora</b><p>' + esc(infoCiclo.consejo) + '</p></div>';
+        html += '<div class="elem-card"><b>Qué conviene evitar</b><p>' + esc(infoCiclo.evitar) + '</p></div>';
+        html += '</div>';
+      }
+    }
+
+    // Memoria de la casa
+    if (hist || gen) {
+      html += '<h2 id="sec-memoria">La memoria y la historia de tus paredes</h2>';
+      if (hist === 'familia' || hist === 'pareja') {
+        html += '<p>Esta casa no empezó contigo: viene con apellidos, olores, risas y también preocupaciones que vivieron antes entre estas mismas paredes. Eso es una riqueza inmensa porque hay raíces y cuidado detrás, pero también puede generar la sensación sutil de que cuesta cambiar un mueble, hacer ruido o sentirla del todo tuya.</p>';
+        html += '<p>El ajuste más hondo aquí es interno: agradecer en voz baja a quienes cuidaron este techo, respetar lo bueno que te dejaron y darte permiso sincero para soltar lo que ya no te toca cargar. Honrar el pasado no significa vivir en un museo; significa abrir ventanas para que tu propia vida tenga sitio.</p>';
+      } else if (hist === 'comprada') {
+        html += '<p>Elegiste esta casa con tu tiempo y tu esfuerzo, y de alguna manera ella también respondió cuando la pisaste. En las casas elegidas, la historia la estás escribiendo tú desde los primeros años: merece la pena observar sin prisa qué te pide cada estancia antes de lanzarte a grandes reformas, porque el uso real siempre enseña más que el plano.</p>';
+      } else if (hist === 'alquiler') {
+        html += '<p>A veces se cae en la trampa de tratar un piso de alquiler como una sala de espera donde no merece la pena invertir cariño. Pero tu cuerpo y tu sistema nervioso no entienden de escrituras: mientras duermas aquí, esta es tu casa y te abriga hoy. Una buena lámpara, una planta viva y un rincón despejado hacen que la casa te reconozca y te sostenga de verdad.</p>';
+      }
+
+      if (gen === '3' || gen === '4') {
+        html += '<p>Que hayan vivido aquí <strong>' + (gen === '4' ? 'cuatro o más' : 'tres') + ' generaciones</strong> convierte este techo en un pequeño linaje. Las paredes guardan bendiciones antiguas, pero también etapas duras o silencios prolongados. Ventilar bien, renovar alguna tela o rincón sombrío y encender luz cálida donde antes faltó son gestos sencillos para cuidar ese legado sin cargar con sus penas.</p>';
+      } else if (gen === '2') {
+        html += '<p>Dos generaciones bajo el mismo techo mezclan raíz y relevo. Hay memoria viva que merece respeto, y al mismo tiempo libertad para adaptar la casa a los horarios, objetos y necesidades del presente.</p>';
+      } else if (gen === '1') {
+        html += '<p>Al ser la primera generación de tu historia aquí, tienes un lienzo mucho más limpio. Las costumbres bonitas que siembres hoy —cómo se cena, cómo se recibe, cómo se cuida el silencio— serán la memoria cálida que respire la casa con los años.</p>';
+      }
+    }
+
+    // Feng shui suave
+    html += '<h2 id="sec-fs">Cómo respira tu casa<span class="sec-sub">Consejos prácticos de luz, aire y descanso (feng shui sencillo)</span></h2>';
+    html += '<p>El <em>feng shui</em> suena exótico, pero su idea es de puro sentido común: fijarse en cómo entra el aire y el sol, qué te estorba al pasar y si tu habitación te ayuda de verdad a descansar. Sin miedos, sin obras y sin comprar objetos raros.</p>';
+    html += '<div class="recibidor-box">';
+    html += '<span class="rb-head">Consejo directo para tu entrada (recibidor) · Casa ' + total + '</span>';
+    html += '<span class="rb-sub">En feng shui la puerta de entrada lo es casi todo: es la primera impresión que recibe tu cuerpo cada vez que llegas.</span>';
+    html += '<div class="recibidor-grid">';
+    html += '<div class="rec-col"><b>Qué conviene poner</b><p>' + esc(extra.recibidor_poner) + '</p></div>';
+    html += '<div class="rec-col"><b>Qué conviene evitar</b><p>' + esc(extra.recibidor_evitar) + '</p></div>';
+    html += '</div></div>';
+
+    if (ori || sol) {
+      var infoOri = {
+        norte: { elem: 'Agua', desc: 'calma, camino de vida y quietud interior' },
+        sur: { elem: 'Fuego', desc: 'reconocimiento, alegría y visibilidad' },
+        este: { elem: 'Madera', desc: 'familia, salud y nuevos comienzos' },
+        oeste: { elem: 'Metal', desc: 'creatividad, proyectos y cosecha serena' },
+        noreste: { elem: 'Tierra', desc: 'estudio, criterio e intuición calmada' },
+        sureste: { elem: 'Madera', desc: 'prosperidad, fluidez y crecimiento' },
+        suroeste: { elem: 'Tierra', desc: 'pareja, afecto y cuidado mutuo' },
+        noroeste: { elem: 'Metal', desc: 'ayudas oportunas, viajes y apoyo' }
+      };
+      var infoSol = {
+        manana: { dir: 'este', texto: 'La luz de mañana llena las estancias principales con un empujón limpio de comienzo, muy parecido a la energía del este (Madera). Despertar con sol suave ayuda a ponerse en marcha con mejor ánimo.' },
+        mediodia: { dir: 'sur', texto: 'El sol alto de mediodía trae calidez, fuerza vital y mucha luz natural durante horas, muy ligado a la cualidad del sur (Fuego). En verano agradece sombras suaves y frescor; en invierno regala ánimo gratis.' },
+        tarde: { dir: 'oeste', texto: 'El sol de tarde y los atardeceres dan a la casa un brillo templado y sereno, cercano al oeste (Metal). Es una luz estupenda para cerrar el día, recoger ideas y disfrutar la calma después del ajetreo.' },
+        nunca: { dir: 'norte', texto: 'Cuando apenas entra sol directo en las estancias, la vivienda vive en una luz más pareja y tranquila, parecida al norte (Agua). No es mala suerte: solo pide lámparas cálidas bien repartidas, colores claros y plantas adaptadas a la sombra.' }
+      };
+
+      if (ori) {
+        var dO = infoOri[ori];
+        html += '<h3>Tu puerta de entrada mira al ' + esc(ori) + '</h3><p>Esa es la primera respiración de tu casa cada vez que llegas. Orientarse al ' + esc(ori) + ' conecta el umbral con el elemento ' + esc(dO.elem) + ' (' + esc(dO.desc) + '), marcando qué tipo de ambiente suele entrar con más facilidad por tu puerta.</p>';
+      }
+      if (sol) {
+        var dS = infoSol[sol];
+        html += '<h3>Por dónde entra el sol principal</h3><p>' + esc(dS.texto) + '</p>';
+      }
+      if (ori && sol && ori !== infoSol[sol].dir) {
+        html += '<p><em>Qué buen contraste:</em> tu puerta recibe desde el ' + esc(ori) + ', pero la vida diaria de tus estancias se alimenta sobre todo de la luz del ' + esc(infoSol[sol].dir) + '. En muchos pisos pasa eso (por ejemplo, portales interiores con salones exteriores). No pasa nada: se complementan.</p>';
+      } else if (ori && sol && ori === infoSol[sol].dir) {
+        html += '<p>Tu puerta y tu luz principal apuntan en la misma dirección: hay una coherencia muy limpia entre lo que entra por la entrada y lo que respira dentro.</p>';
+      }
+    }
+
+    // Entrada, dormitorio, cocina, luz
+    if (ent === 'oscura') {
+      html += '<h3>La entrada: una puerta que pide luz</h3><p>Por la entrada no solo pasan personas: también entra la sensación de alivio al llegar a casa. Cuando un recibidor está oscuro o lleno de zapatos y abrigos acumulados, el cuerpo siente un pequeño tapón nada más cruzar la puerta. Una tarde despejando lo que no se usa y una lámpara cálida pequeña cambian por completo el ánimo de toda la casa.</p>';
+    } else if (ent === 'ventana') {
+      html += '<h3>Entrada con ventana o balcón de frente</h3><p>Cuando abres la puerta y la vista se va recta hasta una ventana o terraza, la atención —y esa sensación de calma— parece escaparse sin quedarse. Un truco sencillo es poner algo bonito en el recorrido visual: una planta de porte mediano, una alfombra o una consola baja que invite a mirar hacia los lados y frene un poquito el paso.</p>';
+    } else if (ent === 'luminosa') {
+      html += '<h3>La entrada: tu mejor carta</h3><p>Tener una entrada luminosa y despejada ya hace la mitad del trabajo de la vivienda. Procura conservar esa sensación de aire limpio: la primera impresión al llegar educa el ánimo de todo lo que viene después.</p>';
+    }
+
+    if (dor === 'espejo') {
+      html += '<h3>Tu dormitorio y el espejo frente a la cama</h3><p>Mientras dormimos necesitamos quietud visual absoluta. Un espejo que refleja directamente la cama devuelve cada pequeño movimiento nocturno y, para muchas personas, mantiene el descanso ligeramente en alerta. No hace falta tirarlo: basta girarlo, cambiarlo de pared o cubrirlo con una tela ligera antes de acostarte para probar en unos días si duermes más profundo.</p>';
+    } else if (dor === 'puerta') {
+      html += '<h3>La cama alineada con la puerta</h3><p>Dormir con la cama encarada en línea recta hacia la puerta puede dar una ligera sensación de exposición, como si nunca terminaras de desconectar. Si no puedes mover la cama por espacio, basta poner algo suave entre ambas —una alfombra templada, un banco bajo a los pies o dejar la puerta casi cerrada por la noche— para sentirte más recogido.</p>';
+    } else if (dor === 'mal') {
+      html += '<h3>Dormitorio con descanso inquieto</h3><p>Cuando cuesta descansar o uno se levanta ya cansado, conviene revisar lo básico antes de complicarse: aire cargado por falta de ventilación, luz demasiado blanca por la noche, aparatos cargando cerca de la cabeza o el dormitorio usado como almacén de cosas sin cerrar. Simplificar lo que rodea la cama y bajar la luz una hora antes suele dar más resultado que cualquier objeto caro.</p>';
+    } else if (dor === 'bien') {
+      html += '<h3>Tu dormitorio funciona</h3><p>Dormir bien y despertar en calma es la prueba más clara de que esa habitación ya está en armonía contigo. No toques lo que funciona: solo sigue ventilándola y manteniéndola despejada de trabajo o preocupaciones.</p>';
+    }
+
+    if (cocina === 'frente') {
+      html += '<h3>Cocina y baño frente a frente</h3><p>En feng shui se dice que el fuego que alimenta (la cocina) y el agua que limpia y se va (el baño) conviven mejor cuando no chocan de frente. Si están encarados, el gesto es facilísimo: puerta del baño siempre cerrada, tapa del inodoro bajada y un toque verde (una planta o un cuadro pequeño) en medio para hacer de puente.</p>';
+    } else if (cocina === 'centro') {
+      html += '<h3>El baño en el centro de la vivienda</h3><p>El centro es el corazón de la casa. Tener allí un baño no es ninguna condena ni nada grave: simplemente pide un poco más de cariño. Puerta cerrada, ventilación diaria, toallas secas y limpias, una planta resistente y luz agradable bastan para cuidarlo muy bien.</p>';
+    } else if (cocina === 'oscura') {
+      html += '<h3>Una cocina oscura o pequeña</h3><p>La cocina simboliza el sustento y el calor real del hogar. Aunque sea pequeña o no tenga ventana grande, gana vida enseguida con buena luz cálida, fogones limpios, algún cuenco con fruta fresca y utensilios usados con gusto en lugar de acumular botes vacíos o cacharros rotos.</p>';
+    } else if (cocina === 'bien') {
+      html += '<h3>Cocina y baño en equilibrio</h3><p>Que estén separados y ventilen bien es una gran ventaja: cada uno respeta su espacio, favoreciendo el buen ánimo y la sensación de frescura.</p>';
+    }
+
+    if (luz === 'poca') {
+      html += '<h3>Poca luz natural</h3><p>La luz es la vitamina de una vivienda. Donde falta sol, ayudan mucho los espejos colocados en ángulo para multiplicar la ventana existente, los colores claros en tonos crema o arena y varias lámparas cálidas en lugar de una sola luz fría en el techo.</p>';
+    } else if (luz === 'sinplantas') {
+      html += '<h3>Traer un poco de vida verde</h3><p>Una sola planta viva cambia la humedad, la vista y la sensación de una habitación. No hace falta montar una selva: empieza con una planta agradecida cerca de la ventana o la entrada.</p>';
+    } else if (luz === 'ruido') {
+      html += '<h3>Proteger la casa del ruido exterior</h3><p>Cuando se cuela tráfico o bullicio de la calle, las telas suaves actúan como abrazos: cortinas un poco gruesas, alfombras, cojines, madera y burletes sencillos en ventanas ablandan el sonido y hacen tu vivienda más tranquila.</p>';
+    } else if (luz === 'sol') {
+      html += '<h3>Sol y plantas vivas</h3><p>Tener entrada de luz natural y plantas sanas mantiene vivo el aire de la casa. El único recordatorio útil es retirar sin pena cualquier planta seca u hoja muerta.</p>';
+    }
+
+    if (rincon) {
+      var infoRincones = {
+        entrada: 'la entrada es el primer abrazo al llegar. Dedica una tarde a vaciar lo que no debería estar ahí, limpiar el felpudo o el suelo y añadir un punto cálido de luz o aroma suave.',
+        dormitorio: 'el dormitorio guarda tu descanso profundo. Saca todo lo que sea trabajo o trastos bajo la cama, ventila cada día y baja la luz antes de acostarte.',
+        cocina: 'la cocina mueve el sustento. Despeja la encimera de cacharros que no usas, limpia los fogones a conciencia y cocina esta semana un plato sencillo con cariño.',
+        bano: 'el baño es la zona de limpieza y renovación. Mantenlo seco, ventila después de cada uso, renueva una toalla vieja y pon un toque verde o aroma natural suave.',
+        salon: 'el salón es el corazón social del hogar. Reorganiza un poquito el sofá o los cojines para que resulte apetecible sentarse a charlar sin mirar solo una pantalla.',
+        pasillo: 'el pasillo o trastero suelen guardar aquello que nos cuesta mirar o decidir. Vacía aunque sea una sola caja o balda esta semana y verás cómo parece que la casa respira distinto.'
+      };
+      html += '<h3>El rincón que hoy pide cariño</h3><p>Que hayas sabido señalar un rincón concreto ya es medio trabajo hecho: las casas casi siempre hablan primero por su zona apagada. En tu caso, ' + esc(infoRincones[rincon]) + '</p>';
+    }
+
+    // MAPA DE LAS 9 ÁREAS (EXPLICADO PARA PRINCIPIANTES E INTERACTIVO)
+    var modoInicial = ori ? 'brujula' : 'puerta';
+    var rinconNombres = {entrada:'la entrada',dormitorio:'el dormitorio',cocina:'la cocina',bano:'el baño',salon:'el salón',pasillo:'el pasillo o trastero'};
+
+    html += '<h2 id="sec-bagua">Las 9 áreas de tu casa (mapa práctico)<span class="sec-sub">En feng shui se llama «mapa Bagua» — te lo explicamos paso a paso</span></h2>';
+    html += '<p>Este mapa es la herramienta más útil del feng shui, pero la primera vez suele liar si nadie te la explica. Es más fácil de lo que parece: <strong>imagina que miras el plano de tu casa desde arriba y le dibujas encima una cuadrícula de tres en raya</strong> (nueve casillas). Cada casilla cae en un trozo de tu casa y se relaciona con un tema de tu vida normal.</p>';
+
+    html += '<div class="pasos-bagua">';
+    html += '<span class="pb-titulo">Cómo usarlo en tu casa real en 3 pasos sencillos</span>';
+    html += '<ol>';
+    html += '<li><strong>Elige una forma de orientarlo</strong> (con los dos botones de aquí abajo): si no tienes brújula o te lías con Norte y Sur, usa <em>Modo fácil (desde la puerta)</em> — ponte de pie en tu puerta mirando hacia dentro: la fila de abajo es la parte de la entrada y la de arriba el fondo de la casa. Si sabes hacia dónde mira tu puerta, usa <em>Con brújula</em>.</li>';
+    html += '<li><strong>Mira qué habitación cae en cada cuadro</strong> sin obsesionarte con las medidas exactas. No importa si un cuadro cae en un baño o en un pasillo.</li>';
+    html += '<li><strong>No arregles las 9 a la vez:</strong> elige <strong>solo una</strong> esta semana (por ejemplo, la marcada como «Pide cariño» o un tema de tu vida que hoy notes atascado) y haz el gesto de 5 minutos.</li>';
+    html += '</ol>';
+    html += '<p class="pb-tip"><strong>¿Y si mi piso es alargado o tiene forma de «L» y falta un trozo?</strong> Tranquilo: es rarísimo tener una casa perfectamente cuadrada y no trae mala suerte. Imagina el rectángulo completo y cuida un poco más la pared o esquina que sí te quede dentro.</p>';
+    html += '</div>';
+
+    html += '<div class="bagua-tabs no-print">';
+    html += '<button type="button" class="bagua-tab' + (modoInicial === 'puerta' ? ' activo' : '') + '" data-modo="puerta">Modo fácil (desde la puerta)</button>';
+    html += '<button type="button" class="bagua-tab' + (modoInicial === 'brujula' ? ' activo' : '') + '" data-modo="brujula">Con brújula (N, S, E, O)</button>';
+    html += '</div>';
+
+    html += '<p class="bagua-modo-desc" id="lda-bagua-modo-desc"></p>';
+    html += '<div class="bagua-eje" id="lda-bagua-eje-top"></div>';
+    html += '<div class="bagua" id="lda-bagua-grid">';
+
+    // Preseleccionar la casilla más útil para el usuario
+    var claveInicial = 'centro';
+    if (rincon) {
+      for (var bi = 0; bi < BAGUA_AREAS.length; bi++) {
+        if (BAGUA_AREAS[bi].rincones.indexOf(rincon) !== -1) {
+          claveInicial = BAGUA_AREAS[bi].key;
+          break;
+        }
+      }
+    } else if (ori) {
+      for (var bj = 0; bj < BAGUA_AREAS.length; bj++) {
+        if (BAGUA_AREAS[bj].ori === ori) {
+          claveInicial = BAGUA_AREAS[bj].key;
+          break;
+        }
+      }
+    } else {
+      claveInicial = 'trabajo';
+    }
+
+    BAGUA_AREAS.forEach(function (a) {
+      var esPuerta = (ori && a.ori === ori);
+      var esPuertaFacil = (!ori && a.key === 'trabajo');
+      var esAlerta = rincon && a.rincones.indexOf(rincon) !== -1;
+      var cls = ['bagua-celda'];
+      if (esPuerta || esPuertaFacil) cls.push('puerta-ori');
+      if (esAlerta) cls.push('rincon-alerta');
+      if (a.key === claveInicial) cls.push('activa');
+
+      html += '<button type="button" class="' + cls.join(' ') + '" data-key="' + a.key + '">';
+      html += '<span class="bg-pos" data-puerta="' + esc(a.pos_puerta) + '" data-brujula="' + esc(a.ori_label) + '">' + esc(modoInicial === 'brujula' ? a.ori_label : a.pos_puerta) + '</span>';
+      html += '<b>' + esc(a.nombre) + '</b>';
+      html += '<span class="bg-sub">' + esc(a.sub) + '</span>';
+      if (esPuerta || esPuertaFacil || esAlerta) {
+        html += '<span class="bagua-tags">';
+        if (esPuerta) html += '<span class="tag-bg">Tu puerta</span>';
+        else if (esPuertaFacil) html += '<span class="tag-bg">Entrada</span>';
+        if (esAlerta) html += '<span class="tag-bg alt">Pide cariño</span>';
+        html += '</span>';
+      }
+      html += '</button>';
+    });
+    html += '</div>';
+    html += '<div class="bagua-eje" id="lda-bagua-eje-bot"></div>';
+    html += '<p class="bagua-hint-click">Pulsa en cualquiera de las 9 casillas para ver qué significa en tu vida normal y qué hacer en 5 minutos.</p>';
+
+    html += '<div class="bagua-leyenda">';
+    if (ori) html += '<span><i class="ley-muestra p"></i> Tu puerta (' + esc(ori) + ')</span>';
+    else html += '<span><i class="ley-muestra p"></i> Zona de tu puerta de entrada</span>';
+    if (rincon) html += '<span><i class="ley-muestra a"></i> Relacionada con ' + esc(rinconNombres[rincon] || rincon) + '</span>';
+    html += '<span><i class="ley-muestra s"></i> Casilla seleccionada</span>';
+    html += '</div>';
+
+    if (rincon) {
+      html += '<p class="ayuda-nota" style="text-align:center;margin-top:-6px;">¿Ves más de una casilla con «Pide cariño»? Es normal: una misma habitación suele tocar dos temas a la vez. Quédate hoy con el que más te suene.</p>';
+    }
+
+    html += '<div class="bagua-detalle" id="lda-bagua-detalle"></div>';
+
+    html += '<h3>Las 9 áreas en resumen (por si quieres leerlas todas de un vistazo)</h3>';
+    html += '<div>';
+    BAGUA_AREAS.forEach(function (a) {
+      html += '<div class="bagua-lista-item">';
+      html += '<b>' + esc(a.nombre) + '</b> <span style="font-size:12.5px;color:var(--tinta-suave);">(' + esc(a.pos_puerta) + ' · ' + esc(a.ori_label) + ')</span>: ';
+      html += esc(a.que_es);
+      html += '<span class="bl-gesto"><em style="color:var(--burdeos);">Gesto de 5 min:</em> ' + esc(a.gesto) + '</span>';
+      html += '</div>';
+    });
+    html += '</div>';
+
+    // SECCIÓN ESPIRITUAL (el sello más íntimo)
+    html += '<h2 id="sec-espiritual">El sello espiritual de tu hogar<span class="sec-sub">Su Arcano, un micro-ritual sencillo, su bendición y cómo escuchar el espacio</span></h2>';
+
+    html += '<div class="arcano-box">';
+    html += '<div class="arcano-medallon"><span class="am-rom">' + esc(extra.arcano_num) + '</span>' + svgArcano(extra.arcano_simbolo) + '</div>';
+    html += '<div class="arcano-txt">';
+    html += '<span class="ac-eyebrow">El guardián simbólico de tu puerta</span>';
+    html += '<h3>Arcano ' + esc(extra.arcano_num) + ' · ' + esc(extra.arcano_nombre) + '</h3>';
+    html += '<p>' + esc(extra.arcano_msg) + '</p>';
+    if (extra.arcano_nota) html += '<span class="ac-nota">' + esc(extra.arcano_nota) + '</span>';
+    html += '</div></div>';
+
+    html += '<div class="ritual-box"><span class="rt-label">Micro-ritual de armonía</span><p>' + esc(extra.micro_ritual) + '</p></div>';
+
+    html += '<div class="bendicion-card">';
+    html += '<span class="bc-lbl">Frase o bendición breve para tu casa</span>';
+    html += '<p>' + esc(extra.bendicion[0]) + '<br>' + esc(extra.bendicion[1]) + '</p>';
+    html += '</div>';
+
+    html += '<div class="escucha-box">';
+    html += '<span class="eb-lbl">Escucha del cuerpo y radiestesia</span>';
+    html += '<p>Antes de mover nada, párate diez segundos dentro de la puerta al llegar y nota tu cuerpo: <strong>¿te bajan los hombros o se te suben?, ¿respiras más hondo o más corto?, ¿qué rincón te llama la vista primero?</strong> Esa primera sensación suele acertar antes que cualquier mapa.</p>';
+    html += '<p>Si usas <strong>péndulo o radiestesia</strong>, puedes sostenerlo con calma en la entrada o en una esquina que notes espesa y preguntar simplemente si ese punto agradece aire nuevo, más luz o despejar algo. Tómalo siempre como una escucha amable, nunca con miedo.</p>';
+    html += '</div>';
+
+    // UN ÚNICO GESTO DE 5 MINUTOS HOY (sustituye al recorrido de 7 días)
+    var gestoHoy;
+    if (rincon && GESTO_RINCON[rincon]) {
+      gestoHoy = GESTO_RINCON[rincon];
+    } else if (ent === 'oscura' || ent === 'ventana') {
+      gestoHoy = {
+        motivo: 'Elegido por tu recibidor',
+        titulo: 'Dale un respiro amable a la entrada',
+        texto: ent === 'oscura'
+          ? 'Dedica 5 minutos a retirar un par de cosas que estorben en el recibidor y enciende allí una lámpara cálida pequeña al volver a casa.'
+          : 'Coloca algo sencillo que frene la vista antes de la ventana (una planta pequeña o un detalle bonito en la entrada) y deja despejado el suelo.'
+      };
+    } else if (dor === 'espejo' || dor === 'puerta' || dor === 'mal') {
+      gestoHoy = {
+        motivo: 'Elegido por tu descanso',
+        titulo: 'Suaviza tu dormitorio en 5 minutos',
+        texto: dor === 'espejo'
+          ? 'Cubre esta noche el espejo que mira a la cama con una tela ligera (o gíralo un poco) para probar cómo descansas.'
+          : 'Despeja la mesilla de noche, abre la ventana cinco minutos y saca fuera cualquier papel o aparato innecesario.'
+      };
+    } else if (luz === 'sinplantas' || luz === 'poca') {
+      gestoHoy = {
+        motivo: 'Elegido por la luz y vida de tu casa',
+        titulo: 'Añade un toque vivo o de luz clara',
+        texto: luz === 'sinplantas'
+          ? 'Pon un esqueje verde o una ramita fresca en un tarro de vidrio con agua limpia cerca de una ventana.'
+          : 'Limpia el cristal de la ventana más usada o enciende una lámpara cálida en la esquina más apagada.'
+      };
+    } else {
+      gestoHoy = {
+        motivo: 'Elegido para tu casa ' + total,
+        titulo: 'Tu gesto breve de hoy',
+        texto: extra.gesto_5min
+      };
+    }
+
+    html += '<h2 id="sec-gesto">Un único gesto de 5 minutos hoy<span class="sec-sub">Sin listas largas: solo una acción corta que sí apetece hacer</span></h2>';
+    html += '<div class="gesto-unico-box" id="lda-gesto-box">';
+    html += '<div class="gesto-unico-row">';
+    html += '<input type="checkbox" id="lda-gesto-chk" aria-label="Marcar gesto de hoy como hecho">';
+    html += '<div>';
+    html += '<span class="gu-motivo">' + esc(gestoHoy.motivo) + '</span>';
+    html += '<span class="gu-tit">' + esc(gestoHoy.titulo) + '</span>';
+    html += '<p>' + esc(gestoHoy.texto) + '</p>';
+    html += '<span class="gu-estado" id="lda-gesto-estado">Toca aquí cuando lo hayas hecho hoy.</span>';
+    html += '</div></div></div>';
+
+
+
+    var textoWa = 'La vibración de mi casa · Latidos del Alma\n\n' +
+      'Casa ' + total + ' · ' + casa.nombre + '\n' +
+      'Elemento: ' + casa.elemento + ' · ' + anoActual + ': año ' + momentoNum + ' (' + momentoInfo.titulo + ')\n' +
+      'Guardián simbólico: ' + extra.arcano_num + ' · ' + extra.arcano_nombre + '\n\n' +
+      '«' + extra.bendicion[0] + '\n' + extra.bendicion[1] + '»\n\n' +
+      'Descúbrelo en tu casa: https://latidosdelalma.com';
+
+    html += '<div class="acciones-finales no-print">';
+    html += '<a class="btn" id="c-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(textoWa) + '">Compartir por WhatsApp</a>';
+    html += '<button type="button" class="btn btn-sec" id="c-otra">Consultar otra casa</button>';
+    html += '</div>';
+    html += '<div class="lda-pie no-print">Creado con calma para <a href="https://apps.latidosdelalma.com" target="_blank" rel="noopener">apps.latidosdelalma.com</a> · Latidos del Alma</div>';
+
+
+    var r = $('resultado');
+    r.innerHTML = html;
+    $('lda-casa-form').style.display = 'none';
+    r.style.display = 'block';
+
+// Navegación suave con pills (sin tocar el hash de la URL)
+    r.querySelectorAll('.indice-pill').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = $(btn.getAttribute('data-sec'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Interactividad del mapa de 9 áreas (Bagua)
+    var modoActual = modoInicial;
+    var keyActual = claveInicial;
+
+    function buscarArea(k) {
+      for (var i = 0; i < BAGUA_AREAS.length; i++) {
+        if (BAGUA_AREAS[i].key === k) return BAGUA_AREAS[i];
+      }
+      return BAGUA_AREAS[4];
+    }
+
+    function pintarDetalleBagua() {
+      var a = buscarArea(keyActual);
+      var box = $('lda-bagua-detalle');
+      if (!box) return;
+      var dondeTxt = (modoActual === 'brujula')
+        ? 'Punto cardinal: ' + a.ori_label
+        : 'Mirando desde tu puerta hacia dentro: ' + a.pos_puerta;
+
+      box.innerHTML =
+        '<div class="bd-head"><strong>' + esc(a.nombre) + ' (' + esc(a.sub) + ')</strong><span>' + esc(dondeTxt) + '</span></div>' +
+        '<p><span class="bd-lbl">¿Qué es en la vida normal?</span> ' + esc(a.que_es) + '</p>' +
+        '<p><span class="bd-lbl">Señal de que está descuidada:</span> ' + esc(a.senal) + '</p>' +
+        '<p><span class="bd-lbl">Un gesto de 5 minutos (sin gastar):</span> ' + esc(a.gesto) + '</p>';
+    }
+
+    function aplicarModoBagua(modo) {
+      modoActual = modo;
+      r.querySelectorAll('.bagua-tab').forEach(function (tb) {
+        tb.classList.toggle('activo', tb.getAttribute('data-modo') === modo);
+      });
+      r.querySelectorAll('.bagua-celda .bg-pos').forEach(function (sp) {
+        sp.textContent = sp.getAttribute(modo === 'brujula' ? 'data-brujula' : 'data-puerta');
+      });
+      var desc = $('lda-bagua-modo-desc');
+      var top = $('lda-bagua-eje-top');
+      var bot = $('lda-bagua-eje-bot');
+      if (modo === 'brujula') {
+        desc.textContent = 'Ojo, que esto despista siempre la primera vez: en el mapa tradicional de feng shui el Sur va arriba y el Norte abajo (al revés que en Google Maps). Fíjate en el punto cardinal escrito en cada casilla.';
+        top.textContent = '▲ Sur (arriba)  ·  Izquierda: Este  ·  Derecha: Oeste';
+        bot.textContent = '▼ Norte (abajo)';
+      } else {
+        desc.textContent = 'Ponte de pie en tu puerta de entrada mirando hacia dentro de casa: la fila de abajo es la pared de la entrada y la de arriba es el fondo más lejano.';
+        top.textContent = '▲ Fondo de la casa (lo más lejos de tu puerta)';
+        bot.textContent = '▼ Pared de tu puerta de entrada';
+      }
+      pintarDetalleBagua();
+    }
+
+    r.querySelectorAll('.bagua-tab').forEach(function (tb) {
+      tb.addEventListener('click', function () {
+        aplicarModoBagua(tb.getAttribute('data-modo'));
+      });
+    });
+
+    r.querySelectorAll('.bagua-celda').forEach(function (cel) {
+      cel.addEventListener('click', function () {
+        keyActual = cel.getAttribute('data-key');
+        r.querySelectorAll('.bagua-celda').forEach(function (c) {
+          c.classList.toggle('activa', c === cel);
+        });
+        pintarDetalleBagua();
+      });
+    });
+
+    aplicarModoBagua(modoInicial);
+
+    // Interactividad del gesto único de 5 minutos
+    var gBox = $('lda-gesto-box');
+    var gChk = $('lda-gesto-chk');
+    var gEst = $('lda-gesto-estado');
+    function actualizarEstadoGesto() {
+      gBox.classList.toggle('hecho', gChk.checked);
+      gEst.textContent = gChk.checked
+        ? 'Hecho. Tu casa ya nota ese pequeño respiro.'
+        : 'Toca aquí cuando lo hayas hecho hoy.';
+    }
+    gBox.addEventListener('click', function (ev) {
+      if (ev.target !== gChk) gChk.checked = !gChk.checked;
+      actualizarEstadoGesto();
+    });
+    gChk.addEventListener('change', actualizarEstadoGesto);
+
+    // Consultar otra casa
+    $('c-otra').addEventListener('click', function () {
+      r.style.display = 'none';
+      $('lda-casa-form').style.display = 'block';
+      $('lda-casa-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // Protección suave contra copia masiva del texto
+  ['copy', 'cut', 'contextmenu', 'dragstart'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      var t = e.target;
+      if (t && t.closest && t.closest('#lda-casa') && !(t.closest('input, select, textarea'))) {
+        e.preventDefault();
+      }
+    });
+  });
+})();
+</script>
+<!-- HASTA AQUÍ PARA CARRD -->
+</body>
+</html>
