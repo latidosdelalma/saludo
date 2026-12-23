@@ -1885,6 +1885,135 @@
     });
     return { porcentaje: Math.round((puntos / maxPuntos) * 100), contactos: contactos };
   }
+  function ldaNombreCorto(nombre) {
+    return String(nombre || '').trim().split(/\s+/)[0] || nombre;
+  }
+  const LDA_COMPAT_ETIQUETA = {
+    'Sol-Sol': 'vuestra esencia',
+    'Luna-Luna': 'vuestras emociones',
+    'Venus-Venus': 'vuestra manera de querer',
+    'Marte-Marte': 'vuestro empuje',
+    'Sol-Luna': 'la luz de uno y el refugio del otro',
+    'Luna-Sol': 'el refugio de uno y la luz del otro',
+    'Venus-Marte': 'la ternura y el deseo',
+    'Marte-Venus': 'el deseo y la ternura',
+    'Mercurio-Mercurio': 'vuestras palabras'
+  };
+  function ldaFraseContacto(c, nombreA, nombreB) {
+    const clave = c.par[0] + '-' + c.par[1];
+    const etiqueta = LDA_COMPAT_ETIQUETA[clave] || LDA_COMPAT_TEMA[c.par[0]];
+    const signoA = ldaSignoDe(c.pa.lon).n;
+    const artA = c.par[0] === 'Luna' ? 'la' : 'el';
+    const artB = c.par[1] === 'Luna' ? 'la' : 'el';
+    const signoB = ldaSignoDe(c.pb.lon).n;
+    if (!c.asp) return null;
+    if (c.asp.tono === 'fluido') {
+      return 'En ' + etiqueta + ' hay una corriente limpia: ' + artA + ' ' + c.par[0] + ' en ' + signoA + ' de ' + nombreA +
+        ' y ' + artB + ' ' + c.par[1] + ' en ' + signoB + ' de ' + nombreB + ' se entienden casi sin hablar, y eso se nota en los días normales, no solo en los bonitos.';
+    }
+    if (c.asp.tono === 'suave') {
+      return 'En ' + etiqueta + ' tenéis una puerta entreabierta: ' + artA + ' ' + c.par[0] + ' en ' + signoA + ' de ' + nombreA +
+        ' y ' + artB + ' ' + c.par[1] + ' en ' + signoB + ' de ' + nombreB + ' responden bien a los gestos pequeños, a esos que no hacen ruido pero sostienen.';
+    }
+    if (c.asp.tono === 'intensifica') {
+      return 'En ' + etiqueta + ' os reconocéis de una manera intensa: ' + artA + ' ' + c.par[0] + ' en ' + signoA + ' de ' + nombreA +
+        ' y ' + artB + ' ' + c.par[1] + ' en ' + signoB + ' de ' + nombreB + ' laten muy cerca, y esa cercanía, bien cuidada, es un pegamento de los fuertes.';
+    }
+    if (c.asp.tono === 'espejo') {
+      return 'En ' + etiqueta + ' os hacéis de espejo: ' + artA + ' ' + c.par[0] + ' en ' + signoA + ' de ' + nombreA +
+        ' mira de frente a ' + artB + ' ' + c.par[1] + ' en ' + signoB + ' de ' + nombreB + ', y cada uno le muestra al otro algo que a veces cuesta verse en uno mismo.';
+    }
+    return 'En ' + etiqueta + ' puede saltar alguna chispa: ' + artA + ' ' + c.par[0] + ' en ' + signoA + ' de ' + nombreA +
+      ' y ' + artB + ' ' + c.par[1] + ' en ' + signoB + ' de ' + nombreB + ' tiran en direcciones distintas, y ahí el vínculo aprende a hablar con más calma.';
+  }
+  function ldaNarrativaCompat(personaA, personaB, res) {
+    const nombreA = ldaNombreCorto(personaA.nombre);
+    const nombreB = ldaNombreCorto(personaB.nombre);
+    const contactos = res.contactos.slice(0, 7);
+    const bonitos = contactos.filter(c => c.asp && (c.asp.tono === 'fluido' || c.asp.tono === 'suave' || c.asp.tono === 'intensifica'));
+    const aprendizaje = contactos.filter(c => c.asp && (c.asp.tono === 'tension' || c.asp.tono === 'espejo'));
+    const neutros = contactos.filter(c => !c.asp);
+    const semilla = (nombreA + nombreB).split('').reduce((a, ch) => a + ch.charCodeAt(0), 0);
+    const aperturas = res.porcentaje >= 75 ? [
+      'Entre ' + nombreA + ' y ' + nombreB + ' hay una sintonía que se respira. No hace falta forzarla: vuestros cielos se reconocen en lo importante y eso da una sensación de casa compartida.',
+      'Lo de ' + nombreA + ' y ' + nombreB + ' tiene algo de reconocimiento inmediato: en lo esencial os entendéis sin grandes explicaciones, y esa facilidad es un tesoro que conviene no dar por sentado.',
+      'Entre ' + nombreA + ' y ' + nombreB + ' el cielo pone mucho de su parte: hay corriente, hay cariño fácil y hay una manera parecida de mirar la vida.'
+    ] : (res.porcentaje >= 55 ? [
+      'Entre ' + nombreA + ' y ' + nombreB + ' hay una base buena y honesta. No todo fluye solo, y no pasa nada: los vínculos que duran suelen ser así, una mezcla de facilidad natural y de trabajo bonito hecho a conciencia.',
+      'Lo de ' + nombreA + ' y ' + nombreB + ' es un vínculo con raíces y con tarea: hay cosas que salen solas y otras que piden conversación, y en esa mezcla suele vivir lo que dura.',
+      'Entre ' + nombreA + ' y ' + nombreB + ' hay más puente que muro. Algunos tramos se cruzan sin pensar y otros piden ir despacio, agarrados de la mano.'
+    ] : [
+      'Entre ' + nombreA + ' y ' + nombreB + ' los cielos se mueven a ritmos distintos. Eso no es una mala noticia: significa que vuestro vínculo crece más desde la conversación y el respeto que desde la facilidad automática, y lo que se construye así suele echar raíces hondas.',
+      'Lo de ' + nombreA + ' y ' + nombreB + ' no es un encaje automático, es un aprendizaje compartido. Cada uno trae un clima distinto, y el arte está en no querer cambiar el clima del otro, sino aprender a abrigarse mutuamente.',
+      'Entre ' + nombreA + ' y ' + nombreB + ' hay diferencia, y la diferencia bien llevada no separa: enseña. Vuestro vínculo se hace fuerte hablando claro y respetando el paso de cada uno.'
+    ]);
+    const apertura = aperturas[semilla % aperturas.length];
+    let html = '<p>' + apertura + '</p>';
+    if (bonitos.length) {
+      html += '<p><strong>Lo que os une.</strong> ' + bonitos.slice(0, 3).map(c => ldaFraseContacto(c, nombreA, nombreB)).join(' ') + '</p>';
+    }
+    if (aprendizaje.length) {
+      html += '<p><strong>Lo que os enseña.</strong> ' + aprendizaje.slice(0, 2).map(c => ldaFraseContacto(c, nombreA, nombreB)).join(' ') +
+        ' No es un defecto del vínculo: es justo el punto donde más crecéis el uno gracias al otro, si lo miráis con cariño y sin prisa por tener razón.</p>';
+    }
+    if (neutros.length) {
+      const temas = neutros.map(c => LDA_COMPAT_ETIQUETA[c.par[0] + '-' + c.par[1]] || c.par[0]).slice(0, 3);
+      html += '<p>En ' + temas.join(', ') + ' cada uno camina a su ritmo, sin fricción especial ni facilidad automática. Ahí no manda el cielo: manda lo que construyáis hablando, escuchando y cumpliendo lo que os prometéis en pequeño.</p>';
+    }
+    const rel = String(personaB.relacion || '').toLowerCase();
+    let cierre;
+    if (rel.includes('hijo')) {
+      cierre = 'Y tratándose de tu hijo o tu hija, quédate con esto: su cielo no viene a parecerse al tuyo, viene a desplegarse al lado del tuyo. Tu mejor regalo no es moldearle, es ser el puerto tranquilo desde el que pueda salir a ser quien es.';
+    } else if (rel.includes('pareja')) {
+      cierre = 'Y tratándose de tu pareja, quédate con esto: la compatibilidad no es que todo encaje, es que los dos sigáis eligiéndoos también en los días en que no encaja. Ahí, más que en ningún porcentaje, vive el amor de verdad.';
+    } else if (rel.includes('madre') || rel.includes('padre')) {
+      cierre = 'Y tratándose de tu madre o tu padre, quédate con esto: honrar de dónde vienes y a la vez caminar tu propio camino no son cosas contrarias. La gratitud y los límites amables pueden vivir en la misma casa.';
+    } else if (rel.includes('hermano')) {
+      cierre = 'Y tratándose de tu hermano o tu hermana, quédate con esto: compartís raíz, pero no tenéis que compartir destino. La complicidad de origen es un tesoro si cada uno respeta el vuelo del otro.';
+    } else if (rel.includes('amistad')) {
+      cierre = 'Y tratándose de una amistad, quédate con esto: los amigos de verdad no son los que siempre coinciden contigo, son los que se quedan cerca también cuando piensan distinto.';
+    } else {
+      cierre = 'Quédate con esto: ningún cielo decide por vosotros. Lo que de verdad une a dos personas es cómo se tratan cada día, en lo pequeño y en lo difícil.';
+    }
+    html += '<p>' + cierre + ' En numerología, tu Camino de Vida <strong>' + personaA.camino + '</strong> camina junto al Camino <strong>' + personaB.camino + '</strong> de ' + nombreB + ': dos lecciones distintas que, bien llevadas, se acompañan sin pisarse.</p>';
+    return html;
+  }
+  function ldaResumenFamilia(personas) {
+    const pares = [];
+    for (let i = 0; i < personas.length; i++) {
+      for (let j = i + 1; j < personas.length; j++) {
+        pares.push({ a: personas[i], b: personas[j], pct: ldaPuntuacionCompat(personas[i], personas[j]).porcentaje });
+      }
+    }
+    const media = Math.round(pares.reduce((s, p) => s + p.pct, 0) / pares.length);
+    const ordenados = pares.slice().sort((x, y) => y.pct - x.pct);
+    const fuerte = ordenados[0];
+    const aprendizaje = ordenados[ordenados.length - 1];
+    const elemDe = lista => {
+      const c = { Fuego: 0, Tierra: 0, Aire: 0, Agua: 0 };
+      lista.forEach(p => { c[ldaSignoDe(p.lon).e] += 1; });
+      return Object.entries(c).sort((x, y) => y[1] - x[1])[0][0];
+    };
+    const elementos = personas.map(p => elemDe(p.planetas));
+    const conteo = {};
+    elementos.forEach(e => { conteo[e] = (conteo[e] || 0) + 1; });
+    const dominante = Object.entries(conteo).sort((x, y) => y[1] - x[1])[0];
+    let html = '<h3>Resumen de vuestros cielos</h3>';
+    if (personas.length > 2) {
+      html += '<p>Si miramos la casa entera, vuestra sintonía media es del <strong>' + media + '%</strong>. ' +
+        'El puente más fácil de la familia es el de <strong>' + ldaNombreCorto(fuerte.a.nombre) + ' y ' + ldaNombreCorto(fuerte.b.nombre) + '</strong> (' + fuerte.pct + '%): ahí hay una complicidad que puede sostener a los demás en los días flojos. ' +
+        'Y el vínculo que más os enseña es el de <strong>' + ldaNombreCorto(aprendizaje.a.nombre) + ' y ' + ldaNombreCorto(aprendizaje.b.nombre) + '</strong> (' + aprendizaje.pct + '%): no es el más débil, es el que más conversación y paciencia pide, y también el que más puede crecer.</p>';
+    } else {
+      html += '<p>En resumen, vuestra sintonía orientativa es del <strong>' + media + '%</strong>: una cifra para miraros con curiosidad, no para juzgaros.</p>';
+    }
+    if (dominante[1] > 1) {
+      html += '<p>El elemento que más se repite entre vosotros es el <strong>' + dominante[0] + '</strong>, y eso marca el clima de la casa: una manera parecida de sentir y de reaccionar que os hace reconoceros. Quien trae un elemento distinto no desentona: aporta justo el aire, el fuego, la tierra o el agua que a los demás les falta.</p>';
+    } else {
+      html += '<p>Cada uno trae un elemento dominante distinto, y eso, bien mirado, es una riqueza: en esta casa hay fuego para arrancar, tierra para sostener, aire para hablar y agua para sentir, repartidos entre vosotros.</p>';
+    }
+    html += '<p>Al final, lo que estos cielos cuentan no es si encajáis o no encajáis. Cuentan cómo podéis cuidaros mejor: celebrando lo que fluye, hablando de lo que roza y respetando el ritmo de cada uno. Una familia no es un cielo perfecto; es varios cielos distintos aprendiendo a compartir el mismo techo con cariño.</p>';
+    return html;
+  }
   function ldaSetupCompatibilidad(persona1) {
     const btn = document.getElementById('lda-compat-btn');
     const addBtn = document.getElementById('lda-compat-add');
@@ -2002,23 +2131,10 @@
       for (let i = 1; i < personas.length; i++) {
         const otra = personas[i];
         const res = ldaPuntuacionCompat(personas[0], otra);
-        const veredicto = res.porcentaje >= 75
-          ? 'Hay mucha sintonía natural entre vuestros cielos. Lo que fluye solo, cuídalo con gratitud para que no se dé por sentado.'
-          : (res.porcentaje >= 55
-            ? 'Hay una buena base de entendimiento, con algún punto de aprendizaje. Como casi todos los vínculos que duran: mezcla de facilidad y trabajo bonito.'
-            : 'Vuestros cielos se mueven a ritmos distintos. No significa que no encajéis: significa que el vínculo crece más desde la conversación y el respeto que desde la facilidad automática.');
-        html += '<h3>' + personas[0].nombre + ' y ' + otra.nombre + ' (' + otra.relacion.toLowerCase() + ') · ' + res.porcentaje + '% de sintonía orientativa</h3>' +
-          '<p>' + veredicto + ' En numerología, tu Camino de Vida <strong>' + personas[0].camino + '</strong> camina junto al Camino <strong>' + otra.camino + '</strong> de ' + otra.nombre + ': dos lecciones distintas que, bien llevadas, se acompañan sin pisarse.</p>' +
-          '<ul class="lda-aspect-list">' + res.contactos.slice(0, 7).map(c => {
-            if (c.asp) {
-              return '<li><strong>' + c.par[0] + ' de ' + personas[0].nombre + ' (' + ldaSignoDe(c.pa.lon).n + ') en ' + c.asp.tipo.toLowerCase() +
-                ' con ' + c.par[1] + ' de ' + otra.nombre + ' (' + ldaSignoDe(c.pb.lon).n + ')</strong> (orbe ' + c.asp.orbe.toFixed(1).replace('.', ',') + '°): ' +
-                LDA_COMPAT_TEMA[c.par[0]] + '. ' + LDA_COMPAT_TONO[c.asp.tono] + '</li>';
-            }
-            return '<li><strong>' + c.par[0] + ' de ' + personas[0].nombre + ' (' + ldaSignoDe(c.pa.lon).n + ') y ' + c.par[1] + ' de ' + otra.nombre + ' (' + ldaSignoDe(c.pb.lon).n + ')</strong> no forman un aspecto cerrado: ' +
-              LDA_COMPAT_TEMA[c.par[0]] + ' caminan cada uno a su ritmo, sin fricción especial ni facilidad automática. Ahí manda lo que construyáis hablando.</li>';
-          }).join('') + '</ul>';
+        html += '<h3>' + ldaNombreCorto(personas[0].nombre) + ' y ' + ldaNombreCorto(otra.nombre) + ' (' + otra.relacion.toLowerCase() + ') · ' + res.porcentaje + '% de sintonía orientativa</h3>' +
+          ldaNarrativaCompat(personas[0], otra, res);
       }
+      html += ldaResumenFamilia(personas);
       html += '<div class="lda-edu-note"><strong>Recuerda:</strong> ningún porcentaje decide un vínculo, ni de pareja ni de familia. Esto es un espejo amable para conoceros mejor, no una sentencia. Lo que de verdad une a las personas es cómo se tratan cada día.</div>';
       salida.innerHTML = html;
       salida.scrollIntoView({ behavior: 'smooth', block: 'start' });
