@@ -521,6 +521,38 @@
     -webkit-user-select: text;
     user-select: text;
   }
+
+  #lda-cielo-app .lda-arcano-img {
+    display: block;
+    width: 120px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 10px;
+    border-radius: 10px;
+    border: 2px solid #c9a227;
+    box-shadow: 0 4px 14px rgba(59, 36, 22, 0.18);
+    cursor: zoom-in;
+  }
+  .lda-carta-grande {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(30, 18, 10, 0.88);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    cursor: zoom-out;
+  }
+  .lda-carta-grande img {
+    max-width: min(92vw, 520px);
+    max-height: 92vh;
+    width: auto;
+    height: auto;
+    border-radius: 14px;
+    border: 2px solid #c9a227;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+  }
 </style>
 
 <div id="lda-cielo-contenedor">
@@ -1493,6 +1525,33 @@
     let x = n;
     while (x > 22) x = String(x).split('').reduce((a,b)=>a+Number(b),0);
     return x === 0 ? 22 : x;
+  }
+
+  const LDA_ARCANO_IMG = {1:'01-el-mago.jpg',2:'02-la-sacerdotisa.jpg',3:'03-la-emperatriz.jpg',4:'04-el-emperador.jpg',5:'05-el-hierofante.jpg',6:'06-los-enamorados.jpg',7:'07-el-carro.jpg',8:'11-la-justicia.jpg',9:'09-el-ermitano.jpg',11:'08-la-fuerza.jpg',17:'17-la-estrella.jpg',21:'21-el-mundo.jpg'};
+  function ldaArcanoImg(num, arc) {
+    const f = LDA_ARCANO_IMG[num];
+    if (!f) return '';
+    return '<img class="lda-arcano-img" src="https://latidosdelalma.github.io/saludo/' + f + '" alt="' + arc.n + '" loading="lazy" title="Pincha para verla en grande" onclick="ldaCartaGrande(this)" onerror="this.style.display=\'none\'">';
+  }
+  if (!window.ldaCartaGrande) {
+    window.ldaCartaGrande = function (img) {
+      var fondo = document.createElement('div');
+      fondo.className = 'lda-carta-grande';
+      fondo.setAttribute('role', 'dialog');
+      fondo.setAttribute('aria-label', img.alt || 'Carta en grande');
+      var grande = document.createElement('img');
+      grande.src = img.src;
+      grande.alt = img.alt || '';
+      fondo.appendChild(grande);
+      function cerrar() {
+        document.removeEventListener('keydown', tecla);
+        if (fondo.parentNode) fondo.parentNode.removeChild(fondo);
+      }
+      function tecla(e) { if (e.key === 'Escape') cerrar(); }
+      fondo.addEventListener('click', cerrar);
+      document.addEventListener('keydown', tecla);
+      document.body.appendChild(fondo);
+    };
   }
 
   // 24 Runas del Futhark antiguo
@@ -2710,9 +2769,9 @@
       <h2 id="lda-s4">4. Tu Tarot evolutivo y tu Runa nórdica natal</h2>
       <p>En el enfoque evolutivo del Tarot, los Arcanos Mayores no se usan para adivinar un futuro rígido, sino como espejos simbólicos de crecimiento personal. Al sumar las cifras de tu fecha aparecen tres cartas guía: tu <strong>Carta de Personalidad</strong> es <strong>${arcPers.n}</strong>, que habla de las herramientas visibles con las que te desenvuelves y te muestras ante los demás (${arcPers.d}); tu <strong>Carta del Alma</strong> es <strong>${arcAlma.n}</strong>, mostrando lo que late en silencio cuando nadie te mira (${arcAlma.d}); y tu <strong>Arcano del Año ${yNow}</strong> es <strong>${arcAnio.n}</strong>, que te ofrece la lección central de este ciclo anual (${arcAnio.d}).</p>
       <div class="lda-cards-grid">
-        <div class="lda-card-mini"><strong>${arcPers.n}</strong><span>Carta de Personalidad</span><span>${arcPers.d}.</span></div>
-        <div class="lda-card-mini"><strong>${arcAlma.n}</strong><span>Carta del Alma</span><span>${arcAlma.d}.</span></div>
-        <div class="lda-card-mini"><strong>${arcAnio.n}</strong><span>Arcano del Año ${yNow}</span><span>${arcAnio.d}.</span></div>
+        <div class="lda-card-mini">${ldaArcanoImg(arcPersNum, arcPers)}<strong>${arcPers.n}</strong><span>Carta de Personalidad</span><span>${arcPers.d}.</span></div>
+        <div class="lda-card-mini">${ldaArcanoImg(arcAlmaNum, arcAlma)}<strong>${arcAlma.n}</strong><span>Carta del Alma</span><span>${arcAlma.d}.</span></div>
+        <div class="lda-card-mini">${ldaArcanoImg(arcAnioNum, arcAnio)}<strong>${arcAnio.n}</strong><span>Arcano del Año ${yNow}</span><span>${arcAnio.d}.</span></div>
       </div>
 
       <div class="lda-svg-box">
