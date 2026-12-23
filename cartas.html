@@ -1,0 +1,626 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tus cartas guía · prueba</title></head><body style="margin:0;background:#f3ead9;padding:16px;">
+<style>
+  #lda-cartas-contenedor {
+    --papel: #FFFDF9;
+    --borde: #E5DACB;
+    --oro-suave: #E6D6B8;
+    --tinta: #4F453F;
+    color: var(--tinta);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+  #lda-cartas-app {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 8px 0 22px;
+    background: transparent;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #4A3B34;
+    line-height: 1.8;
+    box-sizing: border-box;
+    text-align: left;
+  }
+  #lda-cartas-app *,
+  #lda-cartas-app *::before,
+  #lda-cartas-app *::after {
+    box-sizing: border-box;
+  }
+  #lda-cartas-app .lda-form-card {
+    background: #FFFBF4;
+    border: 1px solid rgba(176, 141, 87, .48);
+    border-radius: 10px;
+    padding: 30px 28px 32px;
+    max-width: 760px;
+    margin: 0 auto;
+    box-shadow: 0 2px 12px rgba(59, 36, 22, .04);
+  }
+  #lda-cartas-app label {
+    display: block;
+    margin: 18px 0 7px;
+    color: #3B2416;
+    font-size: 15px;
+    font-family: Georgia, serif;
+  }
+  #lda-cartas-app label:first-child { margin-top: 0; }
+  #lda-cartas-app input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid rgba(176, 141, 87, .55);
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #3B2416;
+    font-family: Georgia, serif;
+    font-size: 15.5px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  #lda-cartas-app input:focus {
+    outline: none;
+    border-color: #7B1E2B;
+    box-shadow: 0 0 0 2px rgba(123, 30, 43, .12);
+  }
+  #lda-cartas-app .lda-hint {
+    font-size: 13px;
+    color: #6B574C;
+    margin-top: 7px;
+    line-height: 1.5;
+  }
+  #lda-cartas-app .lda-btn {
+    display: inline-block;
+    background: #7B1E2B;
+    color: #FAF4EF;
+    border: 0;
+    border-radius: 999px;
+    padding: 14px 44px;
+    font-family: Georgia, serif;
+    font-size: 15.5px;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background .2s ease, transform .15s ease;
+  }
+  #lda-cartas-app .lda-btn:hover { background: #631621; transform: translateY(-1px); }
+  #lda-cartas-app .lda-btn-sec {
+    display: inline-block;
+    background: transparent;
+    color: #7B1E2B;
+    border: 1px solid #7B1E2B;
+    border-radius: 999px;
+    padding: 9px 22px;
+    font-family: Georgia, serif;
+    font-size: 13.5px;
+    cursor: pointer;
+    margin: 6px 5px 0;
+    transition: background .2s ease;
+  }
+  #lda-cartas-app .lda-btn-sec:hover { background: rgba(123, 30, 43, .08); }
+  #lda-cartas-app .lda-err {
+    color: #7B1E2B;
+    font-size: 13.5px;
+    margin-top: 10px;
+    text-align: center;
+  }
+  #lda-cartas-app #c-resultado {
+    display: none;
+    margin: 0 auto;
+    max-width: 760px;
+    background: #FFFBF4;
+    border: 1px solid rgba(176, 141, 87, .42);
+    border-radius: 10px;
+    padding: 28px 28px 26px;
+    box-shadow: 0 2px 12px rgba(59, 36, 22, .04);
+  }
+  #lda-cartas-app #c-resultado h2 {
+    color: #7B1E2B;
+    font-style: italic;
+    font-weight: normal;
+    font-size: 22px;
+    margin: 38px 0 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(176, 141, 87, .42);
+    line-height: 1.3;
+    scroll-margin-top: 18px;
+  }
+  #lda-cartas-app #c-resultado h3 {
+    color: #8E4A45;
+    font-weight: normal;
+    font-size: 17.5px;
+    margin: 22px 0 8px;
+    line-height: 1.35;
+  }
+  #lda-cartas-app #c-resultado p {
+    margin: 0 0 15px;
+    font-size: 15.5px;
+    color: #4A3B34;
+    line-height: 1.8;
+    text-align: justify;
+  }
+  #lda-cartas-app .lda-intro {
+    border-left: 3px solid #7B1E2B;
+    padding: 12px 16px;
+    margin: 2px 0 20px;
+    font-size: 15.5px;
+    color: #3B2416;
+    background: rgba(250, 244, 232, .65);
+    border-radius: 0 6px 6px 0;
+  }
+  #lda-cartas-app .lda-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 14px 0 24px;
+    padding: 12px 14px;
+    border: 1px solid rgba(176, 141, 87, .35);
+    border-radius: 6px;
+    background: rgba(250, 244, 232, .52);
+  }
+  #lda-cartas-app .lda-toc-title {
+    width: 100%;
+    font-size: 12px;
+    color: #7A655A;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+  #lda-cartas-app .lda-toc a {
+    color: #7B1E2B;
+    text-decoration: none;
+    font-size: 12.8px;
+    padding: 4px 10px;
+    border: 1px solid rgba(123, 30, 43, .28);
+    border-radius: 999px;
+    background: #FFFFFF;
+    transition: background .2s ease;
+  }
+  #lda-cartas-app .lda-toc a:hover { background: rgba(123, 30, 43, .08); }
+  #lda-cartas-app .lda-quote {
+    margin: 26px 0 12px;
+    padding: 12px 0 12px 16px;
+    border-left: 3px solid #7B1E2B;
+    font-style: italic;
+    color: #3B2416;
+    font-size: 16.5px;
+    line-height: 1.68;
+  }
+  #lda-cartas-app .lda-actions {
+    text-align: center;
+    margin-top: 26px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(176, 141, 87, .3);
+  }
+  #lda-cartas-app .lda-foot {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 12.5px;
+    color: #7A655A;
+    font-style: italic;
+  }
+  #lda-cartas-app .lda-foot a { color: #7B1E2B; text-decoration: none; border-bottom: 1px dotted #7B1E2B; }
+  @media (max-width: 560px) {
+    #lda-cartas-app .lda-form-card,
+    #lda-cartas-app #c-resultado { padding: 20px 16px; }
+  }
+  @media print {
+    #lda-cartas-app .lda-actions,
+    #lda-cartas-app .lda-toc,
+    #lda-cartas-app .lda-form-card { display: none !important; }
+    #lda-cartas-app #c-resultado { border: 0; box-shadow: none; padding: 0; max-width: 100%; }
+  }
+  #lda-cartas-contenedor {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  #lda-cartas-contenedor input,
+  #lda-cartas-contenedor textarea,
+  #lda-cartas-contenedor select {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  #lda-cartas-app .lda-arcano-img {
+    display: block;
+    width: 120px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 10px;
+    border-radius: 10px;
+    border: 2px solid #c9a227;
+    box-shadow: 0 4px 14px rgba(59, 36, 22, 0.18);
+    cursor: zoom-in;
+  }
+  .lda-carta-grande {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(30, 18, 10, 0.88);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    cursor: zoom-out;
+  }
+  .lda-carta-grande img {
+    max-width: min(92vw, 520px);
+    max-height: 92vh;
+    width: auto;
+    height: auto;
+    border-radius: 14px;
+    border: 2px solid #c9a227;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+  }
+
+  /* Cabecera: ilustración a todo el ancho dentro de la tarjeta, como en Tu cielo sin título */
+  #lda-cartas-app label .opt { color: #6B574C; font-size: 13px; }
+  #lda-cartas-app .guia-rapida { border-left: 3px solid #7B1E2B; padding: 12px 16px; margin: 2px 0 20px; font-size: 15.5px; color: #3B2416; background: rgba(250, 244, 232, .65); border-radius: 0 6px 6px 0; }
+  #lda-cartas-app .guia-rapida .gr-titulo { display: block; color: #7B1E2B; font-style: italic; margin: 0 0 8px; }
+  #lda-cartas-app .guia-rapida ul { margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.65; }
+  #lda-cartas-app #c-resultado h2:first-child { margin-top: 0; }
+  #lda-cartas-app .sec-sub { display: block; font-style: normal; font-size: 13px; color: #6B574C; margin-top: 3px; }
+  #lda-cartas-app .indice { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 24px; padding: 12px 14px; border: 1px solid rgba(176, 141, 87, .35); border-radius: 6px; background: rgba(250, 244, 232, .52); }
+  #lda-cartas-app .indice span { color: #7B1E2B; font-size: 12.8px; padding: 4px 10px; border: 1px solid rgba(123, 30, 43, .28); border-radius: 999px; background: #FFFFFF; }
+  #lda-cartas-app .carta-grande { text-align: center; margin: 18px 0 20px; }
+  #lda-cartas-app .carta-grande img { display: block; width: min(320px, 82%); max-width: 100%; height: auto; margin: 0 auto; border: 2px solid #c9a227; border-radius: 10px; box-shadow: 0 4px 14px rgba(59, 36, 22, 0.18); cursor: zoom-in; }
+  #lda-cartas-app .carta-grande .pie { font-size: 12.5px; color: #7A655A; font-style: italic; margin-top: 8px; }
+  #lda-cartas-app .cartas-fila { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 11px; margin: 16px 0 18px; }
+  #lda-cartas-app .cartas-fila .carta-grande { margin: 0; }
+  #lda-cartas-app .cartas-fila .carta-grande img { width: min(220px, 100%); }
+  #lda-cartas-app .cuenta { background: rgba(176, 141, 87, .09); border-radius: 6px; padding: 13px 16px; margin: 14px 0 18px; font-size: 14.5px; color: #5A463B; border-left: 2px solid rgba(176, 141, 87, .55); line-height: 1.7; }
+  #lda-cartas-app .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin: 16px 0 18px; }
+  #lda-cartas-app .caja { border: 1px solid rgba(176, 141, 87, .45); border-radius: 6px; padding: 13px 14px; background: #FFFFFF; font-size: 14.5px; line-height: 1.65; color: #4A3B34; }
+  #lda-cartas-app .caja strong { display: block; color: #7B1E2B; font-weight: normal; font-style: italic; font-size: 15.5px; margin-bottom: 5px; }
+  #lda-cartas-app .pregunta { margin: 26px 0 12px; padding: 12px 0 12px 16px; border-left: 3px solid #7B1E2B; font-style: italic; color: #3B2416; font-size: 16.5px; line-height: 1.68; }
+  #lda-cartas-app .separador-carta { display: flex; align-items: center; gap: 14px; margin: 34px auto 4px; max-width: 420px; }
+  #lda-cartas-app .separador-carta::before, #lda-cartas-app .separador-carta::after { content: ""; flex: 1; border-top: 1px solid rgba(176, 141, 87, .5); }
+  #lda-cartas-app .separador-carta img { display: block; width: 46px; height: 62px; object-fit: cover; object-position: center 30%; border: 1px solid #B08D57; border-radius: 6px; box-shadow: 0 4px 12px rgba(59, 36, 22, .16); cursor: zoom-in; }
+  #lda-cartas-app .lda-actions .lda-btn { text-decoration: none; margin: 6px 5px 0; }
+  @media (max-width: 560px) {
+    #lda-cartas-app .dos { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div id="lda-cartas-contenedor">
+<div id="lda-cartas-app">
+  <form id="lda-cartas-form" class="lda-form-card" autocomplete="off" onsubmit="return false">
+
+    <div class="guia-rapida">
+      <span class="gr-titulo">Antes de empezar, en sencillo</span>
+      <ul>
+        <li>No es una tirada: nadie baraja ni saca cartas al azar. Es una cuenta con tu fecha, y tus cartas son siempre las mismas.</li>
+        <li>Solo necesitas tu fecha de nacimiento. Tu nombre y tus apellidos son opcionales: si los pones, también te leo la carta de tu nombre.</li>
+        <li>Todo se calcula en tu dispositivo. Tu fecha no se envía ni se guarda en ningún sitio.</li>
+      </ul>
+    </div>
+
+    <label for="c-fecha">Tu fecha de nacimiento</label>
+    <input id="c-fecha" type="date" autocomplete="off">
+    <div class="lda-hint">Día, mes y año. Nada más.</div>
+
+    <label for="c-nombre">Tu nombre <span class="opt">(opcional)</span></label>
+    <input id="c-nombre" type="text" autocomplete="given-name" placeholder="Ej. Marc">
+    <div class="lda-hint">Para saludarte y, si quieres, leer también su vibración.</div>
+
+    <label for="c-apellidos">Tus apellidos <span class="opt">(opcional)</span></label>
+    <input id="c-apellidos" type="text" autocomplete="family-name" placeholder="Ej. Delgado García">
+    <div class="lda-hint">Con tu nombre completo, la lectura de tu nombre sale entera.</div>
+
+    <div id="c-err" class="lda-err" role="alert"></div>
+    <div style="text-align:center;margin-top:26px">
+      <button type="button" class="lda-btn" id="c-btn">Descubrir mis cartas</button>
+    </div>
+      <div class="lda-foot">Creado con calma para <a href="https://apps.latidosdelalma.com" target="_blank" rel="noopener">apps.latidosdelalma.com</a> · Latidos del Alma</div>
+  </form>
+
+  <div id="c-resultado"></div>
+</div>
+</div>
+
+<script>
+(function () {
+  var ARCANOS = {
+    1: { n: "I · El Mago", d: "iniciativa creadora, ingenio despierto y capacidad de manifestar ideas con las propias manos" },
+    2: { n: "II · La Sacerdotisa", d: "intuición silenciosa, memoria interior y sabiduría que escucha antes de hablar" },
+    3: { n: "III · La Emperatriz", d: "creatividad fértil, cuidado generoso y talento para hacer crecer la belleza cotidiana" },
+    4: { n: "IV · El Emperador", d: "estructura firme, protección responsable y orden que da seguridad a los suyos" },
+    5: { n: "V · El Sumo Sacerdote", d: "guía ética, amor por la enseñanza y puente entre la tradición y la vida diaria" },
+    6: { n: "VI · Los Enamorados", d: "elección consciente desde el corazón, armonía en los vínculos y autenticidad afectiva" },
+    7: { n: "VII · El Carro", d: "determinación valiente, dirección clara y fuerza para avanzar pese a los vientos contrarios" },
+    8: { n: "VIII · La Justicia", d: "equilibrio sereno, honestidad directa y respeto profundo por lo que es justo" },
+    9: { n: "IX · El Ermitaño", d: "búsqueda interior lúcida, prudencia madura y lámpara propia en medio del ruido" },
+    10: { n: "X · La Rueda de la Fortuna", d: "comprensión de los ciclos, adaptabilidad y confianza ante los giros de la vida" },
+    11: { n: "XI · La Fuerza", d: "dominio amable del impulso, coraje tranquilo y ternura más poderosa que la dureza" },
+    12: { n: "XII · El Colgado", d: "capacidad de mirar desde otro ángulo, pausa fértil y entrega sin rendirse" },
+    13: { n: "XIII · La Muerte (Transformación)", d: "valor para soltar lo que ya cumplió su ciclo y renacer más ligero y verdadero" },
+    14: { n: "XIV · La Templanza", d: "alquimia paciente, sanación suave y don natural para mezclar opuestos en armonía" },
+    15: { n: "XV · El Diablo", d: "reconocimiento honesto del deseo, vitalidad intensa y libertad al romper ataduras viejas" },
+    16: { n: "XVI · La Torre", d: "liberación de estructuras falsas y despertar sincero hacia lo que sí es real" },
+    17: { n: "XVII · La Estrella", d: "esperanza serena, inspiración limpia y confianza silenciosa en tu camino" },
+    18: { n: "XVIII · La Luna", d: "sensibilidad profunda, imaginación fértil e intuición para cruzar zonas de sombra" },
+    19: { n: "XIX · El Sol", d: "claridad vital, alegría sencilla y calor humano que ilumina sin quemar" },
+    20: { n: "XX · El Juicio", d: "llamada interior a despertar, renovación profunda y reconciliación con la propia historia" },
+    21: { n: "XXI · El Mundo", d: "plenitud, integración de aprendizajes y conciencia amplia de formar parte de un todo" },
+    22: { n: "0 · El Loco", d: "espíritu libre, fe abierta en el viaje y frescura para comenzar de nuevo" }
+  };
+  var IMG = {1:'01-el-mago.jpg',2:'02-la-sacerdotisa.jpg',3:'03-la-emperatriz.jpg',4:'04-el-emperador.jpg',5:'05-el-hierofante.jpg',6:'06-los-enamorados.jpg',7:'07-el-carro.jpg',8:'11-la-justicia.jpg',9:'09-el-ermitano.jpg',10:'10-la-rueda.jpg',11:'08-la-fuerza.jpg',12:'12-el-colgado.jpg',13:'13-la-muerte.jpg',14:'14-la-templanza.jpg',15:'15-el-diablo.jpg',16:'16-la-torre.jpg',17:'17-la-estrella.jpg',18:'18-la-luna.jpg',19:'19-el-sol.jpg',20:'20-el-juicio.jpg',21:'21-el-mundo.jpg',22:'00-el-loco.jpg'};
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function sumaCifras(n) { return String(n).split('').reduce(function (a, b) { return a + Number(b); }, 0); }
+  function reduceTarot(n) { var x = n; while (x > 22) x = sumaCifras(x); return x === 0 ? 22 : x; }
+  function raiz(n) { var x = n; while (x > 9) x = sumaCifras(x); return x; }
+  function reduceMaestro(n) { var x = n; while (x > 9 && x !== 11 && x !== 22 && x !== 33) x = sumaCifras(x); return x; }
+  var LETRAS = { a:1,b:2,c:3,d:4,e:5,f:6,g:7,h:8,i:9,j:1,k:2,l:3,m:4,n:5,'ñ':5,o:6,p:7,q:8,r:9,s:1,t:2,u:3,v:4,w:5,x:6,y:7,z:8 };
+  var VIBRACIONES = {
+    1:'iniciativa, independencia y ganas de abrir camino con tu propio paso',
+    2:'sensibilidad, escucha y talento para unir sin hacer ruido',
+    3:'expresión, alegría y una palabra que llega y se queda',
+    4:'orden, constancia y manos que construyen para que dure',
+    5:'movimiento, curiosidad y necesidad de aire y de cambio',
+    6:'cuidado, vínculo y responsabilidad afectiva con los tuyos',
+    7:'búsqueda interior, estudio y una verdad que no se conforma con la superficie',
+    8:'fuerza práctica, ambición sana y capacidad de sostener lo material',
+    9:'compasión, mirada amplia y ganas de dejar el mundo un poco mejor',
+    11:'intuición alta e inspiración que pide canal y calma para no quemarse',
+    22:'visión grande con pies en la tierra: construir algo que sirva a mucha gente',
+    33:'cuidado elevado y enseñanza desde el ejemplo, sin teatro'
+  };
+  function vibracionNombre(texto) {
+    var limpio = texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    var total = 0, vocales = 0, consonantes = 0, detalle = [];
+    for (var i = 0; i < limpio.length; i++) {
+      var letra = limpio[i];
+      if (!LETRAS[letra]) continue;
+      total += LETRAS[letra];
+      if ('aeiou'.indexOf(letra) !== -1) vocales += LETRAS[letra]; else consonantes += LETRAS[letra];
+      detalle.push(letra.toUpperCase() + ' ' + LETRAS[letra]);
+    }
+    return { total: total, vibracion: reduceMaestro(total), vocales: reduceMaestro(vocales), vocalesBruto: vocales,
+      consonantes: reduceMaestro(consonantes), consonantesBruto: consonantes, detalle: detalle.join(' · ') };
+  }
+  function separadorHTML(num) {
+    return '<div class="separador-carta" aria-hidden="true"><img src="../arcanos/finales/' + IMG[num] + '" alt="" loading="eager" title="Toca para verla en grande" onclick="ldaCartaGrande(this)"></div>';
+  }
+
+  if (!window.ldaCartaGrande) {
+    window.ldaCartaGrande = function (img) {
+      var fondo = document.createElement('div');
+      fondo.className = 'lda-carta-grande';
+      fondo.setAttribute('role', 'dialog');
+      fondo.setAttribute('aria-label', img.alt || 'Carta en grande');
+      var grande = document.createElement('img');
+      grande.src = img.src; grande.alt = img.alt || '';
+      fondo.appendChild(grande);
+      function cerrar() { document.removeEventListener('keydown', tecla); if (fondo.parentNode) fondo.parentNode.removeChild(fondo); }
+      function tecla(e) { if (e.key === 'Escape') cerrar(); }
+      fondo.addEventListener('click', cerrar);
+      document.addEventListener('keydown', tecla);
+      document.body.appendChild(fondo);
+    };
+  }
+
+  function cartaHTML(num, pie) {
+    var arc = ARCANOS[num];
+    return '<div class="carta-grande"><img src="../arcanos/finales/' + IMG[num] + '" alt="' + esc(arc.n) + '" loading="eager" title="Toca para verla en grande" onclick="ldaCartaGrande(this)">' +
+      (pie ? '<div class="pie">' + pie + '</div>' : '') + '</div>';
+  }
+
+  function signoDe(d, m) {
+    var limites = [
+      [19, 'Capricornio', 15], [18, 'Acuario', 17], [20, 'Piscis', 18],
+      [19, 'Aries', 4], [20, 'Tauro', 5], [20, 'Géminis', 6],
+      [22, 'Cáncer', 7], [22, 'Leo', 11], [22, 'Virgo', 9],
+      [22, 'Libra', 8], [21, 'Escorpio', 13], [21, 'Sagitario', 14], [31, 'Capricornio', 15]
+    ];
+    var fila = limites[m - 1];
+    if (d <= fila[0]) return { nombre: fila[1], arcano: fila[2] };
+    var sig = limites[m];
+    return { nombre: sig[1], arcano: sig[2] };
+  }
+
+  function bloqueRol(titulo, sub, num, parrafos, luz, sombra, pregunta, gesto) {
+    var arc = ARCANOS[num];
+    var html = '<h2>' + titulo + '<span class="sec-sub">' + sub + '</span></h2>';
+    html += cartaHTML(num, 'Toca la carta para verla en grande');
+    parrafos.forEach(function (p) { html += '<p>' + p + '</p>'; });
+    html += '<div class="dos"><div class="caja"><strong>Su luz</strong>' + luz + '</div>' +
+      '<div class="caja"><strong>Su cuidado</strong>' + sombra + '</div></div>';
+    html += '<p class="pregunta">Para quedarte pensando: ' + pregunta + '</p>';
+    html += '<p><strong>Un gesto pequeño:</strong> ' + gesto + '</p>';
+    return html;
+  }
+
+  function calcular() {
+    var fecha = $('c-fecha').value;
+    var nombre = $('c-nombre').value.trim();
+    var apellidos = $('c-apellidos').value.trim();
+    var nombreCompleto = (nombre + ' ' + apellidos).trim();
+    var err = $('c-err');
+    if (!fecha) { err.textContent = 'Pon tu fecha de nacimiento y las cartas hacen el resto.'; return; }
+    var partes = fecha.split('-').map(Number);
+    var Y = partes[0], M = partes[1], D = partes[2];
+    var prueba = new Date(Y, M - 1, D);
+    if (prueba.getFullYear() !== Y || prueba.getMonth() !== M - 1 || prueba.getDate() !== D) {
+      err.textContent = 'Esa fecha no parece real. Revísala y prueba otra vez.'; return;
+    }
+    err.textContent = '';
+    var saludo = nombre ? esc(nombre.split(/\s+/)[0]) : '';
+    var quien = saludo ? saludo + ', ' : '';
+
+    var cifras = (String(D).padStart(2, '0') + String(M).padStart(2, '0') + String(Y)).split('').map(Number);
+    var sumaBruta = cifras.reduce(function (a, b) { return a + b; }, 0);
+    var persNum = reduceTarot(sumaBruta);
+    var almaNum = raiz(persNum);
+    var cadena = [persNum];
+    if (persNum > 9) { var inter = sumaCifras(persNum); if (inter !== almaNum) cadena.push(inter); cadena.push(almaNum); }
+    var pers = ARCANOS[persNum], alma = ARCANOS[almaNum];
+
+    var familia = [];
+    for (var i = 1; i <= 22; i++) if (raiz(i) === almaNum) familia.push(i);
+    var ocultos = familia.filter(function (n) { return cadena.indexOf(n) === -1; });
+
+    var signo = signoDe(D, M);
+    var signoArc = ARCANOS[signo.arcano];
+
+    var yNow = new Date().getFullYear();
+    var anios = [yNow, yNow + 1, yNow + 2].map(function (y, idx) {
+      var bruto = D + M + sumaCifras(y);
+      var num = reduceTarot(bruto);
+      return { y: y, bruto: bruto, num: num, arc: ARCANOS[num],
+        etiqueta: idx === 0 ? 'este año' : (idx === 1 ? 'el año que viene' : 'dentro de dos años') };
+    });
+
+    var html = '';
+    html += '<h2>Tus cartas guía<span class="sec-sub">El mazo del taller, leído con calma</span></h2>';
+    html += '<div class="indice"><span>Personalidad</span><span>Alma</span><span>Constelación</span><span>Carta del signo</span>' + (nombreCompleto ? '<span>Tu nombre</span>' : '') + '<span>Tres años</span></div>';
+    html += '<p>' + quien + 'imagina que entras en el taller y sobre la mesa de trabajo hay cinco cartas puestas boca arriba, esperándote. No las ha sacado nadie al azar y no predicen nada: salen de tu fecha de nacimiento, como sale tu Camino de Vida, y te acompañan siempre. Son espejos. Cada una te mira desde un ángulo distinto de la misma persona, y juntas cuentan una historia que ya conoces, aunque quizá nunca la habías visto ordenada así.</p>';
+    html += '<p>Y te lo digo con honestidad, como todo en esta casa: este método es moderno. Lo popularizó Mary K. Greer dentro del tarot evolutivo, publicado desde los años ochenta, uniendo numerología y arcanos mayores. No es sabiduría milenaria ni falta que hace. La cuenta pone el esqueleto; las cartas y la voz son del taller. En el tarot evolutivo se lee así: la carta señala, quien camina eres tú.</p>';
+
+    html += '<h3>Cómo sale tu cuenta, con tus números</h3>';
+    html += '<div class="cuenta">Sumamos las cifras de tu fecha una a una: ' + cifras.join(' + ') + ' = <strong>' + sumaBruta + '</strong>.';
+    if (sumaBruta > 22) html += ' Como pasa de 22, volvemos a sumar sus cifras y llegamos a <strong>' + persNum + '</strong>.';
+    html += ' Ese número es tu Carta de Personalidad: <strong>' + pers.n + '</strong>.';
+    if (persNum > 9) html += ' Al reducirlo a una sola cifra sale <strong>' + almaNum + '</strong>, tu Carta del Alma: <strong>' + alma.n + '</strong>.';
+    else html += ' Como ya es una sola cifra, tu Carta del Alma es la misma: <strong>' + alma.n + '</strong>.';
+    html += '<br>Para cada año hacemos la misma cuenta cambiando tu año de nacimiento por el año en curso, y la carta del año se cuenta de cumpleaños a cumpleaños, como lo hace Greer: entra el día de tu cumpleaños y te acompaña hasta el siguiente.</div>';
+
+    html += bloqueRol('Tu Carta de Personalidad', pers.n + ' · lo que se ve de ti', persNum, [
+      'Esta es la carta que la gente ve cuando te conoce, la forma en que te mueves por el mundo y las herramientas que te salen sin pensar. En tu caso es <strong>' + pers.n + '</strong>, que habla de ' + pers.d + '. No es un disfraz ni una pose: es tu manera natural de estar, la que tus amigos describirían si les preguntaran cómo eres sin darles tiempo a pensar.',
+      'Léela como el oficio visible de tu vida. Cuando esta carta está bien vivida, las cosas fluyen y la gente confía; cuando se tuerce, es también por donde más se te nota el cansancio. Por eso conviene conocerla: no para cambiarla, que no estás roto, sino para saber qué ajuste pide cuando algo chirría.'
+    ],
+    'Cuando la vives en luz, tu ' + pers.d + ' se nota en todo lo que tocas y la gente lo agradece sin saber nombrarlo.',
+    'Su cuidado es el exceso de lo mismo: la virtud que se pasa de rosca se vuelve carga. Si te reconoces forzando, para y respira antes de seguir.',
+    '¿En qué momento de tu vida esta carta te ha salvado sin que te dieras cuenta?',
+    'esta semana, haz una cosa pequeña y deliberada desde esta carta, como quien afila su herramienta favorita antes de trabajar.');
+
+    html += bloqueRol('Tu Carta del Alma', alma.n + ' · lo que late cuando nadie mira', almaNum, [
+      'Debajo de la personalidad hay otra capa, más callada: lo que te mueve por dentro cuando no hay público ni prisa. Tu Carta del Alma es <strong>' + alma.n + '</strong>, que habla de ' + alma.d + '. Es el tema de fondo de tu vida, el que vuelve una y otra vez disfrazado de trabajos, personas y decisiones distintas.',
+      'Esta carta no se exhibe, se habita. A veces la personalidad y el alma tiran en direcciones que parecen contrarias, y ahí nacen muchas de nuestras incomodidades: por fuera funcionas de una manera y por dentro necesitas otra. Nombrarla ya ordena, porque dejas de pelearte contigo y empiezas a escucharte.'
+    ],
+    'En luz, tu alma te da brújula: ' + alma.d + ' como norte silencioso que te devuelve a ti cuando te pierdes.',
+    'Su cuidado es esconderla demasiado tiempo. Lo que late y no se atiende acaba pidiendo sitio a gritos, en el cuerpo o en el ánimo.',
+    'Si tu alma pudiera pedirte una sola cosa este año, ¿cuál sería?',
+    'regálate diez minutos sin pantalla, en silencio, y escucha qué te pide esta carta. Sin resolver nada, solo escuchar.');
+
+    if (persNum === almaNum) {
+      html += '<p><strong>La misma carta dos veces.</strong> Tu Personalidad y tu Alma coinciden en <strong>' + pers.n + '</strong>, y eso tiene su lectura: lo que se ve fuera y lo que late dentro apuntan al mismo sitio. Es una coherencia poco común, un don de una pieza. Su riesgo también es claro: al no haber contraste entre capas, cuando esta energía se bloquea se bloquea todo a la vez, y cuesta encontrar otra puerta. Por eso tu carta oculta, la que viene ahora, importa tanto en tu caso.</p>';
+    }
+    if (cadena.length === 3) {
+      html += '<p><strong>Tu cadena de tres cartas.</strong> Tu cuenta pasa por <strong>' + ARCANOS[cadena[0]].n + '</strong>, luego <strong>' + ARCANOS[cadena[1]].n + '</strong> y al final <strong>' + ARCANOS[cadena[2]].n + '</strong>. Greer lee la del medio como carta maestra intermedia: el puente entre cómo te muestras y lo que eres en el fondo.</p>';
+    }
+
+    html += separadorHTML(ocultos.length ? ocultos[0] : almaNum);
+    html += '<h2>Tu constelación y tu carta maestra<span class="sec-sub">La familia de tus cartas, y la hermana que te enseña</span></h2>';
+    html += '<p>Los arcanos que comparten raíz forman una familia, una constelación que te acompaña toda la vida. La tuya es la del <strong>' + almaNum + '</strong>: ' + familia.map(function (n) { return '<strong>' + ARCANOS[n].n + '</strong>'; }).join(' y ') + '. Misma raíz, distinto rostro: una misma lección contada en dos o tres idiomas.</p>';
+    if (ocultos.length) {
+      ocultos.forEach(function (num) {
+        var arc = ARCANOS[num];
+        html += cartaHTML(num, 'Tu factor oculto · toca para verla en grande');
+        html += '<p>De tu familia hay una carta que tu cuenta no alcanza: <strong>' + arc.n + '</strong>, que habla de ' + arc.d + '. Greer la llama el factor oculto, y la lee como sombra en la juventud que se vuelve maestra con los años. Es la lección que no elegiste y que la vida te pone delante a través de personas, circunstancias y algún que otro tropiezo que luego resulta ser un regalo.</p>';
+        html += '<p>No es un castigo ni una carta mala, que en este mazo no hay cartas malas, hay cartas incómodas. Es la hermana que no sale en la foto familiar pero que más te ha enseñado. Cuando la miras de frente, deja de perseguirte por detrás.</p>';
+        html += '<div class="dos"><div class="caja"><strong>Su luz</strong>Integrada, te regala ' + arc.d + ' como sabiduría ganada, no heredada. Es tu madurez en estado puro.</div>' +
+          '<div class="caja"><strong>Su cuidado</strong>Sin mirar, se repite: las mismas situaciones con distintas caras hasta que aprendes a reconocer el patrón.</div></div>';
+        html += '<p class="pregunta">Para quedarte pensando: ¿qué situación se te ha repetido en la vida hasta que por fin la entendiste?</p>';
+        html += '<p><strong>Un gesto pequeño:</strong> escribe en un papel una lección que esta carta ya te enseñó y guárdala donde la veas. Reconocerla es empezar a honrarla.</p>';
+      });
+    } else {
+      html += '<p>En tu caso, tu cuenta alcanza todas las cartas de tu constelación, así que no tienes factor oculto: tu familia de cartas está completa y a la vista. Lo que eres, lo que late y lo que te enseña vienen en el mismo paquete, sin hermanas escondidas. Tu trabajo no es descubrir una carta tapada, sino vivir las tuyas con conciencia.</p>';
+    }
+
+    html += separadorHTML(signo.arcano);
+    html += bloqueRol('La carta de tu signo', signo.nombre + ' · ' + signoArc.n, signo.arcano, [
+      'Cada signo del zodiaco tiene su arcano mayor, en la correspondencia que fijó la Golden Dawn. Tú naciste bajo <strong>' + signo.nombre + '</strong>, y tu carta de signo es <strong>' + signoArc.n + '</strong>, que habla de ' + signoArc.d + '. Es el clima de nacimiento que compartes con toda la gente de tu signo, el telón de fondo sobre el que tu carta personal hace su obra.',
+      'Léela junto a las anteriores: tu signo pone el escenario, tu Personalidad pone el personaje y tu Alma pone el argumento. Cuando las tres se entienden, la vida se siente menos como una lucha y más como una obra que va encontrando su ritmo.'
+    ],
+    'En luz, tu signo te presta ' + signoArc.d + ' como don de cuna, algo que te sale sin esfuerzo desde niño o niña.',
+    'Su cuidado es el piloto automático: lo que viene de serie a veces no se revisa nunca, y también merece su ajuste de vez en cuando.',
+    '¿Qué rasgo de tu signo reconoces en ti desde siempre, para bien y para mal?',
+    'esta semana, usa a propósito el don de tu signo en algo concreto, como quien estrena herramienta vieja con respeto.');
+
+
+    if (nombreCompleto) {
+      var vn = vibracionNombre(nombreCompleto);
+      if (vn.total > 0) {
+        var arcNombreNum = reduceTarot(vn.total);
+        var arcNombre = ARCANOS[arcNombreNum];
+        html += separadorHTML(arcNombreNum);
+        html += '<h2>Tu nombre también tiene carta<span class="sec-sub">' + esc(nombreCompleto) + ' · ' + arcNombre.n + '</span></h2>';
+        html += '<p>Tu fecha te da las cartas con las que naces, pero tu nombre es la palabra que te llama cada día, la que firmas, la que oyes cuando alguien te busca y la que queda escrita cuando ya no estás en la habitación. En numerología pitagórica cada letra tiene un número, del 1 al 9, y al sumar tu nombre completo sale una vibración: no una sentencia sobre quién eres, sino el tono con el que tu nombre suena en el mundo. Y te lo digo claro, como todo aquí: es un método moderno de numerología, un espejo para mirarte, no una verdad cerrada sobre ti.</p>';
+        html += '<div class="cuenta">Tu cuenta, letra a letra: ' + vn.detalle + '.<br>La suma de tu nombre completo da <strong>' + vn.total + '</strong>, que se reduce a vibración <strong>' + vn.vibracion + '</strong>. Tus vocales suman ' + vn.vocalesBruto + ' y se reducen a <strong>' + vn.vocales + '</strong>; tus consonantes suman ' + vn.consonantesBruto + ' y se reducen a <strong>' + vn.consonantes + '</strong>. Y llevando la suma total a los arcanos mayores, tu nombre cae en el <strong>' + arcNombreNum + '</strong>: <strong>' + arcNombre.n + '</strong>.</div>';
+        html += cartaHTML(arcNombreNum, 'El arcano de tu nombre · toca para verla en grande');
+        html += '<p>El arcano de tu nombre es <strong>' + arcNombre.n + '</strong>, que habla de ' + arcNombre.d + '. Léelo como la firma invisible que dejas: no lo que haces un día suelto, sino el sabor que queda cuando la gente pronuncia tu nombre y piensa en ti. A veces coincide con tu carta de nacimiento y todo suena en la misma nota; otras veces añade un matiz distinto, como un instrumento que entra en la canción y cambia el color sin cambiar la melodía.</p>';
+        html += '<p>Tu vibración completa es el <strong>' + vn.vibracion + '</strong>: ' + VIBRACIONES[vn.vibracion] + '. Es el número que resume cómo se presenta tu nombre entero, nombre y apellidos juntos, con la herencia de tu familia y tu manera propia de llevarla. Porque los apellidos no son un adorno: traen casa, historia y gente que vino antes, y tu nombre de pila pone tu paso encima de ese camino.</p>';
+        html += '<div class="dos"><div class="caja"><strong>Tus vocales · ' + vn.vocales + ' · lo que deseas</strong>Las vocales se leen como el alma del nombre, lo que late por dentro y lo que de verdad te mueve aunque no siempre lo digas. En ti hablan de ' + VIBRACIONES[vn.vocales] + '. Es tu deseo de fondo, la parte que se reconoce en silencio cuando algo te toca de verdad.</div>' +
+          '<div class="caja"><strong>Tus consonantes · ' + vn.consonantes + ' · cómo te muestras</strong>Las consonantes se leen como la expresión, la forma visible de presentarte y de trabajar en el mundo. En ti hablan de ' + VIBRACIONES[vn.consonantes] + '. Es lo que la gente percibe primero de ti, tu manera de estar y de hacer.</div></div>';
+        html += '<p>Si tus vocales y tus consonantes se parecen, por dentro y por fuera suenas parecido, y eso da una sensación de coherencia que la gente nota. Si tiran a sitios distintos, no es un problema: es tu riqueza. Deseas una cosa y te muestras de otra manera, y aprender a escuchar ambas voces es parte de tu ajuste, como afinar dos cuerdas que tienen que sonar juntas.</p>';
+        html += '<div class="dos"><div class="caja"><strong>Su luz</strong>Cuando vives tu nombre en luz, ' + arcNombre.d + ' se nota en tu firma, en tu palabra y en la confianza que dejas al pasar.</div>' +
+          '<div class="caja"><strong>Su cuidado</strong>Su cuidado es no quedarte atrapado en la etiqueta de tu nombre ni en lo que tu familia esperaba de ti. Tu nombre te acompaña, no te encierra.</div></div>';
+        html += '<p class="pregunta">Para quedarte pensando: cuando oyes tu nombre completo en voz alta, ¿te suena a ti o te suena a quien esperan que seas?</p>';
+        html += '<p><strong>Un gesto pequeño:</strong> escribe tu nombre completo a mano, despacio, como quien firma algo importante, y míralo un momento. Debajo, escribe una palabra que quieras que tu nombre signifique a partir de ahora. Esa palabra también forma parte de tu carta.</p>';
+      }
+    }
+    html += separadorHTML(anios[0].num);
+    html += '<h2>Tus próximos tres años<span class="sec-sub">Una carta por año, de cumpleaños a cumpleaños</span></h2>';
+    html += '<p>La carta del año no adivina lo que va a pasar: propone un tema, una palabra para llevar durante doce meses. Se cuenta de cumpleaños a cumpleaños, así que la tuya cambia el día que cumples años, no el 1 de enero. Aquí tienes tu ciclo de tres años, contado como una historia: aprender, practicar y recoger.</p>';
+    html += '<div class="cartas-fila">' + anios.map(function (a) {
+      return cartaHTML(a.num, a.y + ' · ' + a.etiqueta + '<br>' + a.arc.n);
+    }).join('') + '</div>';
+    anios.forEach(function (a, idx) {
+      var apertura = idx === 0 ? 'Este año te acompaña' : (idx === 1 ? 'El año que viene entra' : 'Y dentro de dos años llega');
+      html += '<h3>' + a.y + ' · ' + a.etiqueta + ' · ' + a.arc.n + '</h3>';
+      html += '<p>' + apertura + ' <strong>' + a.arc.n + '</strong>, que habla de ' + a.arc.d + '. Tu cuenta: día y mes de tu cumpleaños más las cifras de ' + a.y + ' suman ' + a.bruto + ', que se reduce a ' + a.num + '. Como tema del año, léelo como una invitación: la vida te va a poner delante situaciones donde esta energía sea la respuesta, y reconocerla a tiempo ahorra muchos rodeos.</p>';
+      html += '<div class="dos"><div class="caja"><strong>Su luz este año</strong>Si la vives en luz, ' + a.arc.d + ' se convierte en tu aliada: las decisiones se ordenan solas alrededor de ese tema.</div>' +
+        '<div class="caja"><strong>Su cuidado</strong>Si la ignoras, el tema vuelve por la puerta de atrás, en forma de fricción o de cansancio. No es amenaza, es insistencia amable.</div></div>';
+      html += '<p class="pregunta">Para quedarte pensando: ¿dónde está ya apareciendo este tema en tu vida, aunque sea en pequeño?</p>';
+    });
+    html += '<p><strong>La historia de tus tres años:</strong> ' + anios[0].y + ' te pide ' + anios[0].arc.d + '; ' + anios[1].y + ' te pide ' + anios[1].arc.d + '; y ' + anios[2].y + ' te pide ' + anios[2].arc.d + '. No son tres años sueltos, es un ciclo que respira: lo que siembras en el primero lo practicas en el segundo y lo recoges en el tercero.</p>';
+
+    html += '<h2>Tu retrato en una frase<span class="sec-sub">Y un gesto para cerrar</span></h2>';
+    html += '<p>' + quien + 'tu retrato queda así: por fuera, <strong>' + pers.n + '</strong>; por dentro, <strong>' + alma.n + '</strong>' +
+      (ocultos.length ? '; tu maestra escondida, <strong>' + ocultos.map(function (n) { return ARCANOS[n].n; }).join(' y ') + '</strong>' : '') +
+      '; tu signo te presta <strong>' + signoArc.n + '</strong>, y este año caminas con <strong>' + anios[0].arc.n + '</strong>. Cinco espejos, una sola persona. Ninguna carta te encierra ni te sentencia: te señalan por dónde respiras mejor.</p>';
+    html += '<p>Porque no estás roto, solo necesitas un ajuste. Y a veces el ajuste empieza por mirarte en el espejo correcto.</p>';
+    html += '<p><strong>El gesto de cierre:</strong> toca la carta que más te haya tocado, mírala en grande un minuto en silencio y quédate con la primera frase que te venga. Esa frase es tuya, no del mazo. Guárdala.</p>';
+
+    var textoWa = 'Mis cartas guía de Latidos del Alma: Personalidad ' + pers.n + ', Alma ' + alma.n +
+      (ocultos.length ? ', carta maestra ' + ocultos.map(function (n) { return ARCANOS[n].n; }).join(' y ') : '') +
+      ', signo ' + signoArc.n + ' y este año ' + anios[0].arc.n + '. Descubre las tuyas gratis: https://apps.latidosdelalma.com/#cartas';
+    html += '<div class="lda-actions">' +
+      '<a class="lda-btn" href="https://wa.me/?text=' + encodeURIComponent(textoWa) + '" target="_blank" rel="noopener">Compartir por WhatsApp</a>' +
+      '<button class="lda-btn-sec" id="c-otra" type="button">Mirar otra fecha</button></div>';
+    html += '<div class="lda-foot">Creado con calma para <a href="https://apps.latidosdelalma.com" target="_blank" rel="noopener">apps.latidosdelalma.com</a> · Latidos del Alma</div>';
+
+    var res = $('c-resultado');
+    res.innerHTML = html;
+    $('lda-cartas-form').style.display = 'none';
+    res.style.display = 'block';
+    res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var otra = $('c-otra');
+    if (otra) otra.addEventListener('click', function () {
+      res.style.display = 'none';
+      res.innerHTML = '';
+      $('lda-cartas-form').style.display = '';
+      $('lda-cartas-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      $('c-fecha').focus();
+    });
+  }
+
+  $('c-btn').addEventListener('click', calcular);
+  $('c-fecha').addEventListener('keydown', function (e) { if (e.key === 'Enter') calcular(); });
+
+  var raizEl = $('lda-cartas-contenedor');
+  ['copy', 'cut', 'contextmenu', 'dragstart'].forEach(function (ev) {
+    raizEl.addEventListener(ev, function (e) {
+      var t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) return;
+      e.preventDefault();
+    });
+  });
+})();
+</script>
+
+</body></html>
