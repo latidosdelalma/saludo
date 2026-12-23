@@ -454,6 +454,73 @@
     #lda-cielo-app .lda-form-card { display: none !important; }
     #lda-cielo-app #lda-resultado { border: 0; box-shadow: none; padding: 0; max-width: 100%; }
   }
+  /* Ampliación añadida: compatibilidad (solo estilos nuevos) */
+  #lda-cielo-app .lda-compat-form {
+    background: rgba(250, 244, 232, .65);
+    border: 1px solid rgba(176, 141, 87, .35);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin: 18px 0;
+  }
+  #lda-cielo-app .lda-compat-form label {
+    display: block;
+    margin: 14px 0 6px;
+    font-size: 14px;
+    color: #5A463B;
+  }
+  #lda-cielo-app .lda-compat-form label:first-child { margin-top: 0; }
+  #lda-cielo-app .lda-compat-form input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 13px;
+    border: 1px solid rgba(176, 141, 87, .55);
+    border-radius: 10px;
+    background: #FFFDF8;
+    color: #3E2F28;
+    font-size: 16px;
+    font-family: inherit;
+  }
+  #lda-cielo-app .lda-compat-form input:focus {
+    outline: 2px solid rgba(123, 30, 43, .35);
+    border-color: #7B1E2B;
+  }
+  #lda-cielo-app .lda-compat-form select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 13px;
+    border: 1px solid rgba(176, 141, 87, .55);
+    border-radius: 10px;
+    background: #FFFDF8;
+    color: #3E2F28;
+    font-size: 16px;
+    font-family: inherit;
+  }
+  #lda-cielo-app .lda-compat-persona {
+    border-top: 1px dashed rgba(176, 141, 87, .55);
+    padding-top: 16px;
+    margin-top: 16px;
+  }
+  #lda-cielo-app .lda-compat-persona:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+  #lda-cielo-app .lda-compat-persona-titulo {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: #7B1E2B;
+    margin-bottom: 4px;
+  }
+  /* Protección añadida: texto no seleccionable (los campos sí) */
+  #lda-cielo-contenedor {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  #lda-cielo-contenedor input,
+  #lda-cielo-contenedor textarea,
+  #lda-cielo-contenedor select {
+    -webkit-user-select: text;
+    user-select: text;
+  }
 </style>
 
 <div id="lda-cielo-contenedor">
@@ -1615,6 +1682,349 @@
 
   const fmtNum = n => n.toLocaleString('es-ES');
 
+
+  // =========================================================
+  // AMPLIACIÓN AÑADIDA: TU CIELO HOY + COMPATIBILIDAD
+  // (bloque nuevo; no modifica ninguna sección anterior)
+  // =========================================================
+  // Protección añadida: el texto de la lectura no se puede seleccionar ni copiar,
+  // para que quien quiera volver a verla regrese a la página. Los campos del
+  // formulario sí se pueden usar con normalidad.
+  (function () {
+    var cont = document.getElementById('lda-cielo-contenedor');
+    if (!cont) return;
+    ['copy', 'cut', 'contextmenu', 'dragstart'].forEach(function (ev) {
+      cont.addEventListener(ev, function (e) {
+        var t = e.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) return;
+        e.preventDefault();
+      });
+    });
+  })();
+  function ldaSignoDe(lon) { return SIGNOS[Math.floor(norm360(lon) / 30)]; }
+  function ldaGradoDe(lon) { return (norm360(lon) % 30).toFixed(1).replace('.', ','); }
+  function ldaEscapar(s) {
+    return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  const LDA_ASPECTOS = [
+    { n: 'Conjunción', deg: 0, tono: 'intensifica' },
+    { n: 'Sextil', deg: 60, tono: 'suave' },
+    { n: 'Cuadratura', deg: 90, tono: 'tension' },
+    { n: 'Trígono', deg: 120, tono: 'fluido' },
+    { n: 'Oposición', deg: 180, tono: 'espejo' }
+  ];
+  function ldaAspectoEntre(lonA, lonB, orbeMax) {
+    const d = angDist(lonA, lonB);
+    let mejor = null;
+    for (const ad of LDA_ASPECTOS) {
+      const orbe = Math.abs(d - ad.deg);
+      if (orbe <= orbeMax && (!mejor || orbe < mejor.orbe)) mejor = { tipo: ad.n, tono: ad.tono, orbe: orbe };
+    }
+    return mejor;
+  }
+  const LDA_TRANSITO_TEMA = {
+    Sol: 'la luz del día pone el foco en',
+    Luna: 'el clima emocional de hoy toca',
+    Mercurio: 'las conversaciones y los mensajes de hoy mueven',
+    Venus: 'el cariño y el gusto por lo bonito hoy acarician',
+    Marte: 'el empuje y las ganas de actuar hoy empujan',
+    'Júpiter': 'una puerta de confianza y crecimiento hoy se abre sobre',
+    Saturno: 'la paciencia y la responsabilidad hoy piden orden en'
+  };
+  const LDA_TRANSITO_TONO = {
+    intensifica: 'Se nota con fuerza: es un tema protagonista de hoy, para bien si lo miras de frente.',
+    suave: 'Fluye si le das una pequeña oportunidad: un gesto sencillo basta para aprovecharlo.',
+    fluido: 'Llega con facilidad y buen ánimo: día amable para este asunto.',
+    tension: 'Puede sentirse como un pequeño roce o prisa: respira antes de responder y no lo fuerces.',
+    espejo: 'Otra persona puede hacerte de espejo en este tema: escucha lo que te devuelve sin tomarlo como ataque.'
+  };
+  function ldaCieloHoyHTML(planetasNatales, ahora, diaPersonal) {
+    const jdAhora = julianDay(ahora.getUTCFullYear(), ahora.getUTCMonth() + 1, ahora.getUTCDate(),
+      ahora.getUTCHours() + ahora.getUTCMinutes() / 60 + ahora.getUTCSeconds() / 3600);
+    const dAhora = jdAhora - 2451543.5;
+    const transitos = [
+      { nombre: 'Sol', lon: sunLongitude(dAhora) },
+      { nombre: 'Luna', lon: moonLongitude(dAhora) },
+      { nombre: 'Mercurio', lon: planetGeoLon('Mercurio', dAhora) },
+      { nombre: 'Venus', lon: planetGeoLon('Venus', dAhora) },
+      { nombre: 'Marte', lon: planetGeoLon('Marte', dAhora) },
+      { nombre: 'Júpiter', lon: planetGeoLon('Júpiter', dAhora) },
+      { nombre: 'Saturno', lon: planetGeoLon('Saturno', dAhora) }
+    ];
+    const solHoy = transitos[0], lunaHoy = transitos[1];
+    const elongHoy = norm360(lunaHoy.lon - solHoy.lon);
+    const illumHoy = Math.round(((1 - cosD(elongHoy)) / 2) * 100);
+    let faseHoy = 'Luna nueva';
+    if (elongHoy >= 15 && elongHoy < 75) faseHoy = 'Luna creciente';
+    else if (elongHoy >= 75 && elongHoy < 105) faseHoy = 'cuarto creciente';
+    else if (elongHoy >= 105 && elongHoy < 165) faseHoy = 'Luna gibosa creciente';
+    else if (elongHoy >= 165 && elongHoy < 195) faseHoy = 'Luna llena';
+    else if (elongHoy >= 195 && elongHoy < 255) faseHoy = 'Luna gibosa menguante';
+    else if (elongHoy >= 255 && elongHoy < 285) faseHoy = 'cuarto menguante';
+    else if (elongHoy >= 285 && elongHoy <= 345) faseHoy = 'Luna menguante';
+    const objetivos = planetasNatales.filter(p => ['Sol', 'Luna', 'Ascendente', 'Venus', 'Marte'].includes(p.nombre));
+    const contactos = [];
+    transitos.forEach(t => {
+      objetivos.forEach(n => {
+        const orbeMax = (t.nombre === 'Luna' || t.nombre === 'Sol') ? 7 : 5;
+        const asp = ldaAspectoEntre(t.lon, n.lon, orbeMax);
+        if (asp) contactos.push({ t: t, n: n, asp: asp });
+      });
+    });
+    contactos.sort((a, b) => a.asp.orbe - b.asp.orbe);
+    const contactosHTML = contactos.length
+      ? '<ul class="lda-aspect-list">' + contactos.slice(0, 6).map(c =>
+          '<li><strong>' + c.t.nombre + ' de hoy en ' + ldaSignoDe(c.t.lon).n + ' en ' + c.asp.tipo.toLowerCase() +
+          ' con tu ' + c.n.nombre + ' natal</strong> (orbe ' + c.asp.orbe.toFixed(1).replace('.', ',') + '°): ' +
+          LDA_TRANSITO_TEMA[c.t.nombre] + ' <em>' + PLANETA_TEMA[c.n.nombre] + '</em>. ' + LDA_TRANSITO_TONO[c.asp.tono] + '</li>'
+        ).join('') + '</ul>'
+      : '<p>Hoy ningún planeta en tránsito toca de cerca tu Sol, tu Luna, tu Ascendente, tu Venus o tu Marte natales. Es un día de cielo tranquilo para ti: sin empujones especiales, bueno para seguir tu ritmo sin sobresaltos.</p>';
+    const fechaHoy = ahora.getDate() + ' de ' + ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][ahora.getMonth()] + ' de ' + ahora.getFullYear();
+    return '<h2 id="lda-s11">11. Tu cielo hoy</h2>' +
+      '<p>Tu carta natal no cambia, pero el cielo de cada día sí. Esto es lo que se mueve hoy, <strong>' + fechaHoy + '</strong>, sobre tu mapa de nacimiento. Si vuelves mañana, esta parte será distinta.</p>' +
+      '<div class="lda-cards-grid">' +
+        '<div class="lda-card-mini"><strong>Sol en ' + ldaSignoDe(solHoy.lon).n + '</strong><span>' + ldaGradoDe(solHoy.lon) + '° · luz del día</span></div>' +
+        '<div class="lda-card-mini"><strong>Luna en ' + ldaSignoDe(lunaHoy.lon).n + '</strong><span>' + faseHoy + ' · ' + illumHoy + '% iluminada</span></div>' +
+        '<div class="lda-card-mini"><strong>Día Personal ' + diaPersonal + '</strong><span>tu vibración numerológica de hoy</span></div>' +
+      '</div>' +
+      '<p>Con la <strong>Luna de hoy en ' + ldaSignoDe(lunaHoy.lon).n + '</strong>, el clima emocional del día se tiñe de ' + ldaSignoDe(lunaHoy.lon).desc + '. Y estos son los contactos más cercanos entre el cielo de hoy y tu cielo natal:</p>' +
+      contactosHTML +
+      '<div class="lda-edu-note"><strong>Para mañana:</strong> la Luna cambia de signo cada dos días y medio, así que tu cielo de mañana ya tendrá otro clima. Vuelve cuando quieras y míralo de nuevo.</div>';
+  }
+  function ldaPersonaCompatHTML(n, titulo) {
+    return '<div class="lda-compat-persona" data-persona="' + n + '">' +
+      '<div class="lda-compat-persona-titulo">' + titulo + '</div>' +
+      '<label>Nombre (opcional)</label>' +
+      '<input class="lda-c-nombre" autocomplete="off" placeholder="Ej.: Clara">' +
+      '<label>Relación contigo</label>' +
+      '<select class="lda-c-relacion">' +
+        '<option value="pareja">Pareja</option>' +
+        '<option value="hijo">Hijo o hija</option>' +
+        '<option value="madre-padre">Madre o padre</option>' +
+        '<option value="hermano">Hermano o hermana</option>' +
+        '<option value="amistad">Amistad</option>' +
+        '<option value="otra">Otra persona</option>' +
+      '</select>' +
+      '<label>Fecha de nacimiento</label>' +
+      '<input type="date" class="lda-c-fecha" autocomplete="off">' +
+      '<label>Hora de nacimiento (opcional)</label>' +
+      '<input type="time" class="lda-c-hora" autocomplete="off">' +
+      '<div class="lda-hint">Si no sabes su hora, calcularemos con el mediodía y su Luna será aproximada.</div>' +
+      '<label>Lugar de nacimiento (opcional)</label>' +
+      '<input class="lda-c-lugar" autocomplete="off" placeholder="Ej.: Barcelona, España">' +
+      '<div class="lda-lista-wrap"><div class="lda-c-lista"></div></div>' +
+      (n > 1 ? '<div style="text-align:right;margin-top:10px"><button type="button" class="lda-btn-sec lda-c-quitar">Quitar esta persona</button></div>' : '') +
+    '</div>';
+  }
+  function ldaCompatibilidadHTML() {
+    return '<h2 id="lda-s12">12. Compatibilidad entre cielos</h2>' +
+      '<p>¿Quieres ver cómo encaja tu cielo con el de tu pareja, tus hijos o tu familia? Añade a las personas que quieras, una a una, y compararemos vuestro Sol, vuestra Luna, vuestro Venus, vuestro Marte, vuestros elementos y vuestro Camino de Vida: qué fluye entre vosotros y qué conviene cuidar con cariño.</p>' +
+      '<div class="lda-compat-form">' +
+        '<div id="lda-compat-personas">' + ldaPersonaCompatHTML(1, 'Primera persona') + '</div>' +
+        '<div style="text-align:center;margin-top:16px"><button type="button" class="lda-btn-sec" id="lda-compat-add">+ Añadir otra persona</button></div>' +
+        '<div class="lda-hint" style="text-align:center">Puedes añadir hasta 5 personas: tu pareja, tus hijos, tu madre, tu padre…</div>' +
+        '<div id="lda-err2" class="lda-err"></div>' +
+        '<div style="text-align:center;margin-top:18px"><button type="button" class="lda-btn" id="lda-compat-btn">Ver nuestra compatibilidad</button></div>' +
+      '</div>' +
+      '<div id="lda-compat-resultado"></div>';
+  }
+  const LDA_COMPAT_TEMA = {
+    Sol: 'vuestra esencia y vuestra manera de brillar',
+    Luna: 'vuestras emociones y vuestra forma de sentiros a salvo',
+    Mercurio: 'vuestra manera de pensar y de hablaros',
+    Venus: 'vuestra forma de querer y de cuidar el vínculo',
+    Marte: 'vuestro empuje, vuestro deseo y vuestra manera de actuar'
+  };
+  const LDA_COMPAT_TONO = {
+    intensifica: 'Aquí os reconocéis mucho: hay una intensidad compartida que se nota desde el primer día. Bien cuidada, es un pegamento fuerte.',
+    suave: 'Aquí hay una puerta fácil: con un poco de intención, esta parte del vínculo crece sola.',
+    fluido: 'Aquí fluís: os entendéis casi sin esfuerzo y esta parte os da descanso y buen humor.',
+    tension: 'Aquí puede saltar alguna chispa: no es incompatibilidad, es el punto donde más aprendéis el uno del otro si habláis con calma.',
+    espejo: 'Aquí os hacéis de espejo: cada uno muestra al otro una parte que a veces cuesta ver en uno mismo. Con respeto, enriquece mucho.'
+  };
+  function ldaCartaCompat(fechaVal, horaVal, elegido) {
+    const [Y2, M2, D2] = fechaVal.split('-').map(Number);
+    const horaSabida = !!horaVal;
+    const [HH2, MM2] = horaSabida ? horaVal.split(':').map(Number) : [12, 0];
+    const lat2 = elegido ? elegido.lat : 41.3851;
+    const lon2 = elegido ? elegido.lon : 2.1734;
+    const tz2 = estimateTZOffsetHours(lon2, new Date(Y2, M2 - 1, D2, HH2, MM2, 0));
+    const jd2 = julianDay(Y2, M2, D2, HH2 + MM2 / 60 - tz2);
+    const d2 = jd2 - 2451543.5;
+    const planetas = [
+      { nombre: 'Sol', lon: sunLongitude(d2) },
+      { nombre: 'Luna', lon: moonLongitude(d2) },
+      { nombre: 'Mercurio', lon: planetGeoLon('Mercurio', d2) },
+      { nombre: 'Venus', lon: planetGeoLon('Venus', d2) },
+      { nombre: 'Marte', lon: planetGeoLon('Marte', d2) }
+    ];
+    if (horaSabida && elegido) planetas.push({ nombre: 'Ascendente', lon: ascendantLon(jd2, lat2, lon2) });
+    const camino = reduceKeepMasters(String(D2 + '' + M2 + '' + Y2).split('').reduce((a, b) => a + Number(b), 0));
+    return { planetas: planetas, camino: camino, horaSabida: horaSabida };
+  }
+  function ldaPuntuacionCompat(a, b) {
+    const pares = [['Sol','Sol'],['Luna','Luna'],['Venus','Venus'],['Marte','Marte'],['Sol','Luna'],['Luna','Sol'],['Venus','Marte'],['Marte','Venus'],['Mercurio','Mercurio']];
+    const busca = (lista, n) => lista.find(p => p.nombre === n);
+    let puntos = 0, maxPuntos = 0;
+    const contactos = [];
+    pares.forEach(par => {
+      const pa = busca(a.planetas, par[0]);
+      const pb = busca(b.planetas, par[1]);
+      if (!pa || !pb) return;
+      const asp = ldaAspectoEntre(pa.lon, pb.lon, 7);
+      maxPuntos += 2;
+      if (asp) {
+        if (asp.tono === 'fluido' || asp.tono === 'suave') puntos += 2;
+        else if (asp.tono === 'intensifica' || asp.tono === 'espejo') puntos += 1.4;
+        else puntos += 0.7;
+        contactos.push({ par: par, pa: pa, pb: pb, asp: asp });
+      } else {
+        puntos += 1;
+        contactos.push({ par: par, pa: pa, pb: pb, asp: null });
+      }
+    });
+    return { porcentaje: Math.round((puntos / maxPuntos) * 100), contactos: contactos };
+  }
+  function ldaSetupCompatibilidad(persona1) {
+    const btn = document.getElementById('lda-compat-btn');
+    const addBtn = document.getElementById('lda-compat-add');
+    const contenedorPersonas = document.getElementById('lda-compat-personas');
+    if (!btn || !addBtn || !contenedorPersonas) return;
+    const err2 = document.getElementById('lda-err2');
+    const salida = document.getElementById('lda-compat-resultado');
+    let contador = 1;
+    function prepararPersona(bloque) {
+      const lugarInput = bloque.querySelector('.lda-c-lugar');
+      const lista = bloque.querySelector('.lda-c-lista');
+      let timer = null;
+      bloque._elegido = null;
+      lugarInput.addEventListener('input', () => {
+        bloque._elegido = null;
+        clearTimeout(timer);
+        const q = lugarInput.value.trim();
+        if (q.length < 3) { lista.innerHTML = ''; return; }
+        timer = setTimeout(async () => {
+          try {
+            const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=8&addressdetails=1&accept-language=es&q=' + encodeURIComponent(q));
+            const datosRaw = await r.json();
+            const datos = datosRaw.sort((x, y) => {
+              const esCiudadX = (x.type === 'city' || x.type === 'town' || x.type === 'village' || x.addresstype === 'city' || x.addresstype === 'town') ? 0 : 1;
+              const esCiudadY = (y.type === 'city' || y.type === 'town' || y.type === 'village' || y.addresstype === 'city' || y.addresstype === 'town') ? 0 : 1;
+              return esCiudadX - esCiudadY;
+            }).slice(0, 6);
+            lista.innerHTML = '';
+            datos.forEach(d => {
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.textContent = d.display_name;
+              b.onclick = () => {
+                bloque._elegido = { display_name: d.display_name, lat: parseFloat(d.lat), lon: parseFloat(d.lon) };
+                lugarInput.value = d.display_name;
+                lista.innerHTML = '';
+              };
+              lista.appendChild(b);
+            });
+          } catch (err) {
+            lista.innerHTML = '';
+          }
+        }, 420);
+      });
+      const quitar = bloque.querySelector('.lda-c-quitar');
+      if (quitar) quitar.onclick = () => { bloque.remove(); };
+    }
+    contenedorPersonas.querySelectorAll('.lda-compat-persona').forEach(prepararPersona);
+    addBtn.onclick = () => {
+      const actuales = contenedorPersonas.querySelectorAll('.lda-compat-persona').length;
+      if (actuales >= 5) {
+        err2.textContent = 'Puedes comparar hasta 5 personas a la vez.';
+        return;
+      }
+      err2.textContent = '';
+      contador += 1;
+      const titulos = ['Primera persona', 'Segunda persona', 'Tercera persona', 'Cuarta persona', 'Quinta persona'];
+      const tmp = document.createElement('div');
+      tmp.innerHTML = ldaPersonaCompatHTML(contador, titulos[actuales] || 'Otra persona');
+      const bloque = tmp.firstElementChild;
+      contenedorPersonas.appendChild(bloque);
+      prepararPersona(bloque);
+      bloque.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    btn.onclick = () => {
+      err2.textContent = '';
+      const bloques = Array.from(contenedorPersonas.querySelectorAll('.lda-compat-persona'));
+      const personas = [{
+        nombre: ldaEscapar(persona1.nombre) || 'Tú',
+        relacion: 'tú',
+        planetas: persona1.planetas,
+        camino: persona1.camino,
+        horaSabida: true
+      }];
+      for (const bloque of bloques) {
+        const fechaVal = bloque.querySelector('.lda-c-fecha').value;
+        if (!fechaVal) {
+          err2.textContent = 'Por favor, escribe la fecha de nacimiento de cada persona añadida, o quítala con su botón.';
+          return;
+        }
+        const carta = ldaCartaCompat(fechaVal, bloque.querySelector('.lda-c-hora').value, bloque._elegido);
+        personas.push({
+          nombre: ldaEscapar(bloque.querySelector('.lda-c-nombre').value.trim()) || 'Persona ' + personas.length,
+          relacion: bloque.querySelector('.lda-c-relacion').selectedOptions[0].textContent,
+          planetas: carta.planetas,
+          camino: carta.camino,
+          horaSabida: carta.horaSabida
+        });
+      }
+      const busca = (lista, n) => lista.find(p => p.nombre === n);
+      const elemDe = lista => {
+        const c = { Fuego: 0, Tierra: 0, Aire: 0, Agua: 0 };
+        lista.forEach(p => { c[ldaSignoDe(p.lon).e] += 1; });
+        return Object.entries(c).sort((x, y) => y[1] - x[1])[0][0];
+      };
+      let html = '<h3>Vuestros cielos en familia</h3><div class="lda-cards-grid">';
+      personas.forEach(p => {
+        html += '<div class="lda-card-mini"><strong>' + p.nombre + '</strong><span>' + p.relacion + ' · Sol en ' +
+          ldaSignoDe(busca(p.planetas, 'Sol').lon).n + ' · Luna en ' + ldaSignoDe(busca(p.planetas, 'Luna').lon).n +
+          (p.horaSabida ? '' : ' (aprox.)') + '</span><span>Camino de Vida ' + p.camino + ' · elemento ' + elemDe(p.planetas) + '</span></div>';
+      });
+      html += '</div>';
+      if (personas.length > 2) {
+        html += '<h3>Cómo encaja cada cielo con los demás</h3><div class="lda-table-wrap"><table class="lda-table"><thead><tr><th></th>' +
+          personas.map(p => '<th>' + p.nombre + '</th>').join('') + '</tr></thead><tbody>';
+        personas.forEach((a, i) => {
+          html += '<tr><td><strong>' + a.nombre + '</strong></td>';
+          personas.forEach((b, j) => {
+            html += '<td>' + (i === j ? '—' : ldaPuntuacionCompat(a, b).porcentaje + '%') + '</td>';
+          });
+          html += '</tr>';
+        });
+        html += '</tbody></table></div><p>El porcentaje es una sintonía orientativa entre cada dos cielos, no una nota de la relación.</p>';
+      }
+      for (let i = 1; i < personas.length; i++) {
+        const otra = personas[i];
+        const res = ldaPuntuacionCompat(personas[0], otra);
+        const veredicto = res.porcentaje >= 75
+          ? 'Hay mucha sintonía natural entre vuestros cielos. Lo que fluye solo, cuídalo con gratitud para que no se dé por sentado.'
+          : (res.porcentaje >= 55
+            ? 'Hay una buena base de entendimiento, con algún punto de aprendizaje. Como casi todos los vínculos que duran: mezcla de facilidad y trabajo bonito.'
+            : 'Vuestros cielos se mueven a ritmos distintos. No significa que no encajéis: significa que el vínculo crece más desde la conversación y el respeto que desde la facilidad automática.');
+        html += '<h3>' + personas[0].nombre + ' y ' + otra.nombre + ' (' + otra.relacion.toLowerCase() + ') · ' + res.porcentaje + '% de sintonía orientativa</h3>' +
+          '<p>' + veredicto + ' En numerología, tu Camino de Vida <strong>' + personas[0].camino + '</strong> camina junto al Camino <strong>' + otra.camino + '</strong> de ' + otra.nombre + ': dos lecciones distintas que, bien llevadas, se acompañan sin pisarse.</p>' +
+          '<ul class="lda-aspect-list">' + res.contactos.slice(0, 7).map(c => {
+            if (c.asp) {
+              return '<li><strong>' + c.par[0] + ' de ' + personas[0].nombre + ' (' + ldaSignoDe(c.pa.lon).n + ') en ' + c.asp.tipo.toLowerCase() +
+                ' con ' + c.par[1] + ' de ' + otra.nombre + ' (' + ldaSignoDe(c.pb.lon).n + ')</strong> (orbe ' + c.asp.orbe.toFixed(1).replace('.', ',') + '°): ' +
+                LDA_COMPAT_TEMA[c.par[0]] + '. ' + LDA_COMPAT_TONO[c.asp.tono] + '</li>';
+            }
+            return '<li><strong>' + c.par[0] + ' de ' + personas[0].nombre + ' (' + ldaSignoDe(c.pa.lon).n + ') y ' + c.par[1] + ' de ' + otra.nombre + ' (' + ldaSignoDe(c.pb.lon).n + ')</strong> no forman un aspecto cerrado: ' +
+              LDA_COMPAT_TEMA[c.par[0]] + ' caminan cada uno a su ritmo, sin fricción especial ni facilidad automática. Ahí manda lo que construyáis hablando.</li>';
+          }).join('') + '</ul>';
+      }
+      html += '<div class="lda-edu-note"><strong>Recuerda:</strong> ningún porcentaje decide un vínculo, ni de pareja ni de familia. Esto es un espejo amable para conoceros mejor, no una sentencia. Lo que de verdad une a las personas es cómo se tratan cada día.</div>';
+      salida.innerHTML = html;
+      salida.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+  }
+
   document.getElementById('lda-formulario').addEventListener('submit', (e) => {
     e.preventDefault();
     const fVal = fechaInput.value;
@@ -2057,6 +2467,9 @@
       33: "querer desde la calma y recordar que cuidarte a ti también forma parte del amor"
     };
 
+    const diaPersonalHoy = reduceKeepMasters(mPers + now.getDate());
+    const extrasHTML = ldaCieloHoyHTML(planetas, now, diaPersonalHoy) + ldaCompatibilidadHTML();
+
     const res = document.getElementById('lda-resultado');
     res.innerHTML = `
       <div class="lda-intro">
@@ -2076,6 +2489,8 @@
         <a href="#lda-s9">9. Chakras y síntesis</a>
         <a href="#lda-s10-rs">10. Revolución Solar</a>
         <a href="#lda-s10">Ficha de bolsillo</a>
+        <a href="#lda-s11">11. Tu cielo hoy</a>
+        <a href="#lda-s12">12. Compatibilidad</a>
       </nav>
 
       <h2 id="lda-s1">1. Tus tres ángeles de la Cábala y el ángel del momento</h2>
@@ -2369,14 +2784,14 @@
 
       <div class="lda-intro" style="margin:22px 0 18px;border-left-color:#B08D57;padding:24px 26px">
         <div style="font-size:12.5px;color:#7B1E2B;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:14px">Una radiografía de tu alma</div>
-        <p style="margin:0 0 15px;text-align:justify;line-height:1.9">Hay personas que aprenden muy pronto a no dar problemas. Llevas dentro ${RADIO_SOL[solSign.n]} de tu <strong>Sol en ${solSign.n}</strong>, junto a la nobleza viva de tu <strong>${chino.animal.n} de ${chino.elem.n}</strong>. Por eso sabes sostener con las manos lo que importa, incluso en los días en que el cuerpo te pide tregua.</p>
+        <p style="margin:0 0 15px;text-align:justify;line-height:1.9">Llevas dentro ${RADIO_SOL[solSign.n]} de tu <strong>Sol en ${solSign.n}</strong>, junto a la nobleza viva de tu <strong>${chino.animal.n} de ${chino.elem.n}</strong>. Por eso sabes sostener con las manos lo que importa, incluso en los días en que el cuerpo te pide tregua.</p>
         <p style="margin:0 0 15px;text-align:justify;line-height:1.9">Tu <strong>Nodo Sur en ${nsSign.n}</strong> explica algo que probablemente ya te ha pasado más de una vez: te sale casi en automático ${RADIO_NS[nsSign.n]}. A veces te has callado tus propias ganas solo para que los demás estén bien, y has cargado con el cansancio en silencio para no preocupar a nadie. No es debilidad ni falta de carácter: es la manera en que aprendiste a querer y a proteger tu mundo.</p>
         <p style="margin:0 0 15px;text-align:justify;line-height:1.9">Pero la vida no te empuja con prisas ni con gritos, sino con la paciencia seria de <strong>Saturno</strong> y la lección honda de tu <strong>Camino de Vida ${camino}</strong>. No te pide que aguantes más peso ni que te vuelvas más duro. Te pide justo lo contrario: aprender a <em>${RADIO_SATURNO_CASA[saturnHouse]}</em>, quitarte la armadura al llegar a casa y hablarte con la misma ternura que le regalas a todo el mundo. Incluso esa herida discreta que marca tu <strong>Quirón en ${chironSign.n}</strong> te está enseñando a ${RADIO_QUIRON_CASA[chironHouse]}, recordándote que no tienes que ser de hierro para ser fuerte.</p>
         <p style="margin:0 0 15px;text-align:justify;line-height:1.9">Hoy tu <strong>Luna en ${moonSign.n}</strong> solo pide cosas sencillas y de verdad: ${RADIO_LUNA[moonSign.n]}. Mientras tanto, todo tu cielo señala despacio hacia <strong>${nnSign.n} en tu ${CASAS_INFO[nnHouse].nombre}</strong>, como recordándote que ya tienes permiso para ${RADIO_NN[nnSign.n]}${nombreNum ? `, y para que lo que tu corazón calla desde tu <strong>Alma ${nombreNum.alma}</strong> por fin camine al mismo paso que tu vida real` : ''}.</p>
         <p style="margin:0;text-align:justify;line-height:1.9;font-style:italic;color:#5A463B">En este <strong>Año Personal ${pNow}</strong>, el tiempo te invita a ${RADIO_ANIO[pNow]}. Y aunque no haga ruido, camina contigo <strong>${a1.nombre}</strong>: suelta la obligación de demostrar nada ni de poder con todo tú solo. Lo más valioso que tienes no es lo que aguantas, sino la luz tranquila que sigues dejando en los demás.</p>
       </div>
 
-      <blockquote class="lda-quote">«Naciste bajo un cielo irrepetible para recordar que la verdadera fuerza nunca necesita gritar: solo echar raíces firmes, mantener el corazón despierto y latir con nobleza.»</blockquote>
+      ${extrasHTML}
 
       <div class="lda-actions">
         <button type="button" class="lda-btn-sec" id="lda-reset">Calcular otra fecha</button>
@@ -2387,6 +2802,7 @@
 
     document.getElementById('lda-formulario').style.display = 'none';
     res.style.display = 'block';
+    ldaSetupCompatibilidad({ planetas: planetas, camino: camino, nombre: nombreVal });
 
     document.getElementById('lda-reset').onclick = () => {
       res.style.display = 'none';
