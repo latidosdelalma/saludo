@@ -1,0 +1,1256 @@
+<style>
+#lda-tambor-app{box-sizing:border-box;width:100%;max-width:600px;margin:0 auto;background:#101a33;border-radius:16px;overflow:hidden;font-family:Georgia,serif;position:relative;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#lda-tambor-contenedor{width:100%;margin:0 auto;position:relative}
+#lda-tambor-carga{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#fff3d6;background:linear-gradient(180deg,#16224a,#2a1c14);font-size:18px;font-style:italic;z-index:5;pointer-events:none}
+</style>
+<div id="lda-tambor-app"><div id="lda-tambor-contenedor"><div id="lda-tambor-carga">Abriendo el claro del bosque…</div></div></div>
+<script>
+(function(){
+'use strict';
+var BASE='https://latidosdelalma.github.io/saludo/';
+var EMBED={};
+var ANIMALS=[
+ {id:'ganso',name:'Ganso'},{id:'nutria',name:'Nutria'},{id:'puma',name:'Puma'},
+ {id:'halcon-rojo',name:'Halcón rojo'},{id:'castor',name:'Castor'},{id:'ciervo',name:'Ciervo'},
+ {id:'pajaro-carpintero',name:'Pájaro carpintero'},{id:'esturion',name:'Esturión'},
+ {id:'oso-pardo',name:'Oso pardo'},{id:'cuervo',name:'Cuervo'},
+ {id:'serpiente',name:'Serpiente'},{id:'buho',name:'Búho'}];
+var CIRCLES=['del claro','del río','de la cueva','del bosque profundo','de la montaña',
+ 'del lago','del cañón','de la tormenta','de las piedras','del trance final'];
+/* Ritmos reales para empezar; ritmos inventados del taller al final.
+   origin 'real': patrón chamánico/natural reconocible. 'taller': inventado
+   combinando los reales. Sin vender humo: cada uno se explica en sencillo. */
+var RHYTHMS={
+ pulso:{name:'El pulso del viaje',origin:'real',pattern:[[0,1],[0,1],[0,1],[0,1]],
+  note:'El tambor del viaje late constante, 4 a 7 veces por segundo. Aquí, despacio para aprenderlo.'},
+ latido:{name:'El latido',origin:'real',pattern:[[0,.5],[0,1.5],[0,.5],[0,1.5]],
+  note:'Dos golpes como un corazón tranquilo, y silencio para respirar.'},
+ paso:{name:'El paso',origin:'real',pattern:[[0,1],[1,1],[0,1],[1,1]],
+  note:'Caminar por el bosque: un pie, otro pie, sin prisa.'},
+ galope:{name:'El galope',origin:'real',pattern:[[0,.5],[1,.5],[1,1],[0,.5],[1,.5],[1,1]],
+  note:'Un animal que se acerca corriendo entre los pinos.'},
+ llamada:{name:'La llamada y la respuesta',origin:'real',pattern:[[0,.5],[0,1.5],[2,1],[0,.5],[0,1.5],[2,1]],
+  note:'El tambor pregunta en el centro, grave, y algo responde en el aro, seco, como en el bosque de noche.'},
+ oso:{name:'El oso',origin:'real',pattern:[[0,1],[0,2],[0,.5],[0,.5],[0,2]],
+  note:'Pesado y paciente, con silencios que imponen.'},
+ trance:{name:'El trance que acelera',origin:'real',pattern:[[0,.5],[0,.5],[0,.5],[0,.5],[2,.5],[0,.5],[1,.5],[0,.5]],
+  note:'Acelera poco a poco, como el tambor del viaje cuando el cuerpo entra solo.'},
+ trabajo:{name:'El trabajo',origin:'taller',pattern:[[0,1],[0,.5],[2,1.5],[0,1],[0,.5],[2,1.5]],
+  note:'Ritmo del taller: golpear madera y construir, inventado combinando paso y llamada.'},
+ tresillo:{name:'El tresillo',origin:'taller',pattern:[[0,2/3],[2,2/3],[1,2/3],[0,2/3],[2,2/3],[1,2/3]],
+  note:'Ritmo del taller: tres golpes que ruedan y engañan al oído.'},
+ lluvia:{name:'La lluvia',origin:'taller',pattern:[[1,.5],[1,.5],[1,.5],[1,.5],[2,.5],[1,.5],[0,2]],
+  note:'Ritmo del taller: gotas que aprietan y un trueno grave al final.'},
+ corriente:{name:'La corriente',origin:'taller',pattern:[[0,2],[1,.5],[1,1.5],[0,2],[1,.5],[1,1.5]],
+  note:'Ritmo del taller: el río empuja y descansa.'},
+ cuervo:{name:'El cuervo',origin:'taller',pattern:[[2,2],[2,.5],[1,1.5],[2,2],[2,.5],[1,.5],[2,1]],
+  note:'Ritmo del taller: graznidos irregulares que te pillan si te duermes.'},
+ serpiente:{name:'La serpiente',origin:'taller',pattern:[[1,.5],[2,.5],[1,.5],[2,.5],[1,.5],[2,.5],[0,2]],
+  note:'Ritmo del taller: ondulación continua que se cierra en seco.'}
+};
+/* Primer círculo: solo ritmos reales, de menos a más. */
+var FIRST=[
+ {r:'pulso',hits:6,bpm:66,event:'none'},{r:'latido',hits:6,bpm:64,event:'none'},
+ {r:'paso',hits:6,bpm:70,event:'none'},{r:'galope',hits:6,bpm:76,event:'none'},
+ {r:'llamada',hits:6,bpm:72,event:'silence'},{r:'oso',hits:8,bpm:70,event:'none'},
+ {r:'pulso',hits:10,bpm:84,event:'fireflies'},{r:'llamada',hits:9,bpm:80,event:'wind'},
+ {r:'galope',hits:11,bpm:88,event:'cloud'},{r:'trance',hits:12,bpm:86,event:'accelerate'}
+];
+function seeded(seed){var s=seed>>>0;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+function levelConfig(level,attempt){
+ level=Math.max(1,Math.min(100,level|0));attempt=attempt||0;var c;
+ if(level<=10){c={r:FIRST[level-1].r,hits:FIRST[level-1].hits,bpm:FIRST[level-1].bpm,event:FIRST[level-1].event};}
+ else{var keys=Object.keys(RHYTHMS),circle=Math.ceil(level/10);
+  c={r:keys[(level*7+attempt)%keys.length],hits:Math.min(44,10+Math.floor(level*.34)),
+     bpm:Math.round(Math.min(124,82+level*.42)),event:['none','fireflies','wind','cloud','silence','accelerate'][level%6]};}
+ var pat=RHYTHMS[c.r].pattern,seq=[],beat=0,rnd=seeded(level*1009+attempt*9176+17);
+ /* Desde el nivel 51, ritmos inventados del taller: dos reales combinados
+    por tramos, cada vez más cruzados. */
+ var pat2=null,name2=null;
+ if(level>50){var keys2=Object.keys(RHYTHMS);
+  var r2=keys2[(level*3+attempt+5)%keys2.length];
+  if(r2===c.r)r2=keys2[(level*3+attempt+6)%keys2.length];
+  pat2=RHYTHMS[r2].pattern;name2=RHYTHMS[r2].name;}
+ for(var i=0;i<c.hits;i++){
+  var usePat=(pat2&&Math.floor(i/4)%2===1)?pat2:pat;
+  var p=usePat[i%usePat.length],zone=p[0];
+  if(attempt>0&&level>3&&rnd()<.16)zone=(zone+1+(rnd()<.5?1:0))%3;
+  seq.push({zone:zone,beat:beat});beat+=p[1];}
+ var base=RHYTHMS[c.r];
+ return {level:level,rhythm:c.r,
+  name:pat2?(base.name+' + '+name2):base.name,
+  origin:pat2?'taller':base.origin,
+  note:pat2?'Ritmo inventado del taller: dos ritmos reales combinados. Escucha el cambio de tramo.':base.note,
+  showColors:level>=41,
+  hits:c.hits,bpm:c.bpm,event:c.event,
+  sequence:seq,totalBeats:beat,
+  /* Ventana generosa al aprender y más fina al subir: justicia sin regañina. */
+  windowMs:level<=3?510-level*20:Math.max(245,468-(level-3)*5),
+  animal:ANIMALS[(level-1)%12],circle:Math.ceil(level/10)};
+}
+function dropTarget(level){
+ if(level<=3)return level;
+ var circleStart=Math.floor((level-1)/10)*10+1;
+ return Math.max(circleStart,level-((level%10===0)?5:3));
+}
+function dailyConfig(date){
+ var d=date||new Date(),seed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+ var keys=Object.keys(RHYTHMS),r=keys[seed%keys.length];
+ var cfg=levelConfig(7,seed%97);cfg.rhythm=r;cfg.name=RHYTHMS[r].name+' del día';cfg.origin=RHYTHMS[r].origin;cfg.note=RHYTHMS[r].note;
+ cfg.sequence=[];var pat=RHYTHMS[r].pattern,beat=0;
+ for(var i=0;i<10;i++){var p=pat[i%pat.length];cfg.sequence.push({zone:p[0],beat:beat});beat+=p[1];}
+ cfg.totalBeats=beat;cfg.daily=true;cfg.dateKey=seed;return cfg;
+}
+var Logic={levelConfig:levelConfig,dropTarget:dropTarget,dailyConfig:dailyConfig,ANIMALS:ANIMALS,RHYTHMS:RHYTHMS};
+if(typeof window!=='undefined')window.TamborLogic=Logic;
+if(typeof module!=='undefined'&&module.exports)module.exports=Logic;
+if(typeof document==='undefined')return;
+
+var AC=null,master=null;
+function audio(){
+ if(AC){if(AC.state==='suspended')AC.resume();
+  if(ambientOn&&!ambGain)startAmbient();return AC;}
+ var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+ AC=new C();master=AC.createGain();master.gain.value=.9;
+ var comp=AC.createDynamicsCompressor();master.connect(comp);comp.connect(AC.destination);
+ if(ambientOn)startAmbient();
+ return AC;
+}
+/* Tres zonas de golpe: 0 centro grave y profundo, 1 medio cálido,
+   2 aro de madera, seco. El timbre cambia con el sitio. */
+var ZONE_NAMES=['el centro, grave','el medio, cálido','el aro, seco'];
+function drumHit(zone,vel){
+ var ac=audio();if(!ac)return;duckAmbient();var t=ac.currentTime,v=vel||1;
+ if(zone===2){
+  var ko=ac.createOscillator(),kg=ac.createGain();
+  ko.type='triangle';ko.frequency.setValueAtTime(310,t);
+  ko.frequency.exponentialRampToValueAtTime(190,t+.05);
+  kg.gain.setValueAtTime(.0001,t);kg.gain.exponentialRampToValueAtTime(.5*v,t+.006);
+  kg.gain.exponentialRampToValueAtTime(.0001,t+.11);
+  ko.connect(kg);kg.connect(master);ko.start(t);ko.stop(t+.14);
+  var klen=Math.floor(ac.sampleRate*.045),kbuf=ac.createBuffer(1,klen,ac.sampleRate),
+  kd=kbuf.getChannelData(0);
+  for(var ki=0;ki<klen;ki++)kd[ki]=(Math.random()*2-1)*Math.pow(1-ki/klen,2.4);
+  var kn=ac.createBufferSource();kn.buffer=kbuf;
+  var kf=ac.createBiquadFilter();kf.type='bandpass';kf.frequency.value=2400;kf.Q.value=1.4;
+  var kng=ac.createGain();kng.gain.value=.42*v;
+  kn.connect(kf);kf.connect(kng);kng.connect(master);kn.start(t);
+  return;
+ }
+ var freq=[74,118][zone],dur=[.62,.45][zone];
+ var o=ac.createOscillator(),g=ac.createGain();
+ o.type='sine';o.frequency.setValueAtTime(freq*1.7,t);
+ o.frequency.exponentialRampToValueAtTime(freq,t+.09);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.75*v,t+.012);
+ g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05);
+ var len=Math.floor(ac.sampleRate*.09),buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);
+ for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2);
+ var n=ac.createBufferSource();n.buffer=buf;
+ var f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=[420,900][zone];f.Q.value=.8;
+ var ng=ac.createGain();ng.gain.value=.28*v;n.connect(f);f.connect(ng);ng.connect(master);n.start(t);
+}
+function softTone(freq,dur,vel){
+ var ac=audio();if(!ac)return;var t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+ o.type='triangle';o.frequency.value=freq;g.gain.setValueAtTime(.0001,t);
+ g.gain.exponentialRampToValueAtTime(vel||.12,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05);
+}
+
+/* Ambiente de plena noche, como antes y sin golpecitos: aire entre
+   pinos, una hoguera continua muy suave de fondo, grillos suaves y
+   búho lejano. Sin crepitar ni golpes añadidos que se confundan con
+   el tambor: el único golpe es el del ritmo y el tuyo. */
+var ambientOn=true,ambGain=null,ambNodes=[],ambTimers=[];
+function noiseBuffer(ac,seconds){
+ var len=Math.floor(ac.sampleRate*seconds),buf=ac.createBuffer(1,len,ac.sampleRate),
+ d=buf.getChannelData(0),last=0;
+ for(var i=0;i<len;i++){var w=Math.random()*2-1;last=(last+.02*w)/1.02;d[i]=last*3.2;}
+ return buf;
+}
+function startAmbient(){
+ var ac=AC||audio();if(!ac||ambGain)return;
+ ambGain=ac.createGain();ambGain.gain.value=0;
+ ambGain.gain.linearRampToValueAtTime(.55,ac.currentTime+2.5);
+ ambGain.connect(master);
+ var buf=noiseBuffer(ac,4);
+ function loopNoise(type,freq,q,vol){
+  var src=ac.createBufferSource();src.buffer=buf;src.loop=true;
+  var f=ac.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q;
+  var g=ac.createGain();g.gain.value=vol;
+  src.connect(f);f.connect(g);g.connect(ambGain);src.start();
+  ambNodes.push(src);return g;
+ }
+ /* Viento entre pinos: soplo grave que respira despacio. */
+ var windG=loopNoise('lowpass',380,.6,.05);
+ var lfo=ac.createOscillator(),lfoG=ac.createGain();
+ lfo.frequency.value=.07;lfoG.gain.value=.028;
+ lfo.connect(lfoG);lfoG.connect(windG.gain);lfo.start();ambNodes.push(lfo);
+ /* Hoguera continua y suave: solo el calor de fondo, sin crepitar
+    ni chasquidos que parezcan golpes del tambor. */
+ var fireG=loopNoise('lowpass',240,.4,.018);
+ loopNoise('bandpass',520,.5,.006);
+ var fireLfo=ac.createOscillator(),fireLfoG=ac.createGain();
+ fireLfo.frequency.value=.11;fireLfoG.gain.value=.006;
+ fireLfo.connect(fireLfoG);fireLfoG.connect(fireG.gain);fireLfo.start();ambNodes.push(fireLfo);
+ /* Grillos suaves: pulsos cortos y lejanos. */
+ function cricket(){
+  if(!ambGain)return;
+  var t=ac.currentTime+.02,base=4100+Math.random()*500;
+  for(var i=0;i<3;i++){
+   var o=ac.createOscillator(),g=ac.createGain(),at=t+i*.09;
+   o.type='sine';o.frequency.value=base;
+   g.gain.setValueAtTime(.0001,at);
+   g.gain.exponentialRampToValueAtTime(.005,at+.015);
+   g.gain.exponentialRampToValueAtTime(.0001,at+.06);
+   o.connect(g);g.connect(ambGain);o.start(at);o.stop(at+.08);
+  }
+ }
+ ambTimers.push(setInterval(function(){if(Math.random()<.5)cricket();},1500));
+ /* Búho lejano, de vez en cuando: dos ululatos suaves. */
+ function owl(){
+  if(!ambGain)return;
+  var t=ac.currentTime+.05;
+  [0,.55].forEach(function(off){
+   var o=ac.createOscillator(),g=ac.createGain(),at=t+off;
+   o.type='sine';o.frequency.setValueAtTime(352,at);
+   o.frequency.exponentialRampToValueAtTime(298,at+.34);
+   g.gain.setValueAtTime(.0001,at);
+   g.gain.exponentialRampToValueAtTime(.028,at+.09);
+   g.gain.exponentialRampToValueAtTime(.0001,at+.38);
+   o.connect(g);g.connect(ambGain);o.start(at);o.stop(at+.42);
+  });
+  ambTimers.push(setTimeout(owl,16000+Math.random()*22000));
+ }
+ ambTimers.push(setTimeout(owl,7000+Math.random()*9000));
+}
+function stopAmbient(){
+ if(!ambGain)return;
+ var ac=AC,g=ambGain;ambGain=null;
+ ambTimers.forEach(function(id){clearInterval(id);clearTimeout(id);});ambTimers=[];
+ if(ac){g.gain.cancelScheduledValues(ac.currentTime);
+  g.gain.setValueAtTime(g.gain.value,ac.currentTime);
+  g.gain.linearRampToValueAtTime(0,ac.currentTime+.8);}
+ var nodes=ambNodes;ambNodes=[];
+ setTimeout(function(){nodes.forEach(function(n){try{n.stop();}catch(e){}});
+  try{g.disconnect();}catch(e){}},900);
+}
+function duckAmbient(){
+ if(!ambGain||!AC)return;
+ var t=AC.currentTime;
+ ambGain.gain.cancelScheduledValues(t);
+ ambGain.gain.setValueAtTime(ambGain.gain.value,t);
+ ambGain.gain.linearRampToValueAtTime(.22,t+.06);
+ ambGain.gain.linearRampToValueAtTime(.55,t+1.1);
+}
+
+/* Los colores del sonido acompañan al timbre: cada zona de golpe tiene
+   su luz propia. Centro burdeos y oro, medio ámbar, aro color madera.
+   Lo importante es que suena diferente. */
+var ZONE_COLORS=[
+ {name:'burdeos y oro',rgb:'214,84,74',core:'255,217,138'},
+ {name:'ámbar',rgb:'255,164,60',core:'255,214,140'},
+ {name:'madera del aro',rgb:'205,150,92',core:'240,205,160'}];
+var KEY='sigue-el-tambor-v1';
+function loadState(){
+ var s={level:1,maxLevel:1,completed:[],animals:[],moons:0,bestStreak:0,daily:'',stars:0,calm:false,extraLife:false,tutorialSeen:false,metroTick:true};
+ try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);for(var k in p)s[k]=p[k];}}catch(e){}
+ return s;
+}
+function saveState(s){try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}}
+
+var W=720,H=1320; /* lienzo alto: mucho aire arriba, nada apretado */
+/* Centro exacto y único del tambor: imagen, anillo de pulso, ondas,
+   zonas centro/medio/aro y toques comparten estas coordenadas. */
+var DRUM_X=W/2,DRUM_Y=812,DRUM_R=190;
+var container=document.getElementById('lda-tambor-contenedor');
+if(!container)return;
+var loading=document.getElementById('lda-tambor-carga');
+function setLoading(t){if(loading)loading.textContent=t;}
+var canvas=document.createElement('canvas');
+canvas.width=W;canvas.height=H;
+canvas.style.cssText='display:block;width:100%;height:auto;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:none;border-radius:18px;background:#101a33';
+canvas.setAttribute('tabindex','0');
+canvas.setAttribute('aria-label','Sigue el tambor. En el teclado: A centro, S medio, D aro, espacio golpe.');
+/* Solo en PC (ratón/teclado) se enseña la línea de teclas; en móvil manda el dedo. */
+var isPC=false;
+try{isPC=!!(window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches);}catch(e){}
+container.appendChild(canvas);
+var ctx=canvas.getContext('2d');
+/* Pantalla completa: botón pequeño y elegante arriba a la derecha.
+   Pone todo el juego a pantalla completa donde el navegador lo
+   permita; si no lo permite (p. ej. iPhone), avisa en una línea
+   amable y el juego sigue igual, sin romperse nada. */
+var app=document.getElementById('lda-tambor-app')||container;
+try{
+ var fsStyle=document.createElement('style');
+ fsStyle.textContent=
+  '#lda-tambor-app:fullscreen{width:100%;height:100%;max-width:none;'+
+  'border-radius:0;display:flex;align-items:center;justify-content:center;background:#101a33}'+
+  '#lda-tambor-app:fullscreen #lda-tambor-contenedor{width:min(100vw,54.545vh);max-width:100vw}'+
+  '#lda-tambor-app:fullscreen canvas{border-radius:0!important}'+
+  '#lda-tambor-app:-webkit-full-screen{width:100%;height:100%;max-width:none;'+
+  'border-radius:0;display:flex;align-items:center;justify-content:center;background:#101a33}'+
+  '#lda-tambor-app:-webkit-full-screen #lda-tambor-contenedor{width:min(100vw,54.545vh);max-width:100vw}'+
+  '#lda-tambor-app:-webkit-full-screen canvas{border-radius:0!important}';
+ (document.head||document.documentElement).appendChild(fsStyle);
+}catch(e){}
+function fullscreenElement(){
+ return document.fullscreenElement||document.webkitFullscreenElement||
+  document.mozFullScreenElement||document.msFullscreenElement||null;
+}
+function fullscreenNotify(t){
+ if(G.mode==='tutorial'||G.mode==='tutorial-offer')G.tutorialFeedback=t;
+ else say(t);
+}
+function toggleFullscreen(){
+ if(fullscreenElement()){
+  var exit=document.exitFullscreen||document.webkitExitFullscreen||
+   document.mozCancelFullScreen||document.msExitFullscreen;
+  if(!exit){fullscreenNotify('Para salir, usa el botón de tu navegador.');return;}
+  try{
+   var out=exit.call(document);
+   if(out&&out.catch)out.catch(function(){
+    fullscreenNotify('No he podido salir de pantalla completa.');});
+  }catch(e){fullscreenNotify('No he podido salir de pantalla completa.');}
+  return;
+ }
+ var target=app||container||canvas;
+ var req=target.requestFullscreen||target.webkitRequestFullscreen||
+  target.mozRequestFullScreen||target.msRequestFullscreen;
+ if(!req){
+  fullscreenNotify('Tu navegador no deja pantalla completa aquí.');
+  return;
+ }
+ try{
+  var p=req.call(target);
+  if(p&&p.catch)p.catch(function(){
+   fullscreenNotify('Tu navegador no deja pantalla completa aquí.');});
+ }catch(e){
+  fullscreenNotify('Tu navegador no deja pantalla completa aquí.');
+ }
+}
+['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){
+ document.addEventListener(ev,function(){try{canvas.focus();}catch(e){}});
+});
+
+var IMG_FILES={cielo:'cielo.jpg','pinos-lejanos':'pinos-lejanos.jpg','pinos-cercanos':'pinos-cercanos.jpg',
+ suelo:'suelo-hoguera.jpg',claro:'claro-bosque.jpg',tambor:'tambor-objeto.jpg'};
+ANIMALS.forEach(function(a){IMG_FILES['animal-'+a.id]='animal-'+a.id+'.jpg';});
+var imgs={},pending=0;
+Object.keys(IMG_FILES).forEach(function(k){
+ pending++;
+ var im=new Image();
+ im.onload=function(){imgs[k]=im;pending--;};
+ im.onerror=function(){pending--;};
+ im.src=EMBED[k]||(BASE+IMG_FILES[k]);
+});
+setTimeout(function(){if(pending>0)setLoading('El bosque tarda un poco en abrirse… un momento más.');},4000);
+
+var state=loadState();
+var G={level:state.level||1,attempt:0,lives:3,streak:0,mode:'idle',cfg:null,idx:0,
+ casiUsed:false,dailyMode:false,slowReplay:false,flowTimer:null,secondaryLabel:'',secondaryAction:null,
+ msg:'Primero escucha. Sigue el metrónomo: toca cuando la aguja pase por el centro.',
+ mainLabel:'Escucha y sigue',mainAction:null,pathOpen:false,playStart:0,playBeatMs:800,
+ listenStart:0,listenBeatMs:800,pulseT:-9999,pulseZone:0,
+ deadline:0,rewardAnimal:null,metroBeatKey:'',metroBeatIdx:null,tutorialStep:0,tutorialReturnLevel:1,tutorialTimers:[],tutorialPulseStart:0,tutorialHits:0,tutorialFeedback:'',flashes:[],ripples:[],embers:[],fireflies:[],heroKick:0,heroGlow:0,glowZone:0};
+G.mainAction=function(){startLevel();};
+/* Primera vez: se ofrece el tutorial. Quien ya jugó no lo ve otra vez,
+   salvo que lo pida desde «Cómo se juega». */
+if(!state.tutorialSeen&&(!state.completed||state.completed.length===0)&&(state.maxLevel||1)<=1){
+ G.mode='tutorial-offer';G.tutorialReturnLevel=G.level;
+ G.msg='Bienvenido al claro. El tambor te espera entre los pinos.';
+}
+function newEmber(any){
+ return {x:300+Math.random()*140,y:any?860+Math.random()*380:1200,
+  vx:(Math.random()-.5)*14,vy:-(22+Math.random()*46),life:0,max:2.4+Math.random()*2.6,
+  r:1.4+Math.random()*2.6};
+}
+for(var i=0;i<46;i++)G.embers.push(newEmber(true));
+for(var j=0;j<26;j++)G.fireflies.push({x:60+Math.random()*600,y:500+Math.random()*460,
+ p:Math.random()*6.28,s:.4+Math.random()*.8});
+function say(t){G.msg=t;}
+function clearFlow(){if(G.flowTimer){clearTimeout(G.flowTimer);G.flowTimer=null;}}
+function scheduleFlow(fn,ms){clearFlow();G.flowTimer=setTimeout(function(){G.flowTimer=null;fn();},ms);}
+function setSecondary(label,fn){G.secondaryLabel=label||'';G.secondaryAction=fn||null;}
+function setMain(label,fn){G.mainLabel=label;G.mainAction=fn||function(){};}
+function maxLives(){return (G.level<=3&&!G.dailyMode)?4:3;}
+/* La pulsación que se ve: el metrónomo de toda la vida. Su aguja pasa
+   por el centro justo en cada negra, en la misma rejilla de horas que
+   los golpes, al escuchar y al tocar. */
+function hitTime(start,beatMs,hit,index){
+ var accel=G.cfg&&G.cfg.event==='accelerate'?Math.pow(.965,index):1;
+ return start+hit.beat*beatMs*accel;
+}
+function markPulse(zone){G.pulseT=performance.now();G.pulseZone=zone;G.glowZone=zone;
+ G.heroGlow=Math.min(1,G.heroGlow+.35);}
+
+
+/* ---------- Metrónomo clásico ----------
+   Caja de madera con péndulo, como toda la vida, integrado en la escena
+   a la derecha del tambor. Oscila a negras del tempo del nivel y la
+   aguja pasa por el centro justo en cada negra, con destello dorado.
+   El tic es suave y agudo, para no confundirse con el tambor, y se
+   puede apagar con su botón discreto. Manda el metrónomo: la luz del
+   corazón y del fuego solo acompaña bajito en la misma negra. */
+var metroTickOn=state.metroTick!==false;
+function metroGrid(){
+ if(G.mode==='listening')
+  return {epoch:G.listenStart,beatMs:G.listenBeatMs,active:true,key:'escucha'+G.listenStart};
+ if(G.mode==='playing')
+  return {epoch:G.playStart,beatMs:G.playBeatMs,active:true,key:'toca'+G.playStart};
+ if(G.mode==='tutorial'&&G.tutorialPulseStart)
+  return {epoch:G.tutorialPulseStart,beatMs:60000/72,active:true,key:'tutorial'+G.tutorialPulseStart};
+ var bpm=G.cfg?G.cfg.bpm:levelConfig(G.level,G.attempt).bpm;
+ return {epoch:0,beatMs:60000/bpm,active:false,key:'reposo'+bpm};
+}
+function metroPhase(now){
+ var g=metroGrid();
+ return {grid:g,phase:(now-g.epoch)/g.beatMs};
+}
+function metroTickSound(){
+ if(!AC||!master)return;
+ var t=AC.currentTime;
+ /* Tic de madera clara: corto, agudo y bajito. Nada que ver con el
+    grave del centro ni con el seco del aro. */
+ var o=AC.createOscillator(),g=AC.createGain();
+ o.type='sine';o.frequency.setValueAtTime(2093,t);
+ o.frequency.exponentialRampToValueAtTime(1568,t+.03);
+ g.gain.setValueAtTime(.0001,t);
+ g.gain.exponentialRampToValueAtTime(.045,t+.004);
+ g.gain.exponentialRampToValueAtTime(.0001,t+.045);
+ o.connect(g);g.connect(master);o.start(t);o.stop(t+.06);
+}
+function updateMetronome(now){
+ var m=metroPhase(now),g=m.grid;
+ if(G.metroBeatKey!==g.key){G.metroBeatKey=g.key;G.metroBeatIdx=Math.floor(m.phase);return;}
+ var idx=Math.floor(m.phase);
+ if(idx!==G.metroBeatIdx){
+  G.metroBeatIdx=idx;
+  if(g.active&&metroTickOn)metroTickSound();
+ }
+}
+var METRO_X=614,METRO_BASE=994,METRO_TOP=884;
+function drawMetronome(now){
+ var m=metroPhase(now),phase=m.phase;
+ /* La aguja pasa por el centro en cada negra (fase entera) y llega a
+    los extremos a mitad de negra, como el péndulo de verdad.
+    Caja pequeña y disimulada: madera oscura, luz cálida de la hoguera
+    en el lado izquierdo y sombra suave, para acompañar sin mandar
+    visualmente. Solo la aguja y el centro se leen con claridad. */
+ var angle=Math.sin(Math.PI*phase)*.42;
+ var distBeat=Math.abs(phase-Math.round(phase))*m.grid.beatMs;
+ var flash=Math.max(0,1-distBeat/170);
+ var x=METRO_X,base=METRO_BASE,top=METRO_TOP;
+ ctx.save();
+ ctx.globalAlpha=.94;
+ /* Sombra suave y piedra pequeña donde se apoya, junto a la hoguera. */
+ ctx.fillStyle='rgba(0,0,0,.34)';
+ ctx.beginPath();ctx.ellipse(x,base+9,42,8,0,0,6.283);ctx.fill();
+ ctx.fillStyle='rgba(76,82,96,.72)';
+ ctx.beginPath();ctx.ellipse(x,base+5,38,8,0,0,6.283);ctx.fill();
+ ctx.fillStyle='rgba(150,158,175,.34)';
+ ctx.beginPath();ctx.ellipse(x-8,base+2,21,4,-.08,0,6.283);ctx.fill();
+ /* Halo cálido muy tenue de la hoguera sobre la madera. */
+ var halo=ctx.createRadialGradient(x-34,base-24,4,x-34,base-24,86);
+ halo.addColorStop(0,'rgba(255,179,107,.20)');
+ halo.addColorStop(1,'rgba(255,179,107,0)');
+ ctx.save();ctx.globalCompositeOperation='lighter';
+ ctx.fillStyle=halo;ctx.fillRect(x-92,top-8,150,base-top+34);ctx.restore();
+ /* Caja piramidal pequeña, de madera cálida y apagada. */
+ var wood=ctx.createLinearGradient(x-36,top,x+36,base);
+ wood.addColorStop(0,'rgba(112,72,42,.96)');
+ wood.addColorStop(.52,'rgba(84,52,30,.96)');
+ wood.addColorStop(1,'rgba(55,34,20,.97)');
+ ctx.beginPath();
+ ctx.moveTo(x-18,top);ctx.lineTo(x+18,top);
+ ctx.lineTo(x+34,base);ctx.lineTo(x-34,base);ctx.closePath();
+ ctx.fillStyle=wood;ctx.fill();
+ ctx.strokeStyle='rgba(217,185,120,.48)';ctx.lineWidth=1.1;ctx.stroke();
+ /* Luz de hoguera en el borde izquierdo; el derecho se pierde en la noche. */
+ ctx.strokeStyle='rgba(255,190,120,.55)';ctx.lineWidth=1.4;
+ ctx.beginPath();ctx.moveTo(x-18,top+2);ctx.lineTo(x-34,base-2);ctx.stroke();
+ /* Tapa y base discretas. */
+ ctx.fillStyle='rgba(96,60,34,.96)';rr(x-20,top-6,40,8,3);ctx.fill();
+ ctx.strokeStyle='rgba(255,217,138,.38)';ctx.lineWidth=.9;ctx.stroke();
+ ctx.fillStyle='rgba(66,42,24,.97)';rr(x-36,base-3,72,9,3);ctx.fill();
+ ctx.strokeStyle='rgba(217,185,120,.42)';ctx.stroke();
+ /* Frontal hundido, casi fundido con la escena, con escala tenue. */
+ ctx.beginPath();
+ ctx.moveTo(x-11,top+12);ctx.lineTo(x+11,top+12);
+ ctx.lineTo(x+24,base-12);ctx.lineTo(x-24,base-12);ctx.closePath();
+ var front=ctx.createLinearGradient(0,top,0,base);
+ front.addColorStop(0,'rgba(43,28,18,.94)');front.addColorStop(1,'rgba(27,18,12,.96)');
+ ctx.fillStyle=front;ctx.fill();
+ ctx.strokeStyle='rgba(217,185,120,.26)';ctx.lineWidth=.8;ctx.stroke();
+ ctx.strokeStyle='rgba(232,217,184,.34)';ctx.lineWidth=.9;
+ for(var i=0;i<5;i++){
+  var sy=top+25+i*14,sw=6+i*1.9;
+  ctx.beginPath();ctx.moveTo(x-sw,sy);ctx.lineTo(x+sw,sy);ctx.stroke();
+ }
+ /* Línea del centro: donde hay que tocar. Clara, pero fina. */
+ ctx.strokeStyle='rgba(255,217,138,'+(.48+flash*.5)+')';ctx.lineWidth=1.6;
+ ctx.beginPath();ctx.moveTo(x,top+14);ctx.lineTo(x,base-14);ctx.stroke();
+ if(flash>0){
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  var fg=ctx.createRadialGradient(x,top+42,2,x,top+42,38);
+  fg.addColorStop(0,'rgba(255,240,200,'+(flash*.62)+')');
+  fg.addColorStop(.45,'rgba(255,205,110,'+(flash*.28)+')');
+  fg.addColorStop(1,'rgba(255,205,110,0)');
+  ctx.fillStyle=fg;ctx.fillRect(x-42,top,84,84);
+  ctx.restore();
+ }
+ /* Péndulo fino: eje abajo, aguja clara y peso dorado pequeño. */
+ var pivotY=base-19,len=84;
+ var tipX=x+Math.sin(angle)*len,tipY=pivotY-Math.cos(angle)*len;
+ var wX=x+Math.sin(angle)*54,wY=pivotY-Math.cos(angle)*54;
+ ctx.strokeStyle='rgba(240,226,194,.96)';ctx.lineWidth=2.5;ctx.lineCap='round';
+ ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=3;ctx.shadowOffsetY=1.5;
+ ctx.beginPath();ctx.moveTo(x,pivotY+10);ctx.lineTo(tipX,tipY);ctx.stroke();
+ ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+ ctx.save();ctx.translate(wX,wY);ctx.rotate(angle);
+ var wg=ctx.createLinearGradient(-9,0,9,0);
+ wg.addColorStop(0,'rgba(150,108,42,.96)');
+ wg.addColorStop(.5,'rgba(255,217,138,.98)');
+ wg.addColorStop(1,'rgba(150,108,42,.96)');
+ ctx.fillStyle=wg;rr(-9,-6.5,18,13,3);ctx.fill();
+ ctx.strokeStyle='rgba(90,60,20,.75)';ctx.lineWidth=.9;ctx.stroke();
+ ctx.restore();
+ ctx.fillStyle='rgba(255,226,160,.98)';
+ ctx.beginPath();ctx.arc(tipX,tipY,3.4,0,6.283);ctx.fill();
+ ctx.fillStyle='#33200f';ctx.beginPath();ctx.arc(x,pivotY,4.8,0,6.283);ctx.fill();
+ ctx.strokeStyle='rgba(255,217,138,.78)';ctx.lineWidth=1.2;ctx.stroke();
+ ctx.restore();
+ return flash;
+}
+function startDaily(){if(G.mode==='listening'||G.mode==='playing')return;clearFlow();setSecondary('');
+ G.dailyMode=true;G.cfg=dailyConfig();G.lives=3;G.attempt=0;beginListen();}
+function startLevel(){if(G.mode==='listening'||G.mode==='playing')return;clearFlow();setSecondary('');
+ G.dailyMode=false;G.cfg=levelConfig(G.level,G.attempt);
+ if(G.mode==='idle'||G.mode==='done'){G.lives=maxLives();
+  if(state.extraLife){G.lives++;state.extraLife=false;saveState(state);}}
+ beginListen();}
+function beginListen(){clearFlow();setSecondary('');G.rewardAnimal=null;
+ G.mode='listening';G.idx=0;G.casiUsed=false;
+ var cfg=G.cfg,beatMs=60000/cfg.bpm*(G.slowReplay?1.28:1);
+ G.listenBeatMs=beatMs;
+ /* El primer golpe cae en una negra de la rejilla que ya suena: la
+    aguja no salta, llega al centro justo con el tambor. */
+ G.listenStart=Math.ceil((performance.now()+850)/beatMs)*beatMs;
+ say('Escucha: '+cfg.name+(cfg.origin==='real'?' (real). ':' (del taller). ')+cfg.note);
+ setMain('Escuchando…',null);
+ cfg.sequence.forEach(function(hit,i){
+  var at=hitTime(G.listenStart,beatMs,hit,i);
+  setTimeout(function(){
+   if(G.mode!=='listening')return;
+   drumHit(hit.zone,.95);markPulse(hit.zone);
+   if(!(cfg.event==='cloud'&&i>=Math.floor(cfg.sequence.length/2)))flashZone(hit.zone);
+   G.heroKick=Math.min(1,G.heroKick+.25);
+  },Math.max(0,at-performance.now()));
+ });
+ setTimeout(function(){if(G.mode==='listening')beginPlay(beatMs);},
+  G.listenStart-performance.now()+cfg.totalBeats*beatMs+650);
+}
+function beginPlay(beatMs){
+ G.mode='playing';G.idx=0;G.playBeatMs=beatMs;
+ /* Tu turno entra en la misma rejilla de negras de la escucha:
+    dos negras de cuenta y a tocar con la aguja. */
+ var earliest=performance.now()+beatMs*2;
+ G.playStart=G.listenStart+Math.ceil((earliest-G.listenStart)/beatMs)*beatMs;
+ say('Tu turno: sigue el metrónomo y toca cuando la aguja pase por el centro.');
+ setMain('Tocando…',null);
+ for(var i=2;i>=1;i--)(function(i){setTimeout(function(){
+  if(G.mode==='playing')markPulse(0);
+ },Math.max(0,G.playStart-i*beatMs-performance.now()));})(i);
+ G.cfg.sequence.forEach(function(hit,i){
+  var at=hitTime(G.playStart,beatMs,hit,i);
+  setTimeout(function(){if(G.mode==='playing')markPulse(hit.zone);},
+   Math.max(0,at-performance.now()));
+ });
+ G.deadline=G.playStart+G.cfg.totalBeats*beatMs+G.cfg.windowMs+500;
+}
+function flashZone(zone){
+ G.flashes.push({zone:zone,t:performance.now()});
+ G.ripples.push({t:performance.now(),zone:zone});
+ G.glowZone=zone;G.heroGlow=Math.min(1,G.heroGlow+.3);
+ for(var i=0;i<4;i++){var e=newEmber(false);
+  e.x=DRUM_X+(Math.random()-.5)*260;e.y=DRUM_Y-25+(Math.random()-.5)*200;
+  e.col=ZONE_COLORS[zone].rgb;e.vy=-(30+Math.random()*50);G.embers.push(e);}
+}
+function fail(reason){
+ if(G.mode!=='playing')return;
+ clearFlow();setSecondary('');
+ var lastHit=G.idx===G.cfg.sequence.length-1;
+ if(lastHit&&!G.casiUsed&&!state.calm){
+  G.casiUsed=true;G.mode='retry';
+  say('¡Casi! Fallaste en el último golpe. El tambor te perdona esta vez, sin perder corazón.');
+  setMain('Reintentar nivel '+G.level,function(){G.slowReplay=true;beginListen();});return;
+ }
+ G.streak=0;G.heroKick=-1;
+ if(!state.calm)G.lives--;
+ if(state.calm||G.lives>0){
+  G.mode='retry';
+  say(reason+(state.calm?' En calma no bajas ni pierdes corazones.':
+   ' Te queda'+(G.lives===1?'':'n')+' '+Math.max(0,G.lives)+' corazon'+(G.lives===1?'':'es')+'.')+
+   ' Pulsa para escucharlo otra vez, más despacio.');
+  setMain('Reintentar nivel '+G.level,function(){G.slowReplay=true;beginListen();});
+ }else{
+  G.mode='dropped';G.attempt++;softTone(98,.8,.14);
+  if(G.dailyMode){
+   say(reason+' Se acabaron los corazones del reto de hoy. Tu camino no se toca: sigue en el nivel '+G.level+'.');
+   setMain('Seguir el camino',function(){G.dailyMode=false;G.mode='done';startLevel();});
+   setSecondary('Reintentar el reto',function(){startDaily();});
+  }else{
+   var from=G.level,to=dropTarget(G.level);
+   G.level=to;state.level=to;saveState(state);
+   say(reason+' Se acabaron los corazones: bajas del nivel '+from+' al '+to+
+    '. Tus animales y lunas no se pierden. Pulsa Seguir y el tambor continúa.');
+   setMain('Seguir en el nivel '+G.level,function(){G.mode='done';startLevel();});
+  }
+ }
+}
+function complete(){
+ clearFlow();setSecondary('');
+ G.mode='done';G.slowReplay=false;softTone(392,.7,.12);softTone(523,.9,.10);
+ for(var i=0;i<22;i++){var e=newEmber(false);e.vx=(Math.random()-.5)*90;e.vy=-(70+Math.random()*110);G.embers.push(e);}
+ var cfg=G.cfg;G.rewardAnimal=cfg.animal;
+ if(G.dailyMode){
+  var key=String(cfg.dateKey);
+  if(state.daily!==key){state.daily=key;state.stars=(state.stars||0)+1;}
+  saveState(state);
+  say('Reto del día completo. Una estrella más en tu cielo. Tu camino sigue en el nivel '+G.level+
+   '. En unos segundos continúa solo, o pulsa Seguir.');
+  setMain('Seguir el camino',function(){G.dailyMode=false;G.mode='done';startLevel();});
+  scheduleFlow(function(){G.dailyMode=false;G.mode='done';startLevel();},6000);
+  return;
+ }
+ var perfect=G.lives>=maxLives(),finishedLevel=G.level;
+ if(state.completed.indexOf(G.level)<0)state.completed.push(G.level);
+ if(state.animals.indexOf(cfg.animal.id)<0)state.animals.push(cfg.animal.id);
+ state.moons=Math.min(12,state.completed.filter(function(n){return n<=12;}).length);
+ state.maxLevel=Math.max(state.maxLevel||1,G.level);
+ if(perfect)state.extraLife=true;
+ var finishedCircle=finishedLevel===10,finishedAll=finishedLevel===100;
+ if(!finishedAll){G.level=finishedLevel+1;state.level=G.level;}
+ G.attempt=0;saveState(state);
+ if(finishedAll){
+  say('¡Nivel 100! El trance completo, con todo el bosque contigo. Has llegado a la cima del tambor.');
+  setMain('Volver a empezar en el nivel 1',function(){G.level=1;state.level=1;saveState(state);G.mode='done';startLevel();});
+  setSecondary('Ver el camino',function(){clearFlow();G.pathOpen=true;});
+ }else if(finishedCircle){
+  say('¡Primer círculo completo! No estás roto, solo falta un ajuste. Los animales te miran desde la luz. Si quieres conocer al tuyo de verdad, entra en Tu animal · Gratis. O sigue tocando: viene el nivel 11.');
+  setMain('Siguiente nivel: 11',function(){startLevel();});
+  setSecondary('Tu animal · Gratis',function(){
+   clearFlow();
+   try{window.location.hash='animal';}catch(e){}
+   say('La puerta de tu animal está en el taller, en Tu animal · Gratis. Cuando vuelvas, el tambor te espera en el nivel 11.');
+   setSecondary('');
+   setMain('Seguir jugando: nivel 11',function(){startLevel();});
+  });
+  scheduleFlow(function(){startLevel();},9000);
+ }else{
+  say('¡Nivel '+finishedLevel+' completo! Una luna se enciende y el '+cfg.animal.name+' entra en la luz.'+
+   (perfect?' Sin fallar: corazón extra para el siguiente.':'')+
+   ' En unos segundos sigue solo, o pulsa Siguiente nivel.');
+  setMain('Siguiente nivel: '+G.level,function(){startLevel();});
+  scheduleFlow(function(){startLevel();},5500);
+ }
+}
+function onDrumTap(x,y){
+ var dx=x-DRUM_X,dy=y-DRUM_Y,r=Math.sqrt(dx*dx+dy*dy);
+ if(r>DRUM_R)return false;
+ return onDrumZone(r<72?0:(r<142?1:2));
+}
+/* Golpe por zona: la misma vía para el dedo en el móvil y para el
+   teclado en PC, para que el tempo se marque igual de las dos formas. */
+function onDrumZone(zone){
+ audio();
+ drumHit(zone,1);flashZone(zone);
+ try{if(navigator.vibrate)navigator.vibrate([16,10,6][zone]);}catch(e){}
+ if(G.mode==='tutorial'){
+  if(G.tutorialStep===1&&G.tutorialPulseStart){
+   var beatMs=60000/72,dtp=(performance.now()-G.tutorialPulseStart)%beatMs;
+   var dist=Math.min(dtp,beatMs-dtp);
+   if(dist<=260){G.tutorialHits++;
+    G.tutorialFeedback='¡Eso es! Tocado con el pulso ('+G.tutorialHits+'). Cuando quieras, Siguiente.';}
+   else G.tutorialFeedback=dtp<beatMs/2?'Un pelín tarde: toca justo cuando la aguja pase por el centro.':'Un pelín pronto: espera a que la aguja pase por el centro.';
+  }else if(G.tutorialStep===2){
+   G.tutorialFeedback='Has tocado '+ZONE_NAMES[zone]+'. Prueba las tres zonas.';
+  }
+  return true;
+ }
+ if(G.mode!=='playing')return true;
+ var hit=G.cfg.sequence[G.idx];if(!hit)return true;
+ var expected=hitTime(G.playStart,G.playBeatMs,hit,G.idx);
+ var dt=performance.now()-expected,win=G.cfg.windowMs*(state.calm?1.5:1);
+ var sitioBien=zone===hit.zone,momentoBien=Math.abs(dt)<=win;
+ if(sitioBien&&momentoBien){
+  G.idx++;G.streak++;state.bestStreak=Math.max(state.bestStreak||0,G.streak);
+  G.heroKick=1;G.heroGlow=Math.min(1,G.heroGlow+.22);
+  if(G.streak>0&&G.streak%6===0){softTone(523,.5,.10);
+   for(var i=0;i<14;i++){var e=newEmber(false);e.vx=(Math.random()-.5)*80;G.embers.push(e);}}
+  if(G.idx>=G.cfg.sequence.length)complete();
+ }else if(dt<-win){
+  /* Pronto: en los niveles 1-3 solo aviso y sigue, sin perder corazón,
+     para aprender a esperar a la aguja. */
+  var pronto=(sitioBien?'El sitio estaba bien. ':'Ese golpe iba en '+ZONE_NAMES[hit.zone]+'. ')+
+   'Un pelín pronto: espera a que la aguja pase por el centro.';
+  if(G.level<=3&&!G.dailyMode){
+   say(pronto+' No pierdes corazón: sigue mirando el metrónomo.');
+   G.heroKick=Math.min(G.heroKick,.25);
+  }else fail(pronto);
+ }else if(dt>win){
+  fail((sitioBien?'El sitio estaba bien, pero un pelín tarde.':
+   'Un pelín tarde, y ese golpe iba en '+ZONE_NAMES[hit.zone]+'.')+
+   ' Toca justo cuando la aguja pase por el centro.');
+ }else{
+  fail('El momento estaba bien; ese golpe iba en '+ZONE_NAMES[hit.zone]+'.');
+ }
+ return true;
+}
+
+
+/* Tutorial breve y jugable, con opción de saltarlo siempre visible. */
+var TUTORIAL=[
+ {title:'1 · Escucha el ritmo',
+  text:'Primero solo escucha y mira el metrónomo de madera, a la derecha del tambor: su aguja pasa por el centro en cada negra, marcando el compás.',
+  action:'Escuchar un ejemplo'},
+ {title:'2 · Sigue el metrónomo',
+  text:'Sigue el metrónomo: toca al pasar la aguja por el centro. Móvil, dedo; PC, A centro, S medio, D aro, espacio golpe. Arriba a la derecha: Pantalla completa.',
+  action:'Practicar el pulso'},
+ {title:'3 · Tres sonidos',
+  text:'En el centro suena grave; en el medio, cálido; en el aro, seco. Los ritmos usan las tres zonas. Toca el tambor y escúchalas.',
+  action:'Escuchar centro · medio · aro'},
+ {title:'4 · Corazones y camino',
+  text:'Tienes tres corazones. Si se acaban, bajas 3 niveles, y 5 en nivel de círculo. Tus animales y lunas nunca se pierden. Hay 100 niveles: a ver hasta dónde llegas.',
+  action:'Entendido'}];
+function clearTutorialTimers(){
+ G.tutorialTimers.forEach(function(id){clearTimeout(id);});G.tutorialTimers=[];
+}
+function tutorialLater(fn,ms){G.tutorialTimers.push(setTimeout(fn,ms));}
+function startTutorial(){
+ clearFlow();clearTutorialTimers();setSecondary('');
+ G.tutorialReturnLevel=G.level;G.tutorialStep=0;G.tutorialHits=0;
+ G.tutorialFeedback='';G.tutorialPulseStart=0;G.mode='tutorial';G.pathOpen=false;
+}
+function endTutorial(){
+ clearTutorialTimers();state.tutorialSeen=true;saveState(state);
+ G.level=G.tutorialReturnLevel||1;state.level=G.level;saveState(state);
+ G.mode='idle';G.tutorialFeedback='';
+ say('Nivel '+G.level+': '+levelConfig(G.level,0).name+'. Primero escucha; después sigue el metrónomo y toca cuando la aguja pase por el centro.');
+ setMain('Escucha y sigue',function(){startLevel();});
+}
+function tutorialAction(){
+ audio();clearTutorialTimers();
+ var beatMs=60000/72;
+ if(G.tutorialStep===0){
+  G.tutorialFeedback='Escucha: un golpe por negra, a compás.';
+  G.tutorialPulseStart=Math.ceil((performance.now()+beatMs)/beatMs)*beatMs;
+  for(var i=0;i<4;i++)(function(i){
+   tutorialLater(function(){drumHit(0,.95);markPulse(0);flashZone(0);},
+    Math.max(0,G.tutorialPulseStart+i*beatMs-performance.now()));
+  })(i);
+ }else if(G.tutorialStep===1){
+  G.tutorialHits=0;G.tutorialPulseStart=Math.ceil((performance.now()+beatMs)/beatMs)*beatMs;
+  G.tutorialFeedback='Sigue el metrónomo: toca cuando la aguja pase por el centro. Sin prisa.';
+  for(var j=0;j<6;j++)(function(j){
+   tutorialLater(function(){markPulse(0);},
+    Math.max(0,G.tutorialPulseStart+j*beatMs-performance.now()));
+  })(j);
+ }else if(G.tutorialStep===2){
+  G.tutorialFeedback='Centro grave, medio cálido, aro seco.';
+  [0,1,2].forEach(function(zone,i){
+   tutorialLater(function(){drumHit(zone,1);markPulse(zone);flashZone(zone);},
+    350+i*beatMs);
+  });
+ }else{
+  endTutorial();
+ }
+}
+function tutorialNext(){
+ clearTutorialTimers();G.tutorialFeedback='';G.tutorialPulseStart=0;
+ if(G.tutorialStep>=3)endTutorial();else G.tutorialStep++;
+}
+function drawTutorial(now){
+ ctx.save();
+ ctx.fillStyle='rgba(10,15,30,.88)';ctx.strokeStyle='rgba(217,185,120,.92)';ctx.lineWidth=1.8;
+ rr(72,420,576,286,22);ctx.fill();ctx.stroke();
+ ctx.textAlign='center';
+ if(G.mode==='tutorial-offer'){
+  ctx.fillStyle='#fff0cf';ctx.font='26px Georgia,serif';
+  wrapText('¿Quieres que te enseñe en un minuto?',W/2,482,480,32);
+  ctx.font='italic 17px Georgia,serif';ctx.fillStyle='#e8d9b8';
+  wrapText('Cuatro pasos cortos, jugando en el claro. Puedes saltarlo cuando quieras.',W/2,542,460,24);
+  if(G.tutorialFeedback){
+   ctx.font='italic 15px Georgia,serif';ctx.fillStyle='#ffe6a8';
+   ctx.fillText(G.tutorialFeedback,W/2,596);
+  }
+  button(282,626,184,38,'Sí, enséñame',true,function(){audio();startTutorial();},16);
+  button(452,626,124,38,'Saltar',false,function(){endTutorial();},16);
+ }else{
+  var step=TUTORIAL[G.tutorialStep];
+  /* Saltar tutorial, siempre visible. */
+  button(548,450,144,30,'Saltar tutorial',false,function(){endTutorial();},13);
+  ctx.textAlign='left';ctx.fillStyle='#ffd98a';ctx.font='23px Georgia,serif';
+  ctx.fillText(step.title,104,458);
+  ctx.textAlign='center';ctx.fillStyle='#fff6df';ctx.font='18px Georgia,serif';
+  wrapText(step.text,W/2,500,480,25);
+  if(G.tutorialStep===3){
+   for(var h=0;h<3;h++)drawHeart(312+h*48,586,true,now/1000,h*1.9,.72);
+  }
+  if(G.tutorialFeedback){
+   ctx.font='italic 16px Georgia,serif';ctx.fillStyle='#ffe6a8';
+   wrapText(G.tutorialFeedback,W/2,G.tutorialStep===3?626:592,480,22);
+  }
+  button(268,662,228,36,step.action,false,function(){tutorialAction();},15);
+  button(486,662,152,36,G.tutorialStep>=3?'A jugar':'Siguiente',true,
+   function(){tutorialNext();},16);
+  /* Puntos de progreso del tutorial. */
+  for(var d=0;d<4;d++){
+   ctx.fillStyle=d===G.tutorialStep?'#ffd98a':'rgba(159,176,204,.45)';
+   ctx.beginPath();ctx.arc(336+d*16,694,4,0,6.283);ctx.fill();
+  }
+ }
+ ctx.restore();
+}
+
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);
+ ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function cover(img,x,y,w,h){
+ if(!img)return false;
+ var s=Math.max(w/img.width,h/img.height),dw=img.width*s,dh=img.height*s;
+ ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);return true;
+}
+function circleImg(img,cx,cy,r,alpha,tintDark){
+ ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,6.283);ctx.clip();
+ ctx.globalAlpha=alpha;
+ if(img){var s=Math.max((r*2)/img.width,(r*2)/img.height);
+  ctx.drawImage(img,cx-img.width*s/2,cy-img.height*s/2,img.width*s,img.height*s);}
+ else{ctx.fillStyle='#27304a';ctx.fillRect(cx-r,cy-r,r*2,r*2);}
+ if(tintDark){ctx.fillStyle='rgba(20,28,52,'+tintDark+')';ctx.fillRect(cx-r,cy-r,r*2,r*2);}
+ ctx.restore();ctx.globalAlpha=1;
+ ctx.strokeStyle='rgba(217,185,120,.85)';ctx.lineWidth=2;
+ ctx.beginPath();ctx.arc(cx,cy,r,0,6.283);ctx.stroke();
+}
+function wrapText(text,x,y,maxW,lineH){
+ var words=text.split(' '),line='',yy=y;
+ for(var i=0;i<words.length;i++){
+  var test=line?line+' '+words[i]:words[i];
+  if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,yy);line=words[i];yy+=lineH;}
+  else line=test;
+ }
+ if(line)ctx.fillText(line,x,yy);
+ return yy;
+}
+/* Corazón de vida clásico, en el estilo de Marc: mitad piedra gris a la
+   izquierda, mitad rojo a la derecha, grietas reparadas con oro y latido
+   luminoso solo en la mitad roja. Perdido: gris apagado. Nunca espejado. */
+function heartPath(x,y,sc){
+ ctx.beginPath();
+ ctx.moveTo(x,y+17*sc);
+ ctx.bezierCurveTo(x-24*sc,y+2*sc,x-25*sc,y-15*sc,x-12*sc,y-18*sc);
+ ctx.bezierCurveTo(x-4*sc,y-20*sc,x,y-14*sc,x,y-9*sc);
+ ctx.bezierCurveTo(x,y-14*sc,x+4*sc,y-20*sc,x+12*sc,y-18*sc);
+ ctx.bezierCurveTo(x+25*sc,y-15*sc,x+24*sc,y+2*sc,x,y+17*sc);
+ ctx.closePath();
+}
+function drawHeart(x,y,lit,t,phase,size){
+ var pulse=lit?1+Math.max(0,Math.sin(t*3.2+phase))*.055:1,sc=pulse;
+ ctx.save();ctx.translate(x,y);ctx.scale(size||.72,size||.72);ctx.translate(-x,-y);
+ if(lit){
+  var glow=ctx.createRadialGradient(x,y,2,x,y,38);
+  glow.addColorStop(0,'rgba(255,120,90,.5)');glow.addColorStop(1,'rgba(255,120,90,0)');
+  ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=glow;
+  ctx.fillRect(x-40,y-40,80,80);ctx.restore();
+ }
+ heartPath(x,y,sc);
+ ctx.save();ctx.clip();
+ if(lit){
+  var lg=ctx.createLinearGradient(x-24,y-20,x,y+18);
+  lg.addColorStop(0,'#b9bec9');lg.addColorStop(.55,'#7d8494');lg.addColorStop(1,'#565d6d');
+  ctx.fillStyle=lg;ctx.fillRect(x-26,y-22,26,42);
+  var rg=ctx.createLinearGradient(x,y-20,x+24,y+18);
+  rg.addColorStop(0,'#e2483d');rg.addColorStop(.55,'#b3272d');rg.addColorStop(1,'#7b1e2b');
+  ctx.fillStyle=rg;ctx.fillRect(x,y-22,26,42);
+  /* Grietas reparadas con oro, en ambas mitades. */
+  ctx.strokeStyle='rgba(255,217,138,.95)';ctx.lineWidth=1.7;ctx.lineCap='round';
+  ctx.beginPath();
+  ctx.moveTo(x-18,y-10);ctx.lineTo(x-11,y-3);ctx.lineTo(x-15,y+5);ctx.lineTo(x-8,y+11);
+  ctx.moveTo(x+16,y-12);ctx.lineTo(x+11,y-5);ctx.lineTo(x+17,y+3);
+  ctx.stroke();
+  /* Latido luminoso solo en la mitad roja. */
+  ctx.strokeStyle='rgba(255,240,200,.98)';ctx.lineWidth=2.2;
+  ctx.shadowColor='rgba(255,217,138,.9)';ctx.shadowBlur=6;
+  ctx.beginPath();
+  ctx.moveTo(x+2,y+1);ctx.lineTo(x+7,y+1);ctx.lineTo(x+10,y-6);
+  ctx.lineTo(x+13,y+6);ctx.lineTo(x+16,y+1);ctx.lineTo(x+21,y+1);
+  ctx.stroke();ctx.shadowBlur=0;
+  /* Brillo suave arriba. */
+  ctx.fillStyle='rgba(255,255,255,.28)';
+  ctx.beginPath();ctx.ellipse(x-10,y-11,7,4,-.6,0,6.283);ctx.fill();
+ }else{
+  var gg=ctx.createLinearGradient(x,y-20,x,y+18);
+  gg.addColorStop(0,'#777f8f');gg.addColorStop(1,'#454b59');
+  ctx.fillStyle=gg;ctx.fillRect(x-26,y-22,52,42);
+  ctx.strokeStyle='rgba(30,34,44,.65)';ctx.lineWidth=1.6;
+  ctx.beginPath();ctx.moveTo(x-14,y-9);ctx.lineTo(x-7,y-1);ctx.lineTo(x-12,y+8);
+  ctx.moveTo(x+13,y-10);ctx.lineTo(x+8,y-2);ctx.lineTo(x+13,y+7);ctx.stroke();
+ }
+ ctx.restore();
+ heartPath(x,y,sc);
+ ctx.strokeStyle=lit?'rgba(217,185,120,.95)':'rgba(150,158,175,.75)';
+ ctx.lineWidth=2;ctx.stroke();
+ ctx.restore();
+}
+var BUTTONS=[];
+function button(x,y,w,h,label,primary,fn,fontSize,hitW,hitH){
+ /* Área tocable generosa aunque el botón se vea pequeño y elegante:
+    en el móvil el lienzo se reduce a la mitad y un botón de 28 se
+    quedaba en unos 14 px, casi imposible de acertar con el pulgar. */
+ hitH=hitH||Math.max(h,64);hitW=hitW||(w+10);
+ BUTTONS.push({x:x-hitW/2,y:y-hitH/2,w:hitW,h:hitH,fn:fn,label:label});
+ ctx.save();
+ ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=primary?10:6;ctx.shadowOffsetY=2;
+ ctx.fillStyle=primary?'rgba(123,30,43,.88)':'rgba(22,29,50,.78)';
+ ctx.strokeStyle=primary?'rgba(255,217,138,.9)':'rgba(217,185,120,.72)';
+ ctx.lineWidth=primary?1.6:1.2;
+ rr(x-w/2,y-h/2,w,h,Math.min(22,h/2));ctx.fill();ctx.stroke();
+ ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+ ctx.fillStyle='#fff3d6';ctx.font=(fontSize||20)+'px Georgia,serif';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.fillText(label,x,y+1);ctx.restore();
+}
+/* Luz suave del corazón y del fuego en cada negra, acompañando al
+   metrónomo sin robarle el mando. */
+function drawPulseGlow(now,zone,age){
+ if(age<0||age>560)return;
+ var a=1-age/560,col=ZONE_COLORS[zone]||ZONE_COLORS[0];
+ ctx.save();ctx.globalCompositeOperation='lighter';
+ [[DRUM_X,DRUM_Y,118],[360,1200,190]].forEach(function(p){
+  var g=ctx.createRadialGradient(p[0],p[1],4,p[0],p[1],p[2]);
+  g.addColorStop(0,'rgba('+col.core+','+(a*.72)+')');
+  g.addColorStop(.35,'rgba('+col.rgb+','+(a*.38)+')');
+  g.addColorStop(1,'rgba('+col.rgb+',0)');
+  ctx.fillStyle=g;ctx.fillRect(p[0]-p[2],p[1]-p[2],p[2]*2,p[2]*2);
+ });
+ ctx.restore();
+}
+/* Acompañamiento suave: el corazón del tambor y el fuego laten bajito
+   en la misma negra que marca el metrónomo. Nada de anillos que
+   confundan: manda la aguja. */
+function drawBeatGlow(now){
+ var m=metroPhase(now);
+ var age=(m.phase-Math.floor(m.phase))*m.grid.beatMs;
+ drawPulseGlow(now,G.pulseZone,age);
+}
+function draw(now){
+ BUTTONS=[];
+ var t=now/1000;
+ var grad=ctx.createLinearGradient(0,0,0,H);
+ grad.addColorStop(0,'#16224a');grad.addColorStop(.55,'#101a33');grad.addColorStop(1,'#2a1c14');
+ ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+ var px=0,py=0; /* escena quieta: sin parallax con el ratón */
+ if(imgs.cielo){ctx.save();ctx.globalAlpha=.82;
+  ctx.drawImage(imgs.cielo,0,-70,W,1080);ctx.restore();
+  ctx.fillStyle='rgba(10,16,34,.34)';ctx.fillRect(0,0,W,H);}
+ ctx.save();ctx.globalCompositeOperation='screen';ctx.globalAlpha=.55;
+ if(imgs['pinos-lejanos'])ctx.drawImage(imgs['pinos-lejanos'],0,60,W,1080);
+ ctx.restore();
+ if(imgs.suelo){ctx.save();ctx.beginPath();ctx.rect(0,940,W,380);ctx.clip();
+  cover(imgs.suelo,-20,560,760,1320);ctx.restore();}
+ else cover(imgs.claro,-20,-20,760,1360);
+ if(imgs['pinos-cercanos']){
+  var pc=imgs['pinos-cercanos'];
+  ctx.save();ctx.globalAlpha=.78;
+  ctx.drawImage(pc,0,0,pc.width*.16,pc.height,0,0,104,H);
+  ctx.drawImage(pc,pc.width*.84,0,pc.width*.16,pc.height,W-104,0,104,H);
+  ctx.fillStyle='rgba(16,26,51,.38)';ctx.fillRect(0,0,104,H);ctx.fillRect(W-104,0,104,H);
+  ctx.restore();
+ }
+ var v1=ctx.createLinearGradient(0,0,0,440);
+ v1.addColorStop(0,'rgba(5,9,20,.34)');v1.addColorStop(1,'rgba(5,9,20,0)');
+ ctx.fillStyle=v1;ctx.fillRect(0,0,W,440);
+ var v2=ctx.createLinearGradient(0,1110,0,H);
+ v2.addColorStop(0,'rgba(5,9,20,0)');v2.addColorStop(1,'rgba(5,9,20,.34)');
+ ctx.fillStyle=v2;ctx.fillRect(0,1110,W,310);
+ var flick=.24+Math.sin(t*7.3)*.035+Math.sin(t*13.7)*.025+G.streak*.008;
+ var fg=ctx.createRadialGradient(360,1200,20,360,1200,360);
+ fg.addColorStop(0,'rgba(255,154,60,'+Math.min(.5,flick)+')');fg.addColorStop(1,'rgba(255,154,60,0)');
+ ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=fg;
+ ctx.fillRect(0,800,W,620);ctx.restore();
+ ctx.save();ctx.globalCompositeOperation='screen';
+ for(var i=0;i<3;i++){
+  var fx=360+Math.sin(t*.14+i*2.1)*90,fy=620+i*140;
+  var fog=ctx.createRadialGradient(fx,fy,10,fx,fy,270);
+  fog.addColorStop(0,'rgba(205,217,238,.07)');fog.addColorStop(1,'rgba(205,217,238,0)');
+  ctx.fillStyle=fog;ctx.save();ctx.translate(fx,fy);ctx.scale(1,.22);ctx.translate(-fx,-fy);
+  ctx.fillRect(fx-280,fy-280,560,560);ctx.restore();
+ }
+ ctx.restore();
+ ctx.save();ctx.globalCompositeOperation='lighter';
+ G.embers.forEach(function(e){
+  var a=Math.max(0,1-e.life/e.max);
+  ctx.fillStyle='rgba('+(e.col||'255,195,107')+','+(a*.9)+')';
+  ctx.beginPath();ctx.arc(e.x,e.y,e.r,0,6.283);ctx.fill();
+ });
+ if(G.cfg&&G.cfg.event==='fireflies'&&(G.mode==='listening'||G.mode==='playing')){
+  G.fireflies.forEach(function(f){
+   var a=.35+.55*Math.abs(Math.sin(t*f.s+f.p));
+   ctx.fillStyle='rgba(216,255,168,'+a+')';
+   ctx.beginPath();ctx.arc(f.x+Math.sin(t*.7+f.p)*16,f.y+Math.cos(t*.5+f.p)*12,3,0,6.283);ctx.fill();
+  });
+ }
+ ctx.restore();
+ /* Título del minijuego: «Sigue el tambor». Proporciones elegantes,
+   pequeñas y con aire; nada grande ni apretado. */
+ ctx.textAlign='center';ctx.textBaseline='alphabetic';
+ ctx.shadowColor='rgba(0,0,0,.85)';ctx.shadowBlur=10;ctx.shadowOffsetY=3;
+ var tg=ctx.createLinearGradient(0,52,0,96);
+ tg.addColorStop(0,'#fff6df');tg.addColorStop(.55,'#ffd98a');tg.addColorStop(1,'#d9a84e');
+ ctx.fillStyle=tg;ctx.font='38px Georgia,serif';
+ ctx.fillText('Sigue el tambor',W/2,96);
+ ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+ /* Filetes dorados con punto central, a ambos lados del subtítulo. */
+ ctx.strokeStyle='rgba(217,185,120,.85)';ctx.lineWidth=1.6;
+ [[92,202],[518,628]].forEach(function(seg){
+  ctx.beginPath();ctx.moveTo(seg[0],124);ctx.lineTo(seg[1],124);ctx.stroke();
+  ctx.fillStyle='#d9b978';ctx.beginPath();
+  ctx.arc((seg[0]+seg[1])/2,124,2.4,0,6.283);ctx.fill();
+ });
+ ctx.font='italic 17px Georgia,serif';ctx.fillStyle='#e8d9b8';
+ ctx.shadowColor='rgba(0,0,0,.8)';ctx.shadowBlur=6;
+ ctx.fillText('Cien niveles. A ver si llegas.',W/2,154);
+ ctx.shadowBlur=0;
+ var cfg=levelConfig(G.level,G.attempt);
+ /* Nivel y corazones discretos, en una sola línea con aire. Sin filas
+    de lunas/medallones ni insignia grande tapando la escena: los animales
+    y lunas se celebran al completar y se ven en «El camino». */
+ ctx.save();ctx.textAlign='center';
+ ctx.shadowColor='rgba(0,0,0,.85)';ctx.shadowBlur=6;ctx.shadowOffsetY=2;
+ ctx.fillStyle='#fff0cf';ctx.font='19px Georgia,serif';
+ ctx.fillText('Nivel '+G.level+' de 100',W/2,222);
+ var sub='Círculo '+(CIRCLES[cfg.circle-1]||cfg.circle)+' · '+
+  (G.dailyMode&&G.cfg?G.cfg.name:cfg.name)+
+  ((G.dailyMode&&G.cfg?G.cfg.origin:cfg.origin)==='real'?' · real':' · del taller')+
+  (state.calm?' · calma':'');
+ var subSize=16;ctx.font='italic '+subSize+'px Georgia,serif';ctx.fillStyle='#e8d9b8';
+ while(ctx.measureText(sub).width>520&&subSize>12){subSize--;ctx.font='italic '+subSize+'px Georgia,serif';}
+ ctx.fillText(sub,W/2,250);
+ ctx.restore();
+ var ml=maxLives();
+ for(var l=0;l<ml;l++){
+  drawHeart(W/2+(l-(ml-1)/2)*40,294,l<G.lives,t,l*1.9,.66);
+ }
+ if(G.streak>1){ctx.textAlign='center';ctx.fillStyle='#ffd98a';ctx.font='15px Georgia,serif';
+  ctx.shadowColor='rgba(0,0,0,.8)';ctx.shadowBlur=5;
+  ctx.fillText('Racha '+G.streak,W/2,334);ctx.shadowBlur=0;}
+ ctx.textAlign='center';ctx.fillStyle='#fff6df';ctx.font='20px Georgia,serif';
+ ctx.shadowColor='rgba(0,0,0,.85)';ctx.shadowBlur=6;ctx.shadowOffsetY=2;
+ wrapText(G.msg,W/2,384,560,25);
+ ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+ /* Sin animal fijo al lado: con 100 niveles no se entiende. El animal
+    aparece solo como recompensa al completar, con su nombre. */
+ if(G.rewardAnimal&&(G.mode==='done')){
+  var ra=G.rewardAnimal,ry=560-Math.abs(Math.sin(t*1.6))*4;
+  var rg2=ctx.createRadialGradient(W/2,ry,10,W/2,ry,120);
+  rg2.addColorStop(0,'rgba(255,217,138,.5)');rg2.addColorStop(1,'rgba(255,217,138,0)');
+  ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=rg2;
+  ctx.fillRect(W/2-130,ry-130,260,260);ctx.restore();
+  circleImg(imgs['animal-'+ra.id],W/2,ry,46,1,0);
+  ctx.textAlign='center';ctx.fillStyle='#ffe6a8';ctx.font='italic 16px Georgia,serif';
+  ctx.shadowColor='rgba(0,0,0,.85)';ctx.shadowBlur=6;
+  ctx.fillText('El '+ra.name+' entra en la luz.',W/2,ry+72);ctx.shadowBlur=0;
+ }
+ var breathe=1+Math.sin(t*2.7)*.008;
+ var dg=ctx.createRadialGradient(DRUM_X,DRUM_Y,34,DRUM_X,DRUM_Y,262);
+ dg.addColorStop(0,'rgba(255,179,107,.28)');dg.addColorStop(1,'rgba(255,179,107,0)');
+ ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=dg;
+ ctx.fillRect(DRUM_X-300,DRUM_Y-285,600,570);ctx.restore();
+ ctx.save();ctx.translate(DRUM_X,DRUM_Y);ctx.scale(breathe,breathe);ctx.translate(-DRUM_X,-DRUM_Y);
+ circleImg(imgs.tambor,DRUM_X,DRUM_Y,DRUM_R,1,0);
+ ctx.restore();
+ var radii=[66,128,188]; /* piel limpia: el color solo aparece al tocar */
+ G.flashes=G.flashes.filter(function(f){return now-f.t<460;});
+ G.flashes.forEach(function(f){
+  var a=1-(now-f.t)/460;
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  ctx.strokeStyle='rgba('+ZONE_COLORS[f.zone].rgb+','+(a*.95)+')';ctx.lineWidth=10;
+  ctx.beginPath();ctx.arc(DRUM_X,DRUM_Y,radii[f.zone],0,6.283);ctx.stroke();
+  ctx.strokeStyle='rgba('+ZONE_COLORS[f.zone].core+','+(a*.9)+')';ctx.lineWidth=3;
+  ctx.beginPath();ctx.arc(DRUM_X,DRUM_Y,radii[f.zone],0,6.283);ctx.stroke();
+  ctx.restore();
+ });
+ G.ripples=G.ripples.filter(function(r){return now-r.t<680;});
+ G.ripples.forEach(function(r){
+  var p=(now-r.t)/680;
+  ctx.strokeStyle='rgba('+ZONE_COLORS[r.zone||0].rgb+','+((1-p)*.85)+')';ctx.lineWidth=4;
+  ctx.beginPath();ctx.arc(DRUM_X,DRUM_Y,34+p*168,0,6.283);ctx.stroke();
+ });
+ drawMetronome(now);
+ drawBeatGlow(now);
+ /* Niveles altos: el patrón también se sigue con la vista, en colores. */
+ if(G.cfg&&G.cfg.showColors&&(G.mode==='listening'||G.mode==='playing')){
+  var seq=G.cfg.sequence,perRow=22,rows=Math.ceil(seq.length/perRow);
+  for(var ci=0;ci<seq.length;ci++){
+   var row=Math.floor(ci/perRow),col=ci%perRow;
+   var inRow=Math.min(perRow,seq.length-row*perRow);
+   var cx=W/2-(inRow-1)*11+col*22,cy=548+row*22;
+   var done=G.mode==='playing'&&ci<G.idx,current=G.mode==='playing'&&ci===G.idx;
+   ctx.save();
+   ctx.globalAlpha=done?.28:1;
+   ctx.fillStyle='rgb('+ZONE_COLORS[seq[ci].zone].rgb+')';
+   ctx.beginPath();ctx.arc(cx,cy,current?8:6,0,6.283);ctx.fill();
+   if(current){ctx.strokeStyle='#fff6df';ctx.lineWidth=2.4;
+    ctx.beginPath();ctx.arc(cx,cy,11,0,6.283);ctx.stroke();}
+   ctx.restore();
+  }
+ }
+ if(G.mode==='tutorial'||G.mode==='tutorial-offer'){
+  drawTutorial(now);
+ }else{
+  if(G.secondaryLabel)
+   button(W/2,1078,216,34,G.secondaryLabel,false,function(){audio();if(G.secondaryAction)G.secondaryAction();},15);
+  button(W/2,1138,258,40,G.mainLabel,true,function(){audio();G.mainAction();},17);
+  /* Fila inferior en dos líneas discretas, con aire y etiquetas
+     completas dentro de la escena. Las áreas tocables son amplias
+     pero están calculadas para no solaparse ni salirse, ni en
+     móvil ni en PC: tres arriba y dos abajo, centradas. */
+  button(150,1218,132,34,'El camino',false,function(){clearFlow();G.pathOpen=!G.pathOpen;},14,148,44);
+  button(360,1218,148,34,'Reto del día',false,function(){audio();startDaily();},14,164,44);
+  button(570,1218,148,34,'Cómo se juega',false,function(){audio();startTutorial();},14,164,44);
+  button(238,1264,196,34,ambientOn?'Sonidos noche: sí':'Sonidos noche: no',false,function(){
+   ambientOn=!ambientOn;
+   if(ambientOn){audio();startAmbient();
+    say('Sonidos de la noche: sí.');}
+   else{stopAmbient();say('Sonidos de la noche: no. Solo el tambor.');}
+  },14,212,44);
+  button(494,1264,216,34,state.calm?'Calma, sin bajar: sí':'Calma, sin bajar: no',false,function(){
+   state.calm=!state.calm;saveState(state);
+   say(state.calm?'Calma: sí. Sin bajar niveles.':'Calma: no. Modo recreativa, con pique.');
+  },14,232,44);
+  /* Guiño sutil a la casa, sin parecer publicidad: corazón firma
+     pequeño y una línea discreta al pie, como quien firma una pieza. */
+  drawHeart(W/2-118,1306,true,t,0,.42);
+  ctx.textAlign='left';ctx.fillStyle='rgba(232,217,184,.82)';
+  ctx.font='italic 14px Georgia,serif';
+  ctx.shadowColor='rgba(0,0,0,.8)';ctx.shadowBlur=5;
+  ctx.fillText('Un juego del taller de Latidos del Alma',W/2-96,1311);
+  ctx.shadowBlur=0;
+ }
+ if(isPC&&!G.pathOpen){
+  ctx.save();ctx.textAlign='center';
+  ctx.fillStyle='rgba(232,217,184,.78)';ctx.font='italic 14px Georgia,serif';
+  ctx.shadowColor='rgba(0,0,0,.85)';ctx.shadowBlur=5;
+  ctx.fillText('En el teclado: A centro · S medio · D aro · Espacio golpe',W/2,1182);
+  ctx.restore();
+ }
+ /* Botón discreto del tic, bajo el metrónomo. */
+ if(!G.pathOpen)button(METRO_X,1024,84,26,metroTickOn?'Tic: sí':'Tic: no',false,function(){
+  metroTickOn=!metroTickOn;state.metroTick=metroTickOn;saveState(state);
+  say(metroTickOn?'Tic del metrónomo: sí, bajito en cada negra.':
+   'Tic del metrónomo: no. Solo la aguja marca el compás.');
+ },12,96,40);
+ if(G.pathOpen)drawPath();
+ /* Pantalla completa, pequeña y discreta arriba a la derecha. */
+ button(612,48,164,30,fullscreenElement()?'Salir':'Pantalla completa',
+  false,function(){toggleFullscreen();},13);
+}
+function drawPath(){
+ ctx.save();
+ ctx.fillStyle='rgba(5,9,20,.94)';ctx.strokeStyle='rgba(217,185,120,.95)';ctx.lineWidth=2;
+ rr(64,220,592,980,24);ctx.fill();ctx.stroke();
+ ctx.textAlign='center';ctx.fillStyle='#fff0cf';ctx.font='25px Georgia,serif';
+ ctx.fillText('El camino de los cien niveles',W/2,282);
+ ctx.font='italic 16px Georgia,serif';ctx.fillStyle='#e8d9b8';
+ ctx.fillText('Cien niveles. Los que ya abriste se pueden rejugar.',W/2,318);
+ for(var n=1;n<=100;n++){
+  var col=(n-1)%10,row=Math.floor((n-1)/10),x=122+col*53,y=376+row*62;
+  var done=state.completed.indexOf(n)>=0,current=n===G.level;
+  var playable=n<=(state.maxLevel||1)+1;
+  ctx.fillStyle=done?'#d9b978':(current?'#7b1e2b':'#27304a');
+  ctx.strokeStyle=current?'#ffe6a8':'rgba(143,163,200,.9)';ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(x,y,20,0,6.283);ctx.fill();ctx.stroke();
+  ctx.fillStyle=done?'#3a2a12':'#fff0cf';ctx.font='15px Georgia,serif';ctx.textBaseline='middle';
+  ctx.fillText(String(n),x,y+1);ctx.textBaseline='alphabetic';
+  if(playable)(function(n,x,y){
+   BUTTONS.push({x:x-22,y:y-22,w:44,h:44,fn:function(){
+    G.level=n;state.level=n;G.attempt=0;G.mode='idle';G.pathOpen=false;saveState(state);
+    say('Nivel '+n+': '+levelConfig(n,0).name+'. Escucha y sigue.');
+    setMain('Escucha y sigue',function(){startLevel();});
+   }});
+  })(n,x,y);
+ }
+ button(W/2,1128,156,36,'Cerrar',true,function(){G.pathOpen=false;},16);
+ ctx.restore();
+}
+var lastT=performance.now(),firstFrame=true;
+function frame(now){
+ var dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+ G.embers.forEach(function(e){e.life+=dt;e.x+=e.vx*dt+Math.sin(now/700+e.y)*.25;e.y+=e.vy*dt;});
+ G.embers=G.embers.filter(function(e){return e.life<e.max&&e.y>800;});
+ while(G.embers.length<46)G.embers.push(newEmber(false));
+ G.heroKick*=.92;G.heroGlow*=.985;
+ updateMetronome(now);
+ if(G.mode==='playing'&&G.cfg&&G.cfg.sequence[G.idx]){
+  var hit=G.cfg.sequence[G.idx];
+  var expected=hitTime(G.playStart,G.playBeatMs,hit,G.idx);
+  var win=G.cfg.windowMs*(state.calm?1.5:1);
+  if(now>expected+win)
+   fail('Se pasó el pulso. Sigue el metrónomo: toca justo cuando la aguja pase por el centro.');
+ }
+ draw(now);
+ if(firstFrame){firstFrame=false;if(loading)loading.style.display='none';}
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+function canvasPos(e){
+ var src=(e.changedTouches&&e.changedTouches[0])||(e.touches&&e.touches[0])||e;
+ var r=canvas.getBoundingClientRect();
+ return {x:(src.clientX-r.left)/r.width*W,y:(src.clientY-r.top)/r.height*H};
+}
+/* Dedo en el móvil y ratón en PC, al instante: se responde en el
+   pointerdown/touchstart, sin esperar al click. touch-action:none y
+   preventDefault evitan zoom y desplazamiento de la página al tocar
+   rápido. El mismo toque puede llegar como touch+pointer+click: se
+   acepta una sola vez, pero los golpes rápidos seguidos del mismo
+   tipo entran todos, que el ritmo no espera. */
+var lastTapAt=0,lastTapType='',lastTapX=-9999,lastTapY=-9999;
+function handleTap(e){
+ if(e.preventDefault)e.preventDefault();
+ var nowMs=performance.now(),p=canvasPos(e);
+ var dx=p.x-lastTapX,dy=p.y-lastTapY;
+ if(e.type!==lastTapType&&nowMs-lastTapAt<450&&dx*dx+dy*dy<900)return;
+ lastTapAt=nowMs;lastTapType=e.type;lastTapX=p.x;lastTapY=p.y;
+ for(var i=BUTTONS.length-1;i>=0;i--){var b=BUTTONS[i];
+  if(p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y&&p.y<=b.y+b.h){b.fn();return;}}
+ if(!G.pathOpen)onDrumTap(p.x,p.y);
+}
+canvas.addEventListener('pointerdown',handleTap);
+canvas.addEventListener('touchstart',handleTap,{passive:false});
+canvas.addEventListener('touchmove',function(e){e.preventDefault();},{passive:false});
+canvas.addEventListener('gesturestart',function(e){e.preventDefault();});
+canvas.addEventListener('click',handleTap);
+/* Teclado en PC para marcar el tempo como con el dedo:
+   A centro, S medio, D aro y espacio para el golpe principal
+   (en tu turno, el golpe que viene; fuera, el centro). Sin desplazar
+   la página con el espacio y sin repetir al dejar la tecla apretada. */
+function handleKey(e){
+ if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
+ var t=e.target;
+ if(t&&(t.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(t.tagName||'')))return;
+ var k=(e.key||'').toLowerCase(),zone=null;
+ if(k==='a')zone=0;
+ else if(k==='s')zone=1;
+ else if(k==='d')zone=2;
+ else if(k===' '||k==='spacebar')
+  zone=(G.mode==='playing'&&G.cfg&&G.cfg.sequence[G.idx])?G.cfg.sequence[G.idx].zone:0;
+ else return;
+ try{var r=canvas.getBoundingClientRect();
+  if(r.bottom<0||r.top>(window.innerHeight||9999))return;}catch(err){}
+ e.preventDefault();
+ try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();}catch(err){}
+ if(G.pathOpen)return;
+ onDrumZone(zone);
+}
+window.addEventListener('keydown',handleKey);
+})();
+</script>
