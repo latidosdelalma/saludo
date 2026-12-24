@@ -480,13 +480,19 @@
     { clave: 'ajuste', titulo: 'El ajuste', sub: 'el movimiento pequeño que ordena' },
     { clave: 'recurso', titulo: 'Tu recurso', sub: 'lo que ya tienes a favor' }
   ];
-  var REACCIONES = ['calma', 'peso', 'miedo', 'esperanza', 'rechazo', 'no sé'];
+  var REACCIONES = ['calma', 'alegría', 'ternura', 'esperanza', 'curiosidad', 'peso', 'tristeza', 'miedo', 'rabia', 'rechazo', 'vergüenza', 'no sé'];
   var REACCION_TEXTO = {
     'calma': 'te dio calma al verla, y eso ya es información: tu cuerpo la reconoce como aliada. Escucha ese sí tranquilo, porque a veces la respuesta no llega como idea, llega como respiración que se afloja',
     'peso': 'te pesó al verla, como si la imagen trajera algo cargado a cuestas. No es un mal presagio: es una parte de este momento que pide ser mirada sin prisa y sin obligarte a resolverla hoy',
     'miedo': 'te dio miedo al verla. Que conste: no es un aviso de que algo malo vaya a pasar. Es una parte tuya pidiendo cuidado, y nombrarla ya le quita la mitad de la fuerza',
     'esperanza': 'te dio esperanza al verla, una lucecita en medio del tema que traes. Guárdala, porque es información valiosa sobre ti: tu corazón ya sabe hacia dónde quiere ir',
+    'alegría': 'te dio alegría al verla, un sí limpio del cuerpo. Guárdalo, porque la alegría también orienta: señala dónde hay vida y ganas de seguir',
+    'ternura': 'te dio ternura al verla, como algo frágil que pide cuidado y no prisa. Escucha esa suavidad: a veces el ajuste no es empujar, es acariciar el punto justo',
+    'curiosidad': 'te dio curiosidad al verla, ganas de mirar más de cerca. Buena señal: donde hay curiosidad hay puerta, y tu mapa se abre por ahí',
+    'tristeza': 'te dio tristeza al verla. No es un mal presagio: es algo que pide ser llorado o despedido con cariño, sin obligarte a estar bien enseguida',
+    'rabia': 'te dio rabia al verla, fuego en el pecho. La rabia también informa: señala un límite pisado o una fuerza tuya que quiere sitio. No la apagues, escúchala',
     'rechazo': 'te produjo rechazo al verla, casi ganas de apartarla. Pasa mucho, y suele ser señal de que la imagen toca justo el punto del ajuste. No hace falta que te guste; basta con mirarla un momento',
+    'vergüenza': 'te dio vergüenza al verla, ganas de esconder esa parte. Trátala con cariño: lo que se esconde no es lo peor de ti, es lo que más cuidado pide',
     'no sé': 'no supiste qué te provocó, y también está bien. Hay cartas que maduran en silencio, como las semillas bajo tierra: hoy la miras, y dentro de unos días entiendes por qué salió'
   };
   var LLEGAS_TEXTO = {
@@ -824,10 +830,10 @@
     var carta = e.elegidas[idx], pos = POSICIONES[idx];
     var html = progresoHTML(3);
     html += '<h2>3 · Tu momento<span class="sec-sub">Tu reacción, antes del significado · imagen ' + (idx + 1) + ' de 4</span></h2>';
-    html += '<p>Te pregunto esto antes de leer la carta por una razón sencilla: si primero te digo el significado, tu cabeza se agarra a mis palabras y ya no escucha lo que la imagen te movió a ti. Y eso que te movió —calma, peso, miedo, esperanza, rechazo o un honesto no sé— es información tuya, de la buena. Marca lo primero que te salga, sin pensarlo demasiado, y si te nace una frase, escríbela: se queda en tu móvil y luego la leeremos contigo.</p>';
+    html += '<p>Te pregunto esto antes de leer la carta por una razón sencilla: si primero te digo el significado, tu cabeza se agarra a mis palabras y ya no escucha lo que la imagen te movió a ti. Y eso que te movió es información tuya, de la buena. Marcar una palabra es obligatorio para seguir, porque tu reacción es parte de la lectura: elige lo primero que te salga, sin pensarlo demasiado, y si ninguna encaja, marca el honesto no sé. Y si te nace una frase, escríbela: se queda en tu móvil y luego la leeremos contigo.</p>';
     html += '<h3>' + (idx + 1) + ' · ' + pos.titulo + '<span class="sec-sub">' + pos.sub + ' · ' + carta.nombre + '</span></h3>';
     html += cartaImg(carta.archivo, carta.nombre, carta.nombre + ' · toca para verla en grande');
-    html += '<p style="text-align:center"><strong>¿Qué te provoca esta imagen?</strong></p>';
+    html += '<p style="text-align:center"><strong>¿Qué te provoca esta imagen?</strong><br><span class="opt">Marca una palabra: es obligatorio para seguir</span></p>';
     html += '<div class="mapa-chips" role="group" aria-label="Tu reacción a ' + esc(carta.nombre) + '">' +
       REACCIONES.map(function (r) {
         return '<button type="button" class="mapa-chip' + (e.reacciones[idx] === r ? ' activo' : '') + '" data-mapa-reaccion="' + idx + ':' + r + '">' + r + '</button>';
@@ -847,7 +853,7 @@
       var input = $('mapa-frase');
       estado.frases[idx] = input ? input.value.trim() : '';
       if (!estado.reacciones[idx]) {
-        $('mapa-err-reaccion').textContent = 'Marca qué te provoca esta imagen antes de seguir: tu reacción es parte de la lectura.';
+        $('mapa-err-reaccion').textContent = 'Para seguir, marca una palabra de arriba: qué te provoca esta imagen es obligatorio, porque tu reacción es parte de la lectura. La frase es opcional.';
         return;
       }
       if (idx < 3) { estado.reaccionActual = idx + 1; mostrarPaso(htmlPaso3c(estado)); enlazarPaso3c(); }
@@ -915,13 +921,7 @@
     html += htmlSintesis(e);
     html += htmlPorQue(e);
     html += '<div class="mapa-limite"><p style="margin:0">Este rincón es gratuito y está pensado para explicarse solo, con calma, sin que tengas que pedirle explicaciones a Marc: cada capa te ha dicho en qué se apoya y el desplegable de arriba te enseña las cuentas. Si al recorrerlo se ha movido algo en ti y necesitas ayuda de verdad, Marc está ahí: trabaja con sus herramientas espirituales —oráculos, péndulos y las que correspondan según sus seres de luz—. No hace falta que le mandes este resultado; cuéntale lo que te pasa, en privado, y él verá con qué herramienta acompañarte.</p></div>';
-    var cta = TEMA_CTA[e.tema];
-    html += '<div class="mapa-cta"><p>Si quieres seguir recorriendo el taller, tu siguiente puerta, según el tema que trajiste, es esta:</p>' +
-      '<p><a class="mapa-btn" href="' + cta.href + '">' + cta.texto + '</a></p><p>' +
-      ['persona', 'casa', 'negocio'].filter(function (k) { return TEMA_CTA[k].href !== cta.href; }).map(function (k) {
-        return '<a class="mapa-btn-sec" href="' + TEMA_CTA[k].href + '">' + TEMA_CTA[k].texto + '</a>';
-      }).join('') + '</p>' +
-      '<p style="margin-top:18px"><button class="mapa-btn-sec" id="mapa-otra" type="button">Mirar otro mapa desde el principio</button></p></div>';
+    html += '<div style="text-align:center;margin-top:34px;padding-top:26px;border-top:1px solid rgba(176,141,87,.45)"><p>Tu mapa ya está abierto. Si quieres seguir recorriendo el taller, entra en tu persona, tu casa o tu negocio.</p><p style="margin-top:16px;text-align:center"><a class="mapa-btn" href="https://apps.latidosdelalma.com/#persona" style="text-decoration:none;margin:4px">Tu persona · Gratis</a> <a class="mapa-btn" href="https://apps.latidosdelalma.com/#casa" style="text-decoration:none;margin:4px">Tu casa · Gratis</a> <a class="mapa-btn" href="https://apps.latidosdelalma.com/#negocio" style="text-decoration:none;margin:4px">Tu negocio · Gratis</a></p><p style="margin-top:18px;text-align:center"><button class="mapa-btn-sec" id="mapa-otra" type="button">Mirar otro mapa desde el principio</button></p></div>';
     html += '<div class="mapa-foot">Creado con calma para <a href="https://apps.latidosdelalma.com" target="_blank" rel="noopener">apps.latidosdelalma.com</a> · Latidos del Alma</div>';
     html += navHTML('', '', 'Volver a tus reacciones', 'mapa-volver-3c');
     return html;
