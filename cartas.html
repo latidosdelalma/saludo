@@ -511,8 +511,6 @@
     if (cadena.length === 3) {
       html += '<p><strong>Tu cadena de tres cartas.</strong> Tu cuenta pasa por <strong>' + ARCANOS[cadena[0]].n + '</strong>, luego <strong>' + ARCANOS[cadena[1]].n + '</strong> y al final <strong>' + ARCANOS[cadena[2]].n + '</strong>. Greer lee la del medio como carta maestra intermedia: el puente entre cómo te muestras y lo que eres en el fondo.</p>';
     }
-
-    html += separadorHTML(ocultos.length ? ocultos[0] : almaNum);
     html += '<h2>Tu constelación y tu carta maestra<span class="sec-sub">La familia de tus cartas, y la hermana que te enseña</span></h2>';
     html += '<p>Los arcanos que comparten raíz forman una familia, una constelación que te acompaña toda la vida. La tuya es la del <strong>' + almaNum + '</strong>: ' + familia.map(function (n) { return '<strong>' + ARCANOS[n].n + '</strong>'; }).join(' y ') + '. Misma raíz, distinto rostro: una misma lección contada en dos o tres idiomas.</p>';
     if (ocultos.length) {
@@ -529,8 +527,6 @@
     } else {
       html += '<p>En tu caso, tu cuenta alcanza todas las cartas de tu constelación, así que no tienes factor oculto: tu familia de cartas está completa y a la vista. Lo que eres, lo que late y lo que te enseña vienen en el mismo paquete, sin hermanas escondidas. Tu trabajo no es descubrir una carta tapada, sino vivir las tuyas con conciencia.</p>';
     }
-
-    html += separadorHTML(signo.arcano);
     html += bloqueRol('La carta de tu signo', signo.nombre + ' · ' + signoArc.n, signo.arcano, [
       'Cada signo del zodiaco tiene su arcano mayor, en la correspondencia que fijó la Golden Dawn. Tú naciste bajo <strong>' + signo.nombre + '</strong>, y tu carta de signo es <strong>' + signoArc.n + '</strong>, que habla de ' + signoArc.d + '. Es el clima de nacimiento que compartes con toda la gente de tu signo, el telón de fondo sobre el que tu carta personal hace su obra.',
       'Léela junto a las anteriores: tu signo pone el escenario, tu Personalidad pone el personaje y tu Alma pone el argumento. Cuando las tres se entienden, la vida se siente menos como una lucha y más como una obra que va encontrando su ritmo.'
@@ -546,7 +542,6 @@
       if (vn.total > 0) {
         var arcNombreNum = reduceTarot(vn.total);
         var arcNombre = ARCANOS[arcNombreNum];
-        html += separadorHTML(arcNombreNum);
         html += '<h2>Tu nombre también tiene carta<span class="sec-sub">' + esc(nombreCompleto) + ' · ' + arcNombre.n + '</span></h2>';
         html += '<p>Tu fecha te da las cartas con las que naces, pero tu nombre es la palabra que te llama cada día, la que firmas, la que oyes cuando alguien te busca y la que queda escrita cuando ya no estás en la habitación. En numerología pitagórica cada letra tiene un número, del 1 al 9, y al sumar tu nombre completo sale una vibración: no una sentencia sobre quién eres, sino el tono con el que tu nombre suena en el mundo. Y te lo digo claro, como todo aquí: es un método moderno de numerología, un espejo para mirarte, no una verdad cerrada sobre ti.</p>';
         html += '<div class="cuenta">Tu cuenta, letra a letra: ' + vn.detalle + '.<br>La suma de tu nombre completo da <strong>' + vn.total + '</strong>, que se reduce a vibración <strong>' + vn.vibracion + '</strong>. Tus vocales suman ' + vn.vocalesBruto + ' y se reducen a <strong>' + vn.vocales + '</strong>; tus consonantes suman ' + vn.consonantesBruto + ' y se reducen a <strong>' + vn.consonantes + '</strong>. Y llevando la suma total a los arcanos mayores, tu nombre cae en el <strong>' + arcNombreNum + '</strong>: <strong>' + arcNombre.n + '</strong>.</div>';
@@ -562,7 +557,6 @@
         html += '<p><strong>Un gesto pequeño:</strong> escribe tu nombre completo a mano, despacio, como quien firma algo importante, y míralo un momento. Debajo, escribe una palabra que quieras que tu nombre signifique a partir de ahora. Esa palabra también forma parte de tu carta.</p>';
       }
     }
-    html += separadorHTML(anios[0].num);
     html += '<h2>Tus próximos tres años<span class="sec-sub">Una carta por año, de cumpleaños a cumpleaños</span></h2>';
     html += '<p>La carta del año no adivina lo que va a pasar: propone un tema, una palabra para llevar durante doce meses. Se cuenta de cumpleaños a cumpleaños, así que la tuya cambia el día que cumples años, no el 1 de enero. Aquí tienes tu ciclo de tres años, contado como una historia: aprender, practicar y recoger.</p>';
     html += '<div class="cartas-fila">' + anios.map(function (a) {
