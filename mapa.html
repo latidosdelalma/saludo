@@ -1,0 +1,1181 @@
+<!-- El mapa de tus cartas · fragmento para GitHub/Carrd · IDs con prefijo mapa- · flujo guiado en 4 pasos -->
+<style>
+  #lda-mapa-contenedor{--borde:#E5DACB;--oro:rgba(176,141,87,.55);--tinta:#4A3B34;color:var(--tinta);background:transparent;width:100%;max-width:100%;margin:0 auto;box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  #lda-mapa-contenedor input,#lda-mapa-contenedor textarea,#lda-mapa-contenedor select{-webkit-user-select:text;user-select:text}
+  #lda-mapa-app{width:100%;max-width:760px;margin:0 auto;padding:8px 0 22px;background:transparent;font-family:Georgia,"Times New Roman",serif;color:#4A3B34;line-height:1.8;box-sizing:border-box;text-align:left}
+  #lda-mapa-app *,#lda-mapa-app *::before,#lda-mapa-app *::after{box-sizing:border-box}
+  #lda-mapa-app .mapa-card{background:#FFFBF4;border:1px solid rgba(176,141,87,.48);border-radius:10px;padding:30px 28px 32px;box-shadow:0 2px 12px rgba(59,36,22,.04)}
+  #lda-mapa-app label{display:block;margin:18px 0 7px;color:#3B2416;font-size:15px}
+  #lda-mapa-app label:first-of-type{margin-top:0}
+  #lda-mapa-app label .opt{color:#6B574C;font-size:13px}
+  #lda-mapa-app input,#lda-mapa-app select,#lda-mapa-app textarea{width:100%;padding:13px 16px;border:1px solid var(--oro);border-radius:6px;background:#fff;color:#3B2416;font-family:Georgia,serif;font-size:15.5px}
+  #lda-mapa-app input:focus,#lda-mapa-app select:focus,#lda-mapa-app textarea:focus{outline:none;border-color:#7B1E2B;box-shadow:0 0 0 2px rgba(123,30,43,.12)}
+  #lda-mapa-app .mapa-hint{font-size:13px;color:#6B574C;margin-top:7px;line-height:1.5}
+  #lda-mapa-app .mapa-btn{display:inline-block;background:#7B1E2B;color:#FAF4EF;border:0;border-radius:999px;padding:14px 36px;font-family:Georgia,serif;font-size:15.5px;cursor:pointer;text-decoration:none;margin:4px;transition:background .2s ease,transform .15s ease}
+  #lda-mapa-app .mapa-btn:hover{background:#631621;transform:translateY(-1px)}
+  #lda-mapa-app .mapa-btn-sec{display:inline-block;background:transparent;color:#7B1E2B;border:1px solid #7B1E2B;border-radius:999px;padding:9px 22px;font-family:Georgia,serif;font-size:13.5px;cursor:pointer;text-decoration:none;margin:6px 5px 0}
+  #lda-mapa-app .mapa-btn-sec:hover{background:rgba(123,30,43,.08)}
+  #lda-mapa-app .mapa-err{color:#7B1E2B;font-size:13.5px;margin-top:10px;text-align:center;min-height:1em}
+  #lda-mapa-app .mapa-privacidad{text-align:center;margin-top:30px;font-size:13px;color:#6B574C;line-height:1.6}
+  #lda-mapa-app h2{color:#7B1E2B;font-style:italic;font-weight:normal;font-size:23px;margin:6px 0 14px;padding-bottom:6px;border-bottom:1px solid rgba(176,141,87,.42);line-height:1.3}
+  #lda-mapa-app h3{color:#8E4A45;font-weight:normal;font-size:17.5px;margin:26px 0 8px;line-height:1.35}
+  #lda-mapa-app p{margin:0 0 15px;font-size:15.5px;line-height:1.85;text-align:justify}
+  #lda-mapa-app .sec-sub{display:block;font-style:normal;font-size:13px;color:#6B574C;margin-top:3px}
+  #lda-mapa-app .mapa-etiqueta{display:inline-block;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:#7B1E2B;border:1px solid rgba(123,30,43,.35);border-radius:999px;padding:2px 10px;margin:0 4px 10px 0;background:#fff}
+  /* progreso */
+  #lda-mapa-app .mapa-progreso{position:sticky;top:0;z-index:20;background:#FFFBF4;padding:12px 2px 10px;margin:-6px 0 18px;border-bottom:1px solid rgba(176,141,87,.4)}
+  #lda-mapa-app .mapa-progreso .txt{font-size:13.5px;color:#7B1E2B;font-style:italic;text-align:center;margin-bottom:8px}
+  #lda-mapa-app .mapa-barra{height:5px;border-radius:99px;background:rgba(176,141,87,.25);overflow:hidden}
+  #lda-mapa-app .mapa-barra i{display:block;height:100%;background:linear-gradient(90deg,#B08D57,#7B1E2B);border-radius:99px;transition:width .45s ease}
+  #lda-mapa-app .mapa-paradas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+  #lda-mapa-app .mapa-paradas span{font-size:11.5px;text-align:center;color:#9A8578;padding:3px 2px;border-radius:99px}
+  #lda-mapa-app .mapa-paradas span.activa{color:#7B1E2B;background:rgba(123,30,43,.09);font-weight:bold}
+  #lda-mapa-app .mapa-paradas span.hecha{color:#6B574C}
+  /* portada: 4 paradas */
+  #lda-mapa-app .mapa-ruta{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:16px 0 20px}
+  #lda-mapa-app .mapa-parada{border:1px solid rgba(176,141,87,.45);border-radius:8px;padding:14px 15px;background:#fff}
+  #lda-mapa-app .mapa-parada b{display:block;color:#7B1E2B;font-weight:normal;font-style:italic;font-size:16px;margin-bottom:4px}
+  #lda-mapa-app .mapa-parada span{font-size:14px;line-height:1.6;color:#5A463B;display:block}
+  #lda-mapa-app .mapa-carta{text-align:center;margin:18px 0 20px}
+  #lda-mapa-app .mapa-carta img{display:block;width:min(320px,82%);height:auto;margin:0 auto;border:2px solid #c9a227;border-radius:10px;box-shadow:0 4px 14px rgba(59,36,22,.18);cursor:zoom-in}
+  #lda-mapa-app .mapa-carta .pie{font-size:12.5px;color:#7A655A;font-style:italic;margin-top:8px}
+  #lda-mapa-app .mapa-fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin:16px 0 18px}
+  #lda-mapa-app .mapa-fila .mapa-carta{margin:0}
+  #lda-mapa-app .mapa-fila .mapa-carta img{width:min(220px,100%)}
+  #lda-mapa-app .mapa-cuenta{background:rgba(176,141,87,.09);border-radius:6px;padding:13px 16px;margin:14px 0 18px;font-size:14.5px;color:#5A463B;border-left:2px solid rgba(176,141,87,.55);line-height:1.7;text-align:left}
+  #lda-mapa-app .mapa-dos{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:16px 0 18px}
+  #lda-mapa-app .mapa-caja{border:1px solid rgba(176,141,87,.45);border-radius:6px;padding:13px 14px;background:#fff;font-size:14.5px;line-height:1.7}
+  #lda-mapa-app .mapa-caja strong{display:block;color:#7B1E2B;font-weight:normal;font-style:italic;font-size:15.5px;margin-bottom:5px}
+  #lda-mapa-app .mapa-pregunta{margin:24px 0 12px;padding:12px 0 12px 16px;border-left:3px solid #7B1E2B;font-style:italic;color:#3B2416;font-size:16.5px;line-height:1.68;text-align:left}
+  #lda-mapa-app details{border:1px solid rgba(176,141,87,.45);border-radius:6px;padding:12px 16px;margin:18px 0;background:rgba(250,244,232,.5);font-size:14.5px;line-height:1.7}
+  #lda-mapa-app summary{cursor:pointer;color:#7B1E2B;font-style:italic}
+  /* mazo y dorso del taller */
+  #lda-mapa-app .mapa-mazo{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:9px;margin:16px 0}
+  #lda-mapa-app .mapa-dorso{aspect-ratio:2/3;border:0;border-radius:8px;background:none;cursor:pointer;padding:0;position:relative;transition:transform .15s ease,opacity .2s ease;filter:drop-shadow(0 2px 5px rgba(59,36,22,.25))}
+  #lda-mapa-app .mapa-dorso img{display:block;width:100%;height:100%;object-fit:cover;border-radius:8px}
+  #lda-mapa-app .mapa-dorso:hover{transform:translateY(-4px)}
+  #lda-mapa-app .mapa-dorso:focus-visible{outline:2px solid #7B1E2B;outline-offset:2px}
+  #lda-mapa-app .mapa-dorso.elegida{opacity:.28;pointer-events:none;transform:none}
+  #lda-mapa-app .mapa-dorso.elegida::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7B1E2B;font-size:26px;font-weight:bold;text-shadow:0 0 6px #FFFBF4}
+  #lda-mapa-app .mapa-revelada{border:1px solid rgba(176,141,87,.55);border-radius:10px;background:#fff;padding:20px 18px 8px;margin:18px 0;text-align:center;animation:mapaEntra .45s ease}
+  @keyframes mapaEntra{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+  #lda-mapa-app .mapa-revelada .pos{color:#7B1E2B;font-style:italic;font-size:17px}
+  #lda-mapa-app .mapa-contador{text-align:center;font-size:15px;color:#3B2416;background:rgba(250,244,232,.8);border:1px solid rgba(176,141,87,.45);border-radius:8px;padding:11px 14px;margin:14px 0}
+  #lda-mapa-app .mapa-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;justify-content:center}
+  #lda-mapa-app .mapa-chip{border:1px solid rgba(123,30,43,.4);background:#fff;color:#7B1E2B;border-radius:999px;padding:9px 18px;font-family:Georgia,serif;font-size:14.5px;cursor:pointer}
+  #lda-mapa-app .mapa-chip.activo{background:#7B1E2B;color:#FAF4EF}
+  #lda-mapa-app .mapa-nav{text-align:center;margin-top:34px;padding-top:24px;border-top:1px solid rgba(176,141,87,.45)}
+  #lda-mapa-app .mapa-nav .atras{display:block;margin-top:10px}
+  #lda-mapa-app .mapa-cta{text-align:center;margin-top:34px;padding-top:26px;border-top:1px solid rgba(176,141,87,.45)}
+  #lda-mapa-app .mapa-cta p{text-align:center}
+  #lda-mapa-app .mapa-limite{border-left:3px solid #B08D57;padding:12px 16px;margin:26px 0 6px;background:rgba(250,244,232,.65);border-radius:0 6px 6px 0;font-size:15px}
+  #lda-mapa-app .mapa-foot{text-align:center;margin-top:20px;font-size:12.5px;color:#7A655A;font-style:italic}
+  #lda-mapa-app .mapa-foot a{color:#7B1E2B;text-decoration:none;border-bottom:1px dotted #7B1E2B}
+  .mapa-grande{position:fixed;inset:0;z-index:99999;background:rgba(30,18,10,.88);display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+  .mapa-grande img{max-width:min(92vw,520px);max-height:92vh;border-radius:14px;border:2px solid #c9a227;box-shadow:0 18px 60px rgba(0,0,0,.55)}
+  @media(max-width:560px){#lda-mapa-app .mapa-card{padding:20px 16px}#lda-mapa-app .mapa-dos,#lda-mapa-app .mapa-ruta{grid-template-columns:1fr}#lda-mapa-app .mapa-mazo{grid-template-columns:repeat(auto-fill,minmax(50px,1fr))}}
+  @media print{#lda-mapa-app .mapa-cta,#lda-mapa-app .mapa-nav,#lda-mapa-app .mapa-progreso{display:none!important}}
+</style>
+
+<div id="lda-mapa-contenedor">
+<div id="lda-mapa-app">
+  <form id="mapa-form" class="mapa-card" autocomplete="off" onsubmit="return false">
+    <p>Imagina que entras en el taller, te sientas a la mesa y abrimos un mapa con tu nombre. No adivina tu futuro ni te diagnostica nada: es un espejo para mirarte con calma, capa a capa, sin prisa y sin ruido. Recorreremos cuatro paradas, una cada vez, y en cada una te diremos en qué se apoya lo que ves: qué se calcula, qué es tradición y qué es interpretación. Así nadie te vende humo, ni siquiera yo.</p>
+    <div class="mapa-ruta">
+      <div class="mapa-parada"><b>1 · Tu raíz</b><span>Las cartas con las que naces: tu Personalidad, tu Alma, tu carta maestra y tu ciclo de años. Salen de tu fecha, con una cuenta que te enseñamos.</span></div>
+      <div class="mapa-parada"><b>2 · Tu cielo en cartas</b><span>El cielo de hoy traducido a cartas, con tu carta de hoy. Si sabes tu hora de nacimiento, también tu cielo natal y el tránsito del día.</span></div>
+      <div class="mapa-parada"><b>3 · Tu momento</b><span>Eliges cuatro cartas de mi mazo completo —situación, raíz, ajuste y recurso— y me dices qué te provoca cada imagen antes de leerla.</span></div>
+      <div class="mapa-parada"><b>4 · La síntesis</b><span>Juntamos todo: patrones, cómo se llevan tus cartas, tu quintaesencia, un gesto para siete días y cuándo volver.</span></div>
+    </div>
+    <p>Solo necesito <strong>tu fecha de nacimiento</strong>. Lo demás es opcional: si lo sabes, tu mapa gana capas; si lo dejas en blanco, no pasa nada y nadie te bloquea la puerta. Todo se calcula en tu propio móvil, como una calculadora: tus datos no viajan a ningún servidor, no se guardan y nadie los ve. Ni siquiera yo.</p>
+
+    <label for="mapa-fecha">Tu fecha de nacimiento</label>
+    <input id="mapa-fecha" type="date" autocomplete="off">
+    <div class="mapa-hint">Día, mes y año. Es el único dato obligatorio: con esto ya salen tu raíz y el cielo de hoy.</div>
+
+    <label for="mapa-nombre">Tu nombre <span class="opt">(opcional)</span></label>
+    <input id="mapa-nombre" type="text" autocomplete="given-name" placeholder="Ej. Ana">
+    <div class="mapa-hint">Si lo pones, en tu raíz miramos también la carta de tu nombre. Si lo dejas en blanco, esa parte simplemente no aparece.</div>
+
+    <label for="mapa-apellidos">Tus apellidos <span class="opt">(opcional)</span></label>
+    <input id="mapa-apellidos" type="text" autocomplete="family-name" placeholder="Ej. García López">
+    <div class="mapa-hint">Con tu nombre completo, la carta de tu nombre sale entera. Si los dejas en blanco, no pasa nada.</div>
+
+    <label for="mapa-hora">Tu hora de nacimiento <span class="opt">(opcional)</span></label>
+    <input id="mapa-hora" type="time" autocomplete="off">
+    <div class="mapa-hint">Si la sabes, en la segunda parada añadimos tu cielo natal en cartas y el tránsito de hoy sobre él. Si la dejas en blanco, tu raíz y el cielo de hoy ya están enteros.</div>
+
+    <label for="mapa-lugar">Tu lugar de nacimiento <span class="opt">(opcional)</span></label>
+    <input id="mapa-lugar" type="text" autocomplete="off" placeholder="Ej. Valencia">
+    <div class="mapa-hint">Solo como referencia para situar tu cielo natal: no lo enviamos a ningún sitio para buscarlo. Si lo dejas en blanco, no pasa nada.</div>
+
+    <div id="mapa-err" class="mapa-err" role="alert"></div>
+    <div style="text-align:center;margin-top:26px">
+      <button type="button" class="mapa-btn" id="mapa-btn">Empezar por mi raíz</button>
+    </div>
+    <div class="mapa-privacidad">Tu privacidad, en sencillo: todo se calcula en tu propio móvil u ordenador, como una calculadora. Tus datos no viajan a ningún servidor, no se guardan en ningún sitio y nadie los ve. Ni siquiera yo. Al cerrar la página, desaparecen.</div>
+  </form>
+
+  <div id="mapa-resultado" class="mapa-card" style="display:none"></div>
+</div>
+</div>
+
+<script>
+(function () {
+  var BASE = 'https://latidosdelalma.github.io/saludo/';
+  var CORR = {"mayores":[{"numero":0,"carta":"El Loco","archivo":"00-el-loco.jpg","correspondencia":"Aire"},{"numero":1,"carta":"El Mago","archivo":"01-el-mago.jpg","correspondencia":"Mercurio"},{"numero":2,"carta":"La Sacerdotisa","archivo":"02-la-sacerdotisa.jpg","correspondencia":"Luna"},{"numero":3,"carta":"La Emperatriz","archivo":"03-la-emperatriz.jpg","correspondencia":"Venus"},{"numero":4,"carta":"El Emperador","archivo":"04-el-emperador.jpg","correspondencia":"Aries"},{"numero":5,"carta":"El Hierofante","archivo":"05-el-hierofante.jpg","correspondencia":"Tauro"},{"numero":6,"carta":"Los Enamorados","archivo":"06-los-enamorados.jpg","correspondencia":"Géminis"},{"numero":7,"carta":"El Carro","archivo":"07-el-carro.jpg","correspondencia":"Cáncer"},{"numero":8,"carta":"La Fuerza","archivo":"08-la-fuerza.jpg","correspondencia":"Leo"},{"numero":9,"carta":"El Ermitaño","archivo":"09-el-ermitano.jpg","correspondencia":"Virgo"},{"numero":10,"carta":"La Rueda","archivo":"10-la-rueda.jpg","correspondencia":"Júpiter"},{"numero":11,"carta":"La Justicia","archivo":"11-la-justicia.jpg","correspondencia":"Libra"},{"numero":12,"carta":"El Colgado","archivo":"12-el-colgado.jpg","correspondencia":"Agua"},{"numero":13,"carta":"La Muerte","archivo":"13-la-muerte.jpg","correspondencia":"Escorpio"},{"numero":14,"carta":"La Templanza","archivo":"14-la-templanza.jpg","correspondencia":"Sagitario"},{"numero":15,"carta":"El Diablo","archivo":"15-el-diablo.jpg","correspondencia":"Capricornio"},{"numero":16,"carta":"La Torre","archivo":"16-la-torre.jpg","correspondencia":"Marte"},{"numero":17,"carta":"La Estrella","archivo":"17-la-estrella.jpg","correspondencia":"Acuario"},{"numero":18,"carta":"La Luna","archivo":"18-la-luna.jpg","correspondencia":"Piscis"},{"numero":19,"carta":"El Sol","archivo":"19-el-sol.jpg","correspondencia":"Sol"},{"numero":20,"carta":"El Juicio","archivo":"20-el-juicio.jpg","correspondencia":"Fuego"},{"numero":21,"carta":"El Mundo","archivo":"21-el-mundo.jpg","correspondencia":"Saturno"}],"decanatos":[{"carta":"02 de Bastos","archivo":"02-de-bastos.jpg","signo":"Aries","decanato":1,"grados":"0°–10°","planeta":"Marte","elemento":"Fuego"},{"carta":"03 de Bastos","archivo":"03-de-bastos.jpg","signo":"Aries","decanato":2,"grados":"10°–20°","planeta":"Sol","elemento":"Fuego"},{"carta":"04 de Bastos","archivo":"04-de-bastos.jpg","signo":"Aries","decanato":3,"grados":"20°–30°","planeta":"Venus","elemento":"Fuego"},{"carta":"05 de Oros","archivo":"05-de-oros.jpg","signo":"Tauro","decanato":1,"grados":"0°–10°","planeta":"Mercurio","elemento":"Tierra"},{"carta":"06 de Oros","archivo":"06-de-oros.jpg","signo":"Tauro","decanato":2,"grados":"10°–20°","planeta":"Luna","elemento":"Tierra"},{"carta":"07 de Oros","archivo":"07-de-oros.jpg","signo":"Tauro","decanato":3,"grados":"20°–30°","planeta":"Saturno","elemento":"Tierra"},{"carta":"08 de Espadas","archivo":"08-de-espadas.jpg","signo":"Géminis","decanato":1,"grados":"0°–10°","planeta":"Júpiter","elemento":"Aire"},{"carta":"09 de Espadas","archivo":"09-de-espadas.jpg","signo":"Géminis","decanato":2,"grados":"10°–20°","planeta":"Marte","elemento":"Aire"},{"carta":"10 de Espadas","archivo":"10-de-espadas.jpg","signo":"Géminis","decanato":3,"grados":"20°–30°","planeta":"Sol","elemento":"Aire"},{"carta":"02 de Copas","archivo":"02-de-copas.jpg","signo":"Cáncer","decanato":1,"grados":"0°–10°","planeta":"Venus","elemento":"Agua"},{"carta":"03 de Copas","archivo":"03-de-copas.jpg","signo":"Cáncer","decanato":2,"grados":"10°–20°","planeta":"Mercurio","elemento":"Agua"},{"carta":"04 de Copas","archivo":"04-de-copas.jpg","signo":"Cáncer","decanato":3,"grados":"20°–30°","planeta":"Luna","elemento":"Agua"},{"carta":"05 de Bastos","archivo":"05-de-bastos.jpg","signo":"Leo","decanato":1,"grados":"0°–10°","planeta":"Saturno","elemento":"Fuego"},{"carta":"06 de Bastos","archivo":"06-de-bastos.jpg","signo":"Leo","decanato":2,"grados":"10°–20°","planeta":"Júpiter","elemento":"Fuego"},{"carta":"07 de Bastos","archivo":"07-de-bastos.jpg","signo":"Leo","decanato":3,"grados":"20°–30°","planeta":"Marte","elemento":"Fuego"},{"carta":"08 de Oros","archivo":"08-de-oros.jpg","signo":"Virgo","decanato":1,"grados":"0°–10°","planeta":"Sol","elemento":"Tierra"},{"carta":"09 de Oros","archivo":"09-de-oros.jpg","signo":"Virgo","decanato":2,"grados":"10°–20°","planeta":"Venus","elemento":"Tierra"},{"carta":"10 de Oros","archivo":"10-de-oros.jpg","signo":"Virgo","decanato":3,"grados":"20°–30°","planeta":"Mercurio","elemento":"Tierra"},{"carta":"02 de Espadas","archivo":"02-de-espadas.jpg","signo":"Libra","decanato":1,"grados":"0°–10°","planeta":"Luna","elemento":"Aire"},{"carta":"03 de Espadas","archivo":"03-de-espadas.jpg","signo":"Libra","decanato":2,"grados":"10°–20°","planeta":"Saturno","elemento":"Aire"},{"carta":"04 de Espadas","archivo":"04-de-espadas.jpg","signo":"Libra","decanato":3,"grados":"20°–30°","planeta":"Júpiter","elemento":"Aire"},{"carta":"05 de Copas","archivo":"05-de-copas.jpg","signo":"Escorpio","decanato":1,"grados":"0°–10°","planeta":"Marte","elemento":"Agua"},{"carta":"06 de Copas","archivo":"06-de-copas.jpg","signo":"Escorpio","decanato":2,"grados":"10°–20°","planeta":"Sol","elemento":"Agua"},{"carta":"07 de Copas","archivo":"07-de-copas.jpg","signo":"Escorpio","decanato":3,"grados":"20°–30°","planeta":"Venus","elemento":"Agua"},{"carta":"08 de Bastos","archivo":"08-de-bastos.jpg","signo":"Sagitario","decanato":1,"grados":"0°–10°","planeta":"Mercurio","elemento":"Fuego"},{"carta":"09 de Bastos","archivo":"09-de-bastos.jpg","signo":"Sagitario","decanato":2,"grados":"10°–20°","planeta":"Luna","elemento":"Fuego"},{"carta":"10 de Bastos","archivo":"10-de-bastos.jpg","signo":"Sagitario","decanato":3,"grados":"20°–30°","planeta":"Saturno","elemento":"Fuego"},{"carta":"02 de Oros","archivo":"02-de-oros.jpg","signo":"Capricornio","decanato":1,"grados":"0°–10°","planeta":"Júpiter","elemento":"Tierra"},{"carta":"03 de Oros","archivo":"03-de-oros.jpg","signo":"Capricornio","decanato":2,"grados":"10°–20°","planeta":"Marte","elemento":"Tierra"},{"carta":"04 de Oros","archivo":"04-de-oros.jpg","signo":"Capricornio","decanato":3,"grados":"20°–30°","planeta":"Sol","elemento":"Tierra"},{"carta":"05 de Espadas","archivo":"05-de-espadas.jpg","signo":"Acuario","decanato":1,"grados":"0°–10°","planeta":"Venus","elemento":"Aire"},{"carta":"06 de Espadas","archivo":"06-de-espadas.jpg","signo":"Acuario","decanato":2,"grados":"10°–20°","planeta":"Mercurio","elemento":"Aire"},{"carta":"07 de Espadas","archivo":"07-de-espadas.jpg","signo":"Acuario","decanato":3,"grados":"20°–30°","planeta":"Luna","elemento":"Aire"},{"carta":"08 de Copas","archivo":"08-de-copas.jpg","signo":"Piscis","decanato":1,"grados":"0°–10°","planeta":"Saturno","elemento":"Agua"},{"carta":"09 de Copas","archivo":"09-de-copas.jpg","signo":"Piscis","decanato":2,"grados":"10°–20°","planeta":"Júpiter","elemento":"Agua"},{"carta":"10 de Copas","archivo":"10-de-copas.jpg","signo":"Piscis","decanato":3,"grados":"20°–30°","planeta":"Marte","elemento":"Agua"}],"corte":[{"carta":"Rey de Bastos","archivo":"rey-de-bastos.jpg","tramo":"20° Escorpio–20° Sagitario"},{"carta":"Reina de Bastos","archivo":"reina-de-bastos.jpg","tramo":"20° Piscis–20° Aries"},{"carta":"Caballero de Bastos","archivo":"caballero-de-bastos.jpg","tramo":"20° Cáncer–20° Leo"},{"carta":"Sota de Bastos","archivo":"sota-de-bastos.jpg","tramo":"cuarto de Fuego"},{"carta":"Rey de Copas","archivo":"rey-de-copas.jpg","tramo":"20° Acuario–20° Piscis"},{"carta":"Reina de Copas","archivo":"reina-de-copas.jpg","tramo":"20° Géminis–20° Cáncer"},{"carta":"Caballero de Copas","archivo":"caballero-de-copas.jpg","tramo":"20° Libra–20° Escorpio"},{"carta":"Sota de Copas","archivo":"sota-de-copas.jpg","tramo":"cuarto de Agua"},{"carta":"Rey de Espadas","archivo":"rey-de-espadas.jpg","tramo":"20° Tauro–20° Géminis"},{"carta":"Reina de Espadas","archivo":"reina-de-espadas.jpg","tramo":"20° Virgo–20° Libra"},{"carta":"Caballero de Espadas","archivo":"caballero-de-espadas.jpg","tramo":"20° Capricornio–20° Acuario"},{"carta":"Sota de Espadas","archivo":"sota-de-espadas.jpg","tramo":"cuarto de Aire"},{"carta":"Rey de Oros","archivo":"rey-de-oros.jpg","tramo":"20° Leo–20° Virgo"},{"carta":"Reina de Oros","archivo":"reina-de-oros.jpg","tramo":"20° Sagitario–20° Capricornio"},{"carta":"Caballero de Oros","archivo":"caballero-de-oros.jpg","tramo":"20° Aries–20° Tauro"},{"carta":"Sota de Oros","archivo":"sota-de-oros.jpg","tramo":"cuarto de Tierra"}],"ases":[{"carta":"As de Bastos","archivo":"as-de-bastos.jpg","elemento":"Fuego"},{"carta":"As de Copas","archivo":"as-de-copas.jpg","elemento":"Agua"},{"carta":"As de Espadas","archivo":"as-de-espadas.jpg","elemento":"Aire"},{"carta":"As de Oros","archivo":"as-de-oros.jpg","elemento":"Tierra"}]};
+
+  /* ---------- textos de los 22 mayores (numeración del mazo: VIII Fuerza, XI Justicia) ---------- */
+  var MAYOR_D = [
+    'espíritu libre, fe abierta en el viaje y frescura para comenzar de nuevo',
+    'iniciativa creadora, ingenio despierto y capacidad de manifestar ideas con las propias manos',
+    'intuición silenciosa, memoria interior y sabiduría que escucha antes de hablar',
+    'creatividad fértil, cuidado generoso y talento para hacer crecer la belleza cotidiana',
+    'estructura firme, protección responsable y orden que da seguridad a los suyos',
+    'guía ética, amor por la enseñanza y puente entre la tradición y la vida diaria',
+    'elección consciente desde el corazón, armonía en los vínculos y autenticidad afectiva',
+    'determinación valiente, dirección clara y fuerza para avanzar pese a los vientos contrarios',
+    'dominio amable del impulso, coraje tranquilo y ternura más poderosa que la dureza',
+    'búsqueda interior lúcida, prudencia madura y lámpara propia en medio del ruido',
+    'comprensión de los ciclos, adaptabilidad y confianza ante los giros de la vida',
+    'equilibrio sereno, honestidad directa y respeto profundo por lo que es justo',
+    'capacidad de mirar desde otro ángulo, pausa fértil y entrega sin rendirse',
+    'valor para soltar lo que ya cumplió su ciclo y renacer más ligero y verdadero',
+    'alquimia paciente, sanación suave y don natural para mezclar opuestos en armonía',
+    'reconocimiento honesto del deseo, vitalidad intensa y libertad al romper ataduras viejas',
+    'liberación de estructuras falsas y despertar sincero hacia lo que sí es real',
+    'esperanza serena, inspiración limpia y confianza silenciosa en tu camino',
+    'sensibilidad profunda, imaginación fértil e intuición para cruzar zonas de sombra',
+    'claridad vital, alegría sencilla y calor humano que ilumina sin quemar',
+    'llamada interior a despertar, renovación profunda y reconciliación con la propia historia',
+    'plenitud, integración de aprendizajes y conciencia amplia de formar parte de un todo'
+  ];
+  var MAYOR_ELEM = ['Aire','Aire','Agua','Tierra','Fuego','Tierra','Aire','Agua','Fuego','Tierra','Fuego','Aire','Agua','Agua','Fuego','Tierra','Fuego','Aire','Agua','Fuego','Fuego','Tierra'];
+  /* numeración tradicional de Tus cartas guía (VIII Justicia, XI Fuerza), para no contradecir lo subido */
+  var TRAD_N = {1:'I · El Mago',2:'II · La Sacerdotisa',3:'III · La Emperatriz',4:'IV · El Emperador',5:'V · El Sumo Sacerdote',6:'VI · Los Enamorados',7:'VII · El Carro',8:'VIII · La Justicia',9:'IX · El Ermitaño',10:'X · La Rueda de la Fortuna',11:'XI · La Fuerza',12:'XII · El Colgado',13:'XIII · La Muerte (Transformación)',14:'XIV · La Templanza',15:'XV · El Diablo',16:'XVI · La Torre',17:'XVII · La Estrella',18:'XVIII · La Luna',19:'XIX · El Sol',20:'XX · El Juicio',21:'XXI · El Mundo',22:'0 · El Loco'};
+  var TRAD_IMG = {1:'01-el-mago.jpg',2:'02-la-sacerdotisa.jpg',3:'03-la-emperatriz.jpg',4:'04-el-emperador.jpg',5:'05-el-hierofante.jpg',6:'06-los-enamorados.jpg',7:'07-el-carro.jpg',8:'11-la-justicia.jpg',9:'09-el-ermitano.jpg',10:'10-la-rueda.jpg',11:'08-la-fuerza.jpg',12:'12-el-colgado.jpg',13:'13-la-muerte.jpg',14:'14-la-templanza.jpg',15:'15-el-diablo.jpg',16:'16-la-torre.jpg',17:'17-la-estrella.jpg',18:'18-la-luna.jpg',19:'19-el-sol.jpg',20:'20-el-juicio.jpg',21:'21-el-mundo.jpg',22:'00-el-loco.jpg'};
+  function tradAMazo(n) { return n === 22 ? 0 : (n === 8 ? 11 : (n === 11 ? 8 : n)); }
+  function tradD(n) { return MAYOR_D[tradAMazo(n)]; }
+
+  var PALOS = {
+    Bastos:  { elem: 'Fuego',  ambito: 'tu voluntad, tu energía y tus ganas de hacer', gesto: 'mueve el cuerpo diez minutos antes de decidir nada' },
+    Copas:   { elem: 'Agua',   ambito: 'tu corazón, tus vínculos y lo que sientes', gesto: 'di en voz alta, a una persona de confianza, cómo estás de verdad' },
+    Espadas: { elem: 'Aire',   ambito: 'tu mente, tus palabras y tus decisiones', gesto: 'escribe la idea que te ronda y déjala reposar hasta mañana' },
+    Oros:    { elem: 'Tierra', ambito: 'tu cuerpo, tu casa, tu trabajo y lo práctico', gesto: 'ordena un solo rincón pequeño y déjalo cerrado' }
+  };
+  var NUMEROS = {
+    1:  { tema: 'un comienzo limpio, la semilla de algo', luz: 'hay energía nueva disponible, fresca y sin estrenar', sombra: 'querer que todo salga ya, sin darle tiempo a la semilla', pregunta: '¿qué está empezando en ti, aunque todavía sea pequeño?' },
+    2:  { tema: 'un encuentro, una elección o un equilibrio entre dos fuerzas', luz: 'puedes mirar las dos caras sin pelearte con ninguna', sombra: 'quedarte en el medio por no decidir', pregunta: '¿entre qué dos cosas estás, y qué pide cada una?' },
+    3:  { tema: 'crecimiento, primeras frutos y ganas de compartir', luz: 'lo sembrado empieza a verse y a dar aire', sombra: 'dispersarte en mil frentes y no cuidar ninguno', pregunta: '¿qué está creciendo y merece tu cuidado esta semana?' },
+    4:  { tema: 'orden, base firme y pausa para asentar', luz: 'hay una base sólida sobre la que apoyarte', sombra: 'cerrarte por seguridad y no dejar entrar aire nuevo', pregunta: '¿qué base te sostiene, y cuál se te ha quedado pequeña?' },
+    5:  { tema: 'un roce, un cambio o una incomodidad que mueve', luz: 'la fricción señala exactamente dónde está el ajuste', sombra: 'pelear por tener razón en vez de mirar el fondo', pregunta: '¿qué te está incomodando y qué te está enseñando?' },
+    6:  { tema: 'armonía que vuelve, ayuda y reconocimiento', luz: 'las cosas encuentran su sitio y el corazón respira', sombra: 'acomodarte y dejar de crecer por estar a gusto', pregunta: '¿qué ayuda puedes aceptar sin sentir que debes algo?' },
+    7:  { tema: 'una prueba de paciencia, defensa o valoración', luz: 'sabes esperar y mirar antes de moverte', sombra: 'defenderte de todo, incluso de lo que viene a ayudar', pregunta: '¿qué merece tu paciencia y qué ya no merece tu defensa?' },
+    8:  { tema: 'movimiento, práctica y avance con oficio', luz: 'el trabajo constante está dando su fruto', sombra: 'correr sin mirar o repetir sin alma', pregunta: '¿qué práctica pequeña, repetida, te está cambiando por dentro?' },
+    9:  { tema: 'casi al final de un ciclo, con lo aprendido a cuestas', luz: 'tienes experiencia y recursos propios para este tramo', sombra: 'cargar solo con todo por costumbre', pregunta: '¿qué has aprendido en este ciclo que no quieres olvidar?' },
+    10: { tema: 'un cierre de ciclo, con su peso y su cosecha', luz: 'puedes cerrar y recoger lo vivido con gratitud', sombra: 'seguir cargando lo que ya terminó', pregunta: '¿qué ciclo está completo y puedes soltar con cariño?' }
+  };
+  var CORTE = {
+    Sota:      { parte: 'la parte que aprende, curiosa y recién llegada', luz: 'mirada fresca y ganas de probar sin miedo', sombra: 'dispersión o ingenuidad que no mira el suelo', pregunta: '¿qué estás aprendiendo y te pide paciencia de aprendiz?' },
+    Caballero: { parte: 'la parte que se mueve, busca y se lanza', luz: 'empuje y dirección cuando hace falta actuar', sombra: 'prisa que atropella o huida disfrazada de movimiento', pregunta: '¿hacia dónde te mueves, y es huida o es camino?' },
+    Reina:     { parte: 'la parte que cuida, acoge y sostiene por dentro', luz: 'presencia cálida que ordena sin imponer', sombra: 'cargar con todos y olvidarte de ti', pregunta: '¿a quién cuidas, y quién te cuida a ti?' },
+    Rey:       { parte: 'la parte que ordena, decide y se hace responsable', luz: 'criterio sereno y palabra que se cumple', sombra: 'rigidez o control que apaga lo vivo', pregunta: '¿qué decisión pide tu criterio más sereno?' }
+  };
+
+
+  /* ---------- mazo de 78 desde la tabla de correspondencias ---------- */
+  var MAZO = [];
+  CORR.mayores.forEach(function (m) {
+    MAZO.push({ nombre: m.carta, archivo: m.archivo, tipo: 'mayor', numero: m.numero, valor: m.numero,
+      elemento: MAYOR_ELEM[m.numero], correspondencia: m.correspondencia });
+  });
+  CORR.decanatos.forEach(function (d) {
+    var num = parseInt(d.carta, 10), palo = d.carta.split(' de ')[1];
+    MAZO.push({ nombre: d.carta, archivo: d.archivo, tipo: 'menor', numero: num, valor: num, palo: palo,
+      elemento: d.elemento, signo: d.signo, decanato: d.decanato, planeta: d.planeta });
+  });
+  CORR.corte.forEach(function (d) {
+    var rango = d.carta.split(' de ')[0], palo = d.carta.split(' de ')[1];
+    var valor = { Sota: 11, Caballero: 12, Reina: 13, Rey: 14 }[rango];
+    MAZO.push({ nombre: d.carta, archivo: d.archivo, tipo: 'corte', rango: rango, palo: palo, valor: valor,
+      elemento: PALOS[palo].elem, tramo: d.tramo });
+  });
+  CORR.ases.forEach(function (d) {
+    var palo = d.carta.split(' de ')[1];
+    MAZO.push({ nombre: d.carta, archivo: d.archivo, tipo: 'menor', numero: 1, valor: 1, palo: palo, elemento: d.elemento });
+  });
+
+  /* ---------- utilidades ---------- */
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function sumaCifras(n) { return String(Math.abs(n)).split('').reduce(function (a, b) { return a + Number(b); }, 0); }
+  function reduceTarot(n) { var x = n; while (x > 22) x = sumaCifras(x); return x === 0 ? 22 : x; }
+  function raiz(n) { var x = n; while (x > 9) x = sumaCifras(x); return x; }
+  function reduceMaestro(n) { var x = n; while (x > 9 && x !== 11 && x !== 22 && x !== 33) x = sumaCifras(x); return x; }
+  function etiqueta(t) { return '<span class="mapa-etiqueta">' + t + '</span>'; }
+  function cartaImg(archivo, nombre, pie) {
+    return '<div class="mapa-carta"><img src="' + BASE + archivo + '" alt="' + esc(nombre) + '" loading="eager" title="Toca para verla en grande" data-mapa-grande="1">' +
+      (pie ? '<div class="pie">' + pie + '</div>' : '') + '</div>';
+  }
+  function dosCajas(luz, sombra) {
+    return '<div class="mapa-dos"><div class="mapa-caja"><strong>Su luz</strong>' + luz + '</div>' +
+      '<div class="mapa-caja"><strong>Su cuidado</strong>' + sombra + '</div></div>';
+  }
+
+  /* ---------- astronomía (mismo motor sencillo que Tu cielo) ---------- */
+  var DEG = Math.PI / 180, RAD = 180 / Math.PI;
+  function norm360(x) { return ((x % 360) + 360) % 360; }
+  function sinD(d) { return Math.sin(d * DEG); }
+  function cosD(d) { return Math.cos(d * DEG); }
+  function tanD(d) { return Math.tan(d * DEG); }
+  function atan2D(y, x) { return Math.atan2(y, x) * RAD; }
+  function julianDay(year, month, day, utHour) {
+    var y = year, m = month;
+    if (m <= 2) { y -= 1; m += 12; }
+    var A = Math.floor(y / 100), B = 2 - A + Math.floor(A / 4);
+    return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + day + utHour / 24 + B - 1524.5;
+  }
+  function sunLongitude(d) {
+    var w = 282.9404 + 4.70935e-5 * d, e = 0.016709 - 1.151e-9 * d;
+    var M = norm360(356.0470 + 0.9856002585 * d);
+    var E = M + RAD * e * sinD(M) * (1 + e * cosD(M));
+    return norm360(atan2D(Math.sqrt(1 - e * e) * sinD(E), cosD(E) - e) + w);
+  }
+  function moonLongitude(d) {
+    var N = norm360(125.1228 - 0.0529538083 * d), i = 5.1454;
+    var w = norm360(318.0634 + 0.1643573223 * d), a = 60.2666, e = 0.054900;
+    var M = norm360(115.3654 + 13.0649929509 * d);
+    var E = M + RAD * e * sinD(M) * (1 + e * cosD(M));
+    for (var k = 0; k < 2; k++) E = E - (E - RAD * e * sinD(E) - M) / (1 - e * cosD(E));
+    var x = a * (cosD(E) - e), y = a * Math.sqrt(1 - e * e) * sinD(E);
+    var r = Math.sqrt(x * x + y * y), v = atan2D(y, x);
+    var xh = r * (cosD(N) * cosD(v + w) - sinD(N) * sinD(v + w) * cosD(i));
+    var yh = r * (sinD(N) * cosD(v + w) + cosD(N) * sinD(v + w) * cosD(i));
+    var lon = atan2D(yh, xh);
+    var Ls = sunLongitude(d), Ms = norm360(356.0470 + 0.9856002585 * d);
+    var Lm = norm360(N + w + M), D = norm360(Lm - Ls), F = norm360(Lm - N);
+    lon += -1.274 * sinD(M - 2 * D) + 0.658 * sinD(2 * D) - 0.186 * sinD(Ms)
+         - 0.059 * sinD(2 * M - 2 * D) - 0.057 * sinD(M - 2 * D + Ms)
+         + 0.053 * sinD(M + 2 * D) + 0.046 * sinD(2 * D - Ms) + 0.041 * sinD(M - Ms)
+         - 0.035 * sinD(D) - 0.031 * sinD(M + Ms) - 0.015 * sinD(2 * F - 2 * D);
+    return norm360(lon);
+  }
+  function ascendantLon(jd, lat, lon) {
+    var T = (jd - 2451545.0) / 36525.0;
+    var gmst = 280.46061837 + 360.98564736629 * (jd - 2451545.0) + 0.000387933 * T * T;
+    var lst = norm360(gmst + lon), eps = 23.4393 - 0.0130 * T;
+    return norm360(atan2D(cosD(lst), -(sinD(lst) * cosD(eps) + tanD(lat) * sinD(eps))));
+  }
+  function estimateTZOffsetHours(lon, dateObj) {
+    if (lon >= -9.6 && lon <= 4.5 && dateObj.getFullYear() >= 1979) {
+      var m = dateObj.getMonth() + 1;
+      return (m >= 4 && m <= 10) ? 2 : 1;
+    }
+    return Math.round(lon / 15);
+  }
+  var SIGNOS = ['Aries','Tauro','Géminis','Cáncer','Leo','Virgo','Libra','Escorpio','Sagitario','Capricornio','Acuario','Piscis'];
+  var SIGNO_MAYOR = [4,5,6,7,8,9,11,13,14,15,17,18]; /* número en el mazo */
+  function posicion(lon) {
+    var l = norm360(lon), si = Math.floor(l / 30), grado = l % 30;
+    var dec = Math.floor(grado / 10) + 1;
+    var entrada = null;
+    CORR.decanatos.forEach(function (d) { if (d.signo === SIGNOS[si] && d.decanato === dec) entrada = d; });
+    var carta = null;
+    MAZO.forEach(function (c) { if (entrada && c.archivo === entrada.archivo) carta = c; });
+    return { lon: l, signo: SIGNOS[si], signoIdx: si, grado: grado, decanato: dec,
+      planeta: entrada ? entrada.planeta : '', carta: carta, mayorSigno: SIGNO_MAYOR[si] };
+  }
+  function faseLunar(solLon, lunaLon) {
+    var elong = norm360(lunaLon - solLon);
+    var illum = Math.round(((1 - cosD(elong)) / 2) * 100);
+    var nombre = 'Luna nueva';
+    if (elong >= 15 && elong < 75) nombre = 'Luna creciente';
+    else if (elong >= 75 && elong < 105) nombre = 'cuarto creciente';
+    else if (elong >= 105 && elong < 165) nombre = 'Luna gibosa creciente';
+    else if (elong >= 165 && elong < 195) nombre = 'Luna llena';
+    else if (elong >= 195 && elong < 255) nombre = 'Luna gibosa menguante';
+    else if (elong >= 255 && elong < 285) nombre = 'cuarto menguante';
+    else if (elong >= 285 && elong <= 345) nombre = 'Luna menguante';
+    return { nombre: nombre, illum: illum, elong: elong };
+  }
+  function angDist(a, b) { var d = Math.abs(norm360(a) - norm360(b)) % 360; return d > 180 ? 360 - d : d; }
+  var ASPECTOS = [
+    { n: 'conjunción', deg: 0, tono: 'se nota con fuerza: es un tema protagonista de hoy' },
+    { n: 'sextil', deg: 60, tono: 'fluye si le das una pequeña oportunidad' },
+    { n: 'cuadratura', deg: 90, tono: 'puede sentirse como un pequeño roce: respira antes de responder' },
+    { n: 'trígono', deg: 120, tono: 'llega con facilidad y buen ánimo' },
+    { n: 'oposición', deg: 180, tono: 'otra persona puede hacerte de espejo en este tema' }
+  ];
+  function aspectoEntre(a, b, orbeMax) {
+    var d = angDist(a, b), mejor = null;
+    ASPECTOS.forEach(function (ad) {
+      var orbe = Math.abs(d - ad.deg);
+      if (orbe <= orbeMax && (!mejor || orbe < mejor.orbe)) mejor = { tipo: ad.n, tono: ad.tono, orbe: orbe };
+    });
+    return mejor;
+  }
+
+  /* ---------- raíz Greer, mismo método dígito a dígito que Tus cartas guía ---------- */
+  function calcularRaiz(D, M, Y, hoy) {
+    var cifras = (String(D).padStart(2, '0') + String(M).padStart(2, '0') + String(Y)).split('').map(Number);
+    var sumaBruta = cifras.reduce(function (a, b) { return a + b; }, 0);
+    var persNum = reduceTarot(sumaBruta);
+    var almaNum = raiz(persNum);
+    var cadena = [persNum];
+    if (persNum > 9) { var inter = sumaCifras(persNum); if (inter !== almaNum) cadena.push(inter); cadena.push(almaNum); }
+    var familia = [];
+    for (var i = 1; i <= 22; i++) if (raiz(i) === almaNum) familia.push(i);
+    var ocultos = familia.filter(function (n) { return cadena.indexOf(n) === -1; });
+    /* ciclo de tres años de cumpleaños a cumpleaños: el que cierra, el actual y el que abre */
+    var cumpleEsteAnio = new Date(hoy.getFullYear(), M - 1, D);
+    var inicioActual = hoy >= cumpleEsteAnio ? hoy.getFullYear() : hoy.getFullYear() - 1;
+    var anios = [inicioActual - 1, inicioActual, inicioActual + 1].map(function (y, idx) {
+      var bruto = D + M + sumaCifras(y);
+      return { y: y, bruto: bruto, num: reduceTarot(bruto),
+        etiqueta: idx === 0 ? 'el año que cierra' : (idx === 1 ? 'tu año actual' : 'el año que abre') };
+    });
+    return { cifras: cifras, sumaBruta: sumaBruta, persNum: persNum, almaNum: almaNum,
+      cadena: cadena, familia: familia, ocultos: ocultos, anios: anios };
+  }
+  function signoDeFecha(D, M) {
+    var limites = [[19,'Capricornio',15],[18,'Acuario',17],[20,'Piscis',18],[19,'Aries',4],[20,'Tauro',5],
+      [20,'Géminis',6],[22,'Cáncer',7],[22,'Leo',11],[22,'Virgo',9],[22,'Libra',8],[21,'Escorpio',13],
+      [21,'Sagitario',14],[31,'Capricornio',15]];
+    var fila = limites[M - 1];
+    if (D <= fila[0]) return { nombre: fila[1], arcano: fila[2] };
+    var sig = limites[M];
+    return { nombre: sig[1], arcano: sig[2] };
+  }
+  var LETRAS = { a:1,b:2,c:3,d:4,e:5,f:6,g:7,h:8,i:9,j:1,k:2,l:3,m:4,n:5,o:6,p:7,q:8,r:9,s:1,t:2,u:3,v:4,w:5,x:6,y:7,z:8 };
+  function vibracionNombre(texto) {
+    var limpio = texto.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    var total = 0, vocales = 0, consonantes = 0, detalle = [];
+    for (var i = 0; i < limpio.length; i++) {
+      var letra = limpio[i];
+      if (!LETRAS[letra]) continue;
+      total += LETRAS[letra];
+      if ('aeiou'.indexOf(letra) !== -1) vocales += LETRAS[letra]; else consonantes += LETRAS[letra];
+      detalle.push(letra.toUpperCase() + ' ' + LETRAS[letra]);
+    }
+    return { total: total, vibracion: reduceMaestro(total), vocales: reduceMaestro(vocales),
+      consonantes: reduceMaestro(consonantes), detalle: detalle.join(' · ') };
+  }
+
+  /* ---------- dignidades elementales y quintaesencia ---------- */
+  function dignidad(e1, e2) {
+    if (e1 === e2) return { tipo: 'se refuerzan', texto: 'mismo elemento: se dan fuerza la una a la otra' };
+    var par = [e1, e2].sort().join('-');
+    if (par === 'Agua-Tierra' || par === 'Aire-Fuego')
+      return { tipo: 'se acompañan', texto: 'elementos amigos: se sostienen sin pelearse' };
+    if (par === 'Agua-Fuego' || par === 'Aire-Tierra')
+      return { tipo: 'se apagan', texto: 'elementos contrarios: se restan fuerza y piden cuidado' };
+    return { tipo: 'conviven', texto: 'ni se refuerzan ni se apagan: cada una va a lo suyo' };
+  }
+  function quintaesencia(cartas) {
+    var valores = cartas.map(function (c) { return c.valor; });
+    var suma = valores.reduce(function (a, b) { return a + b; }, 0);
+    var pasos = [suma], x = suma;
+    while (x > 21) { x = sumaCifras(x); pasos.push(x); }
+    var carta = null;
+    MAZO.forEach(function (c) { if (c.tipo === 'mayor' && c.numero === x) carta = c; });
+    return { valores: valores, suma: suma, pasos: pasos, numero: x, carta: carta };
+  }
+  /* ---------- textos de las 78: mayores propios + menores y corte ---------- */
+  var TEXTOS_MAYORES = {
+    '00-el-loco.jpg': { escena: 'Un caminante ligero avanza hacia el borde con su hatillo al hombro y un perrito saltando a sus pies, sin mirar el precipicio porque mira el cielo. Es el instante antes del primer paso, cuando todavía no hay mapa y eso, lejos de dar miedo, da aire.', luz: 'Hay en ti una parte que quiere empezar de nuevo sin cargar la mochila entera. En luz, el Loco es confianza sencilla: dar el paso pequeño sin exigir garantías a la vida.', sombra: 'Su cuidado es confundir libertad con huida, o lanzarte sin mirar dónde pones el pie. La frescura no necesita imprudencia para ser frescura.', pregunta: '¿Qué paso pequeño llevas tiempo posponiendo por querer tenerlo todo claro antes?', gesto: 'haz hoy una cosa pequeña y nueva, sin contársela a nadie, solo por el gusto de empezarla.' },
+    '01-el-mago.jpg': { escena: 'Sobre la mesa están las cuatro herramientas del mazo —basto, copa, espada y oro— y una mano señala el cielo mientras la otra señala la tierra. Es el artesano en su banco: todo lo que necesita ya está delante, solo falta ponerse manos a la obra.', luz: 'Tienes recursos, ingenio y manos para manifestar lo que imaginas. En luz, el Mago no espera a que la vida le dé permiso: ordena su mesa y empieza.', sombra: 'Su cuidado es el truco y la prisa: querer impresionar, o dispersarte en mil ideas sin terminar ninguna. La magia de verdad es oficio repetido.', pregunta: '¿Qué tienes ya sobre tu mesa que todavía no te has puesto a usar?', gesto: 'elige una sola herramienta de tu mesa y trabaja con ella veinte minutos, sin móvil.' },
+    '02-la-sacerdotisa.jpg': { escena: 'Sentada entre dos columnas, con un velo de granadas detrás y un libro medio escondido en el regazo, ella no explica nada: escucha. Detrás del velo está lo que todavía no se puede decir con palabras.', luz: 'Tu intuición sabe cosas que tu cabeza aún no ha ordenado. En luz, la Sacerdotisa es memoria interior y paciencia: dejar que la respuesta madure en silencio.', sombra: 'Su cuidado es encerrarte en el misterio y no bajar nunca a la vida práctica, o guardar secretos que te pesan. Escuchar no es lo mismo que esconderse.', pregunta: '¿Qué sabes por dentro, aunque todavía no puedas demostrarlo?', gesto: 'regálate diez minutos de silencio sin pantalla y escucha qué aparece primero.' },
+    '03-la-emperatriz.jpg': { escena: 'Rodeada de trigo, árboles y agua que corre, la Emperatriz descansa en su trono como quien conoce el ritmo de las estaciones. Nada en ella empuja: todo crece porque hay cuidado, tiempo y tierra buena.', luz: 'Hay fertilidad en tu momento: ideas, vínculos o proyectos que quieren crecer si les das cuidado cotidiano. En luz, es creatividad generosa y placer sencillo de estar viva o vivo.', sombra: 'Su cuidado es el exceso de comodidad o cuidar a todos menos a ti. La tierra que no descansa también se agota.', pregunta: '¿Qué está creciendo en tu vida y te pide cuidado, no prisa?', gesto: 'cuida hoy algo vivo con las manos: una planta, una comida lenta, un rincón de tu casa.' },
+    '04-el-emperador.jpg': { escena: 'En su trono de piedra, con montañas detrás y el cetro firme, el Emperador mira de frente sin necesidad de levantar la voz. Es la estructura que protege: límites claros para que lo de dentro pueda descansar.', luz: 'Puedes ordenar, decidir y sostener. En luz, el Emperador es responsabilidad serena: poner la valla para que el jardín crezca tranquilo.', sombra: 'Su cuidado es la rigidez: convertir el orden en jaula, o mandar donde solo hacía falta acompañar. La piedra sostiene, pero no abraza.', pregunta: '¿Qué límite claro te daría descanso en vez de quitártelo?', gesto: 'pon hoy un solo límite pequeño y cúmplelo con calma, sin justificarte de más.' },
+    '05-el-hierofante.jpg': { escena: 'Entre dos columnas, con la mano en gesto de bendición y dos discípulos a sus pies, el Hierofante guarda lo aprendido y lo transmite. Es el puente entre la tradición y la vida de cada día.', luz: 'Hay una enseñanza, un oficio o una persona que puede orientarte si te dejas guiar un poco. En luz, es ética, palabra dada y pertenencia a algo más grande que uno mismo.', sombra: 'Su cuidado es obedecer por costumbre o esconderte detrás de lo que siempre se ha hecho. La tradición es raíz, no cadena.', pregunta: '¿Qué enseñanza de tu vida merece seguir viva, y cuál ya cumplió su tiempo?', gesto: 'agradece hoy a alguien que te enseñó algo, aunque sea en silencio.' },
+    '06-los-enamorados.jpg': { escena: 'Dos figuras se miran bajo un ángel con las alas abiertas, entre el árbol de la vida y el del conocimiento. No es solo amor: es el momento de elegir con el corazón despierto, sabiendo que elegir también es renunciar.', luz: 'Hay una elección que pide coherencia entre lo que sientes y lo que haces. En luz, los Enamorados son vínculo honesto y decisión tomada desde dentro, no desde el miedo.', sombra: 'Su cuidado es quedarte entre dos aguas por no decepcionar a nadie, o elegir lo bonito en vez de lo verdadero.', pregunta: '¿Qué elección estás aplazando y qué parte de ti ya sabe la respuesta?', gesto: 'escribe las dos opciones en un papel y marca cuál te deja respirar mejor al leerla.' },
+    '07-el-carro.jpg': { escena: 'El conductor avanza en su carro tirado por dos esfinges que miran a lados contrarios, y aun así el carro va recto. No lleva riendas visibles: conduce con voluntad y con calma, no a latigazos.', luz: 'Puedes avanzar aunque tus fuerzas tiren en direcciones distintas. En luz, el Carro es dirección clara y determinación tranquila: saber hacia dónde vas ordena el camino.', sombra: 'Su cuidado es atropellar: correr para no sentir, o convertir la vida en una carrera contra otros. Llegar no sirve si llegas roto.', pregunta: '¿Hacia dónde vas de verdad, y qué dos fuerzas tuyas necesitan ponerse de acuerdo?', gesto: 'elige hoy una sola dirección para tu semana y di que no a lo que te desvíe.' },
+    '08-la-fuerza.jpg': { escena: 'Una mujer cierra con suavidad las fauces de un león, sin cadena y sin miedo, con el símbolo del infinito sobre la cabeza. No vence a la bestia: la acompaña hasta que la bestia se calma.', luz: 'Tu fuerza de verdad es amable: dominio del impulso sin dureza contigo. En luz, esta carta es coraje tranquilo y ternura más poderosa que el grito.', sombra: 'Su cuidado es tragarte todo por no incomodar, o apretar los dientes hasta romperte por dentro. Suavidad no es aguantar sin límite.', pregunta: '¿Qué parte tuya, un poco fiera, pide compañía en vez de castigo?', gesto: 'cuando hoy suba el impulso, respira tres veces antes de responder.' },
+    '09-el-ermitano.jpg': { escena: 'Solo en la montaña, con su bastón y una lámpara que alumbra apenas unos pasos, el Ermitaño no busca público: busca verdad. Su luz es pequeña porque es honesta; alumbra lo justo para caminar.', luz: 'Necesitas o mereces un rato de retirada para escucharte. En luz, el Ermitaño es prudencia madura y lámpara propia en medio del ruido de todos.', sombra: 'Su cuidado es aislarte hasta que la soledad se vuelva costumbre y te cueste volver. Retirarse es medicina; esconderse, no.', pregunta: '¿Qué respuesta solo aparece cuando bajas el volumen de fuera?', gesto: 'camina hoy veinte minutos sin auriculares y deja que la cabeza se ordene sola.' },
+    '10-la-rueda.jpg': { escena: 'Una gran rueda gira en el cielo con criaturas subiendo y bajando en sus radios, mientras en las esquinas cuatro seres leen tranquilos, ajenos al giro. Todo cambia, y sin embargo hay un centro que no se mueve.', luz: 'Estás en un giro del ciclo: lo que estaba abajo puede empezar a subir. En luz, la Rueda es adaptabilidad y confianza: surfear el cambio en vez de pelearte con él.', sombra: 'Su cuidado es sentir que todo depende de la suerte y soltar tu parte. La rueda gira, pero tú eliges cómo te agarras.', pregunta: '¿Qué ciclo está girando en tu vida y qué centro tuyo permanece?', gesto: 'nombra hoy una cosa que está cambiando y una que sigue firme en ti.' },
+    '11-la-justicia.jpg': { escena: 'Sentada entre columnas, con la balanza en una mano y la espada vertical en la otra, la Justicia mira de frente sin parpadear. No castiga: equilibra. Cada cosa en su sitio, cada palabra con su peso.', luz: 'Hay un asunto que pide honestidad y equilibrio, contigo o con alguien. En luz, esta carta es claridad serena: decir la verdad sin crueldad y asumir tu parte sin cargar la de otros.', sombra: 'Su cuidado es el juicio duro, contigo el primero: convertir la balanza en tribunal permanente. Justicia sin compasión se vuelve fría.', pregunta: '¿Qué verdad sencilla, dicha con calma, ordenaría este asunto?', gesto: 'haz hoy una pequeña reparación: una disculpa, una deuda saldada, un papel en orden.' },
+    '12-el-colgado.jpg': { escena: 'Colgado boca abajo de un pie, con las manos a la espalda y una luz serena alrededor de la cabeza, él no sufre: mira el mundo del revés a propósito. A veces la única manera de ver es dejar de empujar.', luz: 'Una pausa puede darte la mirada que la prisa te niega. En luz, el Colgado es entrega inteligente: soltar el control un rato para que la respuesta se coloque sola.', sombra: 'Su cuidado es quedarte colgado por costumbre, esperando que otros te bajen. La pausa es fértil; la resignación, no.', pregunta: '¿Qué verías distinto si dejaras de empujar este tema una semana?', gesto: 'aparca hoy deliberadamente un asunto y vuelve a él mañana con ojos nuevos.' },
+    '13-la-muerte.jpg': { escena: 'Un jinete de armadura avanza despacio y todo se inclina a su paso, mientras al fondo el sol sale entre dos torres. No viene a quitarte la vida: viene a cerrar lo que ya terminó para que amanezca otra cosa.', luz: 'Hay un final que, mirado de frente, es una liberación. En luz, esta carta es valor para soltar lo que cumplió su ciclo y renacer más ligero, sin arrastrar el pasado como equipaje.', sombra: 'Su cuidado es aferrarte a lo muerto por miedo al vacío, o querer arrasarlo todo de golpe. Soltar también se hace con cariño y por partes.', pregunta: '¿Qué ha terminado ya, aunque todavía no lo hayas despedido?', gesto: 'despídete hoy de una cosa pequeña que ya no te sirve y dale las gracias.' },
+    '14-la-templanza.jpg': { escena: 'Un ángel vierte agua de una copa a otra sin derramar una gota, con un pie en la tierra y otro en el río. Es la alquimia paciente: mezclar opuestos hasta que encuentran su medida justa.', luz: 'Tu momento pide mezcla y medida, no extremos. En luz, la Templanza es sanación suave: ir ajustando poco a poco, como quien afina un instrumento sin forzar la cuerda.', sombra: 'Su cuidado es diluirte por no incomodar, o esperar eternamente el momento perfecto. La calma también decide.', pregunta: '¿Qué dos cosas tuyas necesitan mezclarse en vez de pelearse?', gesto: 'ajusta hoy una sola medida: un poco menos de algo, un poco más de otra cosa.' },
+    '15-el-diablo.jpg': { escena: 'Sobre un pedestal, una figura con cuernos y alas sostiene a dos personas encadenadas por el cuello, pero las cadenas cuelgan flojas: podrían quitárselas si se dieran cuenta. Es el deseo, el hábito y el miedo mirándose de frente.', luz: 'Hay una energía intensa en ti —deseo, ambición, rabia, hambre de vida— que no es mala: pide ser reconocida y encauzada. En luz, el Diablo es honestidad sobre lo que te ata y vitalidad para soltarlo.', sombra: 'Su cuidado es la cadena que se disfraza de necesidad: el hábito, la relación o el pensamiento que te deja sin aire. Nombrarlo ya afloja un eslabón.', pregunta: '¿Qué cadena tuya está más floja de lo que crees?', gesto: 'identifica hoy un hábito que te ata y dale una sola vuelta de llave: un día sin él.' },
+    '16-la-torre.jpg': { escena: 'Un rayo parte la corona de la torre y dos figuras caen entre llamas y escombros. Es la estructura que se sostenía sobre una mentira —tuya o de otros— y ya no puede sostenerse más.', luz: 'Aunque duela, hay una verdad que libera: lo que se cae no era tu casa, era tu jaula disfrazada. En luz, la Torre es despertar sincero y espacio libre para construir sobre suelo firme.', sombra: 'Su cuidado es aferrarte a los escombros o querer reconstruir exactamente lo mismo. Primero respira entre el polvo; luego ya veremos.', pregunta: '¿Qué estructura de tu vida ya no se sostiene, y qué espacio deja al caer?', gesto: 'escribe hoy qué ha cambiado de verdad y qué sigue en pie, sin adornos.' },
+    '17-la-estrella.jpg': { escena: 'Desnuda bajo un cielo de estrellas, una mujer vierte agua en el río y en la tierra, sin prisa y sin vergüenza. Después de la tormenta, el agua vuelve a correr limpia.', luz: 'Hay esperanza serena disponible para ti, de la que no hace ruido. En luz, la Estrella es inspiración limpia y confianza silenciosa: volver a creer en tu camino sin necesidad de pruebas.', sombra: 'Su cuidado es esperar que el cielo lo haga todo, o compararte con la luz de otros. Tu estrella alumbra tu paso, no el de nadie más.', pregunta: '¿Qué esperanza pequeña merece que la riegues esta semana?', gesto: 'mira hoy el cielo un minuto, de día o de noche, y respira sin pedir nada.' },
+    '18-la-luna.jpg': { escena: 'Entre dos torres, un perro y un lobo aúllan a una luna que gotea luz sobre un camino de agua, y un cangrejo sale del fondo. Es el territorio del sueño, la memoria y lo que aún no tiene forma clara.', luz: 'Tu sensibilidad está captando cosas que la lógica no ve. En luz, la Luna es imaginación fértil e intuición para cruzar zonas de sombra sin perderte en ellas.', sombra: 'Su cuidado es la confusión: miedos que crecen de noche y se desinflan de día, o historias que te cuentas sin comprobar. No decidas en la niebla.', pregunta: '¿Qué miedo tuyo se hace más grande de noche que de día?', gesto: 'escribe hoy tu preocupación en un papel y revísala mañana con luz.' },
+    '19-el-sol.jpg': { escena: 'Un niño desnudo sobre un caballo blanco levanta los brazos bajo un sol enorme, entre girasoles. No hay truco ni sombra: es la alegría sencilla de estar vivo y no tener que demostrar nada.', luz: 'Hay claridad y calor disponibles: un sí limpio, una etapa que se ilumina. En luz, el Sol es vitalidad, honestidad y calor humano que alumbra sin quemar a nadie.', sombra: 'Su cuidado es el exceso de exposición o querer que todo sea fiesta permanente. Incluso el sol descansa cada noche.', pregunta: '¿Qué parte de tu vida está pidiendo salir a la luz tal como es?', gesto: 'busca hoy diez minutos de sol en la cara, sin hacer nada más.' },
+    '20-el-juicio.jpg': { escena: 'Un ángel toca la trompeta sobre tumbas abiertas y las figuras se levantan con los brazos en alto, como quien despierta de un sueño largo. No es un tribunal: es una llamada a levantarse y responder a tu propia vida.', luz: 'Hay una llamada interior a despertar y reconciliarte con tu historia. En luz, el Juicio es renovación profunda: perdonarte lo que fue y responder por fin a lo que te llama.', sombra: 'Su cuidado es juzgarte sin piedad por el pasado, o esperar una señal perfecta para moverte. La trompeta ya sonó; el paso es tuyo.', pregunta: '¿A qué te está llamando tu vida que llevas tiempo oyendo de lejos?', gesto: 'da hoy el primer paso pequeño hacia eso que te llama, aunque sea de cinco minutos.' },
+    '21-el-mundo.jpg': { escena: 'Dentro de una corona de laurel, una figura danza en el aire mientras en las esquinas los cuatro seres miran en calma. Es el ciclo completado: todo lo aprendido, por fin, en su sitio.', luz: 'Hay una sensación de cierre y plenitud al alcance: integrar lo vivido y sentirte parte de un todo más grande. En luz, el Mundo es cosecha serena y gratitud sin euforia.', sombra: 'Su cuidado es no cerrar nunca del todo por miedo a lo siguiente, o creer que ya no queda nada por aprender. Todo final completo es también una puerta.', pregunta: '¿Qué ciclo puedes dar por completado y celebrar como se merece?', gesto: 'celebra hoy un logro, aunque sea pequeño, sin pasar enseguida a lo siguiente.' }
+  };
+  // Textos únicos de los 56 arcanos menores para «El mapa de tus cartas»
+  // Latidos del Alma — voz de taller: calma, tú, sin predicción.
+  var TEXTOS_MENORES = {
+  "as-de-bastos.jpg": {escena:"Una mano sale de una nube y sostiene un bastón grueso del que brotan hojas nuevas, sobre un paisaje verde con un castillo al fondo. No es todavía un plan ni una obra terminada: es la chispa en la mano, el impulso vivo antes de saber bien hacia dónde va.", luz:"Hay ganas de empezar, de mover el cuerpo y decir sí a algo que te enciende por dentro. Esa energía, bien cuidada, puede abrir una etapa con más deseo y más verdad.", sombra:"Cuida no quemar la chispa en mil arranques a la vez o en prisas por demostrar. El fuego también necesita un sitio donde quedarse.", pregunta:"¿Qué deseo llevas tiempo guardando y ya te pide un primer paso honesto?", gesto:"Hoy haz una cosa pequeña y concreta por eso que te enciende, aunque sean diez minutos."},
+  "02-de-bastos.jpg": {escena:"Desde lo alto de una muralla, una figura sostiene un globo en una mano y se apoya en un bastón, mirando el mar y las tierras lejanas. Ya tiene algo construido a su espalda, y aun así la mirada se le va más allá de lo conocido.", luz:"Puedes mirar tu vida con más amplitud y elegir hacia dónde quieres crecer, sin renegar de lo ya hecho. Hay visión, y también una base desde la que decidir.", sombra:"Ojo con quedarte solo mirando el horizonte mientras lo cercano pide atención. Soñar en grande no debería dejar tu casa interior sin cuidar.", pregunta:"Si no tuvieras miedo a salir de lo conocido, ¿qué horizonte te gustaría explorar?", gesto:"Escribe en un papel dos caminos posibles y qué te daría cada uno, sin decidir todavía."},
+  "03-de-bastos.jpg": {escena:"De espaldas, apoyado entre tres bastones clavados en un alto, alguien contempla los barcos que ya navegan mar adentro. Lo que puso en marcha ya no está en sus manos del todo, y ahora toca esperar a ver qué vuelve.", luz:"Lo sembrado empieza a moverse y puede traer respuestas, encuentros o frutos que antes eran solo idea. Confiar en el proceso también es parte del trabajo.", sombra:"Cuida la impaciencia de querer controlar cada barco desde la orilla. A veces, empujar más solo cansa y enturbia la espera.", pregunta:"¿Qué pusiste en marcha y ahora te toca acompañar sin apretarlo?", gesto:"Revisa una sola cosa pendiente y déjala lista; el resto, déjalo navegar hoy."},
+  "04-de-bastos.jpg": {escena:"Cuatro bastones sostienen una guirnalda de flores y frutas, y al fondo unas figuras celebran cerca de una casa. Es una escena de llegada y de alivio, como cuando por fin se puede respirar bajo un techo propio.", luz:"Hay motivo para celebrar lo construido y sentirte en casa, contigo o con los tuyos. Reconocer un logro también alimenta el alma.", sombra:"No pases tan rápido al siguiente reto que te pierdas este descanso merecido. Y cuida que la celebración no tape una conversación pendiente en casa.", pregunta:"¿Qué parte de tu vida ya merece que la celebres sin pedirte más por un momento?", gesto:"Prepara algo rico o pon flores en un rincón y brinda, aunque sea en silencio, por lo logrado."},
+  "05-de-bastos.jpg": {escena:"Cinco jóvenes se enfrentan con bastones en alto, cada uno tirando hacia su lado, en un revuelo sin orden claro. No parece una guerra a muerte, más bien un choque de voluntades donde nadie escucha del todo.", luz:"El roce puede mostrarte qué quieres de verdad y dónde necesitas afirmarte sin encogerte. Bien llevado, este fuego entrena tu fuerza y tu criterio.", sombra:"Cuida entrar en cada discusión como si hubiera que ganar, porque el desgaste llega pronto. A veces el ruido esconde que todos quieren lo mismo.", pregunta:"¿Dónde estás gastando energía en pelear y qué necesitas decir con más calma?", gesto:"Antes de responder a algo que te irrite hoy, respira y di primero qué necesitas, no qué te molesta."},
+  "06-de-bastos.jpg": {escena:"Un jinete avanza con una corona de laurel en el bastón y otra en la cabeza, rodeado de gente que lo acompaña y lo mira. Es el reconocimiento después del esfuerzo, el momento de dejarse ver sin esconderse.", luz:"Tu trabajo puede ser visto y valorado, y tú puedes recibir ese reconocimiento sin bajar la cabeza. Hay una victoria íntima que merece su sitio.", sombra:"Cuida no atar tu valor a los aplausos ni compararte con quien va a tu lado. La corona pesa si solo vives para mantenerla.", pregunta:"¿Qué logro tuyo te cuesta reconocer como tuyo, aunque lo hayas trabajado tú?", gesto:"Guarda hoy una prueba de algo bien hecho por ti y mírala un momento sin quitarle importancia."},
+  "07-de-bastos.jpg": {escena:"Desde lo alto, una figura se defiende con su bastón de otros seis que suben desde abajo, con un pie firme y otro inseguro. Está en ventaja por la altura, pero se nota que sostener su sitio le exige estar alerta.", luz:"Tienes recursos para defender lo que importa y decir no cuando hace falta. Tu posición, aunque cansada, tiene más fuerza de la que crees.", sombra:"Ojo con vivir siempre a la defensiva, como si todo fuera un ataque. Revisa qué merece tu energía y qué puedes soltar sin perderte.", pregunta:"¿Qué límite necesitas sostener hoy para no traicionarte a ti?", gesto:"Di un no claro y amable a una cosa pequeña que te quite fuerza, sin dar mil explicaciones."},
+  "08-de-bastos.jpg": {escena:"Ocho bastones vuelan en diagonal por un cielo despejado, sobre un río y un paisaje tranquilo, sin ninguna figura humana. Todo se mueve a la vez y en la misma dirección, como noticias o decisiones que por fin se desbloquean.", luz:"Las cosas pueden acelerarse y encajar con una rapidez que alivia después de tanta espera. Es buen momento para responder, enviar y moverte con claridad.", sombra:"Cuida no decidir a la velocidad del vuelo si tu cuerpo aún no ha entendido. Rapidez no es lo mismo que prisa ciega.", pregunta:"¿Qué estaba detenido y ahora te pide respuesta sin seguir dándole vueltas?", gesto:"Contesta hoy ese mensaje o trámite que llevas aplazando y déjalo cerrado."},
+  "09-de-bastos.jpg": {escena:"Una figura con la cabeza vendada se apoya en un bastón y mira de reojo, con otros ocho bastones detrás como una cerca. Se le nota el cansancio de quien ha pasado ya por varias batallas y aun así sigue de pie.", luz:"Tu experiencia te ha dado ojo y resistencia, aunque ahora te sientas al límite. Queda fuerza para un último tramo, si te cuidas de verdad.", sombra:"Cuida no convertir la desconfianza en tu casa permanente. No todo el que se acerca viene a herirte, y descansar también defiende.", pregunta:"¿De qué estás tan cansado de defenderte y qué descanso te estás negando?", gesto:"Hoy baja la guardia un rato: siéntate, suelta los hombros y no resuelvas nada durante quince minutos."},
+  "10-de-bastos.jpg": {escena:"Encogido bajo un haz de diez bastones, alguien camina hacia un pueblo que se ve al fondo, sin poder apenas mirar al frente. La carga es suya y tiene destino, pero el peso ya le tapa el camino.", luz:"Eres capaz de sostener mucho y de llevar tus asuntos hasta el final con responsabilidad. Hay compromiso y oficio en esa forma de cargar.", sombra:"Cuida el precio de hacerlo todo tú y no pedir ayuda ni soltar lo que ya no te toca. Una espalda rota no sostiene ningún proyecto.", pregunta:"¿Qué carga llevas por costumbre y ya podrías compartir o dejar en el suelo?", gesto:"Deja hoy una tarea sin hacer a propósito o pide ayuda en una cosa concreta."},
+  "sota-de-bastos.jpg": {escena:"En un terreno árido, una figura joven sostiene su bastón con las dos manos y lo mira como quien escucha una idea nueva. Es la parte de ti que se entusiasma, que quiere probar y que aún está aprendiendo a dirigir su fuego.", luz:"Hay curiosidad, ganas de aprender y una chispa que puede convertirse en camino si la alimentas. Tu parte exploradora merece aire y juego.", sombra:"Cuida dispersarte en cada novedad o hablar mucho de lo que harás sin dar el primer paso. El entusiasmo también necesita constancia.", pregunta:"¿Qué te apetece aprender o probar solo por el gusto de sentirte vivo?", gesto:"Busca hoy un primer recurso sencillo sobre eso que te llama y dedícale un rato sin exigencias."},
+  "caballero-de-bastos.jpg": {escena:"Un caballero galopa sobre un caballo encabritado, bastón en alto y capa al viento, en pleno impulso de salida. Es tu parte valiente y fogosa, la que se lanza antes de tener todo calculado.", luz:"Hay coraje para moverte, viajar, cambiar de aire o decir lo que llevabas dentro. Esa energía puede sacarte de un atasco largo.", sombra:"Ojo con arrasar por impaciencia o aburrirte en cuanto toca sostener lo empezado. El galope sin dirección también cansa al caballo.", pregunta:"¿Hacia dónde te está empujando tu fuego y qué necesitas revisar antes de salir?", gesto:"Da hoy un paso valiente pero medido: una llamada, una reserva, una fecha puesta."},
+  "reina-de-bastos.jpg": {escena:"Sentada en su trono entre girasoles, una reina sostiene un bastón brotado y una flor, con un gato negro a sus pies. Es tu parte cálida y segura, la que alumbra sin pedir permiso y conoce su propio brillo.", luz:"Puedes ocupar tu sitio con alegría, atraer a otros desde tu verdad y crear con confianza. Tu presencia tiene más luz de la que a veces te permites.", sombra:"Cuida no apagarte para no incomodar ni, al contrario, quemar a quien se acerca con exigencias. Tu fuego luce más cuando también escucha.", pregunta:"¿Dónde te estás haciendo pequeño pudiendo mostrarte tal como eres?", gesto:"Ponte hoy algo que te haga sentir bien y deja que se te note, sin disculparte."},
+  "rey-de-bastos.jpg": {escena:"Un rey maduro se sienta de perfil en un trono con leones y salamandras, bastón en mano y mirada hacia lo lejos. Es tu parte líder y visionaria, la que puede inspirar a otros y sostener una dirección con calma.", luz:"Tienes capacidad de decidir, motivar y convertir una idea en camino para ti y para otros. La autoridad serena también se aprende y se ejerce.", sombra:"Cuida imponer tu visión sin escuchar o impacientarte con ritmos más lentos que el tuyo. Mandar no es lo mismo que acompañar.", pregunta:"¿Qué decisión estás evitando tomar como adulto de tu propia vida?", gesto:"Elige hoy una dirección clara en un asunto y comunícala en una frase sencilla."},
+  "as-de-copas.jpg": {escena:"Una mano ofrece una copa de la que brotan cinco chorros de agua sobre un estanque con nenúfares, mientras una paloma desciende hacia ella. Es el corazón que se abre y se llena, antes de ponerle nombre a lo que siente.", luz:"Hay espacio para sentir, recibir cariño y dejar que algo nuevo te toque por dentro. La ternura también es una fuerza, no una debilidad.", sombra:"Cuida no cerrarte por miedo a sentir demasiado ni entregar tu copa a quien no sabe cuidarla. Abrirse pide también discernimiento.", pregunta:"¿Qué emoción quiere entrar en tu vida y llevas tiempo dejándola en la puerta?", gesto:"Bebe un vaso de agua despacio hoy y piensa en algo que agradeces de corazón."},
+  "02-de-copas.jpg": {escena:"Dos figuras se miran y brindan copa con copa, bajo un caduceo alado coronado por una cabeza de león. Es el encuentro de igual a igual, donde algo se reconoce y se promete sin necesidad de grandes discursos.", luz:"Puede nacer o fortalecerse un vínculo de respeto, deseo o alianza verdadera. Mirarse de frente y elegirse también es medicina.", sombra:"Cuida idealizar al otro o perderte en el nosotros olvidando tu propio centro. Un buen encuentro no te pide desaparecer.", pregunta:"¿Con quién necesitas mirarte de frente y hablar desde el corazón, sin máscaras?", gesto:"Escribe hoy un mensaje sincero y breve a alguien importante, sin esperar a que sea perfecto."},
+  "03-de-copas.jpg": {escena:"Tres figuras danzan en círculo alzando sus copas, sobre una cosecha de frutas y flores. Es la amistad que celebra, la tribu pequeña donde la alegría se comparte y se multiplica.", luz:"Hay apoyo, risas y compañía que te recuerdan que no tienes que cargar todo en soledad. Celebrar con otros también ordena el alma.", sombra:"Ojo con tapar una tristeza a base de fiesta o depender del grupo para sentirte valioso. La alegría sana no necesita esconderse de lo que duele.", pregunta:"¿Quiénes son tu gente de verdad y cuándo fue la última vez que lo celebrasteis?", gesto:"Propón hoy un café, una llamada o un paseo sencillo con alguien que te hace bien."},
+  "04-de-copas.jpg": {escena:"Sentado bajo un árbol con los brazos cruzados, alguien mira tres copas en el suelo sin ganas, mientras una mano le ofrece una cuarta desde una nube. Tiene cosas delante, pero el ánimo no le deja verlas como regalo.", luz:"Esta pausa puede ayudarte a reconocer qué ya no te nutre y qué necesitas de verdad. A veces el aburrimiento es una señal honesta, no un fallo.", sombra:"Cuida quedarte encerrado en el «nada me vale» y rechazar ayudas que sí podrían moverte. La apatía se alimenta de no probar nada distinto.", pregunta:"¿Qué te está ofreciendo la vida y tú sigues mirando solo lo que falta?", gesto:"Acepta hoy una invitación pequeña o cambia una rutina mínima, aunque no tengas muchas ganas."},
+  "05-de-copas.jpg": {escena:"Una figura encapuchada mira tres copas derramadas a sus pies, mientras dos copas llenas quedan detrás y un puente lleva a una casa al fondo. Es el duelo por lo perdido, con la mirada fija en el charco y no en lo que aún queda en pie.", luz:"Reconocer la pérdida y llorarla es parte de sanar, no un retroceso. Aún hay algo en pie que puede sostenerte cuando levantes la vista.", sombra:"Cuida no quedarte a vivir solo en lo que se derramó, como si nada más existiera. El dolor merece respeto, pero no toda tu casa.", pregunta:"¿Qué pérdida necesitas mirar de frente para poder, poco a poco, girarte hacia lo que queda?", gesto:"Nombra hoy en voz alta algo que perdiste y algo que todavía tienes, sin prisa por consolarte."},
+  "06-de-copas.jpg": {escena:"En un jardín antiguo, una figura ofrece a otra una copa llena de flores, con más copas florecidas alrededor y casas al fondo. La escena huele a infancia, a recuerdos dulces y a gestos sencillos de cariño.", luz:"La memoria bonita puede reconectarte con tu inocencia, tu ternura y lo que te hacía bien de verdad. Hay raíces afectivas que aún te nutren.", sombra:"Ojo con idealizar el pasado y medir el presente como si siempre saliera perdiendo. La nostalgia consuela, pero no debería secuestrarte.", pregunta:"¿Qué recuerdo bueno te está llamando y qué parte de él quieres traer a tu vida de hoy?", gesto:"Mira hoy una foto antigua o cocina algo de antes y deja que te acompañe un rato."},
+  "07-de-copas.jpg": {escena:"Una silueta contempla siete copas flotando entre nubes, cada una con una imagen distinta: joyas, castillos, serpientes, laureles. Todo parece posible y a la vez nada es del todo real todavía.", luz:"Tu imaginación está despierta y puede mostrarte deseos que ni sabías que tenías. Soñar también ordena, si luego eliges con los pies en tierra.", sombra:"Cuida perderte en fantasías, promesas brillantes o demasiadas opciones sin tocar ninguna. No todo lo que reluce en la nube te conviene.", pregunta:"De todo lo que imaginas, ¿qué deseo es de verdad tuyo y cuál es solo humo bonito?", gesto:"Elige hoy una sola idea de entre muchas y da un paso real y pequeño hacia ella."},
+  "08-de-copas.jpg": {escena:"Bajo la luna, una figura se aleja con bastón en mano de ocho copas bien colocadas, camino de unas montañas. No hay desastre detrás: hay algo ordenado que ya no le llena y decide dejarlo para buscar más verdad.", luz:"Tienes valor para soltar lo que ya cumplió su ciclo, aunque por fuera parezca que todo estaba bien. Irte también puede ser un acto de amor propio.", sombra:"Cuida no huir por impulso de todo lo que incomoda un poco. Conviene distinguir entre vacío verdadero y simple cansancio pasajero.", pregunta:"¿Qué tienes bien colocado en tu vida pero por dentro ya no te alimenta?", gesto:"Haz hoy un pequeño cierre: guarda, devuelve o suelta una cosa que ya no es para ti."},
+  "09-de-copas.jpg": {escena:"Con los brazos cruzados y gesto satisfecho, alguien se sienta ante nueve copas alineadas como en un escaparate. Es el deseo cumplido y el gusto de decir: esto me lo he ganado, esto me sabe bien.", luz:"Puedes disfrutar de lo conseguido y permitirte placer sin culpa, que también es salud del alma. Hay una satisfacción sencilla que merece ser saboreada.", sombra:"Ojo con conformarte solo con lo cómodo o mostrar tus copas para que otros las envidien. El gusto se estropea si necesita público.", pregunta:"¿Qué deseo sencillo podrías concederte hoy sin pedirte permiso ni castigarte después?", gesto:"Date hoy un gusto pequeño y consciente, y disfrútalo sin mirar el móvil."},
+  "10-de-copas.jpg": {escena:"Bajo un arcoíris con diez copas, una pareja alza los brazos y unos niños juegan cerca de una casa y un río. Es la felicidad compartida, la sensación de hogar y de que el corazón tiene sitio donde quedarse.", luz:"Hay armonía posible en tus vínculos y en tu casa interior, con gratitud por lo que ya es. El amor cotidiano, sin grandes gestos, también sostiene.", sombra:"Cuida perseguir una imagen perfecta de familia o de vida y no ver la belleza imperfecta que ya tienes. El arcoíris no dura todo el día, y no pasa nada.", pregunta:"¿Qué momento sencillo con los tuyos te gustaría cuidar más, antes de que se te escape?", gesto:"Comparte hoy una comida, un paseo o diez minutos sin pantallas con alguien de tu casa o de tu corazón."},
+  "sota-de-copas.jpg": {escena:"Una figura joven sostiene una copa de la que asoma un pez, y lo mira con sorpresa y ternura junto al mar. Es tu parte sensible y soñadora, la que recibe mensajes del corazón en forma de intuición o de emoción inesperada.", luz:"Tu sensibilidad puede traerte ideas, disculpas, noticias afectivas o una forma más dulce de mirarte. Escuchar esa voz suave también es sabiduría.", sombra:"Cuida tomarte cada emoción como una orden o perderte en ensoñaciones sin bajar a tierra. Sentir mucho pide también un poco de ancla.", pregunta:"¿Qué te está susurrando tu corazón últimamente y no le has hecho mucho caso?", gesto:"Escribe hoy tres líneas sin corregir, solo para escuchar lo que llevas dentro."},
+  "caballero-de-copas.jpg": {escena:"Un caballero avanza despacio sobre un caballo tranquilo, ofreciendo una copa con gesto delicado junto a un río. Es tu parte romántica y mensajera, la que se acerca con el corazón en la mano y busca belleza y acuerdo.", luz:"Puedes acercarte a alguien o a un proyecto desde la ternura, la propuesta amable y el deseo sincero. Hay encanto en hacer las cosas con alma.", sombra:"Ojo con prometer desde la emoción lo que luego no sostienes, o esperar que otro te rescate. El corazón en la mano también necesita palabra firme.", pregunta:"¿Qué propuesta de corazón quieres hacer o recibir sin esconderte tras la coraza?", gesto:"Haz hoy un gesto amable y concreto: una invitación, una disculpa o un gracias dicho de verdad."},
+  "reina-de-copas.jpg": {escena:"Sentada junto al mar, una reina contempla una copa cerrada y ornamentada que sostiene entre las manos, con piedras y agua a sus pies. Es tu parte intuitiva y compasiva, la que escucha lo que no se dice y cuida sin hacer ruido.", luz:"Tu empatía y tu intuición pueden guiarte y sostener a otros con mucha delicadeza. Hay una sabiduría tranquila en saber esperar y sentir.", sombra:"Cuida cargar con emociones ajenas como si fueran tuyas o encerrarte en tu mundo interior sin pedir ayuda. Cuidar también incluye cuidarte.", pregunta:"¿Qué sabes por dentro, sin pruebas, y necesitas empezar a respetar?", gesto:"Reserva hoy un rato de silencio junto al agua, una ducha tranquila o una infusión, solo para escucharte."},
+  "rey-de-copas.jpg": {escena:"En un trono que flota sobre el mar, un rey sostiene copa y cetro con gesto sereno, con un barco y un pez saltando al fondo. Es tu parte madura en lo emocional, la que siente sin ahogarse y puede calmar las aguas.", luz:"Puedes sostener emociones intensas, propias o ajenas, sin perder el centro ni endurecerte. Hay autoridad en la calma y en la escucha.", sombra:"Ojo con tragarte lo que sientes para parecer siempre sereno o usar la calma para no decir la verdad. El mar quieto también necesita desahogo.", pregunta:"¿Dónde necesitas responder desde la calma en vez de reaccionar desde la herida?", gesto:"Antes de una conversación difícil hoy, respira hondo tres veces y elige una frase clara y amable."},
+  "as-de-espadas.jpg": {escena:"Una mano emerge de una nube empuñando una espada vertical coronada de laurel y palma, sobre montañas desnudas. Es la claridad que corta la niebla: una verdad, una idea o una decisión que por fin se ve nítida.", luz:"Puedes pensar con lucidez, decir lo que es y separar lo importante del ruido. Una palabra honesta a tiempo puede liberar mucho.", sombra:"Cuida usar la verdad como arma o querer tener razón a cualquier precio. La espada clara también puede herir si no la guía el corazón.", pregunta:"¿Qué verdad sabes ya y llevas tiempo sin decirte en voz alta?", gesto:"Escribe hoy en una frase clara eso que sabes, y decide un paso honesto a partir de ahí."},
+  "02-de-espadas.jpg": {escena:"Con los ojos vendados y dos espadas cruzadas sobre el pecho, una figura se sienta frente a un mar en calma bajo la luna. No quiere o no puede mirar todavía, y sostiene el equilibrio a base de no decidir.", luz:"La pausa puede protegerte mientras ordenas lo que sientes y lo que piensas. No toda decisión tiene que tomarse hoy mismo.", sombra:"Cuida que la venda se convierta en costumbre y el bloqueo te deje viviendo a medias. Evitar mirar también es una forma de elegir.", pregunta:"¿Qué estás evitando mirar porque sabes que, si lo ves, tendrás que moverte?", gesto:"Quítate hoy una venda pequeña: abre ese correo, mira ese número o haz esa pregunta."},
+  "03-de-espadas.jpg": {escena:"Un corazón rojo flota entre nubes de lluvia, atravesado por tres espadas. Es la pena que se siente en el pecho: una decepción, una palabra que dolió o una verdad que rompe una ilusión.", luz:"Nombrar el dolor y dejarlo salir puede limpiar una herida que escondida se hacía más grande. Llorar también es una forma de ordenar el corazón.", sombra:"Cuida rumiar la herida una y otra vez o buscar culpables sin darte consuelo. El corazón necesita cuidado, no solo análisis.", pregunta:"¿Qué te duele de verdad, debajo del enfado o de la explicación que te repites?", gesto:"Pon hoy la mano en tu pecho un minuto y respira, sin exigirte estar bien enseguida."},
+  "04-de-espadas.jpg": {escena:"Una figura yace como estatua sobre una tumba en una iglesia, con tres espadas en la pared y una bajo el cuerpo, junto a una vidriera. No es muerte: es descanso obligado, retiro y silencio para recuperar fuerzas.", luz:"Parar, dormir y apartarte un poco puede devolverte la claridad que el ruido te quita. El descanso también es trabajo del alma.", sombra:"Ojo con convertir el retiro en aislamiento largo o con volver a la carga antes de estar recuperado. Tu cuerpo sabe cuándo aún no.", pregunta:"¿Qué parte de ti está pidiendo tregua y tú sigues empujando como si nada?", gesto:"Haz hoy una pausa real de veinte minutos sin pantallas, tumbado o en silencio."},
+  "05-de-espadas.jpg": {escena:"Con media sonrisa, una figura recoge espadas del suelo mientras otras dos se alejan cabizbajas junto al mar revuelto. Ha ganado la discusión, pero el ambiente queda roto y nadie parece salir contento.", luz:"Puedes aprender a elegir tus batallas y a retirarte de lo que no merece tu paz. A veces, soltar la espada es la verdadera victoria.", sombra:"Cuida ganar a costa de humillar, o quedarte en ambientes donde siempre hay que defenderse. Revisa si ese triunfo te sabe bien por dentro.", pregunta:"¿En qué conflicto estás pagando un precio demasiado alto por tener la última palabra?", gesto:"Retírate hoy de una discusión menor o pide perdón por una palabra que sobró."},
+  "06-de-espadas.jpg": {escena:"Un barquero lleva en su barca a una figura encapuchada con un niño, con seis espadas clavadas en la proa, cruzando aguas tranquilas hacia la otra orilla. Es el tránsito silencioso de un lugar dolido a otro más sereno, con ayuda.", luz:"Puedes alejarte poco a poco de lo que te hacía daño y buscar aguas más calmadas. No tienes que hacer todo el cruce en soledad.", sombra:"Cuida llevarte en la barca los mismos pensamientos que te herían en la orilla anterior. Cambiar de sitio ayuda, y también cambiar de mirada.", pregunta:"¿De qué orilla necesitas alejarte, aunque el viaje sea lento y te dé tristeza?", gesto:"Da hoy un paso de alejamiento sano: un límite, una distancia o pedir que te acompañen."},
+  "07-de-espadas.jpg": {escena:"De puntillas y mirando hacia atrás, una figura se lleva cinco espadas de un campamento, dejando dos clavadas en el suelo. Hay astucia y sigilo, pero también algo que no se está haciendo del todo de frente.", luz:"Tu ingenio puede ayudarte a salir de una situación complicada sin montar una guerra. Pensar antes de actuar también es fuerza.", sombra:"Ojo con engañarte a ti mismo, esconder información o coger atajos que luego pesan en la conciencia. Lo que se hace a escondidas suele volver.", pregunta:"¿Dónde estás actuando a medias verdades y qué te costaría hacerlo de frente?", gesto:"Aclara hoy una cosa pequeña que llevas escondiendo o dando por supuesta."},
+  "08-de-espadas.jpg": {escena:"Atada y con los ojos vendados, una figura permanece entre ocho espadas clavadas en un suelo fangoso, con un castillo al fondo. Parece atrapada sin salida, aunque las ataduras se ven flojas y el camino no está cerrado del todo.", luz:"Al mirar con calma pueden aparecer salidas que el miedo no te dejaba ver. Tu mente, bien acompañada, también puede desatar nudos.", sombra:"Cuida repetirte que no puedes hasta creértelo y dejar de probar movimientos pequeños. A veces la cárcel es más de pensamiento que de hechos.", pregunta:"¿Qué te dices que no puedes y quizá solo no te has atrevido a probar de otra manera?", gesto:"Prueba hoy un movimiento mínimo hacia eso que crees imposible y observa qué pasa."},
+  "09-de-espadas.jpg": {escena:"En plena noche, alguien se sienta en la cama con la cabeza entre las manos, con nueve espadas en la pared oscura. Es la preocupación que despierta a las tres de la mañana y hace todo más grande de lo que es de día.", luz:"Poner nombre a tus miedos y compartirlos puede quitarles buena parte de su peso. Lo que se mira con luz suele encogerse.", sombra:"Cuida alimentar el insomnio con vueltas infinitas o castigarte por estar preocupado. Tu mente cansada no es buena consejera a esa hora.", pregunta:"¿Qué miedo te visita de noche y necesita ser escuchado de día, con calma y compañía?", gesto:"Escribe hoy tus preocupaciones en un papel antes de dormir y déjalas fuera de la cama."},
+  "10-de-espadas.jpg": {escena:"Una figura yace boca abajo con diez espadas en la espalda, junto a un agua quieta y un amanecer dorado en el horizonte. Es el final doloroso de algo que ya no daba más de sí, con la luz empezando a asomar.", luz:"Aunque duela, tocar fondo puede cerrar una etapa y dejar espacio para algo nuevo y más honesto. El amanecer de la carta no es un adorno: es parte del mensaje.", sombra:"Cuida dramatizar el final como si fuera toda tu historia o quedarte mirando solo las espadas. Esto es un cierre, no tu identidad.", pregunta:"¿Qué ha llegado a su fin y necesitas dejar de intentar resucitar a la fuerza?", gesto:"Haz hoy un gesto de cierre sencillo y descansa: mañana se mira con otros ojos."},
+  "sota-de-espadas.jpg": {escena:"En un alto ventoso, una figura joven sostiene su espada con las dos manos y mira de reojo, con pájaros y nubes movidas detrás. Es tu parte curiosa y vigilante, la que pregunta, observa y quiere entender qué está pasando de verdad.", luz:"Tu mente despierta puede aprender rápido, detectar lo que no cuadra y abrir conversaciones necesarias. Preguntar bien también es cuidarte.", sombra:"Ojo con cotillear, sospechar de todo o hablar antes de comprobar. La espada joven corta sin querer si no se le enseña pausa.", pregunta:"¿Qué necesitas averiguar con tus propios ojos en vez de quedarte con rumores o suposiciones?", gesto:"Haz hoy una pregunta clara y escucha la respuesta entera sin interrumpir."},
+  "caballero-de-espadas.jpg": {escena:"Un caballero carga al galope con la espada en alto, capa y árboles agitados por un viento fuerte. Es tu parte decidida y combativa, la que va directa a por la verdad o a resolver lo que otros evitan.", luz:"Hay energía para defender una idea, cortar un nudo y avanzar sin rodeos cuando hace falta. La claridad con coraje puede liberar mucho.", sombra:"Cuida atropellar con palabras o decisiones tomadas en caliente. Ir rápido no siempre es ir bien acompañado.", pregunta:"¿Qué necesitas decir o resolver de frente, y cómo puedes hacerlo sin arrasar?", gesto:"Prepara hoy en dos frases eso que quieres decir y dilo con firmeza y respeto."},
+  "reina-de-espadas.jpg": {escena:"Sentada en un trono entre nubes, una reina alza su espada con una mano y extiende la otra, con pájaros volando a lo lejos. Es tu parte lúcida e independiente, la que ha aprendido del dolor y sabe poner límites sin perder humanidad.", luz:"Puedes decidir con cabeza clara, decir la verdad y no dejar que te manipulen con culpa o confusión. Tu criterio es un refugio.", sombra:"Ojo con endurecerte tanto que nadie pueda acercarse, o cortar antes de escuchar. La claridad no necesita frialdad.", pregunta:"¿Dónde necesitas poner un límite claro y amable para proteger tu paz?", gesto:"Escribe hoy ese límite en una frase y practica decirlo sin justificarte de más."},
+  "rey-de-espadas.jpg": {escena:"De frente en su trono, un rey sostiene la espada vertical con gesto serio, entre mariposas y pájaros en un cielo despejado. Es tu parte justa y estratega, la que puede ordenar ideas, juzgar con equidad y sostener una decisión.", luz:"Tienes capacidad de analizar, poner orden y actuar con principios aunque haya presión alrededor. La mente serena también protege el corazón.", sombra:"Cuida juzgarte o juzgar a otros sin compasión, como si todo fuera blanco o negro. La justicia sin ternura se vuelve dura.", pregunta:"¿Qué decisión necesitas tomar con la cabeza fría y el corazón presente a la vez?", gesto:"Haz hoy una lista breve de pros y contras y elige el paso más justo, no el más fácil."},
+  "as-de-oros.jpg": {escena:"Una mano ofrece una gran moneda dorada sobre un jardín florido, con un arco de setos que lleva a unas montañas. Es la semilla material: una oportunidad concreta para construir seguridad, salud o trabajo con los pies en tierra.", luz:"Puede abrirse una puerta práctica para mejorar tu base: dinero, cuerpo, casa o un proyecto que se toca. Lo pequeño bien plantado crece.", sombra:"Cuida despreciar la oportunidad por parecer modesta o, al contrario, agarrarla sin mirar si encaja contigo. La semilla pide tierra adecuada.", pregunta:"¿Qué oportunidad concreta tienes delante y merece que la plantes con cuidado?", gesto:"Haz hoy un gesto práctico: ordena un papel, aparta una cantidad pequeña o cuida tu cuerpo un rato."},
+  "02-de-oros.jpg": {escena:"Un malabarista baila mientras hace girar dos monedas unidas por un lazo en forma de infinito, con barcos subiendo y bajando en el mar detrás. Es el arte de equilibrar gastos, tiempos y prioridades sin perder el ritmo.", luz:"Tu flexibilidad puede ayudarte a adaptarte a cambios y a llevar varias cosas sin que se caiga todo. Hay juego y maña en tu manera de sostener.", sombra:"Ojo con vivir siempre haciendo malabares y no soltar nunca ninguna bola. El equilibrio también necesita descanso y elegir.", pregunta:"¿Qué estás equilibrando a costa de tu calma y qué podrías simplificar?", gesto:"Revisa hoy tus pendientes y deja solo tres prioridades reales para esta semana."},
+  "03-de-oros.jpg": {escena:"En una catedral en construcción, un artesano sobre un banco muestra su trabajo a dos figuras que miran los planos. Es el oficio bien hecho, el aprendizaje y la colaboración donde cada uno aporta lo suyo.", luz:"Tu trabajo puede crecer si te dejas enseñar, pides opinión y cuidas el detalle como un artesano. Construir con otros multiplica la fuerza.", sombra:"Cuida trabajar en solitario por orgullo o buscar solo aprobación sin escuchar la crítica útil. La obra mejora cuando se mira entre varios.", pregunta:"¿Qué estás construyendo y quién podría ayudarte a hacerlo mejor si le dejaras entrar?", gesto:"Pide hoy una opinión honesta sobre algo que haces y escúchala sin defenderte enseguida."},
+  "04-de-oros.jpg": {escena:"Sentada ante una ciudad, una figura abraza una moneda contra el pecho, con otra sobre la cabeza y dos bajo los pies. Tiene lo suyo bien agarrado, pero el cuerpo se le ve rígido, como si soltar diera vértigo.", luz:"Cuidar tus recursos y poner límites a lo que gastas o entregas puede darte una base más segura. Ahorrar y conservar también es sabiduría.", sombra:"Ojo con aferrarte por miedo y no dejar que el dinero, el tiempo o el cariño circulen. Lo que se aprieta demasiado deja de nutrir.", pregunta:"¿Qué estás agarrando por miedo a perder y te está quitando aire?", gesto:"Suelta hoy algo pequeño: regala, presta o gasta en algo que te haga bien sin culpa."},
+  "05-de-oros.jpg": {escena:"Bajo la nieve, dos figuras pobres y malheridas pasan frente a una vidriera iluminada de una iglesia sin entrar. Es la sensación de carencia y de quedarse fuera, con ayuda cerca que a veces no se ve o no se pide.", luz:"Reconocer que necesitas apoyo puede abrir la puerta que el orgullo mantenía cerrada. No estás tan solo como el frío te hace creer.", sombra:"Cuida aislarte en la vergüenza o pensar que pedir ayuda te hace menos. La carencia se hace más dura en silencio.", pregunta:"¿Qué ayuda tienes cerca y no te estás permitiendo pedir o recibir?", gesto:"Pide hoy ayuda en una cosa concreta, o acércate a un recurso que llevas evitando."},
+  "06-de-oros.jpg": {escena:"Un mercader con una balanza en la mano reparte monedas a dos figuras arrodilladas a sus pies. Es el dar y recibir con medida, la generosidad que busca equilibrio y no humillar a nadie.", luz:"Puedes compartir lo que tienes, o recibir apoyo, de una forma justa y digna. La abundancia circula mejor cuando nadie queda por debajo.", sombra:"Ojo con dar para controlar o recibir con deuda eterna en el corazón. Revisa si el intercambio es limpio por las dos partes.", pregunta:"¿Dónde necesitas equilibrar lo que das y lo que recibes para no resentirte?", gesto:"Haz hoy un gesto generoso a tu medida, o acepta uno sin quitarle valor."},
+  "07-de-oros.jpg": {escena:"Apoyado en su azada, un campesino contempla las siete monedas que crecen en su planta, con gesto de pausa y evaluación. Ha trabajado la tierra y ahora toca mirar si el esfuerzo va dando fruto o pide un cambio.", luz:"Tu paciencia y tu constancia pueden estar madurando algo que aún no se ve entero. Parar a evaluar también forma parte de cultivar.", sombra:"Cuida impacientarte y arrancar la planta antes de tiempo, o seguir regando lo que ya no da nada. Conviene mirar con honestidad.", pregunta:"¿Qué llevas cultivando hace tiempo y necesitas revisar si aún merece tu energía?", gesto:"Dedica hoy diez minutos a revisar un proyecto y anota qué funciona y qué no."},
+  "08-de-oros.jpg": {escena:"Sentado en un banco, un aprendiz talla moneda tras moneda con martillo y cincel, con las ya terminadas colgadas en fila y un pueblo al fondo. Es el aprendizaje paciente, repetir el gesto hasta que el oficio entra en las manos.", luz:"Tu dedicación al detalle puede convertirte en alguien muy bueno en lo que haces, paso a paso. El trabajo bien hecho también da calma.", sombra:"Ojo con perderte en la perfección o trabajar sin descanso ni vida fuera del banco. El oficio no debería comerse al artesano.", pregunta:"¿Qué habilidad quieres pulir con paciencia, sin exigirte ser maestro mañana?", gesto:"Practica hoy un rato corto y concentrado eso que estás aprendiendo, y luego para."},
+  "09-de-oros.jpg": {escena:"En un jardín de vides cargadas, una figura elegante sostiene un pájaro en la mano, con nueve monedas entre las plantas y una casa al fondo. Es la autonomía disfrutada, el fruto de un trabajo que permite respirar y gozar.", luz:"Puedes sentirte capaz, independiente y agradecido por lo que has construido con tus manos. El placer tranquilo también es merecimiento.", sombra:"Cuida encerrarte en tu jardín y no compartir ni dejar entrar a nadie. La independencia luce más cuando no se vuelve muralla.", pregunta:"¿Qué parte de tu independencia te da orgullo y cómo quieres disfrutarla sin aislarte?", gesto:"Date hoy un paseo o un rato en un lugar bonito, solo por gusto, sin producir nada."},
+  "10-de-oros.jpg": {escena:"Bajo un arco de piedra con diez monedas, conviven un anciano, una pareja, un niño y dos perros, con una casa sólida detrás. Es la riqueza que se hereda y se comparte: familia, raíces y seguridad construida entre generaciones.", luz:"Hay una base familiar o de valores que puede sostenerte y que tú también puedes transmitir. Pensar a largo plazo da paz.", sombra:"Ojo con cargar con mandatos familiares que ya no son tuyos o medir tu valor solo por lo material. La herencia buena también se revisa.", pregunta:"¿Qué quieres conservar de tu historia familiar y qué quieres hacer distinto a tu manera?", gesto:"Habla hoy con alguien de tu familia o escribe una cosa que quieres dejar bien ordenada."},
+  "sota-de-oros.jpg": {escena:"En un campo verde, una figura joven sostiene una moneda con las dos manos y la mira con atención, como quien estudia una semilla. Es tu parte práctica y aprendiz, la que quiere hacer las cosas bien y construir algo real.", luz:"Tu curiosidad por aprender un oficio, cuidar tu cuerpo o ordenar tu dinero puede abrirte camino. Empezar desde abajo también es dignidad.", sombra:"Cuida quedarte solo en planes y estudios sin tocar la tierra, o exigirte resultados inmediatos. La semilla necesita tiempo y manos.", pregunta:"¿Qué quieres aprender a hacer con tus manos o con tu vida práctica, paso a paso?", gesto:"Apunta hoy un primer paso muy concreto y hazlo, aunque sea mirar un curso o ordenar un cajón."},
+  "caballero-de-oros.jpg": {escena:"Un caballero serio avanza despacio sobre un caballo negro quieto, sosteniendo su moneda y mirando un campo arado. Es tu parte constante y fiable, la que cumple, repite y llega aunque no haga ruido.", luz:"Tu perseverancia puede llevarte lejos en lo material y en lo que requiere rutina y palabra dada. Lo lento y bien hecho también avanza.", sombra:"Ojo con atascarte en la rutina por miedo al cambio o volverte tan serio que se te olvide disfrutar. La constancia necesita aire.", pregunta:"¿Qué compromiso merece tu constancia y dónde necesitas aflojar un poco la rigidez?", gesto:"Cumple hoy una tarea pequeña que te prometiste y táchala con satisfacción."},
+  "reina-de-oros.jpg": {escena:"Sentada en un trono entre flores y verdor, una reina sostiene una moneda en el regazo con ternura, con un conejo cerca y montañas al fondo. Es tu parte nutricia y práctica, la que crea hogar, cuida el cuerpo y hace que lo cotidiano tenga calor.", luz:"Puedes cuidar de ti y de otros con gestos concretos: comida, orden, presencia y recursos bien usados. Tu manera de sostener da mucha paz.", sombra:"Cuida cuidar a todos menos a ti o controlar cada detalle de la casa y del dinero por ansiedad. Nutrir también incluye recibir.", pregunta:"¿Cómo puedes cuidarte hoy de una forma práctica y cariñosa, sin dejarte para el final?", gesto:"Prepárate hoy algo nutritivo o ordena un rincón pequeño para sentirte en casa."},
+  "rey-de-oros.jpg": {escena:"En un trono tallado con toros y vides, un rey maduro sostiene su moneda y su cetro entre plantas y un castillo al fondo. Es tu parte próspera y gestora, la que sabe crear seguridad y compartirla sin perder la calma.", luz:"Tienes capacidad de construir estabilidad, tomar decisiones prácticas y sostener a los tuyos con cabeza y corazón. La abundancia serena también se aprende.", sombra:"Ojo con medirlo todo en dinero o volverte terco cuando toca adaptarse. La seguridad no debería cerrar la puerta a la vida.", pregunta:"¿Qué decisión práctica te daría más seguridad y tranquilidad en los próximos meses?", gesto:"Revisa hoy una cuenta o un gasto con calma y deja un pequeño orden hecho."}
+  };
+  var TEXTOS = {};
+  Object.keys(TEXTOS_MAYORES).forEach(function (k) { TEXTOS[k] = TEXTOS_MAYORES[k]; });
+  Object.keys(TEXTOS_MENORES).forEach(function (k) { TEXTOS[k] = TEXTOS_MENORES[k]; });
+  function textoDe(c) {
+    return TEXTOS[c.archivo] || { escena: '', luz: '', sombra: '', pregunta: '', gesto: '' };
+  }
+
+  /* ---------- estado y navegación por pasos ---------- */
+  var estado = null;
+  var POSICIONES = [
+    { clave: 'situacion', titulo: 'Tu situación', sub: 'lo que se ve de este momento' },
+    { clave: 'raiz', titulo: 'La raíz', sub: 'lo que lo sostiene por debajo' },
+    { clave: 'ajuste', titulo: 'El ajuste', sub: 'el movimiento pequeño que ordena' },
+    { clave: 'recurso', titulo: 'Tu recurso', sub: 'lo que ya tienes a favor' }
+  ];
+  var REACCIONES = ['calma', 'peso', 'miedo', 'esperanza', 'rechazo', 'no sé'];
+  var REACCION_TEXTO = {
+    'calma': 'te dio calma al verla, y eso ya es información: tu cuerpo la reconoce como aliada. Escucha ese sí tranquilo, porque a veces la respuesta no llega como idea, llega como respiración que se afloja',
+    'peso': 'te pesó al verla, como si la imagen trajera algo cargado a cuestas. No es un mal presagio: es una parte de este momento que pide ser mirada sin prisa y sin obligarte a resolverla hoy',
+    'miedo': 'te dio miedo al verla. Que conste: no es un aviso de que algo malo vaya a pasar. Es una parte tuya pidiendo cuidado, y nombrarla ya le quita la mitad de la fuerza',
+    'esperanza': 'te dio esperanza al verla, una lucecita en medio del tema que traes. Guárdala, porque es información valiosa sobre ti: tu corazón ya sabe hacia dónde quiere ir',
+    'rechazo': 'te produjo rechazo al verla, casi ganas de apartarla. Pasa mucho, y suele ser señal de que la imagen toca justo el punto del ajuste. No hace falta que te guste; basta con mirarla un momento',
+    'no sé': 'no supiste qué te provocó, y también está bien. Hay cartas que maduran en silencio, como las semillas bajo tierra: hoy la miras, y dentro de unos días entiendes por qué salió'
+  };
+  var LLEGAS_TEXTO = {
+    calma: 'llegas en calma, y desde la calma se mira mejor, sin la niebla de la prisa',
+    cansancio: 'llegas con cansancio, así que iremos despacio, con la mano suave y sin exigirte nada',
+    ruido: 'llegas con ruido en la cabeza, y este rato es para bajar el volumen, no para añadir más voces',
+    duda: 'llegas con una duda, y aquí no la cerraremos a la fuerza: la miraremos de frente, que ya es mucho',
+    tristeza: 'llegas con tristeza, y aquí nadie te va a pedir que la disimules ni que sonrías para la foto',
+    ilusion: 'llegas con ilusión, y esa energía bonita también merece su cauce para no dispersarse',
+    nose: 'llegas sin saber muy bien cómo, y eso también es una forma honesta de llegar a la mesa'
+  };
+  var TEMA_TEXTO = { persona: 'tu persona', casa: 'tu casa', negocio: 'tu negocio', corazon: 'tu corazón', nose: 'lo que traes, aunque todavía no tenga nombre' };
+  var TEMA_CTA = {
+    persona: { href: 'https://apps.latidosdelalma.com/#persona', texto: 'Tu persona · Gratis' },
+    casa: { href: 'https://apps.latidosdelalma.com/#casa', texto: 'Tu casa · Gratis' },
+    negocio: { href: 'https://apps.latidosdelalma.com/#negocio', texto: 'Tu negocio · Gratis' },
+    corazon: { href: 'https://apps.latidosdelalma.com/#persona', texto: 'Tu persona · Gratis' },
+    nose: { href: 'https://apps.latidosdelalma.com/#persona', texto: 'Tu persona · Gratis' }
+  };
+  function reformular(pregunta) {
+    var p = (pregunta || '').trim();
+    if (!p) return null;
+    var futuro = /(¿|que|qué|cuando|cuándo|si)\b[^?]*\b(va a|pasará|pasara|ocurrirá|ocurrira|volverá|volvera|conseguiré|conseguire|tendré|tendre|será|sera|me quiere|me querrá|me querra|funcionará|funcionara|saldrá)/i;
+    if (futuro.test(p) || /^\s*¿?\s*(cuándo|cuando)\b/i.test(p) || /\b(pasará|pasara|ocurrirá|volverá|conseguiré|tendré|será|funcionará|saldrá)/i.test(p)) {
+      return { original: p, nueva: '¿Qué necesito ver de esto ahora, y qué ajuste pequeño está en mi mano?' };
+    }
+    return { original: p, nueva: null };
+  }
+  function fechaBonita(f) {
+    return f.getDate() + ' de ' + ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][f.getMonth()] + ' de ' + f.getFullYear();
+  }
+  function gradoTxt(g) { return g.toFixed(1).replace('.', ','); }
+  function mayus(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  var PARADAS = ['Tu raíz', 'Tu cielo en cartas', 'Tu momento', 'La síntesis'];
+  function progresoHTML(paso) {
+    var html = '<div class="mapa-progreso"><div class="txt">Paso ' + paso + ' de 4 · ' + PARADAS[paso - 1] + '</div>';
+    html += '<div class="mapa-barra"><i style="width:' + (paso * 25) + '%"></i></div>';
+    html += '<div class="mapa-paradas">' + PARADAS.map(function (p, i) {
+      return '<span class="' + (i + 1 === paso ? 'activa' : (i + 1 < paso ? 'hecha' : '')) + '">' + (i + 1) + ' · ' + p + '</span>';
+    }).join('') + '</div></div>';
+    return html;
+  }
+  function navHTML(siguienteTexto, siguienteId, atrasTexto, atrasId) {
+    var html = '<div class="mapa-nav">';
+    if (siguienteTexto) html += '<button type="button" class="mapa-btn" id="' + siguienteId + '">' + siguienteTexto + '</button>';
+    if (atrasTexto) html += '<span class="atras"><button type="button" class="mapa-btn-sec" id="' + atrasId + '">← ' + atrasTexto + '</button></span>';
+    return html + '</div>';
+  }
+  function irArriba() {
+    var res = $('mapa-resultado');
+    if (res && res.scrollIntoView) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function mostrarPaso(html) {
+    var res = $('mapa-resultado');
+    res.innerHTML = html;
+    res.style.display = 'block';
+    $('mapa-form').style.display = 'none';
+    irArriba();
+  }
+
+  /* ---------- dorso del mazo del taller, dibujado en SVG ----------
+     Burdeos profundo, marco dorado fino interior y corazón firma en el
+     centro: mitad gris piedra a la IZQUIERDA, mitad rojo a la DERECHA,
+     con el latido dorado cruzándolo. Nunca espejar. */
+  function dorsoSVG() {
+    return '<img src="' + BASE + 'dorso.jpg" alt="" aria-hidden="true" loading="lazy">';
+  }
+
+  function bloqueCartaLarga(titulo, sub, archivo, nombre, parrafos, texto) {
+    var html = '<h3>' + titulo + '<span class="sec-sub">' + sub + '</span></h3>';
+    html += cartaImg(archivo, nombre, nombre + ' · toca para verla en grande');
+    parrafos.forEach(function (p) { html += '<p>' + p + '</p>'; });
+    if (texto) {
+      if (texto.escena) html += '<p>' + texto.escena + '</p>';
+      html += dosCajas(texto.luz, texto.sombra);
+      html += '<p class="mapa-pregunta">Para quedarte pensando: ' + texto.pregunta + '</p>';
+      html += '<p><strong>Un gesto pequeño:</strong> ' + mayus(texto.gesto) + '</p>';
+    }
+    return html;
+  }
+
+  /* ---------- PASO 1 · Tu raíz ---------- */
+  function htmlPaso1(e) {
+    var r = e.raiz, html = progresoHTML(1);
+    html += '<h2>1 · Tu raíz<span class="sec-sub">Las cartas con las que naces, en el tarot evolutivo de Mary K. Greer</span></h2>';
+    html += etiqueta('Esto se calcula') + etiqueta('Método moderno, años ochenta');
+    html += '<p>' + (e.saludo ? esc(e.saludo) + ', empecemos' : 'Empecemos') + ' por lo que no cambia nunca: tu raíz. Imagina que cada persona llega al mundo con unas cartas bajo el brazo, como quien nace con un oficio en las manos. No son un destino ni una etiqueta que te encierre: son un espejo de cómo eres cuando nadie te está mirando y de cómo te mueves cuando el mundo sí te mira.</p>';
+    html += '<p>Y te lo digo con la honestidad de esta casa: nadie ha barajado nada para sacarlas. Salen de una cuenta con tu fecha de nacimiento, sumando sus cifras una a una, igual que en Tus cartas guía. El método es moderno, lo popularizó Mary K. Greer dentro del tarot evolutivo en los años ochenta. No es sabiduría milenaria ni falta que hace: la cuenta pone el esqueleto, y las cartas y la voz son del taller.</p>';
+    html += '<div class="mapa-cuenta">Tu cuenta, con tus números y sin trampas: ' + r.cifras.join(' + ') + ' = <strong>' + r.sumaBruta + '</strong>.';
+    if (r.sumaBruta > 22) html += ' Como pasa de 22, que es el número de arcanos mayores, volvemos a sumar sus cifras hasta llegar a <strong>' + r.persNum + '</strong>.';
+    html += ' Ese número es tu Carta de Personalidad: <strong>' + TRAD_N[r.persNum] + '</strong>.';
+    if (r.persNum > 9) html += ' Y al reducirlo a una sola cifra sale <strong>' + r.almaNum + '</strong>, tu Carta del Alma: <strong>' + TRAD_N[r.almaNum] + '</strong>.';
+    else html += ' Como ya es una sola cifra, tu Carta del Alma es la misma: <strong>' + TRAD_N[r.almaNum] + '</strong>.';
+    html += '</div>';
+
+    html += bloqueCartaLarga('Tu Carta de Personalidad', TRAD_N[r.persNum] + ' · lo que se ve de ti cuando entras en una habitación',
+      TRAD_IMG[r.persNum], TRAD_N[r.persNum], [
+      'Esta es la carta que la gente ve cuando te conoce: tu manera natural de moverte por el mundo, tu oficio visible, lo que te sale sin pensar. En tu caso es <strong>' + TRAD_N[r.persNum] + '</strong>, que habla de ' + tradD(r.persNum) + '.',
+      'No es un disfraz ni un personaje que actúes: es tu herramienta de cada día. Cuando la vives en luz, la gente te reconoce por ella; cuando te cansas, es también lo primero que se te nota. Guárdala en la memoria, porque en la tercera parada volverá a aparecer sobre la mesa como tu significador: la carta que te representa a ti en la lectura.'
+    ], textoDe({ archivo: TRAD_IMG[r.persNum] }));
+
+    html += bloqueCartaLarga('Tu Carta del Alma', TRAD_N[r.almaNum] + ' · lo que late cuando nadie mira',
+      TRAD_IMG[r.almaNum], TRAD_N[r.almaNum], [
+      'Debajo de la personalidad hay otra capa, más callada: lo que te mueve por dentro cuando no hay público ni prisa ni nadie a quien impresionar. Tu Carta del Alma es <strong>' + TRAD_N[r.almaNum] + '</strong>, que habla de ' + tradD(r.almaNum) + '.',
+      'Es el tema de fondo de tu vida, el que vuelve una y otra vez disfrazado de trabajos, personas y decisiones distintas. A veces la personalidad y el alma tiran en direcciones que parecen contrarias, y ahí nacen muchas incomodidades: por fuera funcionas de una manera y por dentro necesitas otra. Nombrarla ya ordena, porque dejas de pelearte contigo y empiezas a escucharte.'
+    ], textoDe({ archivo: TRAD_IMG[r.almaNum] }));
+
+    if (r.persNum === r.almaNum) {
+      html += '<p><strong>La misma carta dos veces.</strong> Tu Personalidad y tu Alma coinciden en <strong>' + TRAD_N[r.persNum] + '</strong>: lo que se ve fuera y lo que late dentro apuntan al mismo sitio, y eso es una coherencia poco común. Su riesgo también es claro: cuando esta energía se bloquea, se bloquea todo a la vez, fuera y dentro. Por eso tu carta maestra, la que viene ahora, importa tanto en tu caso: es tu válvula y tu maestra a la vez.</p>';
+    }
+    if (r.cadena.length === 3) {
+      html += '<p><strong>Tu cadena de tres cartas.</strong> Tu cuenta pasa por <strong>' + TRAD_N[r.cadena[0]] + '</strong>, luego por <strong>' + TRAD_N[r.cadena[1]] + '</strong> y al final llega a <strong>' + TRAD_N[r.cadena[2]] + '</strong>. Greer lee la del medio como carta maestra intermedia: el puente entre cómo te muestras y lo que eres en el fondo. Cuando te sientas partido en dos, mira esa carta del medio: suele ser el camino de vuelta a ti.</p>';
+    }
+
+    html += '<h3>Tu constelación entera<span class="sec-sub">La familia completa de tus cartas, junta en la mesa</span></h3>';
+    html += '<p>Los arcanos que comparten raíz forman una familia, una constelación que te acompaña toda la vida. La tuya es la del <strong>' + r.almaNum + '</strong>: ' + r.familia.map(function (n) { return '<strong>' + TRAD_N[n] + '</strong>'; }).join(' y ') + '. Misma raíz, distinto rostro: una misma lección contada en dos o tres idiomas. Aquí las tienes todas juntas, para que veas el tema que se repite en tu vida aunque cambie de ropa:</p>';
+    html += '<div class="mapa-fila">' + r.familia.map(function (n) {
+      return cartaImg(TRAD_IMG[n], TRAD_N[n], TRAD_N[n] + (n === r.persNum && n === r.almaNum ? '<br>tu Personalidad y tu Alma' : (n === r.persNum ? '<br>tu Personalidad' : (n === r.almaNum ? '<br>tu Alma' : '<br>tu maestra'))));
+    }).join('') + '</div>';
+
+    if (r.ocultos.length) {
+      r.ocultos.forEach(function (num) {
+        html += bloqueCartaLarga('Tu carta maestra, tu parte interna que enseña', TRAD_N[num] + ' · la sombra que con los años se vuelve maestra',
+          TRAD_IMG[num], TRAD_N[num], [
+          'De tu familia hay una carta que tu cuenta no alcanza: <strong>' + TRAD_N[num] + '</strong>, que habla de ' + tradD(num) + '. Greer la llama el factor oculto, y la lee como sombra en la juventud que se vuelve maestra con los años.',
+          'Aquí la miramos como una parte interna tuya: la que al principio incomoda, se esconde o sale por la puerta de atrás en forma de personas y tropiezos, y con el tiempo se convierte en tu mejor maestra. No es un castigo ni una carta mala, que en este mazo no hay cartas malas, hay cartas incómodas. Es la hermana que no sale en la foto familiar pero que más te ha enseñado. Cuando la miras de frente, deja de perseguirte por detrás.'
+        ], textoDe({ archivo: TRAD_IMG[num] }));
+      });
+    } else {
+      html += '<p>En tu caso, tu cuenta alcanza todas las cartas de tu constelación, así que no tienes factor oculto: tu familia de cartas está completa y a la vista, sin hermanas escondidas. Lo que eres, lo que late y lo que te enseña vienen en el mismo paquete. Tu trabajo no es descubrir una carta tapada, sino vivir las tuyas con conciencia, que no es poco.</p>';
+    }
+
+    html += bloqueCartaLarga('La carta de tu signo', e.signo.nombre + ' · ' + TRAD_N[e.signo.arcano],
+      TRAD_IMG[e.signo.arcano], TRAD_N[e.signo.arcano], [
+      'Cada signo del zodíaco tiene su arcano mayor, en la correspondencia que fijó la Golden Dawn a finales del siglo XIX. Naciste bajo <strong>' + e.signo.nombre + '</strong>, y tu carta de signo es <strong>' + TRAD_N[e.signo.arcano] + '</strong>, que habla de ' + tradD(e.signo.arcano) + '.',
+      'Es el clima de nacimiento que compartes con toda la gente de tu signo, el telón de fondo sobre el que tu carta personal hace su obra. Léelas juntas y se entiende mejor: tu signo pone el escenario, tu Personalidad pone el personaje y tu Alma pone el argumento. Cuando las tres se entienden, la vida se siente menos como una lucha y más como una obra que va encontrando su ritmo.'
+    ], textoDe({ archivo: TRAD_IMG[e.signo.arcano] }));
+
+    if (e.nombreCompleto && e.vn && e.vn.total > 0) {
+      var arcN = reduceTarot(e.vn.total);
+      html += '<h3>La carta de tu nombre<span class="sec-sub">' + esc(e.nombreCompleto) + ' · ' + TRAD_N[arcN] + '</span></h3>';
+      html += etiqueta('Numerología pitagórica, método moderno');
+      html += '<p>Tu fecha te da las cartas con las que naces, pero tu nombre es la palabra que te llama cada día: la que firmas, la que oyes cuando alguien te busca y la que queda escrita cuando ya no estás en la habitación. En numerología pitagórica cada letra tiene un número, del 1 al 9, y al sumar tu nombre completo sale una vibración. No es una sentencia sobre quién eres: es el tono con el que tu nombre suena en el mundo. Y como todo aquí, es un método moderno, un espejo para mirarte, no una verdad cerrada.</p>';
+      html += '<div class="mapa-cuenta">Tu cuenta, letra a letra: ' + e.vn.detalle + '.<br>La suma de tu nombre completo da <strong>' + e.vn.total + '</strong>, que se reduce a vibración <strong>' + e.vn.vibracion + '</strong>. Tus vocales suman y se reducen a <strong>' + e.vn.vocales + '</strong>, lo que deseas por dentro; tus consonantes, a <strong>' + e.vn.consonantes + '</strong>, lo que muestras por fuera. Y llevando la suma total a los arcanos mayores, tu nombre cae en <strong>' + TRAD_N[arcN] + '</strong>.</div>';
+      html += cartaImg(TRAD_IMG[arcN], TRAD_N[arcN], 'El arcano de tu nombre · toca para verla en grande');
+      html += '<p>Habla de ' + tradD(arcN) + '. Léelo como la firma invisible que dejas: no lo que haces un día suelto, sino el sabor que queda cuando la gente pronuncia tu nombre y piensa en ti. A veces coincide con tu carta de nacimiento y todo suena en la misma nota; otras veces añade un matiz distinto, como un instrumento que entra en la canción y cambia el color sin cambiar la melodía. Tus apellidos traen casa, historia y gente que vino antes; tu nombre de pila pone tu paso encima de ese camino.</p>';
+      html += '<p class="mapa-pregunta">Para quedarte pensando: cuando oyes tu nombre completo en voz alta, ¿te suena a ti o te suena a quien esperan que seas?</p>';
+    }
+
+    html += '<h3>Tu ciclo de tres años<span class="sec-sub">De cumpleaños a cumpleaños: aprender, practicar, recoger</span></h3>';
+    html += '<p>La carta del año no adivina lo que va a pasar, que eso aquí no lo hacemos. Propone un tema, una palabra para llevar durante doce meses, como quien elige una herramienta para la temporada. Se cuenta de cumpleaños a cumpleaños, así que la tuya cambia el día que cumples años, no el 1 de enero. Aquí tienes tu ciclo entero, contado como una historia en tres actos:</p>';
+    html += '<div class="mapa-fila">' + r.anios.map(function (a) {
+      return cartaImg(TRAD_IMG[a.num], TRAD_N[a.num], a.etiqueta + '<br>' + TRAD_N[a.num]);
+    }).join('') + '</div>';
+    r.anios.forEach(function (a, idx) {
+      var apertura = idx === 0 ? 'El año que está cerrando te ha acompañado' : (idx === 1 ? 'Tu año actual, el que estás viviendo ahora, camina' : 'Y el año que se abrirá en tu próximo cumpleaños llegará');
+      html += '<p><strong>' + mayus(a.etiqueta) + ' (' + a.y + '–' + (a.y + 1) + '): ' + TRAD_N[a.num] + '.</strong> ' + apertura + ' con una energía que habla de ' + tradD(a.num) + '. Tu cuenta: día y mes de tu cumpleaños más las cifras de ' + a.y + ' suman ' + a.bruto + ', que se reduce a ' + a.num + '. Como tema del año, léelo como una invitación: la vida te pondrá delante situaciones donde esta energía sea la respuesta, y reconocerla a tiempo ahorra muchos rodeos.</p>';
+    });
+    html += '<p><strong>La historia de tu ciclo:</strong> lo que el año que cierra te enseñó, tu año actual te pide practicarlo con las manos, y el que abre recogerá el fruto. No son tres años sueltos, es un ciclo que respira: siembra, práctica y cosecha. Cuando un año se te haga cuesta arriba, mira el ciclo entero y pregúntate en qué acto estás, que no es lo mismo sembrar que recoger.</p>';
+    html += '<p>Hasta aquí tu raíz: lo que no cambia. Ahora viene lo que sí cambia cada día, el cielo que tienes hoy sobre la cabeza, traducido a cartas.</p>';
+    html += navHTML('Seguir a tu cielo en cartas', 'mapa-ir-2', 'Volver al principio', 'mapa-volver-form');
+    return html;
+  }
+
+  /* ---------- PASO 2 · Tu cielo en cartas ---------- */
+  function htmlPosicion(titulo, cuerpo, pos, pieCarta, intro) {
+    var mayor = null;
+    MAZO.forEach(function (c) { if (c.tipo === 'mayor' && c.numero === pos.mayorSigno) mayor = c; });
+    var html = '<h3>' + titulo + '<span class="sec-sub">' + cuerpo + ' en ' + pos.signo + ' · ' + gradoTxt(pos.grado) + '° · decanato ' + pos.decanato + ' de ' + pos.signo + ' (' + (pos.decanato - 1) * 10 + '°–' + pos.decanato * 10 + '°) · regente ' + pos.planeta + '</span></h3>';
+    if (intro) html += '<p>' + intro + '</p>';
+    html += '<div class="mapa-fila">';
+    if (mayor) html += cartaImg(mayor.archivo, mayor.nombre, mayor.nombre + '<br>la carta mayor del signo ' + pos.signo);
+    if (pos.carta) html += cartaImg(pos.carta.archivo, pos.carta.nombre, pos.carta.nombre + '<br>' + pieCarta);
+    html += '</div>';
+    if (pos.carta) {
+      var t = textoDe(pos.carta);
+      html += '<p>El tramo exacto, el decanato, cae en el <strong>' + pos.carta.nombre + '</strong>, regido por ' + pos.planeta + ' en la tradición de la Golden Dawn. La carta mayor te da el clima general del signo; la menor te da el detalle fino, el rincón concreto del cielo donde está ' + cuerpo.toLowerCase() + ' ahora mismo.</p>';
+      if (t.escena) html += '<p>' + t.escena + '</p>';
+      html += dosCajas(t.luz, t.sombra);
+      html += '<p class="mapa-pregunta">Para quedarte pensando: ' + t.pregunta + '</p>';
+      html += '<p><strong>Un gesto pequeño:</strong> ' + mayus(t.gesto) + '</p>';
+    }
+    return html;
+  }
+
+  function htmlPaso2(e) {
+    var html = progresoHTML(2);
+    html += '<h2>2 · Tu cielo en cartas<span class="sec-sub">El cielo de hoy, y el de tu nacimiento si nos diste la hora</span></h2>';
+    html += etiqueta('Posiciones: esto se calcula') + etiqueta('Correspondencias Golden Dawn: esto es tradición') + etiqueta('Textos: esto es interpretación');
+    html += '<p>Tu raíz no cambia nunca, pero el cielo sí, y por eso esta parada es la que te hará volver mañana. Te lo explico en sencillo, sin jerga: la Golden Dawn, una orden de estudiosos de finales del siglo XIX, unió cada tramo del zodíaco con una carta. Cada signo entero tiene un arcano mayor, y cada decanato —cada tramo de diez grados dentro del signo— tiene una carta menor numerada y un planeta regente.</p>';
+    html += '<p>Aquí hacemos dos cosas distintas y te las separamos con honestidad: primero calculamos dónde están de verdad el Sol y la Luna, con astronomía de la de siempre, en tu propio móvil. Después, la tradición nos dice qué carta corresponde a ese tramo exacto. La posición es cálculo; la carta es tradición; el texto que la acompaña es interpretación. Cada cosa, lo que es, y nada disfrazado de otra cosa.</p>';
+
+    html += '<h3>Tu carta de hoy<span class="sec-sub">La puerta diaria del taller · ' + fechaBonita(e.hoy) + '</span></h3>';
+    html += '<p>Esta carta es la misma hoy para todo el mundo que entre en el taller, porque no sale de una tirada ni de barajar nada: sale del cielo de hoy. La Luna camina ahora mismo por ' + e.lunaHoy.signo + ', en el decanato del <strong>' + e.lunaHoy.carta.nombre + '</strong>. La Luna se mueve deprisa, unos trece grados al día, así que mañana o pasado, cuando cambie de tramo, la carta de hoy será otra. Es como la luz que entra hoy por la ventana del taller: la misma para todos, pero cada uno la recibe en su mesa.</p>';
+    html += cartaImg(e.lunaHoy.carta.archivo, e.lunaHoy.carta.nombre, 'Tu carta de hoy · ' + e.lunaHoy.carta.nombre + ' · toca para verla en grande');
+    var tHoy = textoDe(e.lunaHoy.carta);
+    if (tHoy.escena) html += '<p>' + tHoy.escena + '</p>';
+    html += '<p>' + tHoy.luz + '</p>';
+    html += '<p><strong>Un gesto para hoy:</strong> ' + mayus(tHoy.gesto) + '</p>';
+
+    html += htmlPosicion('El Sol de hoy', 'Sol', e.solHoy, 'el decanato exacto del Sol de hoy',
+      'El Sol marca la estación del alma en la que estamos todos: el tema de fondo de estas semanas. Hoy camina por <strong>' + e.solHoy.signo + '</strong>, a ' + gradoTxt(e.solHoy.grado) + ' grados del signo.');
+    html += htmlPosicion('La Luna de hoy', 'Luna', e.lunaHoy, 'el decanato exacto de la Luna de hoy',
+      'La Luna marca el clima emocional del día, lo que se mueve por dentro aunque fuera no pase nada. Hoy camina por <strong>' + e.lunaHoy.signo + '</strong>, a ' + gradoTxt(e.lunaHoy.grado) + ' grados del signo, y por eso tu carta de hoy es la suya.');
+    html += '<div class="mapa-cuenta">La Luna está en <strong>' + e.fase.nombre + '</strong>, con el <strong>' + e.fase.illum + '%</strong> de su disco iluminado. Y tu <strong>Día Personal es el ' + e.diaPersonal + '</strong>: sale de sumar tu día y mes de nacimiento con la fecha de hoy, en numerología. Es tu vibración de hoy, un tono para el día, no una orden ni una sentencia. Hay días de empujar y días de recoger; saber en cuál estás ahorra mucha pelea contigo.</div>';
+
+    if (e.natal) {
+      html += '<h3>Tu cielo natal en cartas<span class="sec-sub">El cielo del momento exacto en que naciste</span></h3>';
+      html += '<p>Como nos diste tu hora, podemos abrir también esta capa: dónde estaban el Sol y la Luna cuando llegaste, traducido a cartas con la misma correspondencia. No es tu destino escrito, es tu clima de nacimiento, el taller en el que empezaste a trabajar.</p>';
+      if (e.natal.aviso) html += '<p>' + e.natal.aviso + '</p>';
+      html += htmlPosicion('Tu Sol natal', 'Sol', e.natal.sol, 'el decanato exacto de tu Sol natal',
+        'Tu Sol natal es tu identidad de fondo, lo que viniste a expresar. Nació en <strong>' + e.natal.sol.signo + '</strong>.');
+      html += htmlPosicion('Tu Luna natal', 'Luna', e.natal.luna, 'el decanato exacto de tu Luna natal',
+        'Tu Luna natal es tu mundo emocional, lo que necesitas para sentirte en casa por dentro. Nació en <strong>' + e.natal.luna.signo + '</strong>.');
+      html += '<p>Tu Ascendente no aparece en este mapa, y te decimos por qué en sencillo: para calcularlo bien haría falta situar tu lugar de nacimiento con precisión, y aquí no te pedimos datos técnicos ni inventamos ninguna ciudad en su lugar, que eso sería enseñarte un cielo que no es el tuyo. Tu Sol y tu Luna natales sí están, y el resto de tu mapa no cambia.</p>';
+      html += '<h3>El tránsito más fuerte de hoy sobre tu cielo<span class="sec-sub">Lo que el cielo de hoy toca en ti, en concreto</span></h3>';
+      if (e.transito) {
+        var tr = e.transito;
+        html += '<p>Hoy el <strong>' + tr.cuerpoHoy + ' de hoy</strong>, caminando por ' + tr.posHoy.signo + ', hace <strong>' + tr.asp.tipo + '</strong> con tu <strong>' + tr.cuerpoNatal + ' natal</strong>, con un orbe de solo ' + gradoTxt(tr.asp.orbe) + ' grados: ' + tr.asp.tono + '. En cartas, ese contacto se lee con el <strong>' + tr.posHoy.carta.nombre + '</strong> del cielo de hoy tocando tu cielo de nacimiento, como una mano que llama a una puerta conocida.</p>';
+        html += cartaImg(tr.posHoy.carta.archivo, tr.posHoy.carta.nombre, tr.posHoy.carta.nombre + ' · el tránsito de hoy sobre tu cielo');
+        var tTr = textoDe(tr.posHoy.carta);
+        if (tTr.escena) html += '<p>' + tTr.escena + '</p>';
+        html += '<p>' + tTr.luz + ' No es un aviso de lo que va a pasar, que eso aquí no lo hacemos: es el clima de hoy sobre tu mapa personal, para que lo camines con los ojos abiertos y la mano suave.</p>';
+      } else {
+        html += '<p>Hoy ni el Sol ni la Luna tocan de cerca tu Sol o tu Luna natales. Es un día de cielo tranquilo para ti: sin empujones especiales ni llamadas urgentes. Bueno para seguir tu ritmo sin sobresaltos, que también hay días así y merecen ser disfrutados sin buscarles tres pies.</p>';
+      }
+    } else {
+      html += '<p><strong>Tu cielo natal no aparece</strong> porque no pusiste tu hora de nacimiento, y sin hora la Luna natal podría caer en el signo equivocado: la Luna se mueve tan deprisa que unas horas cambian el retrato. Preferimos no enseñarte un cielo que no sea el tuyo. No pasa nada: tu raíz y el cielo de hoy ya están enteros. Si un día sabes tu hora, vuelve y esta capa se abre sola.</p>';
+    }
+    html += '<p>Hasta aquí, lo que viene dado: tu raíz y tu cielo. Ahora viene lo que traes tú hoy, con tus manos: tu momento.</p>';
+    html += navHTML('Seguir a tu momento', 'mapa-ir-3', 'Volver a tu raíz', 'mapa-volver-1');
+    return html;
+  }
+
+  /* ---------- PASO 3 · Tu momento ---------- */
+  function htmlPaso3a(e) {
+    var html = progresoHTML(3);
+    html += '<h2>3 · Tu momento<span class="sec-sub">Tarot evolutivo: tú eliges, tú sientes, luego leemos</span></h2>';
+    html += etiqueta('Esto es interpretación, con tu participación');
+    html += '<p>Ahora sí, manos a la mesa. Las dos paradas anteriores venían dadas por tu fecha y por el cielo; esta la haces tú. En el tarot evolutivo y terapéutico no se trata de adivinar qué va a pasar, sino de poner nombre a lo que traes y mirarlo desde otro ángulo, con las cartas como espejo. Por eso te preguntamos primero cómo llegas y qué tema te trae: la misma carta no se lee igual en una casa que en un corazón.</p>';
+    html += '<label for="mapa-llegas">¿Cómo llegas hoy?</label>';
+    html += '<select id="mapa-llegas">' +
+      '<option value="calma">Llego en calma</option><option value="cansancio">Llego con cansancio</option>' +
+      '<option value="ruido">Llego con ruido en la cabeza</option><option value="duda">Llego con una duda</option>' +
+      '<option value="tristeza">Llego con tristeza</option><option value="ilusion">Llego con ilusión</option>' +
+      '<option value="nose">No lo sé muy bien</option></select>';
+    html += '<label for="mapa-tema">¿Qué tema te trae a la mesa?</label>';
+    html += '<select id="mapa-tema">' +
+      '<option value="persona">Mi persona</option><option value="casa">Mi casa</option>' +
+      '<option value="negocio">Mi negocio</option><option value="corazon">Mi corazón</option>' +
+      '<option value="nose">No lo sé, algo se mueve</option></select>';
+    html += '<label for="mapa-pregunta">Tu pregunta <span class="opt">(opcional, se queda en tu móvil)</span></label>';
+    html += '<textarea id="mapa-pregunta" rows="2" placeholder="Ej. ¿Qué necesito ver de este momento?"></textarea>';
+    html += '<div class="mapa-hint">Si tu pregunta pide un futuro cerrado, del tipo «¿pasará esto?», la reformularemos contigo a algo que sí puedes mirar hoy. Aquí no adivinamos: acompañamos a mirar.</div>';
+    html += '<h3>Tu significador<span class="sec-sub">La carta que te representa sobre la mesa</span></h3>';
+    html += '<p>Antes de barajar, ponemos sobre la mesa tu carta de Personalidad, <strong>' + TRAD_N[e.raiz.persNum] + '</strong>, como significador: en una frase, eres tú en esta lectura, y todo lo que salga después se leerá en relación contigo, no como un destino que cae de fuera.</p>';
+    html += cartaImg(TRAD_IMG[e.raiz.persNum], TRAD_N[e.raiz.persNum], 'Tu significador · ' + TRAD_N[e.raiz.persNum] + ' · eres tú en esta lectura');
+    html += '<p>Cuando estés listo, barajamos las 78 cartas de mi mazo completo y te las ponemos boca abajo, con el dorso del taller. Elegirás cuatro, una a una y sin pensar demasiado: la primera para tu situación, la segunda para la raíz, la tercera para el ajuste y la cuarta para tu recurso. Cada carta que toques se dará la vuelta al instante y la verás en grande, para que sepas siempre dónde estás.</p>';
+    html += navHTML('Barajar y elegir mis cartas', 'mapa-ir-3b', 'Volver a tu cielo', 'mapa-volver-2');
+    return html;
+  }
+
+  function htmlPaso3b(e) {
+    var html = progresoHTML(3);
+    html += '<h2>3 · Tu momento<span class="sec-sub">Elige tus cuatro cartas, una a una</span></h2>';
+    html += '<p>Aquí están las <strong>78 cartas</strong> de mi mazo, boca abajo con el dorso del taller: burdeos, marco dorado y mi corazón firma en el centro, mitad piedra y mitad rojo, con su latido. Están barajadas y en orden distinto cada vez que entras. No hay elección mala ni carta prohibida: en el tarot evolutivo, la carta que eliges es un espejo para nombrar lo que traes, no una sentencia sobre tu futuro.</p>';
+    html += '<div id="mapa-revelada-zona"></div>';
+    html += '<div class="mapa-contador" id="mapa-contador"></div>';
+    html += '<div class="mapa-mazo" id="mapa-mazo"></div>';
+    html += '<div id="mapa-tras-elegir"></div>';
+    html += navHTML('', '', 'Volver a cómo llegas', 'mapa-volver-3a');
+    return html;
+  }
+
+  function pintarMazo() {
+    var cont = $('mapa-mazo');
+    if (!cont) return;
+    if (!estado.orden || !estado.orden.length) {
+      var orden = MAZO.slice();
+      for (var i = orden.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = orden[i]; orden[i] = orden[j]; orden[j] = tmp;
+      }
+      estado.orden = orden;
+    }
+    cont.innerHTML = estado.orden.map(function (c, idx) {
+      var elegida = estado.elegidas.indexOf(c) !== -1;
+      return '<button type="button" class="mapa-dorso' + (elegida ? ' elegida' : '') + '" data-mapa-carta="' + idx + '"' +
+        (elegida ? ' disabled aria-label="Carta ya elegida: ' + esc(c.nombre) + '"' : ' aria-label="Carta boca abajo, toca para elegirla"') + '>' + dorsoSVG() + '</button>';
+    }).join('');
+    pintarContador();
+  }
+
+  function pintarContador() {
+    var contador = $('mapa-contador');
+    if (!contador) return;
+    var n = estado.elegidas.length;
+    if (n < 4) {
+      contador.innerHTML = 'Llevas <strong>' + n + ' de 4</strong> cartas. ' +
+        'Toca una carta para <strong>' + POSICIONES[n].titulo.toLowerCase() + '</strong> <span style="color:#6B574C">(' + POSICIONES[n].sub + ')</span>.';
+    } else {
+      contador.innerHTML = 'Ya tienes tus <strong>4 de 4</strong> cartas sobre la mesa. Antes de leerlas, quiero saber qué te provoca cada imagen.';
+    }
+  }
+
+  function revelarCarta(carta, idxPos) {
+    var zona = $('mapa-revelada-zona');
+    var pos = POSICIONES[idxPos];
+    var html = '<div class="mapa-revelada" id="mapa-revelada">';
+    html += '<div class="pos">Carta ' + (idxPos + 1) + ' de 4 · ' + pos.titulo + '</div>';
+    html += '<div style="font-size:13px;color:#6B574C">' + pos.sub + '</div>';
+    html += cartaImg(carta.archivo, carta.nombre, carta.nombre + ' · toca la imagen para verla aún más grande');
+    html += '<p style="text-align:center">Esta es tu carta para <strong>' + pos.titulo.toLowerCase() + '</strong>: <strong>' + carta.nombre + '</strong>. ' +
+      'Mírala un momento, sin buscar todavía el significado: en la siguiente pantalla te preguntaré qué te provoca, y eso forma parte de la lectura.</p>';
+    if (idxPos < 3) {
+      html += '<p style="text-align:center">Cuando quieras, baja a la mesa y toca otra carta para <strong>' + POSICIONES[idxPos + 1].titulo.toLowerCase() + '</strong>.</p>';
+    }
+    html += '</div>';
+    zona.innerHTML = html;
+    var rev = $('mapa-revelada');
+    if (rev && rev.scrollIntoView) rev.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    pintarContador();
+    if (estado.elegidas.length === 4) {
+      $('mapa-tras-elegir').innerHTML =
+        '<p>Ya están las cuatro sobre la mesa: situación, raíz, ajuste y recurso. Ahora viene la parte que más me importa de este mapa: antes de que yo te diga qué significa cada carta, quiero que me digas tú qué te provoca cada imagen. En el tarot terapéutico, lo que la imagen mueve en ti vale tanto como lo que dice cualquier libro.</p>' +
+        navHTML('Decir qué me provoca cada imagen', 'mapa-ir-3c', '', '');
+      var b = $('mapa-ir-3c');
+      if (b) b.addEventListener('click', function () { estado.reaccionActual = 0; mostrarPaso(htmlPaso3c(estado)); enlazarPaso3c(); });
+    }
+  }
+
+  function htmlPaso3c(e) {
+    var idx = e.reaccionActual || 0;
+    var carta = e.elegidas[idx], pos = POSICIONES[idx];
+    var html = progresoHTML(3);
+    html += '<h2>3 · Tu momento<span class="sec-sub">Tu reacción, antes del significado · imagen ' + (idx + 1) + ' de 4</span></h2>';
+    html += '<p>Te pregunto esto antes de leer la carta por una razón sencilla: si primero te digo el significado, tu cabeza se agarra a mis palabras y ya no escucha lo que la imagen te movió a ti. Y eso que te movió —calma, peso, miedo, esperanza, rechazo o un honesto no sé— es información tuya, de la buena. Marca lo primero que te salga, sin pensarlo demasiado, y si te nace una frase, escríbela: se queda en tu móvil y luego la leeremos contigo.</p>';
+    html += '<h3>' + (idx + 1) + ' · ' + pos.titulo + '<span class="sec-sub">' + pos.sub + ' · ' + carta.nombre + '</span></h3>';
+    html += cartaImg(carta.archivo, carta.nombre, carta.nombre + ' · toca para verla en grande');
+    html += '<p style="text-align:center"><strong>¿Qué te provoca esta imagen?</strong></p>';
+    html += '<div class="mapa-chips" role="group" aria-label="Tu reacción a ' + esc(carta.nombre) + '">' +
+      REACCIONES.map(function (r) {
+        return '<button type="button" class="mapa-chip' + (e.reacciones[idx] === r ? ' activo' : '') + '" data-mapa-reaccion="' + idx + ':' + r + '">' + r + '</button>';
+      }).join('') + '</div>';
+    html += '<label for="mapa-frase">Tu frase sobre esta imagen <span class="opt">(opcional)</span></label>';
+    html += '<input type="text" id="mapa-frase" placeholder="Ej. Me recuerda a cuando todo pesaba" value="' + esc(e.frases[idx] || '') + '">';
+    html += '<div id="mapa-err-reaccion" class="mapa-err" role="alert"></div>';
+    html += navHTML(idx < 3 ? 'Siguiente imagen' : 'Ver la lectura y la síntesis', 'mapa-reaccion-siguiente',
+      idx > 0 ? 'Imagen anterior' : 'Volver a la mesa de cartas', 'mapa-reaccion-atras');
+    return html;
+  }
+
+  function enlazarPaso3c() {
+    var sig = $('mapa-reaccion-siguiente'), atras = $('mapa-reaccion-atras');
+    if (sig) sig.addEventListener('click', function () {
+      var idx = estado.reaccionActual || 0;
+      var input = $('mapa-frase');
+      estado.frases[idx] = input ? input.value.trim() : '';
+      if (!estado.reacciones[idx]) {
+        $('mapa-err-reaccion').textContent = 'Marca qué te provoca esta imagen antes de seguir: tu reacción es parte de la lectura.';
+        return;
+      }
+      if (idx < 3) { estado.reaccionActual = idx + 1; mostrarPaso(htmlPaso3c(estado)); enlazarPaso3c(); }
+      else { mostrarPaso(htmlPaso4(estado)); enlazarPaso4(); }
+    });
+    if (atras) atras.addEventListener('click', function () {
+      var idx = estado.reaccionActual || 0;
+      var input = $('mapa-frase');
+      estado.frases[idx] = input ? input.value.trim() : '';
+      if (idx > 0) { estado.reaccionActual = idx - 1; mostrarPaso(htmlPaso3c(estado)); enlazarPaso3c(); }
+      else { mostrarPaso(htmlPaso3b(estado)); enlazarPaso3b(); pintarMazo(); if (estado.elegidas.length) revelarCarta(estado.elegidas[estado.elegidas.length - 1], estado.elegidas.length - 1); }
+    });
+  }
+
+  function enlazarPaso3b() {
+    var atras = $('mapa-volver-3a');
+    if (atras) atras.addEventListener('click', function () { mostrarPaso(htmlPaso3a(estado)); enlazarPaso3a(); });
+  }
+  function enlazarPaso3a() {
+    var sig = $('mapa-ir-3b'), atras = $('mapa-volver-2');
+    if (sig) sig.addEventListener('click', function () {
+      estado.llegas = $('mapa-llegas').value;
+      estado.tema = $('mapa-tema').value;
+      estado.pregunta = reformular($('mapa-pregunta').value);
+      mostrarPaso(htmlPaso3b(estado));
+      enlazarPaso3b();
+      pintarMazo();
+    });
+    if (atras) atras.addEventListener('click', function () { mostrarPaso(htmlPaso2(estado)); enlazarPaso2(); });
+  }
+
+  /* ---------- PASO 4 · Lectura y síntesis ---------- */
+  function htmlPaso4(e) {
+    var html = progresoHTML(4);
+    html += '<h2>4 · La lectura y la síntesis<span class="sec-sub">Tus cuatro cartas, con tu palabra dentro, y el mapa entero junto</span></h2>';
+    html += etiqueta('Esto es interpretación, con tu participación');
+    html += '<p>' + (e.saludo ? esc(e.saludo) + ', ' : '') + LLEGAS_TEXTO[e.llegas] + ', y el tema que trajiste a la mesa es <strong>' + TEMA_TEXTO[e.tema] + '</strong>. Tu significador, <strong>' + TRAD_N[e.raiz.persNum] + '</strong>, sigue sobre la mesa representando a ti: todo lo que viene ahora se lee en relación contigo, con tu raíz debajo y tu cielo de hoy encima.</p>';
+    if (e.pregunta && e.pregunta.nueva) {
+      html += '<div class="mapa-cuenta">Tu pregunta era: «' + esc(e.pregunta.original) + '». Como aquí no adivinamos futuros cerrados, la reformulamos contigo a algo que sí puedes mirar hoy: <strong>' + e.pregunta.nueva + '</strong> Tenla presente mientras lees: la respuesta no será un sí o un no, será una mirada más clara.</div>';
+    } else if (e.pregunta) {
+      html += '<div class="mapa-cuenta">Tu pregunta, guardada solo en tu móvil: «' + esc(e.pregunta.original) + '». La tendremos presente en cada carta, sin prometer respuestas cerradas: el tarot evolutivo ilumina el camino, no lo camina por ti.</div>';
+    }
+    html += '<p>Te leo las cartas en el orden en que las elegiste, una a una y sin saltos. En cada una encontrarás primero tu reacción y tu frase, porque tu palabra forma parte de la lectura y vuelve aquí, en el texto final, tal como la escribiste. Después viene la escena de la carta, su luz, su cuidado, una pregunta para quedarte pensando y un gesto pequeño. Léelo despacio, como quien recorre un mapa con el dedo.</p>';
+
+    e.elegidas.forEach(function (c, idx) {
+      var pos = POSICIONES[idx], t = textoDe(c);
+      html += '<h3>' + (idx + 1) + ' de 4 · ' + pos.titulo + ' · ' + c.nombre + '<span class="sec-sub">' + pos.sub + '</span></h3>';
+      html += cartaImg(c.archivo, c.nombre, c.nombre + ' · toca para verla en grande');
+      html += '<p>Cuando la viste boca arriba, <strong>' + REACCION_TEXTO[e.reacciones[idx]] + '</strong>.</p>';
+      if (e.frases[idx]) {
+        html += '<p>Y tu frase sobre esta imagen fue: <strong>«' + esc(e.frases[idx]) + '»</strong>. Guárdala como parte de la lectura, porque es tuya, no del mazo: a veces una sola frase escrita por la persona dice más que tres párrafos de cualquier libro. Si al leer lo que sigue tu frase cobra otro sentido, quédate con el nuevo: también es tuyo.</p>';
+      } else {
+        html += '<p>Esta vez no escribiste frase sobre la imagen, y no pasa nada: tu reacción ya habla por ti. Si al leerla te nace una frase, apúntala donde quieras; será tu nota al margen de este mapa.</p>';
+      }
+      if (c.tipo === 'corte') {
+        html += '<p>Esta figura no tiene por qué ser otra persona de tu vida: en este mapa la leemos como una parte interna tuya, ' + CORTE[c.rango].parte + ', moviéndose en el terreno de ' + PALOS[c.palo].ambito + '. Cuando la reconozcas en ti, la carta deja de ser un personaje y se vuelve un espejo.</p>';
+      }
+      if (t.escena) html += '<p>' + t.escena + '</p>';
+      html += '<p>En tu ' + pos.titulo.toLowerCase() + ', esta carta se lee así: ' + t.luz + '</p>';
+      html += dosCajas(t.luz, t.sombra);
+      html += '<p class="mapa-pregunta">Para quedarte pensando: ' + t.pregunta + '</p>';
+      html += '<p><strong>Un gesto pequeño:</strong> ' + mayus(t.gesto) + '</p>';
+    });
+
+    html += htmlSintesis(e);
+    html += htmlPorQue(e);
+    html += '<div class="mapa-limite"><p style="margin:0">Este rincón es gratuito y está pensado para explicarse solo, con calma, sin que tengas que pedirle explicaciones a Marc: cada capa te ha dicho en qué se apoya y el desplegable de arriba te enseña las cuentas. Si al recorrerlo se ha movido algo en ti y necesitas ayuda de verdad, Marc está ahí: trabaja con sus herramientas espirituales —oráculos, péndulos y las que correspondan según sus seres de luz—. No hace falta que le mandes este resultado; cuéntale lo que te pasa, en privado, y él verá con qué herramienta acompañarte.</p></div>';
+    var cta = TEMA_CTA[e.tema];
+    html += '<div class="mapa-cta"><p>Si quieres seguir recorriendo el taller, tu siguiente puerta, según el tema que trajiste, es esta:</p>' +
+      '<p><a class="mapa-btn" href="' + cta.href + '">' + cta.texto + '</a></p><p>' +
+      ['persona', 'casa', 'negocio'].filter(function (k) { return TEMA_CTA[k].href !== cta.href; }).map(function (k) {
+        return '<a class="mapa-btn-sec" href="' + TEMA_CTA[k].href + '">' + TEMA_CTA[k].texto + '</a>';
+      }).join('') + '</p>' +
+      '<p style="margin-top:18px"><button class="mapa-btn-sec" id="mapa-otra" type="button">Mirar otro mapa desde el principio</button></p></div>';
+    html += '<div class="mapa-foot">Creado con calma para <a href="https://apps.latidosdelalma.com" target="_blank" rel="noopener">apps.latidosdelalma.com</a> · Latidos del Alma</div>';
+    html += navHTML('', '', 'Volver a tus reacciones', 'mapa-volver-3c');
+    return html;
+  }
+
+  function enlazarPaso4() {
+    var atras = $('mapa-volver-3c'), otra = $('mapa-otra');
+    if (atras) atras.addEventListener('click', function () {
+      estado.reaccionActual = 3; mostrarPaso(htmlPaso3c(estado)); enlazarPaso3c();
+    });
+    if (otra) otra.addEventListener('click', function () {
+      estado = null;
+      $('mapa-resultado').style.display = 'none';
+      $('mapa-resultado').innerHTML = '';
+      $('mapa-form').style.display = '';
+      $('mapa-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      $('mapa-fecha').focus();
+    });
+  }
+
+  function htmlSintesis(e) {
+    var cartas = e.elegidas, html = '';
+    html += '<h3>La síntesis del taller<span class="sec-sub">Los patrones, contados a la vista y sin humo</span></h3>';
+    html += etiqueta('Patrones: esto se cuenta') + etiqueta('Lectura: esto es interpretación');
+    html += '<p>Ahora juntamos las cuatro cartas y miramos el dibujo entero, como quien se aleja de la mesa para ver el mapa completo. Primero contamos lo que se puede contar —elementos, palos, números que se repiten— porque eso no es opinión, es aritmética sencilla sobre la mesa. Después interpretamos, y te lo decimos claro para que sepas qué parte es cuenta y qué parte es mirada.</p>';
+    var elementos = {}, palos = {}, tipos = { mayor: 0, menor: 0, corte: 0 }, numeros = {};
+    cartas.forEach(function (c) {
+      elementos[c.elemento] = (elementos[c.elemento] || 0) + 1;
+      if (c.palo) palos[c.palo] = (palos[c.palo] || 0) + 1;
+      tipos[c.tipo]++;
+      numeros[c.valor] = (numeros[c.valor] || 0) + 1;
+    });
+    var elemTxt = Object.keys(elementos).map(function (k) { return k + ' ×' + elementos[k]; }).join(' · ');
+    var paloDom = null, paloMax = 0;
+    Object.keys(palos).forEach(function (k) { if (palos[k] > paloMax) { paloMax = palos[k]; paloDom = k; } });
+    var repetidos = Object.keys(numeros).filter(function (k) { return numeros[k] > 1; });
+    html += '<div class="mapa-cuenta">Elementos de tus cuatro cartas: <strong>' + elemTxt + '</strong>.<br>' +
+      'Arcanos mayores: <strong>' + tipos.mayor + '</strong> · Menores numeradas: <strong>' + tipos.menor + '</strong> · Figuras de corte: <strong>' + tipos.corte + '</strong>.' +
+      (paloDom && paloMax > 1 ? '<br>Palo dominante: <strong>' + paloDom + '</strong> (' + paloMax + ' de 4), el terreno de ' + PALOS[paloDom].ambito + '. Cuando un palo manda, el momento se juega sobre todo en ese terreno.' : '<br>Sin palo dominante: tu momento toca varios terrenos a la vez, como una casa con todas las habitaciones abiertas.') +
+      (repetidos.length ? '<br>Números que se repiten: <strong>' + repetidos.join(', ') + '</strong>. Cuando un número vuelve en la misma lectura, el tema insiste y merece que lo mires dos veces.' : '<br>Sin números repetidos: cada carta trae su propio tema, sin insistencias.') +
+      '</div>';
+    if (tipos.mayor >= 2) html += '<p>Han salido <strong>' + tipos.mayor + ' arcanos mayores</strong>, y eso en el lenguaje del mazo significa tema de fondo, de los que marcan etapa: no es un asunto de un día suelto, es algo que viene de lejos y seguirá un tiempo contigo. Trátalo con la calma de las cosas importantes.</p>';
+    if (tipos.corte >= 2) html += '<p>Han salido <strong>' + tipos.corte + ' figuras de corte</strong>: tus partes internas están muy presentes en este momento, casi en reunión. Escúchalas por turnos, como en una mesa familiar, y no dejes que la que más grita decida por todas.</p>';
+    var coincidencias = [];
+    cartas.forEach(function (c) {
+      if (c.tipo === 'mayor' && e.raiz.familia.map(tradAMazo).indexOf(c.numero) !== -1)
+        coincidencias.push('<strong>' + c.nombre + '</strong> pertenece a tu constelación de nacimiento: tu raíz está hablando dentro de este momento, no es un tema ajeno a ti');
+      if (c.archivo === e.lunaHoy.carta.archivo || c.archivo === e.solHoy.carta.archivo)
+        coincidencias.push('<strong>' + c.nombre + '</strong> es también carta del cielo de hoy: lo de dentro y lo de fuera van en la misma nota, y eso suele sentirse como una confirmación tranquila');
+    });
+    if (coincidencias.length) html += '<p>' + coincidencias.join('. ') + '.</p>';
+
+    html += '<h3>Cómo se llevan tus cartas vecinas<span class="sec-sub">Dignidades elementales, tradición Golden Dawn</span></h3>';
+    html += '<p>En la Golden Dawn, dos cartas vecinas no suman sin más: según su elemento, se refuerzan, se acompañan o se apagan, como dos personas sentadas a la misma mesa. El fuego y el aire se avivan; el agua y la tierra se sostienen; el fuego con el agua se apagan, y el aire con la tierra se resecan. Esto es lo que pasa entre las tuyas, en el orden en que las elegiste:</p>';
+    for (var i = 0; i < 3; i++) {
+      var d = dignidad(cartas[i].elemento, cartas[i + 1].elemento);
+      html += '<p><strong>' + cartas[i].nombre + '</strong> (' + cartas[i].elemento + ', tu ' + POSICIONES[i].titulo.toLowerCase() + ') y <strong>' + cartas[i + 1].nombre + '</strong> (' + cartas[i + 1].elemento + ', tu ' + POSICIONES[i + 1].titulo.toLowerCase() + ') <strong>' + d.tipo + '</strong>: ' + d.texto + '.</p>';
+    }
+
+    var q = quintaesencia(cartas);
+    html += '<h3>Tu quintaesencia<span class="sec-sub">El acorde de cierre de tu momento</span></h3>';
+    html += '<p>La quintaesencia es una técnica tradicional de cierre: se suman los números de las cartas de la lectura y se reducen hasta llegar a un arcano mayor, que suena como el acorde final cuando las cuatro cartas se tocan juntas. No manda sobre las demás; las afina, como la nota de fondo de una canción. Nuestra convención, a la vista y sin trampas: los mayores cuentan por su número del mazo, las menores por su número, la Sota vale 11, el Caballero 12, la Reina 13 y el Rey 14.</p>';
+    html += '<div class="mapa-cuenta">Tu cuenta, paso a paso: ' + q.valores.join(' + ') + ' = <strong>' + q.suma + '</strong>' +
+      (q.pasos.length > 1 ? ', y reduciendo: ' + q.pasos.slice(1).join(' → ') : '') +
+      '. Tu quintaesencia es <strong>' + q.carta.nombre + '</strong>.</div>';
+    html += cartaImg(q.carta.archivo, q.carta.nombre, 'Tu quintaesencia · ' + q.carta.nombre + ' · toca para verla en grande');
+    var tQ = textoDe(q.carta);
+    if (tQ.escena) html += '<p>' + tQ.escena + '</p>';
+    html += '<p>Habla de ' + MAYOR_D[q.numero] + '. Si tu momento entero tuviera una sola nota de fondo, sería esta. Cuando dudes entre lo que te dijeron las cuatro cartas, vuelve a este acorde y pregúntate qué te pide en una sola frase.</p>';
+
+    var tension = cartas[0], ajuste = cartas[2], recurso = cartas[3];
+    html += '<h3>Tensión y recurso, en dos frases</h3>';
+    html += '<p><strong>Lo que aprieta:</strong> tu situación, <strong>' + tension.nombre + '</strong>. ' + textoDe(tension).sombra + '</p>';
+    html += '<p><strong>Lo que sostiene:</strong> tu recurso, <strong>' + recurso.nombre + '</strong>. ' + textoDe(recurso).luz + '</p>';
+    html += '<p class="mapa-pregunta">Tu retrato de hoy, en una frase: ' + (e.saludo ? esc(e.saludo) + ', ' : '') +
+      'con ' + TRAD_N[e.raiz.persNum] + ' por fuera y ' + TRAD_N[e.raiz.almaNum] + ' por dentro, bajo un cielo de ' + e.lunaHoy.carta.nombre +
+      ', hoy tu momento te pide ' + textoDe(ajuste).gesto.replace(/\.$/, '') + ', apoyándote en ' + recurso.nombre + '.</p>';
+    html += '<p><strong>Tu gesto para siete días:</strong> ' + mayus(textoDe(ajuste).gesto) + ' Repítelo en pequeño cada día, sin exigencia y sin convertirlo en otra obligación: los ajustes de verdad se hacen con la mano suave, como quien afina una cuerda poco a poco. Y recuerda lo que se dice en esta casa: no estás roto, solo necesitas un ajuste.</p>';
+    html += '<p><strong>Cuándo volver:</strong> el <strong>' + fechaBonita(e.vuelta) + '</strong>, cuando la Luna cambie de decanato y tu carta de hoy sea otra, o dentro de siete días para mirar qué ha movido tu gesto. Lo que antes llegue a tu corazón. El mapa seguirá aquí, en tu móvil, sin pedirte registro ni hacer ruido.</p>';
+    return html;
+  }
+
+  function htmlPorQue(e) {
+    var r = e.raiz;
+    var html = '<details><summary>Por qué sale esto · las cuentas y las correspondencias, a la vista</summary>';
+    html += '<p><strong>Tu raíz (cálculo + método moderno):</strong> cifras de tu fecha ' + r.cifras.join(' + ') + ' = ' + r.sumaBruta + ' → Personalidad ' + r.persNum + ' (' + TRAD_N[r.persNum] + '), Alma ' + r.almaNum + ' (' + TRAD_N[r.almaNum] + '). Constelación del ' + r.almaNum + ': ' + r.familia.map(function (n) { return TRAD_N[n]; }).join(', ') + '. Método de Mary K. Greer, tarot evolutivo, años ochenta. La numeración de la raíz es la tradicional de Tus cartas guía (VIII Justicia, XI Fuerza); la de mi mazo es VIII Fuerza, XI Justicia: es la misma carta con el número cruzado, y por eso las imágenes coinciden.</p>';
+    html += '<p><strong>Tu cielo (cálculo + tradición Golden Dawn):</strong> Sol de hoy en ' + e.solHoy.signo + ' ' + gradoTxt(e.solHoy.grado) + '°, decanato ' + e.solHoy.decanato + ', regente ' + e.solHoy.planeta + ' → ' + e.solHoy.carta.nombre + '. Luna de hoy en ' + e.lunaHoy.signo + ' ' + gradoTxt(e.lunaHoy.grado) + '°, decanato ' + e.lunaHoy.decanato + ', regente ' + e.lunaHoy.planeta + ' → ' + e.lunaHoy.carta.nombre + '. Las posiciones se calculan con el mismo motor sencillo de Tu cielo, en tu dispositivo; la correspondencia carta–decanato es la de la Golden Dawn.</p>';
+    if (e.natal) {
+      html += '<p><strong>Tu cielo natal:</strong> Sol en ' + e.natal.sol.signo + ' ' + gradoTxt(e.natal.sol.grado) + '° → ' + e.natal.sol.carta.nombre + '; Luna en ' + e.natal.luna.signo + ' ' + gradoTxt(e.natal.luna.grado) + '° → ' + e.natal.luna.carta.nombre + ('' + '; sin Ascendente, sin inventar ninguna ciudad') + '.</p>';
+    }
+    var q = quintaesencia(e.elegidas);
+    html += '<p><strong>Tu momento (interpretación):</strong> elegiste tú las cuatro cartas boca abajo entre las 78, una a una, y tu reacción y tu frase sobre cada imagen forman parte de la lectura. Las dignidades elementales y la quintaesencia (' + q.valores.join(' + ') + ' = ' + q.suma + ' → ' + q.carta.nombre + ') son técnicas tradicionales documentadas; los textos son interpretación en la voz del taller. Nada de esto predice tu futuro ni diagnostica tu salud.</p>';
+    html += '<p><strong>Privacidad:</strong> todo se ha calculado en tu móvil u ordenador. Tu fecha, tu hora, tu lugar, tu nombre, tu pregunta y tus frases no han salido de aquí ni se han guardado.</p>';
+    html += '</details>';
+    return html;
+  }
+
+  /* ---------- arranque y eventos ---------- */
+  function enlazarPaso1() {
+    var sig = $('mapa-ir-2'), atras = $('mapa-volver-form');
+    if (sig) sig.addEventListener('click', function () { mostrarPaso(htmlPaso2(estado)); enlazarPaso2(); });
+    if (atras) atras.addEventListener('click', function () {
+      $('mapa-resultado').style.display = 'none';
+      $('mapa-form').style.display = '';
+      $('mapa-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+  function enlazarPaso2() {
+    var sig = $('mapa-ir-3'), atras = $('mapa-volver-1');
+    if (sig) sig.addEventListener('click', function () { mostrarPaso(htmlPaso3a(estado)); enlazarPaso3a(); });
+    if (atras) atras.addEventListener('click', function () { mostrarPaso(htmlPaso1(estado)); enlazarPaso1(); });
+  }
+
+  function parseCoord(v) {
+    if (!v || !v.trim()) return null;
+    var n = parseFloat(v.trim().replace(',', '.'));
+    return isNaN(n) ? null : n;
+  }
+
+  function calcular() {
+    var err = $('mapa-err');
+    var fecha = $('mapa-fecha').value;
+    if (!fecha) { err.textContent = 'Pon tu fecha de nacimiento y el mapa hace el resto, paso a paso.'; return; }
+    var partes = fecha.split('-').map(Number);
+    var Y = partes[0], M = partes[1], D = partes[2];
+    var prueba = new Date(Y, M - 1, D);
+    if (prueba.getFullYear() !== Y || prueba.getMonth() !== M - 1 || prueba.getDate() !== D) {
+      err.textContent = 'Esa fecha no parece real. Revísala y prueba otra vez.'; return;
+    }
+    err.textContent = '';
+    var hoy = new Date();
+    var nombre = $('mapa-nombre').value.trim();
+    var apellidos = $('mapa-apellidos').value.trim();
+    var nombreCompleto = (nombre + ' ' + apellidos).trim();
+    var hora = $('mapa-hora').value;
+    var lugar = $('mapa-lugar').value.trim();
+
+    var jdHoy = julianDay(hoy.getUTCFullYear(), hoy.getUTCMonth() + 1, hoy.getUTCDate(),
+      hoy.getUTCHours() + hoy.getUTCMinutes() / 60 + hoy.getUTCSeconds() / 3600);
+    var dHoy = jdHoy - 2451543.5;
+    var solHoy = posicion(sunLongitude(dHoy));
+    var lunaHoy = posicion(moonLongitude(dHoy));
+    var fase = faseLunar(solHoy.lon, lunaHoy.lon);
+    var diaPersonal = reduceMaestro(sumaCifras(D) + sumaCifras(M) +
+      sumaCifras(hoy.getDate()) + sumaCifras(hoy.getMonth() + 1) + sumaCifras(hoy.getFullYear()));
+
+    var natal = null, transito = null;
+    if (hora) {
+      var hp = hora.split(':').map(Number);
+      var tz = -new Date(Y, M - 1, D, hp[0], hp[1]).getTimezoneOffset() / 60;
+      var aviso = 'Calculamos tu cielo natal con la hora de este dispositivo' + (lugar ? ', con ' + lugar + ' como referencia' : '') + '. Tu Sol es firme; tu Luna puede moverse unos grados si naciste en otra zona horaria. Te lo decimos claro para que sepas qué parte es exacta y qué parte es aproximada.';
+      var jdN = julianDay(Y, M, D, hp[0] + hp[1] / 60 - tz);
+      var dN = jdN - 2451543.5;
+      natal = { sol: posicion(sunLongitude(dN)), luna: posicion(moonLongitude(dN)), aviso: aviso };
+      var candidatos = [];
+      [['Sol', solHoy], ['Luna', lunaHoy]].forEach(function (h) {
+        [['Sol', natal.sol], ['Luna', natal.luna]].forEach(function (n) {
+          var asp = aspectoEntre(h[1].lon, n[1].lon, 7);
+          if (asp) candidatos.push({ cuerpoHoy: h[0], posHoy: h[1], cuerpoNatal: n[0], asp: asp });
+        });
+      });
+      candidatos.sort(function (a, b) { return a.asp.orbe - b.asp.orbe; });
+      transito = candidatos.length ? candidatos[0] : null;
+    }
+
+    var gradosFaltan = (Math.floor(lunaHoy.grado / 10) + 1) * 10 - lunaHoy.grado;
+    var vuelta = new Date(hoy.getTime() + Math.max(1, Math.round(gradosFaltan / 13.2)) * 86400000);
+
+    estado = {
+      hoy: hoy, D: D, M: M, Y: Y,
+      saludo: nombre ? nombre.split(/\s+/)[0] : '',
+      nombreCompleto: nombreCompleto,
+      vn: nombreCompleto ? vibracionNombre(nombreCompleto) : null,
+      raiz: calcularRaiz(D, M, Y, hoy),
+      signo: signoDeFecha(D, M),
+      solHoy: solHoy, lunaHoy: lunaHoy, fase: fase, diaPersonal: diaPersonal,
+      natal: natal, transito: transito, vuelta: vuelta,
+      llegas: 'nose', tema: 'nose', pregunta: null,
+      elegidas: [], reacciones: [null, null, null, null], frases: ['', '', '', ''],
+      orden: [], reaccionActual: 0
+    };
+
+    mostrarPaso(htmlPaso1(estado));
+    enlazarPaso1();
+  }
+
+  /* eventos delegados: dorsos, reacciones y lightbox */
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    var nodo = t;
+    while (nodo && nodo.getAttribute && !nodo.getAttribute('data-mapa-grande') &&
+           nodo.getAttribute('data-mapa-carta') === null && !nodo.getAttribute('data-mapa-reaccion')) {
+      nodo = nodo.parentNode;
+      if (nodo && nodo.id === 'lda-mapa-contenedor') { nodo = null; break; }
+    }
+    if (!nodo || !nodo.getAttribute) return;
+    t = nodo;
+    if (t.getAttribute('data-mapa-grande')) {
+      var fondo = document.createElement('div');
+      fondo.className = 'mapa-grande';
+      fondo.setAttribute('role', 'dialog');
+      fondo.setAttribute('aria-label', t.alt || 'Carta en grande');
+      var grande = document.createElement('img');
+      grande.src = t.src; grande.alt = t.alt || '';
+      fondo.appendChild(grande);
+      function cerrar() { document.removeEventListener('keydown', tecla); if (fondo.parentNode) fondo.parentNode.removeChild(fondo); }
+      function tecla(e) { if (e.key === 'Escape') cerrar(); }
+      fondo.addEventListener('click', cerrar);
+      document.addEventListener('keydown', tecla);
+      document.body.appendChild(fondo);
+      return;
+    }
+    if (!estado) return;
+    var idxCarta = t.getAttribute('data-mapa-carta');
+    if (idxCarta !== null && estado.elegidas.length < 4) {
+      var carta = estado.orden[Number(idxCarta)];
+      if (!carta || estado.elegidas.indexOf(carta) !== -1) return;
+      var idxPos = estado.elegidas.length;
+      estado.elegidas.push(carta);
+      t.classList.add('elegida');
+      t.disabled = true;
+      revelarCarta(carta, idxPos);
+      return;
+    }
+    var reaccion = t.getAttribute('data-mapa-reaccion');
+    if (reaccion) {
+      var partes = reaccion.split(':');
+      var idx = Number(partes[0]);
+      estado.reacciones[idx] = partes.slice(1).join(':');
+      var chips = document.querySelectorAll('[data-mapa-reaccion]');
+      chips.forEach(function (chip) {
+        chip.classList.toggle('activo', chip.getAttribute('data-mapa-reaccion') === reaccion);
+      });
+      var errR = $('mapa-err-reaccion');
+      if (errR) errR.textContent = '';
+    }
+  });
+
+  $('mapa-btn').addEventListener('click', calcular);
+  $('mapa-fecha').addEventListener('keydown', function (e) { if (e.key === 'Enter') calcular(); });
+
+  var raizEl = $('lda-mapa-contenedor');
+  ['copy', 'cut', 'contextmenu', 'dragstart'].forEach(function (ev) {
+    raizEl.addEventListener(ev, function (e) {
+      var t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) return;
+      e.preventDefault();
+    });
+  });
+
+  /* funciones puras expuestas solo para poder probar la demo */
+  window.MapaCartas = { MAZO: MAZO, TEXTOS: TEXTOS, calcularRaiz: calcularRaiz, posicion: posicion,
+    quintaesencia: quintaesencia, dignidad: dignidad, textoDe: textoDe, dorsoSVG: dorsoSVG,
+    reformular: reformular, sunLongitude: sunLongitude, moonLongitude: moonLongitude,
+    julianDay: julianDay, ascendantLon: ascendantLon, signoDeFecha: signoDeFecha };
+})();
+</script>
