@@ -476,6 +476,8 @@
     var html = '';
     html += '<h2>Tus cartas guía<span class="sec-sub">El mazo del taller, leído con calma</span></h2>';
     html += '<div class="indice"><span>Personalidad</span><span>Alma</span><span>Constelación</span><span>Carta del signo</span>' + (nombreCompleto ? '<span>Tu nombre</span>' : '') + '<span>Tres años</span></div>';
+    html += '<h3>De dónde vienen tus cartas</h3>';
+    html += '<p>En sencillo: no es una tirada y nadie ha barajado nada. Tus cartas salen de una cuenta con tu fecha de nacimiento, sumando sus cifras, como se hace en numerología. El número que sale señala un arcano mayor, y ese arcano es tu carta. Por eso son siempre las mismas y por eso no predicen nada: son un espejo de cómo eres, no un aviso de lo que va a pasar.</p>';
     html += '<p>' + quien + 'imagina que entras en el taller y sobre la mesa de trabajo hay cinco cartas puestas boca arriba, esperándote. No las ha sacado nadie al azar y no predicen nada: salen de tu fecha de nacimiento, como sale tu Camino de Vida, y te acompañan siempre. Son espejos. Cada una te mira desde un ángulo distinto de la misma persona, y juntas cuentan una historia que ya conoces, aunque quizá nunca la habías visto ordenada así.</p>';
     html += '<p>Y te lo digo con honestidad, como todo en esta casa: este método es moderno. Lo popularizó Mary K. Greer dentro del tarot evolutivo, publicado desde los años ochenta, uniendo numerología y arcanos mayores. No es sabiduría milenaria ni falta que hace. La cuenta pone el esqueleto; las cartas y la voz son del taller. En el tarot evolutivo se lee así: la carta señala, quien camina eres tú.</p>';
 
@@ -572,8 +574,8 @@
     });
     html += '<p><strong>La historia de tus tres años:</strong> ' + anios[0].y + ' te pide ' + anios[0].arc.d + '; ' + anios[1].y + ' te pide ' + anios[1].arc.d + '; y ' + anios[2].y + ' te pide ' + anios[2].arc.d + '. No son tres años sueltos, es un ciclo que respira: lo que siembras en el primero lo practicas en el segundo y lo recoges en el tercero.</p>';
 
-    html += '<h2>Tu retrato en una frase<span class="sec-sub">Y un gesto para cerrar</span></h2>';
-    html += '<p>' + quien + 'tu retrato queda así: por fuera, <strong>' + pers.n + '</strong>; por dentro, <strong>' + alma.n + '</strong>' +
+    html += '<h2>En resumen<span class="sec-sub">Tus cartas, juntas en una frase</span></h2>';
+    html += '<p>' + quien + 'si juntas todas tus cartas, el resumen queda así: por fuera, <strong>' + pers.n + '</strong>; por dentro, <strong>' + alma.n + '</strong>' +
       (ocultos.length ? '; tu maestra escondida, <strong>' + ocultos.map(function (n) { return ARCANOS[n].n; }).join(' y ') + '</strong>' : '') +
       '; tu signo te presta <strong>' + signoArc.n + '</strong>, y este año caminas con <strong>' + anios[0].arc.n + '</strong>. Cinco espejos, una sola persona. Ninguna carta te encierra ni te sentencia: te señalan por dónde respiras mejor.</p>';
     html += '<p>Porque no estás roto, solo necesitas un ajuste. Y a veces el ajuste empieza por mirarte en el espejo correcto.</p>';
