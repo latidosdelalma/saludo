@@ -1,4 +1,3 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tus cartas guía · prueba</title></head><body style="margin:0;background:#f3ead9;padding:16px;">
 <style>
   #lda-cartas-contenedor {
     --papel: #FFFDF9;
@@ -313,7 +312,7 @@
     <div style="text-align:center;margin-top:26px">
       <button type="button" class="lda-btn" id="c-btn">Descubrir mis cartas</button>
     </div>
-      <div class="lda-foot">Creado con calma para <a href="https://apps.latidosdelalma.com" target="_blank" rel="noopener">apps.latidosdelalma.com</a> · Latidos del Alma</div>
+      <div class="lda-hint" style="text-align:center;margin-top:30px">Privacidad: todo se calcula en tu propio móvil u ordenador. Tu fecha y tu nombre no salen de aquí ni se guardan en ningún servidor.</div>
   </form>
 
   <div id="c-resultado"></div>
@@ -383,7 +382,7 @@
       consonantes: reduceMaestro(consonantes), consonantesBruto: consonantes, detalle: detalle.join(' · ') };
   }
   function separadorHTML(num) {
-    return '<div class="separador-carta" aria-hidden="true"><img src="../arcanos/finales/' + IMG[num] + '" alt="" loading="eager" title="Toca para verla en grande" onclick="ldaCartaGrande(this)"></div>';
+    return '<div class="separador-carta" aria-hidden="true"><img src="https://latidosdelalma.github.io/saludo/' + IMG[num] + '" alt="" loading="eager" title="Toca para verla en grande" onclick="ldaCartaGrande(this)"></div>';
   }
 
   if (!window.ldaCartaGrande) {
@@ -405,7 +404,7 @@
 
   function cartaHTML(num, pie) {
     var arc = ARCANOS[num];
-    return '<div class="carta-grande"><img src="../arcanos/finales/' + IMG[num] + '" alt="' + esc(arc.n) + '" loading="eager" title="Toca para verla en grande" onclick="ldaCartaGrande(this)">' +
+    return '<div class="carta-grande"><img src="https://latidosdelalma.github.io/saludo/' + IMG[num] + '" alt="' + esc(arc.n) + '" loading="eager" title="Toca para verla en grande" onclick="ldaCartaGrande(this)">' +
       (pie ? '<div class="pie">' + pie + '</div>' : '') + '</div>';
   }
 
@@ -622,5 +621,3 @@
   });
 })();
 </script>
-
-</body></html>
