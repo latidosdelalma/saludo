@@ -1,0 +1,821 @@
+<!-- Tu animal · El animal que camina contigo · fragmento para GitHub/Carrd · IDs con prefijo animal- · flujo guiado en 5 pasos -->
+<style>
+  #lda-animal-contenedor{--borde:#E5DACB;--oro:rgba(176,141,87,.55);--tinta:#4A3B34;color:var(--tinta);background:transparent;width:100%;max-width:100%;margin:0 auto;box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  #lda-animal-contenedor input,#lda-animal-contenedor textarea,#lda-animal-contenedor select{-webkit-user-select:text;user-select:text}
+  #lda-animal-app{width:100%;max-width:760px;margin:0 auto;padding:8px 0 22px;background:transparent;font-family:Georgia,"Times New Roman",serif;color:#4A3B34;line-height:1.8;box-sizing:border-box;text-align:left}
+  #lda-animal-app *,#lda-animal-app *::before,#lda-animal-app *::after{box-sizing:border-box}
+  #lda-animal-app .animal-card{background:#FFFBF4;border:1px solid rgba(176,141,87,.48);border-radius:10px;padding:30px 28px 32px;box-shadow:0 2px 12px rgba(59,36,22,.04)}
+  #lda-animal-app label{display:block;margin:18px 0 7px;color:#3B2416;font-size:15px}
+  #lda-animal-app label:first-of-type{margin-top:0}
+  #lda-animal-app label .opt{color:#6B574C;font-size:13px}
+  #lda-animal-app input,#lda-animal-app select,#lda-animal-app textarea{width:100%;padding:13px 16px;border:1px solid var(--oro);border-radius:6px;background:#fff;color:#3B2416;font-family:Georgia,serif;font-size:15.5px}
+  #lda-animal-app input:focus,#lda-animal-app select:focus,#lda-animal-app textarea:focus{outline:none;border-color:#7B1E2B;box-shadow:0 0 0 2px rgba(123,30,43,.12)}
+  #lda-animal-app .animal-hint{font-size:13px;color:#6B574C;margin-top:7px;line-height:1.5}
+  #lda-animal-app .animal-btn{display:inline-block;background:#7B1E2B;color:#FAF4EF;border:0;border-radius:999px;padding:14px 36px;font-family:Georgia,serif;font-size:15.5px;cursor:pointer;text-decoration:none;margin:4px;transition:background .2s ease,transform .15s ease}
+  #lda-animal-app .animal-btn:hover{background:#631621;transform:translateY(-1px)}
+  #lda-animal-app .animal-btn-sec{display:inline-block;background:transparent;color:#7B1E2B;border:1px solid #7B1E2B;border-radius:999px;padding:9px 22px;font-family:Georgia,serif;font-size:13.5px;cursor:pointer;text-decoration:none;margin:6px 5px 0}
+  #lda-animal-app .animal-btn-sec:hover{background:rgba(123,30,43,.08)}
+  #lda-animal-app .animal-err{color:#7B1E2B;font-size:13.5px;margin-top:10px;text-align:center;min-height:1em}
+  #lda-animal-app .animal-privacidad{text-align:center;margin-top:30px;font-size:13px;color:#6B574C;line-height:1.6}
+  #lda-animal-app h2{color:#7B1E2B;font-style:italic;font-weight:normal;font-size:23px;margin:6px 0 14px;padding-bottom:6px;border-bottom:1px solid rgba(176,141,87,.42);line-height:1.3}
+  #lda-animal-app h3{color:#8E4A45;font-weight:normal;font-size:17.5px;margin:26px 0 8px;line-height:1.35}
+  #lda-animal-app p{margin:0 0 15px;font-size:15.5px;line-height:1.85;text-align:justify}
+  #lda-animal-app .sec-sub{display:block;font-style:normal;font-size:13px;color:#6B574C;margin-top:3px}
+  #lda-animal-app .animal-etiqueta{display:inline-block;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:#7B1E2B;border:1px solid rgba(123,30,43,.35);border-radius:999px;padding:2px 10px;margin:0 4px 10px 0;background:#fff}
+  /* progreso */
+  #lda-animal-app .animal-progreso{position:sticky;top:0;z-index:20;background:#FFFBF4;padding:12px 2px 10px;margin:-6px 0 18px;border-bottom:1px solid rgba(176,141,87,.4)}
+  #lda-animal-app .animal-progreso .txt{font-size:13.5px;color:#7B1E2B;font-style:italic;text-align:center;margin-bottom:8px}
+  #lda-animal-app .animal-barra{height:5px;border-radius:99px;background:rgba(176,141,87,.25);overflow:hidden}
+  #lda-animal-app .animal-barra i{display:block;height:100%;background:linear-gradient(90deg,#B08D57,#7B1E2B);border-radius:99px;transition:width .45s ease}
+  #lda-animal-app .animal-paradas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+  #lda-animal-app .animal-paradas span{font-size:11.5px;text-align:center;color:#9A8578;padding:3px 2px;border-radius:99px}
+  #lda-animal-app .animal-paradas span.activa{color:#7B1E2B;background:rgba(123,30,43,.09);font-weight:bold}
+  #lda-animal-app .animal-paradas span.hecha{color:#6B574C}
+  /* portada: 4 paradas */
+  #lda-animal-app .animal-ruta{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:16px 0 20px}
+  #lda-animal-app .animal-parada{border:1px solid rgba(176,141,87,.45);border-radius:8px;padding:14px 15px;background:#fff}
+  #lda-animal-app .animal-parada b{display:block;color:#7B1E2B;font-weight:normal;font-style:italic;font-size:16px;margin-bottom:4px}
+  #lda-animal-app .animal-parada span{font-size:14px;line-height:1.6;color:#5A463B;display:block}
+  #lda-animal-app .animal-carta{text-align:center;margin:18px 0 20px}
+  #lda-animal-app .animal-carta img{display:block;width:min(320px,82%);height:auto;margin:0 auto;border:2px solid #c9a227;border-radius:10px;box-shadow:0 4px 14px rgba(59,36,22,.18);cursor:zoom-in}
+  #lda-animal-app .animal-carta .pie{font-size:12.5px;color:#7A655A;font-style:italic;margin-top:8px}
+  #lda-animal-app .animal-fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin:16px 0 18px}
+  #lda-animal-app .animal-fila .animal-carta{margin:0}
+  #lda-animal-app .animal-fila .animal-carta img{width:min(220px,100%)}
+  #lda-animal-app .animal-cuenta{background:rgba(176,141,87,.09);border-radius:6px;padding:13px 16px;margin:14px 0 18px;font-size:14.5px;color:#5A463B;border-left:2px solid rgba(176,141,87,.55);line-height:1.7;text-align:left}
+  #lda-animal-app .animal-dos{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:16px 0 18px}
+  #lda-animal-app .animal-caja{border:1px solid rgba(176,141,87,.45);border-radius:6px;padding:13px 14px;background:#fff;font-size:14.5px;line-height:1.7}
+  #lda-animal-app .animal-caja strong{display:block;color:#7B1E2B;font-weight:normal;font-style:italic;font-size:15.5px;margin-bottom:5px}
+  #lda-animal-app .animal-pregunta{margin:24px 0 12px;padding:12px 0 12px 16px;border-left:3px solid #7B1E2B;font-style:italic;color:#3B2416;font-size:16.5px;line-height:1.68;text-align:left}
+  #lda-animal-app details{border:1px solid rgba(176,141,87,.45);border-radius:6px;padding:12px 16px;margin:18px 0;background:rgba(250,244,232,.5);font-size:14.5px;line-height:1.7}
+  #lda-animal-app summary{cursor:pointer;color:#7B1E2B;font-style:italic}
+  /* mazo y dorso del taller */
+  #lda-animal-app .animal-mazo{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:9px;margin:16px 0}
+  #lda-animal-app .animal-dorso{aspect-ratio:2/3;border:0;border-radius:8px;background:none;cursor:pointer;padding:0;position:relative;transition:transform .15s ease,opacity .2s ease;filter:drop-shadow(0 2px 5px rgba(59,36,22,.25))}
+  #lda-animal-app .animal-dorso img{display:block;width:100%;height:100%;object-fit:cover;border-radius:8px}
+  #lda-animal-app .animal-dorso:hover{transform:translateY(-4px)}
+  #lda-animal-app .animal-dorso:focus-visible{outline:2px solid #7B1E2B;outline-offset:2px}
+  #lda-animal-app .animal-dorso.elegida{opacity:.28;pointer-events:none;transform:none}
+  #lda-animal-app .animal-dorso.elegida::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7B1E2B;font-size:26px;font-weight:bold;text-shadow:0 0 6px #FFFBF4}
+  #lda-animal-app .animal-revelada{border:1px solid rgba(176,141,87,.55);border-radius:10px;background:#fff;padding:20px 18px 8px;margin:18px 0;text-align:center;animation:animalEntra .45s ease}
+  @keyframes animalEntra{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+  #lda-animal-app .animal-revelada .pos{color:#7B1E2B;font-style:italic;font-size:17px}
+  #lda-animal-app .animal-contador{text-align:center;font-size:15px;color:#3B2416;background:rgba(250,244,232,.8);border:1px solid rgba(176,141,87,.45);border-radius:8px;padding:11px 14px;margin:14px 0}
+  #lda-animal-app .animal-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;justify-content:center}
+  #lda-animal-app .animal-chip{border:1px solid rgba(123,30,43,.4);background:#fff;color:#7B1E2B;border-radius:999px;padding:9px 18px;font-family:Georgia,serif;font-size:14.5px;cursor:pointer}
+  #lda-animal-app .animal-chip.activo{background:#7B1E2B;color:#FAF4EF}
+  #lda-animal-app .animal-nav{text-align:center;margin-top:34px;padding-top:24px;border-top:1px solid rgba(176,141,87,.45)}
+  #lda-animal-app .animal-nav .atras{display:block;margin-top:10px}
+  #lda-animal-app .animal-cta{text-align:center;margin-top:34px;padding-top:26px;border-top:1px solid rgba(176,141,87,.45)}
+  #lda-animal-app .animal-cta p{text-align:center}
+  #lda-animal-app .animal-limite{border-left:3px solid #B08D57;padding:12px 16px;margin:26px 0 6px;background:rgba(250,244,232,.65);border-radius:0 6px 6px 0;font-size:15px}
+  #lda-animal-app .animal-foot{text-align:center;margin-top:20px;font-size:12.5px;color:#7A655A;font-style:italic}
+  #lda-animal-app .animal-foot a{color:#7B1E2B;text-decoration:none;border-bottom:1px dotted #7B1E2B}
+  .animal-grande{position:fixed;inset:0;z-index:99999;background:rgba(30,18,10,.88);display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+  .animal-grande img{max-width:min(92vw,520px);max-height:92vh;border-radius:14px;border:2px solid #c9a227;box-shadow:0 18px 60px rgba(0,0,0,.55)}
+  @media(max-width:560px){#lda-animal-app .animal-card{padding:20px 16px}#lda-animal-app .animal-dos,#lda-animal-app .animal-ruta{grid-template-columns:1fr}#lda-animal-app .animal-mazo{grid-template-columns:repeat(auto-fill,minmax(50px,1fr))}}
+
+  #lda-animal-app .animal-rueda{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:16px 0 18px}
+  #lda-animal-app .animal-dir{border:1px solid rgba(176,141,87,.45);border-radius:8px;padding:14px 15px;background:#fff}
+  #lda-animal-app .animal-dir b{display:block;color:#7B1E2B;font-weight:normal;font-style:italic;font-size:16px;margin-bottom:4px}
+  #lda-animal-app .animal-dir span{font-size:14px;line-height:1.6;color:#5A463B;display:block}
+  #lda-animal-app .animal-dir.activa{border-color:#7B1E2B;background:rgba(123,30,43,.06);box-shadow:0 2px 10px rgba(123,30,43,.10)}
+  #lda-animal-app .animal-grande-nombre{text-align:center;font-size:30px;color:#7B1E2B;font-style:italic;margin:10px 0 2px;line-height:1.25}
+  #lda-animal-app .animal-grande-sub{text-align:center;color:#6B574C;font-size:14px;margin-bottom:14px}
+  #lda-animal-app .animal-puerta{border-top:2px solid rgba(176,141,87,.65);border-bottom:1px solid rgba(176,141,87,.45);padding:18px 4px 6px;margin:0 0 20px}
+  #lda-animal-app .animal-puerta .animal-puerta-titulo{text-align:center;color:#7B1E2B;font-style:italic;font-size:19px;margin:0 0 12px}
+  #lda-animal-app .animal-tambor-pieza{text-align:center;border:1px solid rgba(176,141,87,.55);border-radius:14px;padding:16px 16px 18px;margin:18px 0;background:rgba(250,244,232,.65)}
+  #lda-animal-app .animal-tambor-pieza .animal-tambor-titulo{color:#7B1E2B;font-style:italic;font-size:18px;margin:0 0 8px}
+  #lda-animal-app .animal-tambor-pieza p{margin:0 0 14px}
+  #lda-animal-app .animal-voz-pieza{text-align:center;border:1px solid rgba(176,141,87,.55);border-radius:14px;padding:16px 16px 18px;margin:18px 0;background:rgba(250,244,232,.65)}
+  #lda-animal-app .animal-voz-pieza .animal-voz-titulo{color:#7B1E2B;font-style:italic;font-size:18px;margin:0 0 8px}
+  #lda-animal-app .animal-voz-pieza p{margin:0 0 14px}
+  #lda-animal-app .animal-voz-botones{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  #lda-animal-app .animal-voz-botones button{margin:0}
+  #lda-animal-app .animal-voz-botones button:disabled{opacity:.45;cursor:default}
+  #lda-animal-app .animal-voz-estado{font-style:italic;color:#7A655A;font-size:14px;margin:12px 0 0!important}
+  @media(max-width:560px){#lda-animal-app .animal-rueda{grid-template-columns:1fr}}
+  @media print{#lda-animal-app .animal-cta,#lda-animal-app .animal-nav,#lda-animal-app .animal-progreso{display:none!important}}
+</style>
+
+<div id="lda-animal-contenedor">
+<div id="lda-animal-app">
+  <form id="animal-form" class="animal-card" autocomplete="off" onsubmit="return false">
+    <div class="animal-puerta">
+      <p class="animal-puerta-titulo">La puerta del bosque</p>
+      <p>Antes de entrar, déjame contarte en sencillo qué es para mí el chamanismo, porque esta herramienta nace de ahí. Para mí no es un disfraz ni una moda: es una forma antigua y humilde de escuchar. Escuchar la tierra, escuchar a los animales, escuchar lo que no se ve pero se siente en el pecho, y trabajar en compañía de esos aliados que caminan con nosotros aunque no siempre los veamos.</p>
+      <p>Una de mis herramientas es <strong>Ama Deus</strong>, una sanación chamánica que viene de los guaraníes del Amazonas y que trabaja con el amor de Dios a través del corazón. Te lo nombro para que sepas de qué mesa sale esta herramienta, no para enseñarte su cocina: sus símbolos y su forma interna son de tradición oral y se guardan con respeto, como se guarda lo sagrado. Aquí no vas a encontrar ceremonias cerradas de ningún pueblo disfrazadas de mías.</p>
+      <p>Lo que sí te abro es la puerta en pequeño: conocer al animal que camina contigo, mirar tu rueda de hoy y hacer un viaje guiado de dos minutos a encontrártelo. Y como en todo el taller, en cada parada te diré en qué se apoya lo que ves: qué se <strong>calcula</strong>, qué es <strong>tradición moderna</strong> y qué es <strong>interpretación</strong> mía. Sin humo, sin teatro y sin prisa. Entra cuando quieras; el bosque no empuja a nadie.</p>
+    </div>
+    <p>En mi taller hay una puerta que da al bosque. Por ella entra mi lado chamánico, el que trabaja con la tierra, con los animales y con lo que no se ve pero se siente en el pecho. Esta herramienta es esa puerta en pequeño: no adivina tu futuro ni te diagnostica nada, te ayuda a conocer al animal que camina contigo y a escucharlo con calma.</p>
+    <div class="animal-ruta">
+      <div class="animal-parada"><b>1 · Tu animal</b><span>El animal de poder que te corresponde por tu fecha, con su dirección, su estación y su medicina.</span></div>
+      <div class="animal-parada"><b>2 · Tu cruce</b><span>Cómo se lleva tu elemento con el de tu animal, y qué carta de mi mazo lo guarda.</span></div>
+      <div class="animal-parada"><b>3 · Tu rueda de hoy</b><span>Las cuatro direcciones —cuerpo, mente, emoción y espíritu— y cuál te pide atención ahora.</span></div>
+      <div class="animal-parada"><b>4 · El viaje</b><span>Dos minutos de viaje guiado a encontrarte con tu animal, con tambor si lo quieres.</span></div>
+      <div class="animal-parada"><b>5 · La síntesis</b><span>Un gesto para siete días, una ofrenda de gratitud en sencillo y el porqué de todo.</span></div>
+    </div>
+    <p>En cada parada te digo en qué se apoya lo que ves: qué se <strong>calcula</strong>, qué es <strong>tradición moderna</strong> y qué es <strong>interpretación</strong> del taller. Así nadie te vende humo, ni siquiera yo. Solo necesito <strong>tu fecha de nacimiento</strong>; lo demás es opcional y, si lo dejas en blanco, nadie te bloquea la puerta.</p>
+
+    <label for="animal-fecha">Tu fecha de nacimiento</label>
+    <input id="animal-fecha" type="date" autocomplete="off">
+    <div class="animal-hint">Día, mes y año. Es el único dato obligatorio: con esto salen tu animal, tu dirección y tu carta.</div>
+
+    <label for="animal-nombre">Tu nombre <span class="opt">(opcional)</span></label>
+    <input id="animal-nombre" type="text" autocomplete="given-name" placeholder="Ej. Ana">
+    <div class="animal-hint">Solo para saludarte por tu nombre en el recorrido. Si lo dejas en blanco, no pasa nada.</div>
+
+    <label>¿Cómo llegas hoy? <span class="opt">(opcional)</span></label>
+    <div class="animal-chips" id="animal-llegas" role="group" aria-label="Cómo llegas hoy"></div>
+    <div class="animal-hint">Marca lo primero que te salga. Sirve para mirar tu rueda de hoy; si no marcas nada, la miramos en general.</div>
+
+    <label>¿Qué tema traes? <span class="opt">(opcional)</span></label>
+    <div class="animal-chips" id="animal-tema" role="group" aria-label="Qué tema traes"></div>
+    <div class="animal-hint">El asunto que te ronda. Ayuda a elegir tu animal del momento y tu gesto; si lo dejas sin marcar, tampoco pasa nada.</div>
+
+    <label for="animal-mensajero">¿Qué animal se te aparece últimamente? <span class="opt">(opcional)</span></label>
+    <input id="animal-mensajero" type="text" autocomplete="off" placeholder="Ej. un cuervo en el camino, mariposas, un perro que te sigue">
+    <div class="animal-hint">En la calle, en sueños o en imágenes que se repiten. Si lo escribes, lo leemos como mensajero. Si no se te aparece ninguno, déjalo en blanco.</div>
+
+    <label for="animal-miedo">¿Qué animal te da miedo o rechazo? <span class="opt">(opcional)</span></label>
+    <input id="animal-miedo" type="text" autocomplete="off" placeholder="Ej. las arañas, las serpientes, los murciélagos">
+    <div class="animal-hint">Sin vergüenza: ahí suele esconderse una parte tuya que pide cuidado. Si ninguno te da miedo, déjalo en blanco.</div>
+
+    <div id="animal-err" class="animal-err" role="alert"></div>
+    <div style="text-align:center;margin-top:26px">
+      <button type="button" class="animal-btn" id="animal-btn">Conocer a mi animal</button>
+    </div>
+    <div class="animal-privacidad">Tu privacidad, en sencillo: todo se calcula en tu propio móvil u ordenador, como una calculadora. Tus datos no viajan a ningún servidor, no se guardan en ningún sitio y nadie los ve. Ni siquiera yo. Al cerrar la página, desaparecen.</div>
+  </form>
+
+  <div id="animal-resultado" class="animal-card" style="display:none"></div>
+</div>
+</div>
+
+<script>
+(function () {
+  var BASE = 'https://latidosdelalma.github.io/saludo/';
+
+  /* Rueda moderna de 12 animales (Sun Bear, años setenta): síntesis moderna
+     inspirada en enseñanzas nativas norteamericanas y en la astrología.
+     Se presenta como lo que es: tradición moderna, no sabiduría milenaria. */
+  var ANIMALES = [
+    { nombre:'el Ganso', corto:'Ganso', desde:[12,22], hasta:[1,19], fechas:'del 22 de diciembre al 19 de enero', direccion:'Norte', estacion:'invierno', elemento:'Tierra',
+      medicina:'la lealtad tranquila y el rumbo compartido: el ganso vuela en grupo, se turna para abrir el aire y no abandona al que cae',
+      luz:'Sabes sostener a los tuyos y dejarte sostener. Tu fuerza no hace ruido: es constancia, memoria de la ruta y palabra que se cumple aunque haga frío.',
+      sombra:'Cargar con todo el grupo por lealtad y no pedir relevo nunca. El ganso que no se turna se agota en silencio.',
+      aparece:'cuando un vínculo importante te pide presencia de verdad, o cuando toca migrar: cambiar de lugar, de trabajo o de etapa sin perder el norte',
+      gesto:'llama o escribe a una persona de tu bandada y dile, en sencillo, que cuentas con ella y que puede contar contigo' },
+    { nombre:'la Nutria', corto:'Nutria', desde:[1,20], hasta:[2,18], fechas:'del 20 de enero al 18 de febrero', direccion:'Norte', estacion:'invierno', elemento:'Aire',
+      medicina:'el juego serio y la curiosidad que no se rinde: la nutria se desliza, prueba, se ríe del hielo y encuentra salida donde otros ven muro',
+      luz:'Tienes una mente viva y un corazón que no se endurece. Donde otros ven un problema cerrado, tú ves una rendija por donde colarte jugando.',
+      sombra:'Escaparte por el juego cuando algo duele de verdad, y no quedarte nunca a mirar lo importante.',
+      aparece:'cuando la vida se te ha puesto demasiado seria y necesitas recordar que también viniste a disfrutar y a inventar',
+      gesto:'regálate veinte minutos de juego sin utilidad ninguna: bailar en la cocina, dibujar mal, reírte sin motivo' },
+    { nombre:'el Puma', corto:'Puma', desde:[2,19], hasta:[3,20], fechas:'del 19 de febrero al 20 de marzo', direccion:'Norte', estacion:'invierno', elemento:'Agua',
+      medicina:'la fuerza silenciosa y el liderazgo sin teatro: el puma no ruge para impresionar, espera, mira y actúa una sola vez, bien',
+      luz:'Llevas una autoridad natural que no necesita gritar. Sabes esperar tu momento y, cuando decides, decides entero.',
+      sombra:'Aislarte demasiado y convertir la independencia en soledad. Hasta el puma vuelve a su territorio a descansar.',
+      aparece:'cuando toca poner un límite claro o dar un paso que llevas tiempo preparando en silencio',
+      gesto:'elige una sola cosa pendiente y hazla hoy, sin anunciarla a nadie, como quien pisa suave y llega' },
+    { nombre:'el Halcón rojo', corto:'Halcón rojo', desde:[3,21], hasta:[4,19], fechas:'del 21 de marzo al 19 de abril', direccion:'Este', estacion:'primavera', elemento:'Fuego',
+      medicina:'la visión alta y el comienzo valiente: el halcón sube, mira el territorio entero y baja directo a por lo que importa',
+      luz:'Ves lejos y te atreves a empezar. Tu energía abre caminos: donde tú pones el ojo, algo se mueve.',
+      sombra:'Impaciencia y picotazos: querer cazarlo todo ya y enfadarte con quien va a otro ritmo.',
+      aparece:'cuando necesitas perspectiva antes de decidir, o cuando un comienzo nuevo te está llamando por tu nombre',
+      gesto:'sube a un lugar alto o sal a un espacio abierto, mira lejos unos minutos y nombra en voz alta tu siguiente paso' },
+    { nombre:'el Castor', corto:'Castor', desde:[4,20], hasta:[5,20], fechas:'del 20 de abril al 20 de mayo', direccion:'Este', estacion:'primavera', elemento:'Tierra',
+      medicina:'el oficio paciente y la casa bien hecha: el castor construye con lo que hay, repara cada día y crea refugio para muchos',
+      luz:'Eres de construir de verdad: paso a paso, con las manos, sin humo. Lo que levantas dura y da cobijo a otros.',
+      sombra:'Trabajar sin parar y convertir la presa en cárcel: que la obra te coma la vida que debía proteger.',
+      aparece:'cuando tu casa, tu trabajo o tu cuerpo piden orden y reparación, o cuando un proyecto necesita constancia y no ideas',
+      gesto:'repara u ordena una sola cosa pequeña de tu casa y déjala terminada hoy, como quien cierra una grieta de la presa' },
+    { nombre:'el Ciervo', corto:'Ciervo', desde:[5,21], hasta:[6,20], fechas:'del 21 de mayo al 20 de junio', direccion:'Este', estacion:'primavera', elemento:'Aire',
+      medicina:'la ternura atenta y la escucha fina: el ciervo oye el bosque entero y se acerca sin hacer daño, con el corazón por delante',
+      luz:'Tu sensibilidad es un instrumento de precisión: notas lo que otros no ven y sabes acercarte a las personas sin invadirlas.',
+      sombra:'Asustarte con cualquier ruido y huir antes de comprobar si había peligro, o complacer para que nadie se enfade.',
+      aparece:'cuando un vínculo pide suavidad en vez de fuerza, o cuando necesitas escuchar tu propio cuerpo antes que al ruido de fuera',
+      gesto:'escucha a una persona hoy sin interrumpir ni aconsejar: solo presencia, como el ciervo en el claro' },
+    { nombre:'el Pájaro carpintero', corto:'Pájaro carpintero', desde:[6,21], hasta:[7,21], fechas:'del 21 de junio al 21 de julio', direccion:'Sur', estacion:'verano', elemento:'Agua',
+      medicina:'el ritmo que abre y el hogar en el corazón del árbol: golpea, escucha lo que suena hueco y hace casa donde parecía que no había sitio',
+      luz:'Tienes ritmo propio y talento para hacer hogar: sabes dónde golpear, cuándo parar y cómo convertir un rincón en refugio.',
+      sombra:'Golpear siempre el mismo tronco: insistir en lo que ya no da, por costumbre o por miedo a buscar otro árbol.',
+      aparece:'cuando tu casa o tu familia piden atención, o cuando un tema se repite y hay que escuchar qué suena hueco por dentro',
+      gesto:'pon ritmo a tu día con algo sencillo y repetido —una canción, un paseo, un té a la misma hora— y cúmplelo hoy' },
+    { nombre:'el Esturión', corto:'Esturión', desde:[7,22], hasta:[8,21], fechas:'del 22 de julio al 21 de agosto', direccion:'Sur', estacion:'verano', elemento:'Fuego',
+      medicina:'la profundidad antigua y la generosidad del río: el esturión vive en lo hondo, guarda memoria de siglos y da sin hacer espectáculo',
+      luz:'Llevas una dignidad serena y un corazón generoso. Tu presencia calienta: la gente se siente a salvo cerca de ti.',
+      sombra:'Orgullo herido y necesidad de reconocimiento: dar mucho y resentirte en silencio si nadie lo ve.',
+      aparece:'cuando toca dar desde el corazón sin esperar aplauso, o cuando tu historia familiar pide ser honrada',
+      gesto:'haz hoy un gesto generoso que nadie vaya a aplaudir, y guárdalo para ti como un tesoro del río' },
+    { nombre:'el Oso pardo', corto:'Oso pardo', desde:[8,22], hasta:[9,21], fechas:'del 22 de agosto al 21 de septiembre', direccion:'Oeste', estacion:'otoño', elemento:'Tierra',
+      medicina:'la introspección que cura y la fuerza que sabe invernar: el oso se retira a su cueva, sueña, y sale en primavera con las respuestas',
+      luz:'Sabes retirarte a pensar y volver con criterio. Tu fuerza es de raíz: ordenas, cuidas el detalle y proteges lo tuyo.',
+      sombra:'Encerrarte demasiado en la cueva y rumiar solo, o exigirte perfección hasta no disfrutar de nada.',
+      aparece:'cuando necesitas silencio y orden interior antes de seguir, o cuando tu cuerpo te pide descanso de verdad',
+      gesto:'regálate una hora de cueva: sin pantallas ni visitas, solo tú, un cuaderno y lo que salga' },
+    { nombre:'el Cuervo', corto:'Cuervo', desde:[9,22], hasta:[10,22], fechas:'del 22 de septiembre al 22 de octubre', direccion:'Oeste', estacion:'otoño', elemento:'Aire',
+      medicina:'la magia cotidiana y el equilibrio entre mundos: el cuervo cruza del bosque al pueblo, trae mensajes y se ríe de lo solemne',
+      luz:'Tienes ojo para lo invisible y don para mediar: entiendes a las personas y sabes decir la verdad con gracia.',
+      sombra:'Quedarte en el ingenio y no bajar al corazón, o guardar secretos que pesan más de lo que protegen.',
+      aparece:'cuando un mensaje importante está llegando por caminos raros —un sueño, una frase oída al pasar— y toca escucharlo',
+      gesto:'apunta hoy la frase o imagen que se te repita, aunque parezca tontería, y mírala mañana con ojos nuevos' },
+    { nombre:'la Serpiente', corto:'Serpiente', desde:[10,23], hasta:[11,22], fechas:'del 23 de octubre al 22 de noviembre', direccion:'Oeste', estacion:'otoño', elemento:'Agua',
+      medicina:'la transformación que muda la piel y la verdad sin adornos: la serpiente suelta lo viejo entero y renace pegada a la tierra',
+      luz:'No te da miedo mirar lo profundo. Sabes soltar etapas, personas y versiones de ti que ya cumplieron, y renacer más verdadero.',
+      sombra:'Guardar veneno en silencio o morder cuando te sientes acorralado, en vez de decir lo que pasa con palabras.',
+      aparece:'cuando una etapa se está cerrando y toca mudar la piel, aunque escueza, o cuando una verdad pide salir',
+      gesto:'suelta hoy una cosa concreta que ya cumplió —un objeto, un papel, una conversación pendiente— y déjala ir con gratitud' },
+    { nombre:'el Búho', corto:'Búho', desde:[11,23], hasta:[12,21], fechas:'del 23 de noviembre al 21 de diciembre', direccion:'Norte', estacion:'invierno', elemento:'Fuego',
+      medicina:'la visión en la oscuridad y la sabiduría que no presume: el búho ve donde otros no ven y habla solo cuando importa',
+      luz:'Tienes una mirada que atraviesa la niebla: ves intenciones, patrones y verdades que a otros se les escapan.',
+      sombra:'Quedarte mirando desde la rama sin bajar nunca a la vida, o juzgar en silencio en vez de decir lo que ves.',
+      aparece:'cuando una situación está confusa y necesitas verla entera antes de moverte, o cuando un estudio o camino nuevo te llama',
+      gesto:'escribe hoy, en una frase honesta, lo que ves claro y aún no has dicho, aunque de momento solo lo leas tú' }
+  ];
+
+  var DIRECCIONES = {
+    Este:  { parte:'tu espíritu', estacion:'la primavera', texto:'El Este es donde nace el sol: comienzos, visión y espíritu. Cuando esta dirección pide atención, algo en ti quiere empezar o ver claro hacia dónde va.', gesto:'sal a ver amanecer o a mirar el cielo unos minutos y nombra, en una frase, hacia dónde quieres ir' },
+    Sur:   { parte:'tu emoción', estacion:'el verano', texto:'El Sur es el calor del mediodía: emoción, vínculos y corazón abierto. Cuando pide atención, algo en ti quiere sentir, decir o abrazar sin tanta cabeza.', gesto:'di hoy, en voz alta y a quien corresponda, cómo estás de verdad, sin adornarlo' },
+    Oeste: { parte:'tu cuerpo', estacion:'el otoño', texto:'El Oeste es donde el sol se acuesta: cuerpo, cosecha y soltar. Cuando pide atención, tu cuerpo o tu casa están pidiendo orden, descanso o despedida.', gesto:'ordena un rincón, tira lo que ya cumplió y acuéstate hoy un poco antes, sin pantallas' },
+    Norte: { parte:'tu mente', estacion:'el invierno', texto:'El Norte es el frío que ordena: mente, memoria y sabiduría de los que vinieron antes. Cuando pide atención, algo en ti quiere pensar con calma y recordar lo aprendido.', gesto:'escribe durante diez minutos lo que sabes de este tema, sin corregir, y luego léelo como si fuera de otra persona' }
+  };
+  var LLEGAS = [
+    { id:'calma', texto:'Llego en calma', dir:'Este' },
+    { id:'cansancio', texto:'Llego con cansancio', dir:'Oeste' },
+    { id:'ruido', texto:'Llego con ruido en la cabeza', dir:'Norte' },
+    { id:'tristeza', texto:'Llego con tristeza', dir:'Sur' },
+    { id:'duda', texto:'Llego con una duda', dir:'Norte' },
+    { id:'ganas', texto:'Llego con ganas de empezar', dir:'Este' }
+  ];
+  var TEMAS = [
+    { id:'corazon', texto:'Mi corazón y mis vínculos', dir:'Sur' },
+    { id:'casa', texto:'Mi casa y mi familia', dir:'Oeste' },
+    { id:'trabajo', texto:'Mi trabajo y mi dinero', dir:'Oeste' },
+    { id:'cuerpo', texto:'Mi cuerpo y mi descanso', dir:'Oeste' },
+    { id:'camino', texto:'Mi camino y mis decisiones', dir:'Este' },
+    { id:'nose', texto:'No lo sé, algo se mueve', dir:'Norte' }
+  ];
+  var REACCIONES = ['calma','alegría','ternura','esperanza','curiosidad','peso','tristeza','miedo','rabia','rechazo','vergüenza','no sé'];
+  var REACCION_TEXTO = {
+    'calma':'te dio calma, y eso ya es información: tu cuerpo reconoce a tu animal como aliado. Escucha ese sí tranquilo, porque a veces la respuesta no llega como idea, llega como respiración que se afloja',
+    'alegría':'te dio alegría, un sí limpio del cuerpo. Guárdalo, porque la alegría también orienta: señala dónde hay vida y ganas de seguir',
+    'ternura':'te dio ternura, como algo frágil que pide cuidado y no prisa. Escucha esa suavidad: a veces el ajuste no es empujar, es acariciar el punto justo',
+    'esperanza':'te dio esperanza, una lucecita en medio del tema que traes. Guárdala: tu corazón ya sabe hacia dónde quiere ir',
+    'curiosidad':'te dio curiosidad, ganas de mirar más de cerca. Buena señal: donde hay curiosidad hay puerta, y tu camino se abre por ahí',
+    'peso':'te pesó, como si el encuentro trajera algo cargado a cuestas. No es un mal presagio: es una parte de este momento que pide ser mirada sin prisa',
+    'tristeza':'te dio tristeza. No es un mal presagio: es algo que pide ser llorado o despedido con cariño, sin obligarte a estar bien enseguida',
+    'miedo':'te dio miedo. Que conste: no es un aviso de que algo malo vaya a pasar. Es una parte tuya pidiendo cuidado, y nombrarla ya le quita la mitad de la fuerza',
+    'rabia':'te dio rabia, fuego en el pecho. La rabia también informa: señala un límite pisado o una fuerza tuya que quiere sitio. No la apagues, escúchala',
+    'rechazo':'te produjo rechazo, casi ganas de apartarte. Pasa mucho, y suele ser señal de que el encuentro toca justo el punto del ajuste',
+    'vergüenza':'te dio vergüenza, ganas de esconder esa parte. Trátala con cariño: lo que se esconde no es lo peor de ti, es lo que más cuidado pide',
+    'no sé':'no supiste qué te provocó, y también está bien. Hay encuentros que maduran en silencio, como las semillas bajo tierra'
+  };
+  /* numeración tradicional de Tus cartas guía/mapa, para no contradecir lo subido */
+  var TRAD_N = {1:'I · El Mago',2:'II · La Sacerdotisa',3:'III · La Emperatriz',4:'IV · El Emperador',5:'V · El Sumo Sacerdote',6:'VI · Los Enamorados',7:'VII · El Carro',8:'VIII · La Justicia',9:'IX · El Ermitaño',10:'X · La Rueda de la Fortuna',11:'XI · La Fuerza',12:'XII · El Colgado',13:'XIII · La Muerte (Transformación)',14:'XIV · La Templanza',15:'XV · El Diablo',16:'XVI · La Torre',17:'XVII · La Estrella',18:'XVIII · La Luna',19:'XIX · El Sol',20:'XX · El Juicio',21:'XXI · El Mundo',22:'0 · El Loco'};
+  var TRAD_IMG = {1:'01-el-mago.jpg',2:'02-la-sacerdotisa.jpg',3:'03-la-emperatriz.jpg',4:'04-el-emperador.jpg',5:'05-el-hierofante.jpg',6:'06-los-enamorados.jpg',7:'07-el-carro.jpg',8:'11-la-justicia.jpg',9:'09-el-ermitano.jpg',10:'10-la-rueda.jpg',11:'08-la-fuerza.jpg',12:'12-el-colgado.jpg',13:'13-la-muerte.jpg',14:'14-la-templanza.jpg',15:'15-el-diablo.jpg',16:'16-la-torre.jpg',17:'17-la-estrella.jpg',18:'18-la-luna.jpg',19:'19-el-sol.jpg',20:'20-el-juicio.jpg',21:'21-el-mundo.jpg',22:'00-el-loco.jpg'};
+  var SIGNO_ELEM = { Aries:'Fuego', Tauro:'Tierra', 'Géminis':'Aire', 'Cáncer':'Agua', Leo:'Fuego', Virgo:'Tierra', Libra:'Aire', Escorpio:'Agua', Sagitario:'Fuego', Capricornio:'Tierra', Acuario:'Aire', Piscis:'Agua' };
+  var ELEM_TEXTO = {
+    Fuego:'tu voluntad, tu energía y tus ganas de hacer',
+    Tierra:'tu cuerpo, tu casa, tu trabajo y lo práctico',
+    Aire:'tu mente, tus palabras y tus decisiones',
+    Agua:'tu corazón, tus vínculos y lo que sientes'
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function mayus(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  function sumaCifras(n) { return String(Math.abs(n)).split('').reduce(function (a, b) { return a + Number(b); }, 0); }
+  function reduceTarot(n) { var x = n; while (x > 22) x = sumaCifras(x); return x === 0 ? 22 : x; }
+  function raiz9(n) { var x = n; while (x > 9) x = sumaCifras(x); return x; }
+  function etiqueta(t) { return '<span class="animal-etiqueta">' + t + '</span>'; }
+  function dosCajas(luz, sombra) {
+    return '<div class="animal-dos"><div class="animal-caja"><strong>Su luz</strong>' + luz + '</div>' +
+      '<div class="animal-caja"><strong>Su sombra</strong>' + sombra + '</div></div>';
+  }
+  function animalDeFecha(D, M) {
+    var v = M * 100 + D;
+    for (var i = 0; i < ANIMALES.length; i++) {
+      var a = ANIMALES[i], d = a.desde[0] * 100 + a.desde[1], h = a.hasta[0] * 100 + a.hasta[1];
+      if (d <= h ? (v >= d && v <= h) : (v >= d || v <= h)) return a;
+    }
+    return ANIMALES[0];
+  }
+  function signoDeFecha(D, M) {
+    var limites = [[19,'Capricornio'],[18,'Acuario'],[20,'Piscis'],[19,'Aries'],[20,'Tauro'],[20,'Géminis'],
+      [22,'Cáncer'],[22,'Leo'],[22,'Virgo'],[22,'Libra'],[21,'Escorpio'],[21,'Sagitario'],[31,'Capricornio']];
+    var fila = limites[M - 1];
+    return D <= fila[0] ? fila[1] : limites[M][1];
+  }
+  function relacionElementos(e1, e2) {
+    if (e1 === e2) return { tipo:'se refuerzan', texto:'Tu elemento y el de tu animal son el mismo, ' + e1 + ', y eso se nota: camináis en la misma dirección sin tener que traduciros. Cuando estás en tu elemento, tu animal está en el suyo, y la fuerza se suma. El cuidado, en tu caso, es el exceso: demasiado ' + e1.toLowerCase() + ' sin contrapeso quema, ahoga, dispersa o endurece, según el elemento. Tu ajuste suele ser buscar un poco del elemento contrario para respirar.' };
+    var aliados = { Fuego:'Aire', Aire:'Fuego', Agua:'Tierra', Tierra:'Agua' };
+    if (aliados[e1] === e2) return { tipo:'se alimentan', texto:'Tu elemento, ' + e1 + ', y el de tu animal, ' + e2 + ', son aliados de toda la vida: el fuego necesita aire para arder y el agua necesita tierra que la contenga y la vuelva fértil. Eso significa que tu animal no te pide ser otra persona: te pide usar lo que ya tienes, y él pone lo que te falta para que prenda o para que arraigue.' };
+    return { tipo:'se tensan', texto:'Tu elemento, ' + e1 + ', y el de tu animal, ' + e2 + ', se tensan un poco, como el fuego con el agua o el aire con la tierra. No es un error de fábrica: es tu ajuste de vida. Tu animal viene a enseñarte justo el idioma que menos hablas, y por eso a veces lo sientes lejos o te incomoda. Cuando le haces caso, ganas el contrapeso que te faltaba.' };
+  }
+
+  var estado = null;
+  var PASOS = ['Tu animal', 'Tu cruce', 'Tu rueda de hoy', 'El viaje', 'La síntesis'];
+  function progresoHTML(paso) {
+    var html = '<div class="animal-progreso"><div class="txt">Paso ' + paso + ' de 5 · ' + PASOS[paso - 1] + '</div>' +
+      '<div class="animal-barra"><i style="width:' + (paso * 20) + '%"></i></div><div class="animal-paradas" style="grid-template-columns:repeat(5,1fr)">';
+    PASOS.forEach(function (t, i) {
+      html += '<span class="' + (i + 1 === paso ? 'activa' : (i + 1 < paso ? 'hecha' : '')) + '">' + (i + 1) + ' · ' + t + '</span>';
+    });
+    return html + '</div></div>';
+  }
+  function navHTML(sigTexto, sigId, atrasTexto, atrasId) {
+    var html = '<div class="animal-nav">';
+    if (sigTexto) html += '<button type="button" class="animal-btn" id="' + sigId + '">' + sigTexto + '</button>';
+    if (atrasTexto) html += '<span class="atras"><button type="button" class="animal-btn-sec" id="' + atrasId + '">← ' + atrasTexto + '</button></span>';
+    return html + '</div>';
+  }
+  function mostrarPaso(html) {
+    pararNarracion();
+    pararTambor();
+    var res = $('animal-resultado');
+    res.innerHTML = html;
+    res.style.display = 'block';
+    $('animal-form').style.display = 'none';
+    if (res.scrollIntoView) res.scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+
+  /* ---------- PASO 1 · Tu animal ---------- */
+  function htmlPaso1(e) {
+    var a = e.animal, html = progresoHTML(1);
+    html += '<h2>1 · Tu animal<span class="sec-sub">El que camina contigo desde que naciste</span></h2>';
+    html += etiqueta('Esto se calcula') + etiqueta('Rueda moderna, años setenta');
+    html += '<p>' + (e.nombre ? esc(e.nombre) + ', empecemos' : 'Empecemos') + ' por el bosque. En muchas tradiciones chamánicas cada persona nace acompañada por un animal de poder: no una mascota ni un símbolo bonito, sino un aliado que guarda una parte de tu fuerza y te la presta cuando la tuya flojea. No se elige como quien elige un apodo; se reconoce, como se reconoce a un viejo amigo entre la niebla.</p>';
+    html += '<p>Y te lo digo con la honestidad de esta casa: el animal que te voy a dar sale de una rueda moderna de doce animales por fecha de nacimiento, ordenada en los años setenta por Sun Bear inspirándose en enseñanzas nativas de Norteamérica y en la astrología. No es una ceremonia cerrada de ningún pueblo ni sabiduría milenaria disfrazada: es una rueda moderna, y así la tratamos. La cuenta pone el esqueleto; la medicina, los textos y la voz son del taller.</p>';
+    html += '<div class="animal-cuenta">Tu cuenta, sin trampas: naciste el <strong>' + e.D + '/' + e.M + '</strong>, y en la rueda ese tramo, <strong>' + a.fechas + '</strong>, es el territorio de <strong>' + a.nombre + '</strong>.</div>';
+    html += '<div class="animal-grande-nombre">' + mayus(a.nombre) + '</div>';
+    html += '<div class="animal-grande-sub">Dirección ' + a.direccion + ' · ' + mayus(a.estacion) + ' · Elemento ' + a.elemento + '</div>';
+    var ANIMAL_IMG = {'Ganso':'animal-ganso.jpg','Nutria':'animal-nutria.jpg','Puma':'animal-puma.jpg','Halcón rojo':'animal-halcon-rojo.jpg','Castor':'animal-castor.jpg','Ciervo':'animal-ciervo.jpg','Pájaro carpintero':'animal-pajaro-carpintero.jpg','Esturión':'animal-esturion.jpg','Oso pardo':'animal-oso-pardo.jpg','Cuervo':'animal-cuervo.jpg','Serpiente':'animal-serpiente.jpg','Búho':'animal-buho.jpg'};
+    if (ANIMAL_IMG[a.corto]) html += '<div class="animal-carta"><img src="' + BASE + ANIMAL_IMG[a.corto] + '" alt="' + esc(mayus(a.nombre)) + ', tu animal de poder" loading="eager" title="Toca para verla en grande" data-animal-grande="1" onerror="this.parentNode.style.display=\'none\'"><div class="pie">' + mayus(a.nombre) + ' · toca para verla en grande</div></div>';
+    html += '<p>Tu animal guarda ' + a.medicina + '. Esa es su medicina, lo que viene a enseñarte y a prestarte a lo largo de la vida. No significa que tengas que parecerte a él en todo: significa que, cuando te pierdes, su manera de moverse por el mundo te devuelve al camino.</p>';
+    html += '<p>Su dirección es el <strong>' + a.direccion + '</strong>, la de ' + a.estacion + ': en la rueda de las cuatro direcciones, cada animal vive en un punto del círculo y desde ahí mira tu vida. Más adelante, en tu rueda de hoy, veremos si esa dirección es justo la que te pide atención ahora o si hoy manda otra.</p>';
+    html += dosCajas(a.luz, a.sombra);
+    html += '<p><strong>Cuándo aparece.</strong> ' + mayus(a.nombre) + ' se deja ver sobre todo ' + a.aparece + '. Si en esas épocas se te cruza en la calle, en sueños o en imágenes que se repiten, no lo tomes como superstición: tómalo como un recordatorio de tu propia fuerza.</p>';
+    html += '<p class="animal-pregunta">Para quedarte pensando: ¿qué parte de la medicina de ' + a.nombre + ' reconoces ya en ti, y cuál te cuesta más?</p>';
+    html += navHTML('Seguir a mi cruce', 'animal-ir-2', '', '');
+    return html;
+  }
+
+  /* ---------- PASO 2 · Tu cruce ---------- */
+  function htmlPaso2(e) {
+    var a = e.animal, rel = relacionElementos(e.elemPersona, a.elemento), html = progresoHTML(2);
+    html += '<h2>2 · Tu cruce<span class="sec-sub">Tu elemento, tu carta y tu animal, en la misma mesa</span></h2>';
+    html += etiqueta('Esto se calcula') + etiqueta('Interpretación del taller');
+    html += '<p>Un animal de poder no camina solo: camina contigo, con tu carácter y con tu carta. En esta parada cruzamos tres cosas que ya son tuyas, para que el animal deje de ser una ficha genérica y se vuelva información personal.</p>';
+    html += '<h3>Tu elemento y el suyo</h3>';
+    html += '<p>Naciste con el Sol en <strong>' + e.signo + '</strong>, así que tu elemento de nacimiento es <strong>' + e.elemPersona + '</strong>: ' + ELEM_TEXTO[e.elemPersona] + '. El elemento de ' + a.nombre + ' es <strong>' + a.elemento + '</strong>: ' + ELEM_TEXTO[a.elemento] + '. Entre vosotros, los elementos <strong>' + rel.tipo + '</strong>.</p>';
+    html += '<p>' + rel.texto + '</p>';
+    html += '<h3>La carta que lo guarda</h3>';
+    html += '<p>Con tu fecha completa, sumando sus cifras una a una como en Tus cartas guía, sale tu Carta de Personalidad: <strong>' + TRAD_N[e.persNum] + '</strong>. Es la carta que la gente ve cuando te conoce, tu manera natural de moverte por el mundo. En este taller la ponemos sobre la mesa como guardiana de tu animal: tu carta dice cómo te mueves tú; tu animal dice qué fuerza te acompaña mientras te mueves.</p>';
+    html += '<div class="animal-cuenta">Tu cuenta: ' + e.cifras.join(' + ') + ' = <strong>' + e.sumaBruta + '</strong>' + (e.sumaBruta > 22 ? ', y al volver a sumar sus cifras, <strong>' + e.persNum + '</strong>' : '') + '. Esa es ' + TRAD_N[e.persNum] + '.</div>';
+    html += '<div class="animal-carta"><img src="' + BASE + TRAD_IMG[e.persNum] + '" alt="' + esc(TRAD_N[e.persNum]) + '" loading="eager" title="Toca para verla en grande" data-animal-grande="1"><div class="pie">' + TRAD_N[e.persNum] + ' · toca para verla en grande</div></div>';
+    html += '<p>Cuando tu carta y tu animal tiran en la misma dirección, se te nota entero: haces lo que eres. Cuando se tensan, aparece la incomodidad conocida de funcionar por fuera de una manera y necesitar por dentro otra. Ahí no hay nada roto: hay un ajuste pidiendo sitio, y tu animal suele saber cuál es antes que tu cabeza.</p>';
+    html += navHTML('Seguir a mi rueda de hoy', 'animal-ir-3', 'Volver a mi animal', 'animal-volver-1');
+    return html;
+  }
+
+  /* ---------- PASO 3 · Tu rueda de hoy ---------- */
+  function htmlPaso3(e) {
+    var html = progresoHTML(3), dir = DIRECCIONES[e.dirHoy];
+    html += '<h2>3 · Tu rueda de hoy<span class="sec-sub">Las cuatro direcciones y la que te pide atención</span></h2>';
+    html += etiqueta('Tradición de las cuatro direcciones') + etiqueta('Interpretación del taller');
+    html += '<p>La rueda de medicina es un círculo con cuatro direcciones, y cada una cuida una parte de ti: el Este tu espíritu, el Sur tu emoción, el Oeste tu cuerpo y el Norte tu mente. Las versiones varían según el pueblo que la enseñe, y no hay una única correcta; aquí usamos la más extendida y te lo decimos claro. La idea de fondo es sencilla y muy de artesano: si una parte se descuida mucho tiempo, la rueda entera empieza a cojear.</p>';
+    html += '<div class="animal-rueda">';
+    ['Este','Sur','Oeste','Norte'].forEach(function (d) {
+      var dd = DIRECCIONES[d];
+      html += '<div class="animal-dir' + (d === e.dirHoy ? ' activa' : '') + '"><b>' + d + ' · ' + mayus(dd.parte.replace('tu ','')) + '</b><span>' + dd.texto + '</span></div>';
+    });
+    html += '</div>';
+    html += '<p>' + (e.llegas || e.tema
+      ? 'Con lo que me has contado de cómo llegas y del tema que traes, hoy la dirección que más te pide atención es el <strong>' + e.dirHoy + '</strong>, la de ' + dir.parte + '.'
+      : 'Como no me has contado cómo llegas ni qué tema traes, miramos la dirección de tu animal, el <strong>' + e.dirHoy + '</strong>, la de ' + dir.parte + ', como punto de partida de hoy.') +
+      ' No significa que las demás estén mal: significa que ahí está el ajuste pequeño que más aire daría a la rueda entera.</p>';
+    html += '<p><strong>Un gesto para hoy:</strong> ' + mayus(dir.gesto) + '. Pequeño, concreto y terminado hoy: así se mueve una rueda, no con grandes promesas.</p>';
+    html += '<h3>Tu animal del momento</h3>';
+    html += '<p>Además del animal con el que naces, hay épocas en las que otro animal se acerca a ayudar, como un compañero de tramo. Con tu año personal —el ciclo que va de cumpleaños a cumpleaños— y el tema que traes, el animal que te acompaña en esta etapa es <strong>' + e.animalMomento.nombre + '</strong>, de la dirección ' + e.animalMomento.direccion + '.</p>';
+    if (e.animalMomento === e.animal) {
+      html += '<p>Y fíjate: es el mismo que tu animal de nacimiento. Eso suele leerse como una etapa de volver a lo tuyo, de usar tu fuerza de siempre en vez de buscar herramientas nuevas. Tu medicina de nacimiento es justo la que este momento te pide.</p>';
+    } else {
+      html += '<p>No sustituye a ' + e.animal.nombre + ', que sigue siendo el tuyo de nacimiento: viene a prestarte su medicina para este tramo, que es ' + e.animalMomento.medicina + '. Cuando la etapa cambie, se retirará con la misma discreción con la que llegó.</p>';
+    }
+    if (e.mensajero) {
+      html += '<h3>El mensajero que se te aparece</h3>';
+      html += '<p>Me has contado que últimamente se te aparece: <strong>«' + esc(e.mensajero) + '»</strong>. En el lenguaje del bosque, un animal que se repite no es casualidad ni superstición: es un mensajero. No trae órdenes ni presagios, trae una pregunta. La tuya podría ser esta: ¿qué parte de ti está pidiendo ser mirada con los ojos de ese animal? Apúntalo cuando vuelva a aparecer y mira qué estabas pensando justo antes; ahí suele estar el mensaje, en sencillo.</p>';
+    }
+    if (e.miedo) {
+      html += '<h3>El animal que te da miedo</h3>';
+      html += '<p>Y también me has dicho que te da miedo o rechazo: <strong>«' + esc(e.miedo) + '»</strong>. Gracias por decirlo sin vergüenza, porque ahí hay información de la buena. En el trabajo chamánico, el animal que rechazamos suele guardar una parte nuestra que escondimos hace tiempo: una fuerza, un deseo o una herida que no supimos cuidar. No tienes que abrazarlo hoy ni forzarte a nada. Basta con mirarlo de lejos, con respeto, y preguntarte qué parte tuya se parece a él. A veces, con los años, ese animal se convierte en maestro.</p>';
+    }
+    html += navHTML('Seguir al viaje', 'animal-ir-4', 'Volver a mi cruce', 'animal-volver-2');
+    return html;
+  }
+
+  /* ---------- PASO 4 · El viaje ---------- */
+  function htmlPaso4(e) {
+    var a = e.animal, html = progresoHTML(4);
+    html += '<h2>4 · El viaje<span class="sec-sub">Dos minutos a encontrarte con ' + a.nombre + '</span></h2>';
+    html += etiqueta('Viaje guiado escrito') + etiqueta('El tambor del taller');
+    html += '<p>Hasta aquí hemos hablado de tu animal. Ahora toca encontrártelo. En el chamanismo, el viaje es la práctica central: con un tambor repetitivo y una intención clara, la persona baja en su imaginación al mundo inferior, el lugar de la naturaleza y los animales de poder, a pedir encuentro y consejo. Aquí lo hacemos en pequeño y por escrito, sin sustancias ni teatro: dos minutos, tus ojos cerrados y tu imaginación trabajando.</p>';
+    html += '<p><strong>Antes de empezar:</strong> siéntate cómodo, con la espalda apoyada y los pies en el suelo. No lo hagas conduciendo ni haciendo nada que pida tu atención. Si en algún momento te remueve demasiado, abre los ojos, respira y para: el bosque no se va a enfadar, y podrás volver otro día. Si quieres, enciende el tambor del taller; suena generado en tu propio móvil, sin archivos, y se para cuando tú digas.</p>';
+    html += '<div class="animal-tambor-pieza"><p class="animal-tambor-titulo">El tambor del taller</p><p>El tambor es el corazón del viaje: un golpe grave y repetido que marca el paso mientras bajas a encontrarte con ' + a.nombre + '. Suena generado en tu propio móvil, sin archivos y sin que nada salga de aquí. Enciéndelo si te ayuda a leer el viaje por tu cuenta y páralo cuando quieras. Si escuchas la grabación de abajo, ya lleva su tambor dentro, así que este se apaga solo para no duplicarlo.</p><button type="button" class="animal-btn-sec" id="animal-tambor">Encender el tambor del taller</button></div>';
+    html += '<div class="animal-voz-pieza"><p class="animal-voz-titulo">Escuchar el viaje</p>' +
+      '<p>Si prefieres cerrar los ojos, escúchalo: es una grabación hecha con intención para tu animal, despacio, con silencios de verdad para respirar, bajar, esperar y escuchar, y con el tambor bajito debajo. Si la grabación no cargara, tu propio móvil te lo lee en alto y el viaje sigue escrito aquí abajo.</p>' +
+      '<div class="animal-voz-botones">' +
+      '<button type="button" class="animal-btn" id="animal-voz-play">Escuchar el viaje</button>' +
+      '<button type="button" class="animal-btn-sec" id="animal-voz-pausa" disabled>Pausa</button>' +
+      '<button type="button" class="animal-btn-sec" id="animal-voz-seguir" disabled>Seguir</button>' +
+      '<button type="button" class="animal-btn-sec" id="animal-voz-parar" disabled>Parar</button></div>' +
+      '<p class="animal-voz-estado" id="animal-voz-estado" aria-live="polite">Listo para escuchar cuando quieras.</p></div>';
+    html += '<div class="animal-cuenta" style="text-align:left">' +
+      '<p><strong>El viaje, paso a paso.</strong> Lee cada parte despacio y luego cierra los ojos unos segundos antes de seguir.</p>' +
+      '<p>1. Respira hondo tres veces. Con cada respiración, suelta un poco los hombros y la mandíbula. Di por dentro tu intención, en sencillo: «Voy a encontrarme con ' + a.nombre + ' y a escuchar lo que tenga para mí hoy».</p>' +
+      '<p>2. Imagina un lugar de la naturaleza que conozcas de verdad: un árbol, una cueva, la orilla de un río, un agujero entre raíces. Acércate y entra por ahí, bajando como quien baja unas escaleras de tierra, sin prisa y sin miedo. El tambor marca el paso.</p>' +
+      '<p>3. Al llegar abajo, mira el paisaje: ¿es bosque, pradera, río, montaña? Camina unos pasos y llama a ' + a.nombre + ' por su nombre, con respeto, como se llama a un viejo amigo. Espera. Puede aparecer entero, o solo sus ojos, su huella, su sonido. Todo vale.</p>' +
+      '<p>4. Cuando esté contigo, pregúntale una sola cosa, la que traigas en el corazón. Y escucha sin corregir: la respuesta puede ser una imagen, una sensación en el cuerpo, una palabra o un gesto del animal. No la juzgues todavía.</p>' +
+      '<p>5. Dale las gracias, en voz baja o por dentro. Vuelve por el mismo camino, subiendo las escaleras de tierra, hasta tu silla. Mueve los dedos, abre los ojos y respira. Ya estás de vuelta, entero.</p></div>';
+    html += '<p style="text-align:center"><strong>¿Qué te ha provocado el encuentro?</strong><br><span class="opt">Marca una palabra: es obligatorio para seguir</span></p>';
+    html += '<div class="animal-chips" role="group" aria-label="Tu reacción al encuentro">' +
+      REACCIONES.map(function (r) {
+        return '<button type="button" class="animal-chip' + (e.reaccion === r ? ' activo' : '') + '" data-animal-reaccion="' + r + '">' + r + '</button>';
+      }).join('') + '</div>';
+    html += '<label for="animal-frase">Tu frase sobre el encuentro <span class="opt">(opcional)</span></label>';
+    html += '<input type="text" id="animal-frase" placeholder="Ej. Me miró y sentí que podía bajar el ritmo" value="' + esc(e.frase || '') + '">';
+    html += '<div class="animal-hint">Lo primero que te salga, sin pulirlo. Se queda en tu móvil y volverá tal cual en tu síntesis.</div>';
+    html += '<div id="animal-err-viaje" class="animal-err" role="alert"></div>';
+    html += navHTML('Ver mi síntesis', 'animal-ir-5', 'Volver a mi rueda', 'animal-volver-3');
+    return html;
+  }
+
+  /* ---------- Las temporadas: estación de hoy y próximo solsticio/equinoccio ---------- */
+  function htmlTemporada(e) {
+    var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    var anio = hoy.getFullYear();
+    var hitos = [
+      { mes: 2, dia: 20, nombre: 'equinoccio de primavera', estacion: 'primavera' },
+      { mes: 5, dia: 21, nombre: 'solsticio de verano', estacion: 'verano' },
+      { mes: 8, dia: 22, nombre: 'equinoccio de otoño', estacion: 'otoño' },
+      { mes: 11, dia: 21, nombre: 'solsticio de invierno', estacion: 'invierno' }
+    ];
+    var fechas = [];
+    [anio - 1, anio, anio + 1].forEach(function (y) {
+      hitos.forEach(function (h) { fechas.push({ fecha: new Date(y, h.mes, h.dia), nombre: h.nombre, estacion: h.estacion }); });
+    });
+    fechas.sort(function (x, y) { return x.fecha - y.fecha; });
+    var actual = fechas[0], proximo = null;
+    for (var i = 0; i < fechas.length; i++) {
+      if (fechas[i].fecha <= hoy) actual = fechas[i];
+      if (fechas[i].fecha > hoy && !proximo) proximo = fechas[i];
+    }
+    var meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    function fmt(f) { return f.getDate() + ' de ' + meses[f.getMonth()] + ' de ' + f.getFullYear(); }
+    var dias = Math.round((proximo.fecha - hoy) / 86400000);
+    var gestos = {
+      'primavera': 'siembra algo pequeño y verdadero: una semilla en una maceta, una llamada que llevas aplazando, un primer paso sin ruido. La primavera no pide cosecha, pide brote',
+      'verano': 'sal a que te dé el sol un rato cada día y deja que algo tuyo se vea sin vergüenza: tu trabajo, tu alegría o tu descanso. El verano es para estar fuera, no para esconderte',
+      'otoño': 'suelta una hoja: un objeto, un compromiso o una culpa que ya cumplió. Guárdala con gratitud y déjala caer, como hace el árbol sin pelearse con el viento',
+      'invierno': 'baja el ritmo y guarda fuego en casa: una vela, un caldo, una noche sin pantallas. El invierno no es vacío, es la raíz trabajando en silencio'
+    };
+    var html = '<h3>La temporada en la que estás</h3>';
+    html += etiqueta('Cálculo') + etiqueta('Interpretación del taller');
+    html += '<p>Hoy, ' + fmt(hoy) + ', caminas en <strong>' + actual.estacion + '</strong> según el ciclo del norte, que empezó con el ' + actual.nombre + ' del ' + fmt(actual.fecha) + '. El próximo giro de la rueda es el <strong>' + proximo.nombre + '</strong>, el ' + fmt(proximo.fecha) + ', dentro de ' + dias + (dias === 1 ? ' día' : ' días') + '. Las fechas son las astronómicas aproximadas de cada año; el cielo se mueve un día arriba o abajo según el año, y no pasa nada.</p>';
+    html += '<p>El gesto de esta estación, para hacerlo con ' + e.animal.nombre + ' al lado: <strong>' + gestos[actual.estacion] + '</strong>. Y cuando llegue el ' + proximo.nombre + ', vuelve a esta herramienta: tu animal seguirá siendo el mismo, pero tu rueda de hoy y tu gesto habrán girado con la tierra.</p>';
+    html += '<p><em>Si vives en el hemisferio sur, tu estación es la contraria: donde aquí digo ' + actual.estacion + ', tú estás en ' + (actual.estacion === 'primavera' ? 'otoño' : actual.estacion === 'otoño' ? 'primavera' : actual.estacion === 'verano' ? 'invierno' : 'verano') + ', y el gesto que te toca es este: <strong>' + gestos[actual.estacion === 'primavera' ? 'otoño' : actual.estacion === 'otoño' ? 'primavera' : actual.estacion === 'verano' ? 'invierno' : 'verano'] + '</strong>. La rueda es la misma; solo cambia el lado desde el que la miras.</em></p>';
+    return html;
+  }
+
+  /* ---------- PASO 5 · La síntesis ---------- */
+  function htmlPaso5(e) {
+    var a = e.animal, dir = DIRECCIONES[e.dirHoy], html = progresoHTML(5);
+    html += '<h2>5 · La síntesis<span class="sec-sub">Tu gesto, tu ofrenda y el porqué de todo</span></h2>';
+    html += etiqueta('Interpretación del taller');
+    html += '<p>' + (e.nombre ? esc(e.nombre) + ', juntemos' : 'Juntemos') + ' el recorrido. Tu animal de nacimiento es <strong>' + a.nombre + '</strong>, de la dirección ' + a.direccion + ' y elemento ' + a.elemento + ', y su medicina es ' + a.medicina + '. Tu carta guardiana es <strong>' + TRAD_N[e.persNum] + '</strong> y tu elemento, ' + e.elemPersona + ', ' + relacionElementos(e.elemPersona, a.elemento).tipo + ' con el suyo. Hoy tu rueda pide atención en el <strong>' + e.dirHoy + '</strong>, la dirección de ' + dir.parte + ', y el animal que te acompaña en esta etapa es <strong>' + e.animalMomento.nombre + '</strong>.</p>';
+    html += '<p>En el viaje, el encuentro con ' + a.nombre + ' <strong>' + REACCION_TEXTO[e.reaccion] + '</strong>.</p>';
+    if (e.frase) {
+      html += '<p>Y tu frase sobre el encuentro fue: <strong>«' + esc(e.frase) + '»</strong>. Guárdala como parte de la lectura, porque es tuya, no de la rueda: a veces una sola frase escrita por la persona dice más que tres párrafos de cualquier libro. Si al leer lo que sigue tu frase cobra otro sentido, quédate con el nuevo: también es tuyo.</p>';
+    } else {
+      html += '<p>Esta vez no escribiste frase sobre el encuentro, y no pasa nada: tu reacción ya habla por ti. Si al leerlo te nace una frase, apúntala donde quieras; será tu nota al margen de este camino.</p>';
+    }
+    html += '<h3>Tu gesto de siete días</h3>';
+    html += '<p>La medicina sin gesto se queda en idea bonita, y en este taller las ideas se trabajan con las manos. Durante siete días, una vez al día, haz esto: <strong>' + a.gesto + '</strong>. Y suma el gesto de tu dirección de hoy: <strong>' + dir.gesto + '</strong>. No busques hacerlo perfecto; busca hacerlo verdadero. Al séptimo día, mira qué ha cambiado en tu cuerpo y en tu ánimo, y decide si el gesto se queda en tu vida o si ya cumplió.</p>';
+    html += '<h3>Tu ofrenda de gratitud</h3>';
+    html += '<p>En los Andes se habla del <em>ayni</em>, la reciprocidad sagrada: dar antes de pedir, devolver a la tierra algo de lo mucho que nos da. No vamos a copiar ninguna ceremonia ajena; vamos a hacer lo nuestro, en sencillo y con lo que hay en casa. Hoy o mañana, sal a un lugar con tierra o una planta, lleva un vaso de agua, unas migas, unas semillas o una flor, y déjalo con unas palabras tuyas de gratitud: por tu animal, por tu cuerpo, por lo que sea que hoy puedas agradecer de verdad. Sin testigos ni fotos. La ofrenda que nadie ve es la que mejor huele.</p>';
+    html += htmlTemporada(e);
+    html += '<details><summary>Por qué sale esto: las cuentas y las fuentes, sin humo</summary>' +
+      '<p><strong>Tu animal</strong> sale de tu día y mes (' + e.D + '/' + e.M + ') en la rueda moderna de doce animales ordenada por Sun Bear en los años setenta, inspirada en enseñanzas nativas norteamericanas y en la astrología. Es tradición moderna, etiquetada como tal; no es una ceremonia cerrada de ningún pueblo.</p>' +
+      '<p><strong>Tu carta</strong> sale de sumar las cifras de tu fecha completa (' + e.cifras.join(' + ') + ' = ' + e.sumaBruta + (e.sumaBruta > 22 ? ', reducido a ' + e.persNum : '') + '), el mismo método dígito a dígito de Tus cartas guía y del mapa, del tarot evolutivo moderno de Mary K. Greer.</p>' +
+      '<p><strong>Tu elemento</strong> es el de tu signo solar, ' + e.signo + ', y la relación entre elementos sigue la lectura clásica de aliados y tensos que también usa el mapa en sus dignidades.</p>' +
+      '<p><strong>Tu rueda de hoy</strong> usa las cuatro direcciones —Este espíritu, Sur emoción, Oeste cuerpo, Norte mente— en su versión más extendida; las correspondencias varían según el pueblo que las enseñe. La dirección de hoy se elige con cómo llegas y tu tema, o con la de tu animal si no contaste nada.</p>' +
+      '<p><strong>Tu animal del momento</strong> sale de tu año personal (día + mes + año en curso, reducido a una cifra) combinado con tu tema, recorriendo la misma rueda de doce. Es interpretación del taller, no una tradición cerrada.</p>' +
+      '<p><strong>El viaje</strong> sigue, en pequeño y por escrito, la práctica del viaje chamánico con tambor repetitivo que ordenó Michael Harner en 1980 como chamanismo nuclear, síntesis moderna occidental de prácticas indígenas. Hay estudios que miden ensoñación, bajada de pulso y de cortisol con tambor e instrucciones de viaje; no prometemos curación clínica ni nada que no podamos sostener.</p>' +
+      '<p>Todo se ha calculado en tu móvil. Nada ha viajado a ningún servidor.</p></details>';
+    html += '<div class="animal-limite"><p style="margin:0">Este rincón es gratuito y está pensado para explicarse solo, con calma, sin que tengas que pedirle explicaciones a Marc: cada capa te ha dicho en qué se apoya y el desplegable de arriba te enseña las cuentas. Si al recorrerlo se ha movido algo en ti y necesitas ayuda de verdad, Marc está ahí: trabaja con sus herramientas espirituales —oráculos, péndulos y las que correspondan según sus seres de luz—. No hace falta que le mandes este resultado; cuéntale lo que te pasa, en privado, y él verá con qué herramienta acompañarte.</p></div>';
+    html += '<div style="text-align:center;margin-top:34px;padding-top:26px;border-top:1px solid rgba(176,141,87,.45)"><p>Tu animal ya camina contigo. Si quieres seguir recorriendo el taller, entra en tu persona, tu casa o tu negocio.</p><p style="margin-top:16px;text-align:center"><a class="animal-btn" href="https://apps.latidosdelalma.com/#persona" style="text-decoration:none;margin:4px">Tu persona · Gratis</a> <a class="animal-btn" href="https://apps.latidosdelalma.com/#casa" style="text-decoration:none;margin:4px">Tu casa · Gratis</a> <a class="animal-btn" href="https://apps.latidosdelalma.com/#negocio" style="text-decoration:none;margin:4px">Tu negocio · Gratis</a></p><p style="margin-top:18px;text-align:center"><button class="animal-btn-sec" id="animal-otra" type="button">Mirar otro animal desde el principio</button></p></div>';
+    html += '<div class="animal-foot">Creado con calma para <a href="https://apps.latidosdelalma.com" target="_blank" rel="noopener">apps.latidosdelalma.com</a> · Latidos del Alma</div>';
+    html += navHTML('', '', 'Volver al viaje', 'animal-volver-4');
+    return html;
+  }
+
+  /* ---------- tambor WebAudio: golpe grave repetitivo, sin archivos ---------- */
+  var tambor = { ctx:null, timer:null, sonando:false };
+  function golpeTambor() {
+    var ctx = tambor.ctx, t = ctx.currentTime;
+    var osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(95, t);
+    osc.frequency.exponentialRampToValueAtTime(48, t + 0.22);
+    gain.gain.setValueAtTime(voz.estado === 'sonando' ? 0.16 : 0.55, t); /* bajito bajo la narración */
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(t); osc.stop(t + 0.35);
+  }
+  function pararTambor() {
+    if (tambor.timer) { clearInterval(tambor.timer); tambor.timer = null; }
+    tambor.sonando = false;
+    var b = $('animal-tambor');
+    if (b) b.textContent = 'Encender el tambor del taller';
+  }
+  function alternarTambor() {
+    if (voz.modo === 'grabacion' && (voz.estado === 'sonando' || voz.estado === 'pausa')) return; /* la grabación ya lleva tambor */
+    if (tambor.sonando) { pararTambor(); return; }
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!tambor.ctx) tambor.ctx = new AC();
+    if (tambor.ctx.resume) tambor.ctx.resume();
+    golpeTambor();
+    tambor.timer = setInterval(golpeTambor, 270); /* ~3,7 golpes por segundo, ritmo de viaje tranquilo */
+    tambor.sonando = true;
+    var b = $('animal-tambor');
+    if (b) b.textContent = 'Parar el tambor del taller';
+  }
+
+
+  /* ---------- narración del viaje: voz del navegador, sin archivos ---------- */
+  var voz = { estado:'listo', token:0, timer:null, pendiente:null, audio:null, modo:null };
+  function slugAnimal(a) { return a.corto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function urlViaje() { return 'https://latidosdelalma.github.io/saludo/viaje-' + slugAnimal(estado.animal) + '.mp3'; }
+  function textoViaje() {
+    var a = estado.animal;
+    return [
+      'El viaje, paso a paso.',
+      '1. Respira hondo tres veces. Con cada respiración, suelta un poco los hombros y la mandíbula. Di por dentro tu intención, en sencillo: «Voy a encontrarme con ' + a.nombre + ' y a escuchar lo que tenga para mí hoy».',
+      '2. Imagina un lugar de la naturaleza que conozcas de verdad: un árbol, una cueva, la orilla de un río, un agujero entre raíces. Acércate y entra por ahí, bajando como quien baja unas escaleras de tierra, sin prisa y sin miedo. El tambor marca el paso.',
+      '3. Al llegar abajo, mira el paisaje: ¿es bosque, pradera, río, montaña? Camina unos pasos y llama a ' + a.nombre + ' por su nombre, con respeto, como se llama a un viejo amigo. Espera. Puede aparecer entero, o solo sus ojos, su huella, su sonido. Todo vale.',
+      '4. Cuando esté contigo, pregúntale una sola cosa, la que traigas en el corazón. Y escucha sin corregir: la respuesta puede ser una imagen, una sensación en el cuerpo, una palabra o un gesto del animal. No la juzgues todavía.',
+      '5. Dale las gracias, en voz baja o por dentro. Vuelve por el mismo camino, subiendo las escaleras de tierra, hasta tu silla. Mueve los dedos, abre los ojos y respira. Ya estás de vuelta, entero.'
+    ];
+  }
+  function vozEspanola() {
+    if (!window.speechSynthesis || !window.speechSynthesis.getVoices) return null;
+    var voces = window.speechSynthesis.getVoices() || [];
+    return voces.filter(function (v) { return /^es[-_]ES/i.test(v.lang || ''); })[0] ||
+           voces.filter(function (v) { return /^es/i.test(v.lang || ''); })[0] || null;
+  }
+  function pintarVoz() {
+    var play = $('animal-voz-play'), pausa = $('animal-voz-pausa'),
+        seguir = $('animal-voz-seguir'), parar = $('animal-voz-parar'),
+        est = $('animal-voz-estado');
+    if (!play) return;
+    var sonando = voz.estado === 'sonando', enPausa = voz.estado === 'pausa';
+    play.disabled = sonando || enPausa;
+    pausa.disabled = !sonando;
+    seguir.disabled = !enPausa;
+    parar.disabled = !(sonando || enPausa);
+    if (est) est.textContent =
+      voz.estado === 'sonando' ? 'Sonando… cierra los ojos y viaja.' :
+      voz.estado === 'pausa' ? 'En pausa. Pulsa Seguir cuando quieras continuar.' :
+      voz.estado === 'terminado' ? 'Viaje terminado. Ya estás de vuelta, entero.' :
+      voz.estado === 'sinvoz' ? 'Tu navegador no tiene voz para leerlo en alto; no pasa nada, el viaje sigue escrito aquí abajo, paso a paso.' :
+      'Listo para escuchar cuando quieras.';
+  }
+  function hablarParte(partes, idx, token) {
+    if (token !== voz.token) return;
+    if (idx >= partes.length) { voz.estado = 'terminado'; voz.pendiente = null; pintarVoz(); return; }
+    var u = new SpeechSynthesisUtterance(partes[idx]);
+    var v = vozEspanola();
+    if (v) u.voice = v;
+    u.lang = v ? v.lang : 'es-ES';
+    u.rate = 0.92; u.pitch = 0.95; u.volume = 1;
+    u.onend = function () {
+      if (token !== voz.token || voz.estado !== 'sonando') return;
+      voz.pendiente = function () { hablarParte(partes, idx + 1, token); };
+      voz.timer = setTimeout(function () {
+        voz.timer = null;
+        if (token === voz.token && voz.estado === 'sonando' && voz.pendiente) {
+          var f = voz.pendiente; voz.pendiente = null; f();
+        }
+      }, idx === 0 ? 1200 : 3500); /* pausa para cerrar los ojos entre tiempos */
+    };
+    u.onerror = function () {
+      if (token !== voz.token) return;
+      voz.estado = 'sinvoz'; voz.pendiente = null; pintarVoz();
+    };
+    window.speechSynthesis.speak(u);
+  }
+  function escucharConVozMovil() {
+    if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') {
+      voz.estado = 'sinvoz'; voz.modo = null; pintarVoz(); return;
+    }
+    voz.modo = 'movil';
+    voz.estado = 'sonando';
+    pintarVoz();
+    hablarParte(textoViaje(), 0, voz.token);
+  }
+  function escucharViaje() {
+    pararNarracion();
+    pararTambor(); /* la grabación ya lleva su tambor dentro */
+    voz.token++;
+    var token = voz.token, cayo = false;
+    try {
+      var audio = new Audio(urlViaje());
+      voz.audio = audio; voz.modo = 'grabacion'; voz.estado = 'sonando';
+      pintarVoz();
+      audio.onended = function () { if (token === voz.token) { voz.estado = 'terminado'; voz.modo = null; pintarVoz(); } };
+      audio.onerror = function () {
+        if (token !== voz.token || cayo) return; cayo = true;
+        voz.audio = null; escucharConVozMovil();
+      };
+      var promesa = audio.play();
+      if (promesa && promesa.catch) promesa.catch(function () {
+        if (token !== voz.token || cayo) return; cayo = true;
+        voz.audio = null; escucharConVozMovil();
+      });
+    } catch (err) { escucharConVozMovil(); }
+  }
+  function pausarNarracion() {
+    if (voz.estado !== 'sonando') return;
+    voz.estado = 'pausa';
+    if (voz.timer) { clearTimeout(voz.timer); voz.timer = null; }
+    if (voz.modo === 'grabacion' && voz.audio) voz.audio.pause();
+    else if (window.speechSynthesis && window.speechSynthesis.pause) window.speechSynthesis.pause();
+    pintarVoz();
+  }
+  function seguirNarracion() {
+    if (voz.estado !== 'pausa') return;
+    voz.estado = 'sonando';
+    if (voz.modo === 'grabacion' && voz.audio) voz.audio.play();
+    else if (window.speechSynthesis && window.speechSynthesis.resume) window.speechSynthesis.resume();
+    if (voz.pendiente) {
+      var token = voz.token;
+      voz.timer = setTimeout(function () {
+        voz.timer = null;
+        if (token === voz.token && voz.estado === 'sonando' && voz.pendiente) {
+          var f = voz.pendiente; voz.pendiente = null; f();
+        }
+      }, 800);
+    }
+    pintarVoz();
+  }
+  function pararNarracion() {
+    voz.token++;
+    if (voz.timer) { clearTimeout(voz.timer); voz.timer = null; }
+    voz.pendiente = null;
+    if (voz.audio) { try { voz.audio.pause(); voz.audio.currentTime = 0; } catch (err) {} voz.audio = null; }
+    voz.modo = null;
+    if (voz.estado === 'sonando' || voz.estado === 'pausa') {
+      if (window.speechSynthesis && window.speechSynthesis.cancel) window.speechSynthesis.cancel();
+    }
+    if (voz.estado !== 'terminado') voz.estado = 'listo';
+    pintarVoz();
+  }
+  if (window.speechSynthesis && window.speechSynthesis.getVoices) {
+    window.speechSynthesis.getVoices();
+    if ('onvoiceschanged' in window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = function () { vozEspanola(); };
+    }
+  }
+
+  /* ---------- enlazado de pasos ---------- */
+  function enlazar(paso) {
+    var ir = function (id, fn) { var b = $(id); if (b) b.addEventListener('click', fn); };
+    if (paso === 1) ir('animal-ir-2', function () { mostrarPaso(htmlPaso2(estado)); enlazar(2); });
+    if (paso === 2) {
+      ir('animal-ir-3', function () { mostrarPaso(htmlPaso3(estado)); enlazar(3); });
+      ir('animal-volver-1', function () { mostrarPaso(htmlPaso1(estado)); enlazar(1); });
+    }
+    if (paso === 3) {
+      ir('animal-ir-4', function () { mostrarPaso(htmlPaso4(estado)); enlazar(4); });
+      ir('animal-volver-2', function () { mostrarPaso(htmlPaso2(estado)); enlazar(2); });
+    }
+    if (paso === 4) {
+      ir('animal-tambor', alternarTambor);
+      ir('animal-voz-play', escucharViaje);
+      ir('animal-voz-pausa', pausarNarracion);
+      ir('animal-voz-seguir', seguirNarracion);
+      ir('animal-voz-parar', function () { pararNarracion(); });
+      pintarVoz();
+      ir('animal-volver-3', function () { mostrarPaso(htmlPaso3(estado)); enlazar(3); });
+      ir('animal-ir-5', function () {
+        var input = $('animal-frase');
+        estado.frase = input ? input.value.trim() : '';
+        if (!estado.reaccion) {
+          $('animal-err-viaje').textContent = 'Para seguir, marca una palabra de arriba: qué te ha provocado el encuentro es obligatorio, porque tu reacción es parte de la lectura. La frase es opcional.';
+          return;
+        }
+        mostrarPaso(htmlPaso5(estado)); enlazar(5);
+      });
+    }
+    if (paso === 5) {
+      ir('animal-volver-4', function () { mostrarPaso(htmlPaso4(estado)); enlazar(4); });
+      ir('animal-otra', function () {
+        pararNarracion();
+        pararTambor();
+        estado = null;
+        $('animal-resultado').style.display = 'none';
+        $('animal-form').style.display = 'block';
+        $('animal-form').scrollIntoView({ behavior:'smooth', block:'start' });
+      });
+    }
+  }
+
+  /* chips del formulario y reacción (delegado, IDs únicos animal-) */
+  var seleccion = { llegas:null, tema:null };
+  function pintarChips(idContenedor, lista, clave) {
+    var cont = $(idContenedor);
+    if (!cont) return;
+    cont.innerHTML = lista.map(function (o) {
+      return '<button type="button" class="animal-chip" data-animal-' + clave + '="' + o.id + '">' + o.texto + '</button>';
+    }).join('');
+  }
+  pintarChips('animal-llegas', LLEGAS, 'llegas');
+  pintarChips('animal-tema', TEMAS, 'tema');
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.getAttribute) return;
+    ['llegas','tema'].forEach(function (clave) {
+      var v = t.getAttribute('data-animal-' + clave);
+      if (v) {
+        seleccion[clave] = seleccion[clave] === v ? null : v;
+        var chips = document.querySelectorAll('[data-animal-' + clave + ']');
+        Array.prototype.forEach.call(chips, function (c) {
+          c.classList.toggle('activo', c.getAttribute('data-animal-' + clave) === seleccion[clave]);
+        });
+      }
+    });
+    var r = t.getAttribute('data-animal-reaccion');
+    if (r && estado) {
+      estado.reaccion = r;
+      var chipsR = document.querySelectorAll('[data-animal-reaccion]');
+      Array.prototype.forEach.call(chipsR, function (c) {
+        c.classList.toggle('activo', c.getAttribute('data-animal-reaccion') === r);
+      });
+      var err = $('animal-err-viaje');
+      if (err) err.textContent = '';
+    }
+    if (t.getAttribute('data-animal-grande')) {
+      var fondo = document.createElement('div');
+      fondo.className = 'animal-grande';
+      fondo.innerHTML = '<img src="' + t.src + '" alt="' + esc(t.alt || '') + '">';
+      fondo.addEventListener('click', function () { fondo.remove(); });
+      document.body.appendChild(fondo);
+    }
+  });
+
+  var btn = $('animal-btn');
+  if (btn) btn.addEventListener('click', function () {
+    var valor = $('animal-fecha').value;
+    var err = $('animal-err');
+    if (!valor) {
+      err.textContent = 'Solo necesito tu fecha de nacimiento para abrir la puerta del bosque.';
+      return;
+    }
+    var partes = valor.split('-').map(Number);
+    var Y = partes[0], M = partes[1], D = partes[2];
+    if (!Y || !M || !D || Y < 1900 || Y > new Date().getFullYear()) {
+      err.textContent = 'Esa fecha no me cuadra: revisa día, mes y año, por favor.';
+      return;
+    }
+    err.textContent = '';
+    var animal = animalDeFecha(D, M);
+    var signo = signoDeFecha(D, M);
+    var cifras = (String(D).padStart(2,'0') + String(M).padStart(2,'0') + String(Y)).split('').map(Number);
+    var sumaBruta = cifras.reduce(function (a, b) { return a + b; }, 0);
+    var llegasObj = LLEGAS.filter(function (o) { return o.id === seleccion.llegas; })[0] || null;
+    var temaObj = TEMAS.filter(function (o) { return o.id === seleccion.tema; })[0] || null;
+    var dirHoy = temaObj ? temaObj.dir : (llegasObj ? llegasObj.dir : animal.direccion);
+    if (llegasObj && temaObj && llegasObj.dir === temaObj.dir) dirHoy = temaObj.dir;
+    /* animal del momento: año personal + tema recorriendo la rueda */
+    var hoy = new Date();
+    var anioPersonal = raiz9(D + M + sumaCifras(hoy.getFullYear()));
+    var idxTema = temaObj ? TEMAS.indexOf(temaObj) : 0;
+    var idxAnimal = ANIMALES.indexOf(animal);
+    var animalMomento = ANIMALES[(idxAnimal + anioPersonal + idxTema) % 12];
+    estado = {
+      D:D, M:M, Y:Y, animal:animal, signo:signo, elemPersona:SIGNO_ELEM[signo],
+      cifras:cifras, sumaBruta:sumaBruta, persNum:reduceTarot(sumaBruta),
+      nombre:$('animal-nombre').value.trim(),
+      llegas:llegasObj, tema:temaObj, dirHoy:dirHoy,
+      animalMomento:animalMomento, anioPersonal:anioPersonal,
+      mensajero:$('animal-mensajero').value.trim(),
+      miedo:$('animal-miedo').value.trim(),
+      reaccion:null, frase:''
+    };
+    mostrarPaso(htmlPaso1(estado));
+    enlazar(1);
+  });
+})();
+</script>
