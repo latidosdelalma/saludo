@@ -10,11 +10,11 @@
 var BASE='https://latidosdelalma.github.io/saludo/';
 var EMBED={};
 var ANIMALS=[
- {id:'ganso',name:'Ganso'},{id:'nutria',name:'Nutria'},{id:'puma',name:'Puma'},
+ {id:'ganso',name:'Ganso'},{id:'nutria',name:'Nutria',article:'La'},{id:'puma',name:'Puma'},
  {id:'halcon-rojo',name:'Halcón rojo'},{id:'castor',name:'Castor'},{id:'ciervo',name:'Ciervo'},
  {id:'pajaro-carpintero',name:'Pájaro carpintero'},{id:'esturion',name:'Esturión'},
  {id:'oso-pardo',name:'Oso pardo'},{id:'cuervo',name:'Cuervo'},
- {id:'serpiente',name:'Serpiente'},{id:'buho',name:'Búho'}];
+ {id:'serpiente',name:'Serpiente',article:'La'},{id:'buho',name:'Búho'}];
 var CIRCLES=['del claro','del río','de la cueva','del bosque profundo','de la montaña',
  'del lago','del cañón','de la tormenta','de las piedras','del trance final'];
 /* Ritmos reales para empezar; ritmos inventados del taller al final.
@@ -108,11 +108,25 @@ if(typeof document==='undefined')return;
 
 var AC=null,master=null;
 function audio(){
- if(AC){if(AC.state==='suspended')AC.resume();
+ if(AC){
+  /* Desbloqueo de verdad: algunos navegadores dejan el contexto
+     suspendido (o interrumpido en iPhone) hasta un gesto, y todo
+     lo programado mientras tanto no suena nunca. Se reanuda en
+     cada gesto y se toca un buffer silencioso para abrir la puerta. */
+  if(AC.state!=='running'){
+   try{var pr=AC.resume();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}
+   try{
+    var sb=AC.createBuffer(1,1,AC.sampleRate),ss=AC.createBufferSource();
+    ss.buffer=sb;ss.connect(AC.destination);ss.start(0);
+   }catch(e){}
+  }
   if(ambientOn&&!ambGain)startAmbient();return AC;}
  var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
  AC=new C();master=AC.createGain();master.gain.value=.9;
  var comp=AC.createDynamicsCompressor();master.connect(comp);comp.connect(AC.destination);
+ if(AC.state!=='running'){
+  try{var pr2=AC.resume();if(pr2&&pr2.catch)pr2.catch(function(){});}catch(e){}
+ }
  if(ambientOn)startAmbient();
  return AC;
 }
@@ -252,7 +266,7 @@ var ZONE_COLORS=[
  {name:'madera del aro',rgb:'205,150,92',core:'240,205,160'}];
 var KEY='sigue-el-tambor-v1';
 function loadState(){
- var s={level:1,maxLevel:1,completed:[],animals:[],moons:0,bestStreak:0,daily:'',stars:0,calm:false,extraLife:false,tutorialSeen:false,metroTick:true};
+ var s={level:1,maxLevel:1,completed:[],animals:[],moons:0,bestStreak:0,daily:'',stars:0,calm:false,extraLife:false,tutorialSeen:false,metroTick:false,metroTickChoiceAt:0,metroTickDefaultFix:0,metroVisible:false,passportStamps:[]};
  try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);for(var k in p)s[k]=p[k];}}catch(e){}
  return s;
 }
@@ -374,6 +388,29 @@ function scheduleFlow(fn,ms){clearFlow();G.flowTimer=setTimeout(function(){G.flo
 function setSecondary(label,fn){G.secondaryLabel=label||'';G.secondaryAction=fn||null;}
 function setMain(label,fn){G.mainLabel=label;G.mainAction=fn||function(){};}
 function maxLives(){return (G.level<=3&&!G.dailyMode)?4:3;}
+/* Puentes suaves a la puerta, sin publicidad: sellos discretos por
+   círculo y, solo al completar, una línea con camino a Tu animal.
+   Los sellos viven en el progreso del juego; se nombran como hilo
+   del Pasaporte del taller sin prometer una sincronización que el
+   Pasaporte actual todavía no comparte. */
+function passportStamps(){
+ var stamps=[];
+ for(var c=1;c<=10;c++){
+  if(state.completed.indexOf(c*10)>=0||(state.passportStamps||[]).indexOf(c)>=0)
+   stamps.push(c);
+ }
+ return stamps;
+}
+function openAnimalDoor(nextLevel){
+ clearFlow();
+ var opened=null;
+ try{opened=window.open('https://apps.latidosdelalma.com/#animal','_top');}catch(e){}
+ if(!opened){
+  say('La puerta de tu animal está en el taller, en Tu animal · Gratis. Cuando vuelvas, el tambor te espera.');
+  setSecondary('');
+  setMain('Seguir jugando: nivel '+nextLevel,function(){startLevel();});
+ }
+}
 /* La pulsación que se ve: el metrónomo de toda la vida. Su aguja pasa
    por el centro justo en cada negra, en la misma rejilla de horas que
    los golpes, al escuchar y al tocar. */
@@ -390,9 +427,20 @@ function markPulse(zone){G.pulseT=performance.now();G.pulseZone=zone;G.glowZone=
    a la derecha del tambor. Oscila a negras del tempo del nivel y la
    aguja pasa por el centro justo en cada negra, con destello dorado.
    El tic es suave y agudo, para no confundirse con el tambor, y se
-   puede apagar con su botón discreto. Manda el metrónomo: la luz del
-   corazón y del fuego solo acompaña bajito en la misma negra. */
-var metroTickOn=state.metroTick!==false;
+   puede apagar con su botón discreto. La caja también se puede
+   esconder cuando guste, con un fundido suave; el tic sigue como
+   se deje, para poder jugar de oído sin la caja a la vista. Manda
+   el metrónomo: la luz del corazón y del fuego solo acompaña
+   bajito en la misma negra. */
+/* De fábrica y al abrir, el tic empieza en NO, como pide Marc.
+   Solo suena si lo enciende con el botón durante la partida. */
+state.metroTick=false;state.metroTickDefaultFix=3;
+/* De fábrica y al abrir, el metrónomo también empieza en NO:
+   la caja queda oculta y solo aparece si el usuario la enciende. */
+state.metroVisible=false;saveState(state);
+var metroTickOn=false;
+var metroVisible=false;
+var metroAlpha=0;
 function metroGrid(){
  if(G.mode==='listening')
   return {epoch:G.listenStart,beatMs:G.listenBeatMs,active:true,key:'escucha'+G.listenStart};
@@ -407,30 +455,76 @@ function metroPhase(now){
  var g=metroGrid();
  return {grid:g,phase:(now-g.epoch)/g.beatMs};
 }
-function metroTickSound(){
- if(!AC||!master)return;
- var t=AC.currentTime;
- /* Tic de madera clara: corto, agudo y bajito. Nada que ver con el
-    grave del centro ni con el seco del aro. */
- var o=AC.createOscillator(),g=AC.createGain();
- o.type='sine';o.frequency.setValueAtTime(2093,t);
- o.frequency.exponentialRampToValueAtTime(1568,t+.03);
+function metroTickSound(delay){
+ var ac=audio();if(!ac||!master)return;
+ var t=ac.currentTime+(delay||0);
+ /* Tic de metrónomo de toda la vida, ahora inconfundible: golpe
+    seco de madera (ruido corto filtrado) más cuerpo agudo. Antes
+    era un seno agudo muy corto y bajito que caía justo encima
+    del golpe del tambor y quedaba tapado por él, aunque en el
+    código constara como sonado. Este transitorio se separa del
+    grave del centro y del seco del aro, y se oye en cada negra
+    sin tapar el tambor ni molestar. */
+ var o=ac.createOscillator(),g=ac.createGain();
+ o.type='triangle';o.frequency.setValueAtTime(1865,t);
+ o.frequency.exponentialRampToValueAtTime(1397,t+.05);
  g.gain.setValueAtTime(.0001,t);
- g.gain.exponentialRampToValueAtTime(.045,t+.004);
- g.gain.exponentialRampToValueAtTime(.0001,t+.045);
- o.connect(g);g.connect(master);o.start(t);o.stop(t+.06);
+ g.gain.exponentialRampToValueAtTime(.15,t+.003);
+ g.gain.exponentialRampToValueAtTime(.0001,t+.10);
+ o.connect(g);g.connect(master);o.start(t);o.stop(t+.12);
+ var len=Math.floor(ac.sampleRate*.035),buf=ac.createBuffer(1,len,ac.sampleRate),
+ d=buf.getChannelData(0);
+ for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,1.6);
+ var n=ac.createBufferSource();n.buffer=buf;
+ var f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=3200;f.Q.value=1.1;
+ var ng=ac.createGain();ng.gain.value=.24;
+ n.connect(f);f.connect(ng);ng.connect(master);n.start(t);
+}
+function metroTickConfirm(){
+ /* Prueba al instante al encender el tic: tres tics seguidos para
+    confirmar con el oído que funciona, sin esperar al nivel. */
+ audio();
+ metroTickSound(0);metroTickSound(.22);metroTickSound(.44);
+}
+/* Los tics de partida NO dependen del dibujo ni de
+   requestAnimationFrame. La confirmación sonaba porque se llamaba
+   directamente desde el botón; en partida, en cambio, dependían de
+   que un frame cruzara el cambio de negra. Ahora cada fase programa
+   sus negras por adelantado y entrega cada tic al reloj de audio
+   150 ms antes, con exactamente la misma función y ganancia que la
+   confirmación. Cuenta, escucha, turno y tutorial suenan igual. */
+var metroTickTimers=[];
+function clearMetroTicks(){
+ metroTickTimers.forEach(function(id){clearTimeout(id);});
+ metroTickTimers=[];
+}
+function scheduleMetroTicks(epoch,beatMs,firstBeat,lastBeat,mode){
+ clearMetroTicks();
+ for(var beat=firstBeat;beat<=lastBeat;beat++)(function(beat){
+  var target=epoch+beat*beatMs;
+  var delay=target-performance.now();
+  if(delay<-80)return;
+  var timer=setTimeout(function(){
+   if(!metroTickOn||G.mode!==mode)return;
+   metroTickSound(Math.max(0,(target-performance.now())/1000));
+  },Math.max(0,delay-150));
+  metroTickTimers.push(timer);
+ })(beat);
 }
 function updateMetronome(now){
+ /* Solo seguimiento visual de la aguja; el sonido ya va programado
+    por scheduleMetroTicks y no debe duplicarse aquí. */
  var m=metroPhase(now),g=m.grid;
  if(G.metroBeatKey!==g.key){G.metroBeatKey=g.key;G.metroBeatIdx=Math.floor(m.phase);return;}
- var idx=Math.floor(m.phase);
- if(idx!==G.metroBeatIdx){
-  G.metroBeatIdx=idx;
-  if(g.active&&metroTickOn)metroTickSound();
- }
+ G.metroBeatIdx=Math.floor(m.phase);
 }
 var METRO_X=614,METRO_BASE=994,METRO_TOP=884;
 function drawMetronome(now){
+ /* Fundido suave al aparecer o desaparecer, como una luz que se
+    apaga en el claro: sin saltos y sin mover la escena. */
+ metroAlpha+=( (metroVisible?1:0)-metroAlpha)*.10;
+ if(Math.abs(metroAlpha-(metroVisible?1:0))<.01)metroAlpha=metroVisible?1:0;
+ if(metroAlpha<=0)return 0;
  var m=metroPhase(now),phase=m.phase;
  /* La aguja pasa por el centro en cada negra (fase entera) y llega a
     los extremos a mitad de negra, como el péndulo de verdad.
@@ -442,7 +536,8 @@ function drawMetronome(now){
  var flash=Math.max(0,1-distBeat/170);
  var x=METRO_X,base=METRO_BASE,top=METRO_TOP;
  ctx.save();
- ctx.globalAlpha=.94;
+ ctx.translate(0,(1-metroAlpha)*12);
+ ctx.globalAlpha=.94*metroAlpha;
  /* Sombra suave y piedra pequeña donde se apoya, junto a la hoguera. */
  ctx.fillStyle='rgba(0,0,0,.34)';
  ctx.beginPath();ctx.ellipse(x,base+9,42,8,0,0,6.283);ctx.fill();
@@ -536,6 +631,7 @@ function beginListen(){clearFlow();setSecondary('');G.rewardAnimal=null;
  /* El primer golpe cae en una negra de la rejilla que ya suena: la
     aguja no salta, llega al centro justo con el tambor. */
  G.listenStart=Math.ceil((performance.now()+850)/beatMs)*beatMs;
+ scheduleMetroTicks(G.listenStart,beatMs,-1,Math.ceil(cfg.totalBeats),'listening');
  say('Escucha: '+cfg.name+(cfg.origin==='real'?' (real). ':' (del taller). ')+cfg.note);
  setMain('Escuchando…',null);
  cfg.sequence.forEach(function(hit,i){
@@ -556,6 +652,7 @@ function beginPlay(beatMs){
     dos negras de cuenta y a tocar con la aguja. */
  var earliest=performance.now()+beatMs*2;
  G.playStart=G.listenStart+Math.ceil((earliest-G.listenStart)/beatMs)*beatMs;
+ scheduleMetroTicks(G.playStart,beatMs,-2,Math.ceil(G.cfg.totalBeats),'playing');
  say('Tu turno: sigue el metrónomo y toca cuando la aguja pase por el centro.');
  setMain('Tocando…',null);
  for(var i=2;i>=1;i--)(function(i){setTimeout(function(){
@@ -578,7 +675,7 @@ function flashZone(zone){
 }
 function fail(reason){
  if(G.mode!=='playing')return;
- clearFlow();setSecondary('');
+ clearFlow();clearMetroTicks();setSecondary('');
  var lastHit=G.idx===G.cfg.sequence.length-1;
  if(lastHit&&!G.casiUsed&&!state.calm){
   G.casiUsed=true;G.mode='retry';
@@ -609,7 +706,7 @@ function fail(reason){
  }
 }
 function complete(){
- clearFlow();setSecondary('');
+ clearFlow();clearMetroTicks();setSecondary('');
  G.mode='done';G.slowReplay=false;softTone(392,.7,.12);softTone(523,.9,.10);
  for(var i=0;i<22;i++){var e=newEmber(false);e.vx=(Math.random()-.5)*90;e.vy=-(70+Math.random()*110);G.embers.push(e);}
  var cfg=G.cfg;G.rewardAnimal=cfg.animal;
@@ -625,28 +722,33 @@ function complete(){
  }
  var perfect=G.lives>=maxLives(),finishedLevel=G.level;
  if(state.completed.indexOf(G.level)<0)state.completed.push(G.level);
+ if(finishedLevel%10===0){
+  if(!state.passportStamps)state.passportStamps=[];
+  var stampCircle=finishedLevel/10;
+  if(state.passportStamps.indexOf(stampCircle)<0)state.passportStamps.push(stampCircle);
+ }
  if(state.animals.indexOf(cfg.animal.id)<0)state.animals.push(cfg.animal.id);
  state.moons=Math.min(12,state.completed.filter(function(n){return n<=12;}).length);
  state.maxLevel=Math.max(state.maxLevel||1,G.level);
  if(perfect)state.extraLife=true;
- var finishedCircle=finishedLevel===10,finishedAll=finishedLevel===100;
+ var finishedCircle=finishedLevel%10===0,finishedAll=finishedLevel===100;
  if(!finishedAll){G.level=finishedLevel+1;state.level=G.level;}
  G.attempt=0;saveState(state);
  if(finishedAll){
-  say('¡Nivel 100! El trance completo, con todo el bosque contigo. Has llegado a la cima del tambor.');
+  say('¡Nivel 100! El trance completo, con todo el bosque contigo. No estás roto, solo falta un ajuste. '+
+   'Este animal camina contigo. Conoce el tuyo. Sello 10 de 10 para el Pasaporte del taller. '+
+   'El tambor acompaña; lo profundo se mira en el taller.');
   setMain('Volver a empezar en el nivel 1',function(){G.level=1;state.level=1;saveState(state);G.mode='done';startLevel();});
-  setSecondary('Ver el camino',function(){clearFlow();G.pathOpen=true;});
+  setSecondary('Tu animal · Gratis',function(){openAnimalDoor(1);});
  }else if(finishedCircle){
-  say('¡Primer círculo completo! No estás roto, solo falta un ajuste. Los animales te miran desde la luz. Si quieres conocer al tuyo de verdad, entra en Tu animal · Gratis. O sigue tocando: viene el nivel 11.');
-  setMain('Siguiente nivel: 11',function(){startLevel();});
-  setSecondary('Tu animal · Gratis',function(){
-   clearFlow();
-   try{window.location.hash='animal';}catch(e){}
-   say('La puerta de tu animal está en el taller, en Tu animal · Gratis. Cuando vuelvas, el tambor te espera en el nivel 11.');
-   setSecondary('');
-   setMain('Seguir jugando: nivel 11',function(){startLevel();});
-  });
-  scheduleFlow(function(){startLevel();},9000);
+  var circleName=CIRCLES[cfg.circle-1]||cfg.circle;
+  say((finishedLevel===10?'¡Primer círculo completo! ':'¡Círculo '+circleName+' completo! ')+
+   'No estás roto, solo falta un ajuste. Este animal camina contigo. Conoce el tuyo. '+
+   'Sello '+passportStamps().length+' de 10 para el Pasaporte del taller. '+
+   'El tambor acompaña; lo profundo se mira en el taller.');
+  setMain('Siguiente nivel: '+G.level,function(){startLevel();});
+  setSecondary('Tu animal · Gratis',function(){openAnimalDoor(G.level);});
+  scheduleFlow(function(){startLevel();},14000);
  }else{
   say('¡Nivel '+finishedLevel+' completo! Una luna se enciende y el '+cfg.animal.name+' entra en la luz.'+
    (perfect?' Sin fallar: corazón extra para el siguiente.':'')+
@@ -712,10 +814,10 @@ function onDrumZone(zone){
 /* Tutorial breve y jugable, con opción de saltarlo siempre visible. */
 var TUTORIAL=[
  {title:'1 · Escucha el ritmo',
-  text:'Primero solo escucha y mira el metrónomo de madera, a la derecha del tambor: su aguja pasa por el centro en cada negra, marcando el compás.',
+  text:'Primero solo escucha. El metrónomo empieza escondido; si quieres verlo, enciéndelo abajo en «Metrónomo: sí» y su aguja marcará cada negra.',
   action:'Escuchar un ejemplo'},
  {title:'2 · Sigue el metrónomo',
-  text:'Sigue el metrónomo: toca al pasar la aguja por el centro. Móvil, dedo; PC, A centro, S medio, D aro, espacio golpe. Arriba a la derecha: Pantalla completa.',
+  text:'Toca en cada negra; si enciendes el metrónomo abajo, hazlo al pasar la aguja por el centro. Dedo en móvil; en PC, A/S/D y espacio. Pantalla completa arriba.',
   action:'Practicar el pulso'},
  {title:'3 · Tres sonidos',
   text:'En el centro suena grave; en el medio, cálido; en el aro, seco. Los ritmos usan las tres zonas. Toca el tambor y escúchalas.',
@@ -725,6 +827,7 @@ var TUTORIAL=[
   action:'Entendido'}];
 function clearTutorialTimers(){
  G.tutorialTimers.forEach(function(id){clearTimeout(id);});G.tutorialTimers=[];
+ clearMetroTicks();
 }
 function tutorialLater(fn,ms){G.tutorialTimers.push(setTimeout(fn,ms));}
 function startTutorial(){
@@ -745,12 +848,14 @@ function tutorialAction(){
  if(G.tutorialStep===0){
   G.tutorialFeedback='Escucha: un golpe por negra, a compás.';
   G.tutorialPulseStart=Math.ceil((performance.now()+beatMs)/beatMs)*beatMs;
+  scheduleMetroTicks(G.tutorialPulseStart,beatMs,-1,4,'tutorial');
   for(var i=0;i<4;i++)(function(i){
    tutorialLater(function(){drumHit(0,.95);markPulse(0);flashZone(0);},
     Math.max(0,G.tutorialPulseStart+i*beatMs-performance.now()));
   })(i);
  }else if(G.tutorialStep===1){
   G.tutorialHits=0;G.tutorialPulseStart=Math.ceil((performance.now()+beatMs)/beatMs)*beatMs;
+  scheduleMetroTicks(G.tutorialPulseStart,beatMs,-1,16,'tutorial');
   G.tutorialFeedback='Sigue el metrónomo: toca cuando la aguja pase por el centro. Sin prisa.';
   for(var j=0;j<6;j++)(function(j){
    tutorialLater(function(){markPulse(0);},
@@ -1039,9 +1144,26 @@ function draw(now){
  for(var l=0;l<ml;l++){
   drawHeart(W/2+(l-(ml-1)/2)*40,294,l<G.lives,t,l*1.9,.66);
  }
+ /* Sellos del Pasaporte: una fila pequeña y discreta bajo los
+    corazones, un sello dorado por círculo completado. */
+ (function(){
+  var stamps=passportStamps();
+  ctx.save();ctx.shadowColor='rgba(0,0,0,.8)';ctx.shadowBlur=4;
+  ctx.textAlign='right';ctx.fillStyle='rgba(232,217,184,.78)';
+  ctx.font='italic 12px Georgia,serif';
+  ctx.fillText('Pasaporte',W/2-78,330);
+  for(var si=1;si<=10;si++){
+   var sx=W/2-62+(si-1)*16,earned=stamps.indexOf(si)>=0;
+   ctx.beginPath();ctx.arc(sx,326,5,0,6.283);
+   ctx.fillStyle=earned?'#d9b978':'rgba(39,48,74,.72)';ctx.fill();
+   ctx.strokeStyle=earned?'#ffe6a8':'rgba(217,185,120,.55)';
+   ctx.lineWidth=1;ctx.stroke();
+  }
+  ctx.restore();
+ })();
  if(G.streak>1){ctx.textAlign='center';ctx.fillStyle='#ffd98a';ctx.font='15px Georgia,serif';
   ctx.shadowColor='rgba(0,0,0,.8)';ctx.shadowBlur=5;
-  ctx.fillText('Racha '+G.streak,W/2,334);ctx.shadowBlur=0;}
+  ctx.fillText('Racha '+G.streak,W/2,356);ctx.shadowBlur=0;}
  ctx.textAlign='center';ctx.fillStyle='#fff6df';ctx.font='20px Georgia,serif';
  ctx.shadowColor='rgba(0,0,0,.85)';ctx.shadowBlur=6;ctx.shadowOffsetY=2;
  wrapText(G.msg,W/2,384,560,25);
@@ -1057,7 +1179,7 @@ function draw(now){
   circleImg(imgs['animal-'+ra.id],W/2,ry,46,1,0);
   ctx.textAlign='center';ctx.fillStyle='#ffe6a8';ctx.font='italic 16px Georgia,serif';
   ctx.shadowColor='rgba(0,0,0,.85)';ctx.shadowBlur=6;
-  ctx.fillText('El '+ra.name+' entra en la luz.',W/2,ry+72);ctx.shadowBlur=0;
+  ctx.fillText((ra.article||'El')+' '+ra.name+' entra en la luz.',W/2,ry+72);ctx.shadowBlur=0;
  }
  var breathe=1+Math.sin(t*2.7)*.008;
  var dg=ctx.createRadialGradient(DRUM_X,DRUM_Y,34,DRUM_X,DRUM_Y,262);
@@ -1142,12 +1264,27 @@ function draw(now){
   ctx.fillText('En el teclado: A centro · S medio · D aro · Espacio golpe',W/2,1182);
   ctx.restore();
  }
- /* Botón discreto del tic, bajo el metrónomo. */
- if(!G.pathOpen)button(METRO_X,1024,84,26,metroTickOn?'Tic: sí':'Tic: no',false,function(){
-  metroTickOn=!metroTickOn;state.metroTick=metroTickOn;saveState(state);
-  say(metroTickOn?'Tic del metrónomo: sí, bajito en cada negra.':
-   'Tic del metrónomo: no. Solo la aguja marca el compás.');
- },12,96,40);
+ /* Botones discretos bajo el metrónomo: esconder la caja cuando
+    guste y encender o apagar el tic, cada cosa por su lado. */
+ if(!G.pathOpen){
+  button(500,1024,132,26,metroVisible?'Metrónomo: sí':'Metrónomo: no',false,function(){
+   metroVisible=!metroVisible;state.metroVisible=metroVisible;saveState(state);
+   say(metroVisible?'Metrónomo: sí. La aguja marca cada negra.':
+    'Metrónomo: no. La caja se esconde; el tic sigue como lo dejaste.');
+  },12,132,44);
+  button(632,1024,80,26,metroTickOn?'Tic: SÍ':'Tic: NO',false,function(){
+   audio();
+   metroTickOn=!metroTickOn;state.metroTick=metroTickOn;
+   state.metroTickChoiceAt=Date.now();state.metroTickDefaultFix=3;saveState(state);
+   if(metroTickOn){
+    metroTickConfirm();
+    say('Tic del metrónomo: SÍ. ¿Lo oyes? Sonará en cada negra.');
+   }else{
+    say(metroVisible?'Tic del metrónomo: NO. Solo la aguja marca el compás.':
+     'Tic del metrónomo: NO. Quedan el corazón y el fuego latiendo bajito.');
+   }
+  },12,80,44);
+ }
  if(G.pathOpen)drawPath();
  /* Pantalla completa, pequeña y discreta arriba a la derecha. */
  button(612,48,164,30,fullscreenElement()?'Salir':'Pantalla completa',
@@ -1161,6 +1298,8 @@ function drawPath(){
  ctx.fillText('El camino de los cien niveles',W/2,282);
  ctx.font='italic 16px Georgia,serif';ctx.fillStyle='#e8d9b8';
  ctx.fillText('Cien niveles. Los que ya abriste se pueden rejugar.',W/2,318);
+ ctx.font='italic 14px Georgia,serif';
+ ctx.fillText('Sellos del Pasaporte: '+passportStamps().length+' de 10',W/2,344);
  for(var n=1;n<=100;n++){
   var col=(n-1)%10,row=Math.floor((n-1)/10),x=122+col*53,y=376+row*62;
   var done=state.completed.indexOf(n)>=0,current=n===G.level;
@@ -1216,6 +1355,7 @@ function canvasPos(e){
 var lastTapAt=0,lastTapType='',lastTapX=-9999,lastTapY=-9999;
 function handleTap(e){
  if(e.preventDefault)e.preventDefault();
+ audio();
  var nowMs=performance.now(),p=canvasPos(e);
  var dx=p.x-lastTapX,dy=p.y-lastTapY;
  if(e.type!==lastTapType&&nowMs-lastTapAt<450&&dx*dx+dy*dy<900)return;
@@ -1247,6 +1387,7 @@ function handleKey(e){
  try{var r=canvas.getBoundingClientRect();
   if(r.bottom<0||r.top>(window.innerHeight||9999))return;}catch(err){}
  e.preventDefault();
+ audio();
  try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();}catch(err){}
  if(G.pathOpen)return;
  onDrumZone(zone);
