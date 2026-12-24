@@ -557,7 +557,7 @@
 
 <div id="lda-cielo-contenedor">
 <div id="lda-cielo-app">
-  <form id="lda-formulario" class="lda-form-card" autocomplete="off">
+  <form id="lda-formulario" class="lda-form-card" autocomplete="off" novalidate>
     <label for="lda-fecha">Fecha de nacimiento</label>
     <input type="date" id="lda-fecha" value="" autocomplete="off" required>
 
@@ -575,8 +575,9 @@
 
     <div id="lda-err" class="lda-err"></div>
     <div style="text-align:center;margin-top:26px">
-      <button type="submit" class="lda-btn">Descubrir mi cielo</button>
+      <button type="button" class="lda-btn" id="cielo-btn">Descubrir mi cielo</button>
     </div>
+    <div class="lda-hint" style="text-align:center;margin-top:30px">Tu privacidad, en sencillo: todo se calcula en tu propio móvil u ordenador, como una calculadora. Tus datos no viajan a ningún servidor, no se guardan en ningún sitio y nadie los ve. Ni siquiera yo. Al cerrar la página, desaparecen.</div>
   </form>
 
   <div id="lda-resultado"></div>
@@ -2200,7 +2201,7 @@
     };
   }
 
-  document.getElementById('lda-formulario').addEventListener('submit', (e) => {
+  function ldaCalcularCielo(e) {
     e.preventDefault();
     const fVal = fechaInput.value;
     const hVal = horaInput.value;
@@ -3004,6 +3005,8 @@
         <button type="button" class="lda-btn-sec" id="lda-reset">Calcular otra fecha</button>
       </div>
 
+      <div style="text-align:center;margin-top:34px;padding-top:26px;border-top:1px solid rgba(176,141,87,.45)"><p>Ya conoces el cielo del día que naciste. Si quieres seguir recorriendo el taller, entra en tu casa, tu negocio o tus cartas.</p><p style="margin-top:16px;text-align:center"><a class="lda-btn" href="https://apps.latidosdelalma.com/#casa" style="text-decoration:none;margin:4px">Tu casa · Gratis</a> <a class="lda-btn" href="https://apps.latidosdelalma.com/#negocio" style="text-decoration:none;margin:4px">Tu negocio · Gratis</a> <a class="lda-btn" href="https://apps.latidosdelalma.com/#cartas" style="text-decoration:none;margin:4px">Tus cartas · Gratis</a></p></div>
+
       <div class="lda-foot">Creado con calma para <a href="https://apps.latidosdelalma.com" target="_blank" rel="noopener">apps.latidosdelalma.com</a> · Latidos del Alma</div>
     `;
 
@@ -3023,6 +3026,9 @@
     };
 
     document.getElementById('lda-cielo-contenedor').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
+  }
+  document.getElementById('lda-formulario').addEventListener('submit', ldaCalcularCielo);
+  var cieloBtn = document.getElementById('cielo-btn');
+  if (cieloBtn) cieloBtn.addEventListener('click', ldaCalcularCielo);
 })();
 </script>
