@@ -1566,10 +1566,10 @@
     </div>
 
     <div class="btn-wrap">
-      <button class="btn" id="c-btn" type="button">Descubrir la vibración de mi casa</button>
+      <button class="btn" id="casa-btn" type="button">Descubrir la vibración de mi casa</button>
     </div>
-    <div class="err" id="c-err"></div>
-    <div class="hint" style="text-align:center;margin-top:14px;">Privacidad: todo se calcula en tu propio móvil u ordenador. Tu dirección no sale de aquí ni se guarda en ningún servidor.</div>
+    <div class="err" id="casa-err"></div>
+    <div class="hint" style="text-align:center;margin-top:30px;">Tu privacidad, en sencillo: todo se calcula en tu propio móvil u ordenador, como una calculadora. Tus datos no viajan a ningún servidor, no se guardan en ningún sitio y nadie los ve. Ni siquiera yo. Al cerrar la página, desaparecen.</div>
   </div>
 
   <div class="card" id="resultado"></div>
@@ -1836,15 +1836,15 @@
     ctx.fillText('latidosdelalma.com', W / 2, yPie + 84);
   }
 
-  $('c-btn').addEventListener('click', function () {
+  $('casa-btn').addEventListener('click', function () {
     var rawNumero = $('c-numero').value.trim();
     var esTextoSinNum = /^(s\/n|sn|sin\s*n[uú]mero)$/i.test(rawNumero);
     if (!rawNumero || (!esTextoSinNum && !/[0-9]/.test(rawNumero))) {
-      $('c-err').textContent = 'Escribe al menos el número de tu calle (o «0» / «s/n» si tu casa no tiene número).';
+      $('casa-err').textContent = 'Escribe al menos el número de tu calle (o «0» / «s/n» si tu casa no tiene número).';
       $('c-numero').focus();
       return;
     }
-    $('c-err').textContent = '';
+    $('casa-err').textContent = '';
 
     var pisoRaw = $('c-piso').value.trim();
     var puerta = $('c-puerta').value.trim();
@@ -2451,17 +2451,8 @@ html += '<p>Cuando decimos <em>vibración</em> no hablamos de nada raro: es simp
 
 
 
-    var textoWa = 'La vibración de mi casa · Latidos del Alma\n\n' +
-      'Casa ' + total + ' · ' + casa.nombre + '\n' +
-      'Elemento: ' + casa.elemento + ' · ' + anoActual + ': año ' + momentoNum + ' (' + momentoInfo.titulo + ')\n' +
-      'Guardián simbólico: ' + extra.arcano_num + ' · ' + extra.arcano_nombre + '\n\n' +
-      '«' + extra.bendicion[0] + '\n' + extra.bendicion[1] + '»\n\n' +
-      'Descúbrelo en tu casa: https://latidosdelalma.com';
-
-    html += '<div class="acciones-finales no-print">';
-    html += '<a class="btn" id="c-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(textoWa) + '">Compartir por WhatsApp</a>';
-    html += '<button type="button" class="btn btn-sec" id="c-otra">Consultar otra casa</button>';
-    html += '</div>';
+    html += '<div style="text-align:center;margin-top:34px;padding-top:26px;border-top:1px solid rgba(176,141,87,.45)"><p>Tu hogar ya respira mejor. Si quieres seguir recorriendo el taller, entra en tu persona, tu negocio o tus cartas.</p><p style="margin-top:16px;text-align:center"><a class="btn" href="https://apps.latidosdelalma.com/#persona" style="text-decoration:none;margin:4px">Tu persona · Gratis</a> <a class="btn" href="https://apps.latidosdelalma.com/#negocio" style="text-decoration:none;margin:4px">Tu negocio · Gratis</a> <a class="btn" href="https://apps.latidosdelalma.com/#cartas" style="text-decoration:none;margin:4px">Tus cartas · Gratis</a></p></div>';
+    html += '<div style="text-align:center;margin-top:22px"><button type="button" class="btn btn-sec" id="casa-otra">Consultar otra casa</button></div>';
     html += '<div class="lda-pie no-print">Creado con calma para <a href="https://apps.latidosdelalma.com" target="_blank" rel="noopener">apps.latidosdelalma.com</a> · Latidos del Alma</div>';
 
 
@@ -2562,7 +2553,7 @@ html += '<p>Cuando decimos <em>vibración</em> no hablamos de nada raro: es simp
     gChk.addEventListener('change', actualizarEstadoGesto);
 
     // Consultar otra casa
-    $('c-otra').addEventListener('click', function () {
+    $('casa-otra').addEventListener('click', function () {
       r.style.display = 'none';
       $('lda-casa-form').style.display = 'block';
       $('lda-casa-form').scrollIntoView({ behavior: 'smooth', block: 'start' });

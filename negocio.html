@@ -1647,10 +1647,10 @@
     </div>
 
     <div class="btn-wrap">
-      <button class="btn" id="n-btn" type="button">Descubrir la vibración de mi negocio</button>
+      <button class="btn" id="negocio-btn" type="button">Descubrir la vibración de mi negocio</button>
     </div>
-    <div class="err" id="n-err"></div>
-    <div class="hint" style="text-align:center;margin-top:14px;">Privacidad: todo se calcula en tu propio móvil u ordenador. Los datos de tu negocio no salen de aquí ni se guardan en ningún servidor.</div>
+    <div class="err" id="negocio-err"></div>
+    <div class="hint" style="text-align:center;margin-top:30px;">Tu privacidad, en sencillo: todo se calcula en tu propio móvil u ordenador, como una calculadora. Tus datos no viajan a ningún servidor, no se guardan en ningún sitio y nadie los ve. Ni siquiera yo. Al cerrar la página, desaparecen.</div>
   </div>
 
   <div class="card" id="n-resultado"></div>
@@ -2164,16 +2164,16 @@
   function parrafos(arr) { return arr.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join(''); }
   function elementoDe(n) { return (NEGOCIOS[String(n)] || {}).elemento || 'Tierra'; }
 
-  $('n-btn').addEventListener('click', function () {
+  $('negocio-btn').addEventListener('click', function () {
     var nombre = $('n-nombre').value.trim();
     var numeroRaw = $('n-numero').value.trim();
     var esSinNum = /^(s\/n|sn|sin\s*n[uú]mero)$/i.test(numeroRaw);
     if (!nombre && (!numeroRaw || (!esSinNum && !/[0-9]/.test(numeroRaw)))) {
-      $('n-err').textContent = 'Escribe al menos el nombre de tu negocio o el número de tu local (o «0» / «s/n» si no tiene número).';
+      $('negocio-err').textContent = 'Escribe al menos el nombre de tu negocio o el número de tu local (o «0» / «s/n» si no tiene número).';
       $('n-nombre').focus();
       return;
     }
-    $('n-err').textContent = '';
+    $('negocio-err').textContent = '';
 
     var calle = $('n-calle').value.trim();
     var puertaRaw = $('n-puerta').value.trim();
@@ -2577,14 +2577,8 @@
     html += '<div class="gesto-unico-box" id="n-gesto-box"><div class="gesto-unico-row"><input type="checkbox" id="n-gesto-chk"><div><span class="gu-motivo">' + esc(gesto.motivo) + ' · 5 minutos · sin gastar</span><span class="gu-tit">' + esc(gesto.titulo) + '</span><p>' + esc(gesto.texto) + '</p><span class="gu-estado" id="n-gesto-estado">Toca aquí cuando lo hayas hecho hoy.</span></div></div></div>';
 
     /* --- Acciones finales --- */
-    var textoWa = 'La vibración de mi negocio es el ' + total + ' · ' + info.nombre + ' (elemento ' + info.elemento + ').\n' +
-      'Guardián simbólico: ' + extra.arcano_num + ' · ' + extra.arcano_nombre + '\n\n' +
-      '«' + extra.bendicion.join(' ') + '»\n\n' +
-      'Descubre la vibración de tu negocio, gratis y sin registro, en https://apps.latidosdelalma.com/#negocio';
-    html += '<div class="acciones-finales no-print">';
-    html += '<a class="btn" id="n-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(textoWa) + '">Compartir por WhatsApp</a>';
-    html += '<button type="button" class="btn btn-sec" id="n-otra">Consultar otro negocio</button>';
-    html += '</div>';
+    html += '<div style="text-align:center;margin-top:34px;padding-top:26px;border-top:1px solid rgba(176,141,87,.45)"><p>Tu negocio tiene su latido. Si quieres seguir recorriendo el taller, entra en tu persona, tu casa o tus cartas.</p><p style="margin-top:16px;text-align:center"><a class="btn" href="https://apps.latidosdelalma.com/#persona" style="text-decoration:none;margin:4px">Tu persona · Gratis</a> <a class="btn" href="https://apps.latidosdelalma.com/#casa" style="text-decoration:none;margin:4px">Tu casa · Gratis</a> <a class="btn" href="https://apps.latidosdelalma.com/#cartas" style="text-decoration:none;margin:4px">Tus cartas · Gratis</a></p></div>';
+    html += '<div style="text-align:center;margin-top:22px"><button type="button" class="btn btn-sec" id="negocio-otra">Consultar otro negocio</button></div>';
     html += '<div class="lda-pie no-print">Creado con calma para <a href="https://apps.latidosdelalma.com" target="_blank" rel="noopener">apps.latidosdelalma.com</a> · Latidos del Alma</div>';
 
     var r = $('n-resultado');
@@ -2651,7 +2645,7 @@
     });
 
     /* Consultar otro negocio */
-    $('n-otra').addEventListener('click', function () {
+    $('negocio-otra').addEventListener('click', function () {
       r.style.display = 'none';
       r.innerHTML = '';
       $('lda-negocio-form').style.display = '';
