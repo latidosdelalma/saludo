@@ -581,13 +581,8 @@
     html += '<p>Porque no estás roto, solo necesitas un ajuste. Y a veces el ajuste empieza por mirarte en el espejo correcto.</p>';
     html += '<p><strong>El gesto de cierre:</strong> toca la carta que más te haya tocado, mírala en grande un minuto en silencio y quédate con la primera frase que te venga. Esa frase es tuya, no del mazo. Guárdala.</p>';
 
-    var textoWa = 'Mis cartas guía de Latidos del Alma: Personalidad ' + pers.n + ', Alma ' + alma.n +
-      (ocultos.length ? ', carta maestra ' + ocultos.map(function (n) { return ARCANOS[n].n; }).join(' y ') : '') +
-      ', signo ' + signoArc.n + ' y este año ' + anios[0].arc.n + '. Descubre las tuyas gratis: https://apps.latidosdelalma.com/#cartas';
-    html += '<div class="lda-actions">' +
-      '<a class="lda-btn" href="https://wa.me/?text=' + encodeURIComponent(textoWa) + '" target="_blank" rel="noopener">Compartir por WhatsApp</a>' +
-      '<button class="lda-btn-sec" id="cartas-otra" type="button">Mirar otra fecha</button></div>';
-    html += '<div style="text-align:center;margin-top:34px;padding-top:26px;border-top:1px solid rgba(176,141,87,.45)"><p>Estas son tus cartas de siempre. Si quieres mirar el cielo entero del día que naciste, con tus planetas y tu familia, entra en tu persona.</p><p style="margin-top:16px"><a class="lda-btn" href="https://apps.latidosdelalma.com/#persona" style="text-decoration:none">Tu persona · Gratis</a></p></div>';
+    html += '<div style="text-align:center;margin-top:34px;padding-top:26px;border-top:1px solid rgba(176,141,87,.45)"><p>Estas son tus cartas de siempre. Si quieres seguir recorriendo el taller, entra en tu persona, tu casa o tu negocio.</p><p style="margin-top:16px;text-align:center"><a class="lda-btn" href="https://apps.latidosdelalma.com/#persona" style="text-decoration:none;margin:4px">Tu persona · Gratis</a> <a class="lda-btn" href="https://apps.latidosdelalma.com/#casa" style="text-decoration:none;margin:4px">Tu casa · Gratis</a> <a class="lda-btn" href="https://apps.latidosdelalma.com/#negocio" style="text-decoration:none;margin:4px">Tu negocio · Gratis</a></p></div>';
+    html += '<div style="text-align:center;margin-top:22px"><button class="lda-btn-sec" id="cartas-otra" type="button">Mirar otra fecha</button></div>';
     html += '<div class="lda-foot">Creado con calma para <a href="https://apps.latidosdelalma.com" target="_blank" rel="noopener">apps.latidosdelalma.com</a> · Latidos del Alma</div>';
 
     var res = $('c-resultado');
