@@ -308,11 +308,11 @@
     <input id="c-apellidos" type="text" autocomplete="family-name" placeholder="Ej. García López">
     <div class="lda-hint">Con tu nombre completo, la lectura de tu nombre sale entera.</div>
 
-    <div id="c-err" class="lda-err" role="alert"></div>
+    <div id="cartas-err" class="lda-err" role="alert"></div>
     <div style="text-align:center;margin-top:26px">
-      <button type="button" class="lda-btn" id="c-btn">Descubrir mis cartas</button>
+      <button type="button" class="lda-btn" id="cartas-btn">Descubrir mis cartas</button>
     </div>
-      <div class="lda-hint" style="text-align:center;margin-top:30px">Privacidad: todo se calcula en tu propio móvil u ordenador. Tu fecha y tu nombre no salen de aquí ni se guardan en ningún servidor.</div>
+      <div class="lda-hint" style="text-align:center;margin-top:30px">Tu privacidad, en sencillo: todo se calcula en tu propio móvil u ordenador, como una calculadora. Tus datos no viajan a ningún servidor, no se guardan en ningún sitio y nadie los ve. Ni siquiera yo. Al cerrar la página, desaparecen.</div>
   </form>
 
   <div id="c-resultado"></div>
@@ -438,7 +438,7 @@
     var nombre = $('c-nombre').value.trim();
     var apellidos = $('c-apellidos').value.trim();
     var nombreCompleto = (nombre + ' ' + apellidos).trim();
-    var err = $('c-err');
+    var err = $('cartas-err');
     if (!fecha) { err.textContent = 'Pon tu fecha de nacimiento y las cartas hacen el resto.'; return; }
     var partes = fecha.split('-').map(Number);
     var Y = partes[0], M = partes[1], D = partes[2];
@@ -586,7 +586,8 @@
       ', signo ' + signoArc.n + ' y este año ' + anios[0].arc.n + '. Descubre las tuyas gratis: https://apps.latidosdelalma.com/#cartas';
     html += '<div class="lda-actions">' +
       '<a class="lda-btn" href="https://wa.me/?text=' + encodeURIComponent(textoWa) + '" target="_blank" rel="noopener">Compartir por WhatsApp</a>' +
-      '<button class="lda-btn-sec" id="c-otra" type="button">Mirar otra fecha</button></div>';
+      '<button class="lda-btn-sec" id="cartas-otra" type="button">Mirar otra fecha</button></div>';
+    html += '<div style="text-align:center;margin-top:34px;padding-top:26px;border-top:1px solid rgba(176,141,87,.45)"><p>Estas son tus cartas de siempre. Si quieres mirar el cielo entero del día que naciste, con tus planetas y tu familia, entra en tu persona.</p><p style="margin-top:16px"><a class="lda-btn" href="https://apps.latidosdelalma.com/#persona" style="text-decoration:none">Tu persona · Gratis</a></p></div>';
     html += '<div class="lda-foot">Creado con calma para <a href="https://apps.latidosdelalma.com" target="_blank" rel="noopener">apps.latidosdelalma.com</a> · Latidos del Alma</div>';
 
     var res = $('c-resultado');
@@ -594,7 +595,7 @@
     $('lda-cartas-form').style.display = 'none';
     res.style.display = 'block';
     res.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    var otra = $('c-otra');
+    var otra = $('cartas-otra');
     if (otra) otra.addEventListener('click', function () {
       res.style.display = 'none';
       res.innerHTML = '';
@@ -604,7 +605,7 @@
     });
   }
 
-  $('c-btn').addEventListener('click', calcular);
+  $('cartas-btn').addEventListener('click', calcular);
   $('c-fecha').addEventListener('keydown', function (e) { if (e.key === 'Enter') calcular(); });
 
   var raizEl = $('lda-cartas-contenedor');
