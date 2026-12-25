@@ -1,0 +1,642 @@
+<div id="lda-puzzle-contenedor">
+<style>
+#lda-puzzle-contenedor{font-family:Georgia,'Times New Roman',serif;color:#3a2417;max-width:600px;margin:0 auto;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#lda-puzzle-contenedor *{box-sizing:border-box}
+#pz-marco{position:relative;width:100%;overflow:hidden;border-radius:18px;background:radial-gradient(120% 90% at 50% 0%,#4a2c1c 0%,#2e1a10 55%,#1d1009 100%);box-shadow:0 18px 50px rgba(40,20,8,.45),inset 0 0 0 1px rgba(212,175,105,.35)}
+#pz-escena{position:absolute;left:0;top:0;width:720px;height:1480px;transform-origin:0 0}
+#pz-titulo{position:absolute;top:28px;left:40px;width:440px;text-align:left;color:#e8c987;font-size:42px;white-space:nowrap;letter-spacing:.04em;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+#pz-subtitulo{position:absolute;top:86px;left:42px;width:440px;text-align:left;color:#d9c3a3;font-style:italic;font-size:20px;white-space:nowrap}
+#pz-info{position:absolute;top:128px;left:40px;width:640px;height:26px;display:flex;justify-content:space-between;gap:14px;color:#e6d3ae;font-size:17px;white-space:nowrap;z-index:5}
+#pz-info b{color:#f2d492;font-weight:normal}
+.pz-boton{font-family:Georgia,serif;background:rgba(59,34,20,.85);color:#ecd9b0;border:1px solid rgba(212,175,105,.55);border-radius:999px;padding:7px 16px;font-size:17px;cursor:pointer;transition:all .2s}
+.pz-boton:hover{background:rgba(96,55,30,.95);color:#fff2d8}
+.pz-boton:active{transform:scale(.96)}
+#pz-completa{position:absolute;top:36px;right:26px;z-index:60;font-size:15px;padding:8px 14px;white-space:nowrap}
+#pz-tablero{position:absolute;left:100px;top:176px;width:520px;height:780px;border-radius:6px;box-shadow:0 0 0 3px rgba(212,175,105,.75),0 0 0 9px #3b2214,0 24px 60px rgba(0,0,0,.65);background:#241408;overflow:visible}
+#pz-destello{position:absolute;left:0;top:0;width:520px;height:780px;border-radius:6px;pointer-events:none;opacity:0;background:radial-gradient(70% 60% at 50% 45%,rgba(255,226,160,.85),rgba(255,226,160,0) 70%)}
+#pz-bandeja{position:absolute;left:40px;top:1000px;width:640px;height:228px;border-radius:14px;background:linear-gradient(180deg,rgba(96,58,32,.92),rgba(62,36,20,.95));box-shadow:inset 0 2px 0 rgba(232,201,135,.35),inset 0 -14px 28px rgba(0,0,0,.45),0 10px 30px rgba(0,0,0,.4);border:1px solid rgba(212,175,105,.4)}
+#pz-bandeja-etiqueta{position:absolute;top:8px;left:0;width:640px;text-align:center;color:#d9c3a3;font-size:16px;letter-spacing:.14em;text-transform:uppercase}
+.pz-flecha{position:absolute;top:84px;width:44px;height:64px;border-radius:12px;font-size:30px;line-height:1;padding:0;z-index:55}
+#pz-anterior{left:8px}#pz-siguiente{right:8px}
+#pz-pagina{position:absolute;bottom:8px;z-index:5;left:0;width:640px;text-align:center;color:#cbb086;font-size:15px}
+.pz-pieza{position:absolute;left:0;top:0;cursor:grab;touch-action:none;filter:brightness(1.14) saturate(1.18) drop-shadow(0 6px 8px rgba(0,0,0,.55));will-change:transform}
+.pz-pieza:active{cursor:grabbing}
+.pz-pieza.pz-colocada{cursor:default;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.pz-pieza.pz-brillo{animation:pzBrillo .7s ease-out}
+@keyframes pzBrillo{0%{filter:drop-shadow(0 0 26px rgba(255,220,140,1)) brightness(1.5)}100%{filter:drop-shadow(0 1px 2px rgba(0,0,0,.35)) brightness(1)}}
+#pz-botones{position:absolute;top:1256px;left:50px;width:620px;height:100px;display:flex;flex-direction:column;gap:16px}
+.pz-fila-botones{display:flex;gap:14px;justify-content:center}
+#pz-botones .pz-boton{flex:1 1 auto;font-size:16px;line-height:1.25;padding:10px 14px;white-space:nowrap}
+#pz-camino{position:absolute;top:1392px;height:34px;left:0;width:720px;text-align:center}
+.pz-nivel-dot{display:inline-block;width:30px;height:30px;line-height:28px;margin:0 3px;border-radius:50%;border:1px solid rgba(212,175,105,.6);color:#e6d3ae;font-size:15px;cursor:pointer;background:rgba(59,34,20,.7)}
+.pz-nivel-dot.pz-actual{background:#7B1E2B;color:#ffe9bd;border-color:#e8c987}
+.pz-nivel-dot.pz-hecho{background:rgba(150,104,44,.85);color:#fff2d8}
+.pz-nivel-dot.pz-bloqueado{opacity:.35;cursor:default}
+#pz-pie{position:absolute;top:1438px;left:0;width:720px;text-align:center;color:#b99c72;font-size:14px;font-style:italic}
+.pz-velo{position:absolute;left:0;top:0;width:720px;height:1480px;background:rgba(24,12,6,.78);z-index:80;display:none;align-items:center;justify-content:center}
+.pz-tarjeta{width:560px;max-height:1120px;overflow:auto;background:linear-gradient(180deg,#f7ecd4,#efe0c2);border-radius:18px;border:1px solid #c9a35f;box-shadow:0 30px 80px rgba(0,0,0,.6);padding:34px 40px;text-align:center;color:#3a2417}
+.pz-tarjeta h3{margin:0 0 6px;font-size:34px;color:#7B1E2B;font-weight:normal}
+.pz-tarjeta p{font-size:20px;line-height:1.5;margin:12px 0}
+.pz-tarjeta .pz-remedio{font-style:italic;color:#6b4423}
+.pz-fin-marco{position:relative;width:340px;margin:0 auto}
+.pz-fin-marco img.pz-grande{display:block}
+#pz-fin-detalle{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;border:3px solid rgba(255,214,120,.95);border-radius:50%;box-shadow:0 0 26px rgba(255,200,90,.95),inset 0 0 18px rgba(255,214,120,.65);animation:pzDetalle 1.1s ease-in-out 5;pointer-events:none}
+@keyframes pzDetalle{50%{transform:scale(1.22);box-shadow:0 0 40px rgba(255,200,90,1),inset 0 0 24px rgba(255,214,120,.9)}}
+.pz-aprende{background:rgba(255,250,238,.75);border:1px solid #c9a35f;border-radius:14px;padding:12px 18px;margin:14px 0;text-align:left}
+.pz-aprende b{color:#7B1E2B;font-weight:normal}
+.pz-mini .pz-aprendido{font-size:12.5px;font-style:italic;color:#8a6435;line-height:1.3;margin-top:3px}
+.pz-tarjeta img.pz-grande{width:340px;height:510px;object-fit:cover;border-radius:10px;box-shadow:0 14px 40px rgba(60,35,15,.45);border:2px solid #c9a35f}
+.pz-estrellas{font-size:38px;color:#c9932f;letter-spacing:.18em;text-shadow:0 2px 8px rgba(180,130,40,.4)}
+.pz-tarjeta .pz-boton{background:#7B1E2B;color:#ffe9bd;border-color:#a34a55;margin:6px 4px;font-size:19px;padding:10px 22px}
+.pz-tarjeta .pz-boton.pz-suave{background:transparent;color:#7B1E2B;border-color:#b98a5a}
+#pz-galeria-rejilla{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:16px 0}
+.pz-mini{width:104px;text-align:center;font-size:14px;color:#6b4423;cursor:pointer}
+.pz-mini img{width:104px;height:156px;object-fit:cover;border-radius:8px;border:2px solid #c9a35f;box-shadow:0 8px 20px rgba(60,35,15,.35)}
+.pz-mini.pz-vacia{opacity:.4;cursor:default}
+.pz-mini.pz-vacia .pz-hueco{width:104px;height:156px;border-radius:8px;border:2px dashed #b98a5a;display:flex;align-items:center;justify-content:center;font-size:30px;color:#b98a5a;background:rgba(255,255,255,.35)}
+#pz-mensaje{position:absolute;top:964px;left:0;width:720px;text-align:center;color:#f2d492;font-size:19px;font-style:italic;text-shadow:0 2px 10px rgba(0,0,0,.7);pointer-events:none;z-index:70}
+</style>
+<div id="pz-marco">
+ <div id="pz-escena">
+  <div id="pz-titulo">Puzzle del taller</div>
+  <div id="pz-subtitulo">Cien imágenes. Pieza a pieza, sin prisa.</div>
+  <button class="pz-boton" id="pz-completa" type="button">Pantalla completa</button>
+  <div id="pz-info"><span id="pz-nivel-info"></span><span id="pz-piezas-info"></span><span id="pz-pasaporte"></span></div>
+  <div id="pz-tablero">
+    <div id="pz-destello"></div>
+  </div>
+  <div id="pz-mensaje"></div>
+  <div id="pz-bandeja">
+    <div id="pz-bandeja-etiqueta">Piezas</div>
+    <button class="pz-boton pz-flecha" id="pz-anterior" type="button" aria-label="Piezas anteriores">‹</button>
+    <button class="pz-boton pz-flecha" id="pz-siguiente" type="button" aria-label="Piezas siguientes">›</button>
+    <div id="pz-pagina"></div>
+  </div>
+  <div id="pz-capa-piezas"></div>
+  <div id="pz-botones">
+    <div class="pz-fila-botones">
+      <button class="pz-boton" id="pz-galeria-btn" type="button">Galería-libro</button>
+      <button class="pz-boton" id="pz-calma" type="button">Calma: no</button>
+      <button class="pz-boton" id="pz-sonidos" type="button">Sonidos: sí</button>
+    </div>
+    <div class="pz-fila-botones">
+      <button class="pz-boton" id="pz-musica" type="button">Música: silencio</button>
+      <button class="pz-boton" id="pz-reto" type="button">Reto del día</button>
+      <button class="pz-boton" id="pz-como" type="button">Cómo se juega</button>
+    </div>
+  </div>
+  <div id="pz-camino"></div>
+  <div id="pz-pie">Un juego del taller de Latidos del Alma · El juego acompaña; lo profundo se mira en el taller.</div>
+
+  <div class="pz-velo" id="pz-velo-tutorial"><div class="pz-tarjeta">
+    <h3 id="pz-tut-titulo">¿Te enseño en un minuto?</h3>
+    <p id="pz-tut-texto"></p>
+    <button class="pz-boton" id="pz-tut-siguiente" type="button">Sí, enséñame</button>
+    <button class="pz-boton pz-suave" id="pz-tut-saltar" type="button">Saltar</button>
+  </div></div>
+
+  <div class="pz-velo" id="pz-velo-fin"><div class="pz-tarjeta">
+    <h3 id="pz-fin-titulo"></h3>
+    <div class="pz-estrellas" id="pz-fin-estrellas"></div>
+    <div class="pz-fin-marco"><img class="pz-grande" id="pz-fin-img" alt=""><div id="pz-fin-detalle"></div></div>
+    <div class="pz-aprende"><b id="pz-fin-aprende-titulo"></b><p id="pz-fin-aprende" style="margin:6px 0 0"></p><p class="pz-remedio" id="pz-fin-detalle-texto" style="margin:8px 0 0"></p></div>
+    <p class="pz-remedio" id="pz-fin-remedio"></p>
+    <p id="pz-fin-texto"></p>
+    <div id="pz-fin-botones"></div>
+  </div></div>
+
+  <div class="pz-velo" id="pz-velo-galeria"><div class="pz-tarjeta">
+    <h3>Galería-libro del taller</h3>
+    <p>Tu libro de camino: cada imagen completada guarda su enseñanza —camino espiritual, leyes universales e inteligencia emocional— en tu móvil.</p>
+    <div id="pz-galeria-rejilla"></div>
+    <button class="pz-boton" id="pz-galeria-cerrar" type="button">Volver al puzzle</button>
+  </div></div>
+
+  <div class="pz-velo" id="pz-velo-ver"><div class="pz-tarjeta">
+    <h3 id="pz-ver-titulo"></h3>
+    <img class="pz-grande" id="pz-ver-img" alt="">
+    <div class="pz-aprende" id="pz-ver-aprende" style="display:none"><b id="pz-ver-aprende-titulo"></b><p id="pz-ver-aprende-texto" style="margin:6px 0 0"></p></div>
+    <p><button class="pz-boton" id="pz-ver-cerrar" type="button">Seguir jugando</button></p>
+  </div></div>
+ </div>
+</div>
+<script>
+(function(){
+'use strict';
+var BASE='https://latidosdelalma.github.io/saludo/';
+var IMAGENES={};
+var NIVELES=[{"img": "puzzle-001.jpg", "nombre": "El claro al caer la noche", "cols": 4, "rows": 6, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El claro al caer la noche", "aprende": "La luna creciente es buen momento, en la tradición, para sembrar una intención pequeña y clara. Al completar la imagen, quédate con esto: la luna creciente es buen momento, en la tradición, para sembrar una intención pequeña….", "detalleX": 68, "detalleY": 16, "detalle": "Detalle escondido: dos ojos brillando entre los pinos.", "categoria": "Camino espiritual", "frase": "La luna creciente es buen momento, en la tradición, para sembrar una intención pequeña…", "gesto": "Gesto de hoy: respira tres veces y haz una sola cosa pequeña en esa dirección."}, {"img": "puzzle-002.jpg", "nombre": "La mesa del artesano", "cols": 5, "rows": 7, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La mesa del artesano", "aprende": "Ventilar al amanecer renueva el aire y la cabeza; la lavanda calma el rincón. Al completar la imagen, quédate con esto: ventilar al amanecer renueva el aire y la cabeza.", "detalleX": 42, "detalleY": 72, "detalle": "Detalle escondido: el manojo de lavanda sobre el libro.", "categoria": "Inteligencia emocional", "frase": "Ventilar al amanecer renueva el aire y la cabeza", "gesto": "Gesto de hoy: nombra en una frase qué sientes y qué necesitas."}, {"img": "puzzle-003.jpg", "nombre": "El plato de sal", "cols": 6, "rows": 8, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El plato de sal", "aprende": "Truco de la abuela: plato de sal en la esquina y renovarlo cuando se apelmaza. Al completar la imagen, quédate con esto: truco de la abuela.", "detalleX": 50, "detalleY": 62, "detalle": "Detalle escondido: un cristal de sal brillando como estrella.", "categoria": "Ley del ritmo", "frase": "Truco de la abuela", "gesto": "Gesto de hoy: ordena un rincón durante cinco minutos, sin prisa."}, {"img": "puzzle-004.jpg", "nombre": "El romero en la puerta", "cols": 6, "rows": 9, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El romero en la puerta", "aprende": "El romero guarda la entrada y ayuda a recordar; sabiduría de casa. Al completar la imagen, quédate con esto: el romero guarda la entrada y ayuda a recordar.", "detalleX": 50, "detalleY": 38, "detalle": "Detalle escondido: un lazo rojo escondido entre las ramas.", "categoria": "Camino espiritual", "frase": "El romero guarda la entrada y ayuda a recordar", "gesto": "Gesto de hoy: escribe una frase breve y déjala donde la veas al despertar."}, {"img": "puzzle-005.jpg", "nombre": "Barrer hacia la puerta", "cols": 7, "rows": 10, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · Barrer hacia la puerta", "aprende": "Barrer hacia la puerta: lo que sobra, fuera; no esconderlo bajo la alfombra. Al completar la imagen, quédate con esto: barrer hacia la puerta.", "detalleX": 46, "detalleY": 82, "detalle": "Detalle escondido: una huella de perro en el polvo.", "categoria": "Ley de causa y efecto", "frase": "Barrer hacia la puerta", "gesto": "Gesto de hoy: da las gracias por una cosa concreta antes de dormir."}, {"img": "puzzle-006.jpg", "nombre": "La vela blanca", "cols": 8, "rows": 11, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La vela blanca", "aprende": "Encender una vela con intención clara y sin miedo; apagarla dando las gracias. Al completar la imagen, quédate con esto: encender una vela con intención clara y sin miedo.", "detalleX": 48, "detalleY": 21, "detalle": "Detalle escondido: la llama con forma suave de corazón.", "categoria": "Inteligencia emocional", "frase": "Encender una vela con intención clara y sin miedo", "gesto": "Gesto de hoy: ventila una habitación diez minutos y mira cómo cambia el aire."}, {"img": "puzzle-007.jpg", "nombre": "Los frascos de hierbas", "cols": 8, "rows": 12, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · Los frascos de hierbas", "aprende": "Guardar hierbas secas, a oscuras y con fecha; lo viejo no cura igual. Al completar la imagen, quédate con esto: guardar hierbas secas, a oscuras y con fecha.", "detalleX": 50, "detalleY": 52, "detalle": "Detalle escondido: una hoja de laurel entre dos frascos.", "categoria": "Ley de correspondencia", "frase": "Guardar hierbas secas, a oscuras y con fecha", "gesto": "Gesto de hoy: suelta un objeto, un papel o un rencor pequeño."}, {"img": "puzzle-008.jpg", "nombre": "La amatista junto a la vela", "cols": 9, "rows": 13, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La amatista junto a la vela", "aprende": "En la tradición, cargar cristales con luz de luna o junto a una vela, sin sol fuerte. Al completar la imagen, quédate con esto: en la tradición, cargar cristales con luz de luna o junto a una vela, sin sol fuerte.", "detalleX": 44, "detalleY": 58, "detalle": "Detalle escondido: una faceta violeta con brillo de corazón.", "categoria": "Camino espiritual", "frase": "En la tradición, cargar cristales con luz de luna o junto a una vela, sin sol fuerte", "gesto": "Gesto de hoy: enciende una vela un minuto con intención clara y apágala dando las gracias."}, {"img": "puzzle-009.jpg", "nombre": "El péndulo en reposo", "cols": 10, "rows": 14, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El péndulo en reposo", "aprende": "Antes de preguntar, calibrar el sí y el no; pregunta clara, respuesta clara. Al completar la imagen, quédate con esto: antes de preguntar, calibrar el sí y el no.", "detalleX": 50, "detalleY": 52, "detalle": "Detalle escondido: el hilo dorado del péndulo formando un círculo.", "categoria": "Inteligencia emocional", "frase": "Antes de preguntar, calibrar el sí y el no", "gesto": "Gesto de hoy: sal a mirar el cielo un momento, sin móvil."}, {"img": "puzzle-010.jpg", "nombre": "El taller respirando", "cols": 10, "rows": 15, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El taller respirando", "aprende": "Ordenar un poco cada día sostiene más que una limpieza heroica al año. Al completar la imagen, quédate con esto: ordenar un poco cada día sostiene más que una limpieza heroica al año.", "detalleX": 50, "detalleY": 66, "detalle": "Detalle escondido: el corazón firma en la piedra, gris a la izquierda y rojo a la derecha.", "categoria": "Ley de polaridad", "frase": "Ordenar un poco cada día sostiene más que una limpieza heroica al año", "gesto": "Gesto de hoy: haz despacio la primera tarea del día, a compás de tu respiración."}, {"img": "puzzle-011.jpg", "nombre": "El Castor constructor", "cols": 5, "rows": 7, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El Castor constructor", "aprende": "Construir despacio y con base: un tronco cada día. Al completar la imagen, quédate con esto: construir despacio y con base.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: un tronco con forma de corazón.", "categoria": "Camino espiritual", "frase": "Construir despacio y con base", "gesto": "Gesto de hoy: respira tres veces y haz una sola cosa pequeña en esa dirección."}, {"img": "puzzle-012.jpg", "nombre": "El Búho que mira", "cols": 5, "rows": 7, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El Búho que mira", "aprende": "Mirar desde el otro lado antes de decidir; la noche también informa. Al completar la imagen, quédate con esto: mirar desde el otro lado antes de decidir.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: dos estrellas como ojos en el cielo.", "categoria": "Inteligencia emocional", "frase": "Mirar desde el otro lado antes de decidir", "gesto": "Gesto de hoy: nombra en una frase qué sientes y qué necesitas."}, {"img": "puzzle-013.jpg", "nombre": "El Ciervo que renueva", "cols": 5, "rows": 7, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El Ciervo que renueva", "aprende": "Soltar lo viejo para crecer: renovarse duele un poco y libera. Al completar la imagen, quédate con esto: soltar lo viejo para crecer.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una flor pequeña entre la hierba alta.", "categoria": "Ley del ritmo", "frase": "Soltar lo viejo para crecer", "gesto": "Gesto de hoy: ordena un rincón durante cinco minutos, sin prisa."}, {"img": "puzzle-014.jpg", "nombre": "El Cuervo mensajero", "cols": 5, "rows": 7, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El Cuervo mensajero", "aprende": "Atender las señales sin obsesionarse: mensaje sí, superstición no. Al completar la imagen, quédate con esto: atender las señales sin obsesionarse.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una llave diminuta brillando.", "categoria": "Camino espiritual", "frase": "Atender las señales sin obsesionarse", "gesto": "Gesto de hoy: escribe una frase breve y déjala donde la veas al despertar."}, {"img": "puzzle-015.jpg", "nombre": "La Nutria que juega", "cols": 5, "rows": 7, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La Nutria que juega", "aprende": "Jugar también ordena: la alegría afloja lo que la fuerza no mueve. Al completar la imagen, quédate con esto: jugar también ordena.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una burbuja con forma de corazón.", "categoria": "Ley de causa y efecto", "frase": "Jugar también ordena", "gesto": "Gesto de hoy: da las gracias por una cosa concreta antes de dormir."}, {"img": "puzzle-016.jpg", "nombre": "El Oso que descansa", "cols": 5, "rows": 7, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El Oso que descansa", "aprende": "Descansar no es rendirse: el invierno interior prepara la primavera. Al completar la imagen, quédate con esto: descansar no es rendirse.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una vela pequeña encendida en la cueva.", "categoria": "Inteligencia emocional", "frase": "Descansar no es rendirse", "gesto": "Gesto de hoy: ventila una habitación diez minutos y mira cómo cambia el aire."}, {"img": "puzzle-017.jpg", "nombre": "El Halcón que ve el conjunto", "cols": 5, "rows": 7, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El Halcón que ve el conjunto", "aprende": "Subir un poco y ver el conjunto antes de pelear con el detalle. Al completar la imagen, quédate con esto: subir un poco y ver el conjunto antes de pelear con el detalle.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: el río dibujando un corazón desde arriba.", "categoria": "Ley de correspondencia", "frase": "Subir un poco y ver el conjunto antes de pelear con el detalle", "gesto": "Gesto de hoy: suelta un objeto, un papel o un rencor pequeño."}, {"img": "puzzle-018.jpg", "nombre": "El Puma que camina sin ruido", "cols": 5, "rows": 7, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El Puma que camina sin ruido", "aprende": "Autoridad sin ruido: llegar sin anunciarse y sin empujar. Al completar la imagen, quédate con esto: autoridad sin ruido.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: huellas que se pierden en la niebla.", "categoria": "Camino espiritual", "frase": "Autoridad sin ruido", "gesto": "Gesto de hoy: enciende una vela un minuto con intención clara y apágala dando las gracias."}, {"img": "puzzle-019.jpg", "nombre": "El Ganso que vuelve", "cols": 5, "rows": 7, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El Ganso que vuelve", "aprende": "Volver a casa y a lo importante; en bandada se llega más lejos. Al completar la imagen, quédate con esto: volver a casa y a lo importante.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: el último ganso mirando hacia atrás.", "categoria": "Inteligencia emocional", "frase": "Volver a casa y a lo importante", "gesto": "Gesto de hoy: sal a mirar el cielo un momento, sin móvil."}, {"img": "puzzle-020.jpg", "nombre": "La Serpiente que muda", "cols": 5, "rows": 7, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La Serpiente que muda", "aprende": "Mudar de piel: soltar una versión tuya que ya aprieta. Al completar la imagen, quédate con esto: mudar de piel.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: la piel vieja brillando como seda.", "categoria": "Ley de polaridad", "frase": "Mudar de piel", "gesto": "Gesto de hoy: haz despacio la primera tarea del día, a compás de tu respiración."}, {"img": "puzzle-021.jpg", "nombre": "Luna nueva", "cols": 5, "rows": 7, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · Luna nueva", "aprende": "Luna nueva: sembrar intención y no exigir fruto el mismo día. Al completar la imagen, quédate con esto: luna nueva.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: la semilla brillando bajo la tierra.", "categoria": "Camino espiritual", "frase": "Luna nueva", "gesto": "Gesto de hoy: respira tres veces y haz una sola cosa pequeña en esa dirección."}, {"img": "puzzle-022.jpg", "nombre": "Luna creciente", "cols": 5, "rows": 7, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · Luna creciente", "aprende": "Crecer a pasos pequeños: lo que se riega, crece. Al completar la imagen, quédate con esto: crecer a pasos pequeños.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una ventana encendida en el pueblo.", "categoria": "Inteligencia emocional", "frase": "Crecer a pasos pequeños", "gesto": "Gesto de hoy: nombra en una frase qué sientes y qué necesitas."}, {"img": "puzzle-023.jpg", "nombre": "Cuarto creciente", "cols": 6, "rows": 8, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · Cuarto creciente", "aprende": "A mitad de camino se ajusta, no se abandona. Al completar la imagen, quédate con esto: a mitad de camino se ajusta, no se abandona.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una piedra con forma de corazón en el camino.", "categoria": "Ley del ritmo", "frase": "A mitad de camino se ajusta, no se abandona", "gesto": "Gesto de hoy: ordena un rincón durante cinco minutos, sin prisa."}, {"img": "puzzle-024.jpg", "nombre": "Luna gibosa", "cols": 6, "rows": 8, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · Luna gibosa", "aprende": "Antes de culminar, pulir: revisar sin machacarse. Al completar la imagen, quédate con esto: antes de culminar, pulir.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: el reflejo de la luna partido por un pez.", "categoria": "Camino espiritual", "frase": "Antes de culminar, pulir", "gesto": "Gesto de hoy: escribe una frase breve y déjala donde la veas al despertar."}, {"img": "puzzle-025.jpg", "nombre": "Luna llena", "cols": 6, "rows": 8, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · Luna llena", "aprende": "Luna llena: ver claro y soltar lo que ya se vio. Al completar la imagen, quédate con esto: luna llena.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: la sombra del artesano mirando la luna.", "categoria": "Ley de causa y efecto", "frase": "Luna llena", "gesto": "Gesto de hoy: da las gracias por una cosa concreta antes de dormir."}, {"img": "puzzle-026.jpg", "nombre": "Luna menguante", "cols": 6, "rows": 8, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · Luna menguante", "aprende": "Menguar también es avanzar: cerrar, agradecer y guardar. Al completar la imagen, quédate con esto: menguar también es avanzar.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una barca pequeña volviendo a puerto.", "categoria": "Inteligencia emocional", "frase": "Menguar también es avanzar", "gesto": "Gesto de hoy: ventila una habitación diez minutos y mira cómo cambia el aire."}, {"img": "puzzle-027.jpg", "nombre": "La luna de la cosecha", "cols": 6, "rows": 8, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La luna de la cosecha", "aprende": "Cosechar lo sembrado y compartir una parte. Al completar la imagen, quédate con esto: cosechar lo sembrado y compartir una parte.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una espiga dorada en primer plano.", "categoria": "Ley de correspondencia", "frase": "Cosechar lo sembrado y compartir una parte", "gesto": "Gesto de hoy: suelta un objeto, un papel o un rencor pequeño."}, {"img": "puzzle-028.jpg", "nombre": "La luna fría", "cols": 6, "rows": 8, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La luna fría", "aprende": "En frío, guardar energía y calentar la casa por dentro. Al completar la imagen, quédate con esto: en frío, guardar energía y calentar la casa por dentro.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: huellas de Aslan en la nieve.", "categoria": "Camino espiritual", "frase": "En frío, guardar energía y calentar la casa por dentro", "gesto": "Gesto de hoy: enciende una vela un minuto con intención clara y apágala dando las gracias."}, {"img": "puzzle-029.jpg", "nombre": "El eclipse suave", "cols": 6, "rows": 8, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El eclipse suave", "aprende": "Cuando algo tapa la luz un rato, esperar sin forzar. Al completar la imagen, quédate con esto: cuando algo tapa la luz un rato, esperar sin forzar.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: un pájaro cruzando el disco de la luna.", "categoria": "Inteligencia emocional", "frase": "Cuando algo tapa la luz un rato, esperar sin forzar", "gesto": "Gesto de hoy: sal a mirar el cielo un momento, sin móvil."}, {"img": "puzzle-030.jpg", "nombre": "El cielo entero", "cols": 6, "rows": 8, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El cielo entero", "aprende": "Todo ciclo vuelve: ni la noche ni la luz son para siempre. Al completar la imagen, quédate con esto: todo ciclo vuelve.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: el corazón firma entre las estrellas, pequeño.", "categoria": "Ley de polaridad", "frase": "Todo ciclo vuelve", "gesto": "Gesto de hoy: haz despacio la primera tarea del día, a compás de tu respiración."}, {"img": "puzzle-031.jpg", "nombre": "La entrada que acoge", "cols": 6, "rows": 9, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La entrada que acoge", "aprende": "La entrada marca el tono: orden y luz al llegar. Al completar la imagen, quédate con esto: la entrada marca el tono.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una llave dorada colgando junto a la puerta.", "categoria": "Camino espiritual", "frase": "La entrada marca el tono", "gesto": "Gesto de hoy: respira tres veces y haz una sola cosa pequeña en esa dirección."}, {"img": "puzzle-032.jpg", "nombre": "La cocina de la abuela", "cols": 6, "rows": 9, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La cocina de la abuela", "aprende": "Cocinar despacio también limpia el ánimo de la casa. Al completar la imagen, quédate con esto: cocinar despacio también limpia el ánimo de la casa.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: el vapor de la olla formando un corazón.", "categoria": "Inteligencia emocional", "frase": "Cocinar despacio también limpia el ánimo de la casa", "gesto": "Gesto de hoy: nombra en una frase qué sientes y qué necesitas."}, {"img": "puzzle-033.jpg", "nombre": "El dormitorio en calma", "cols": 6, "rows": 9, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El dormitorio en calma", "aprende": "Dormir con la habitación ventilada y sin pantallas un rato antes. Al completar la imagen, quédate con esto: dormir con la habitación ventilada y sin pantallas un rato antes.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: un libro cerrado con marcapáginas rojo.", "categoria": "Ley del ritmo", "frase": "Dormir con la habitación ventilada y sin pantallas un rato antes", "gesto": "Gesto de hoy: ordena un rincón durante cinco minutos, sin prisa."}, {"img": "puzzle-034.jpg", "nombre": "El agua que limpia", "cols": 6, "rows": 9, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El agua que limpia", "aprende": "Agua limpia en la entrada y cambiarla a menudo: truco antiguo. Al completar la imagen, quédate con esto: agua limpia en la entrada y cambiarla a menudo.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una gota brillando como cristal.", "categoria": "Camino espiritual", "frase": "Agua limpia en la entrada y cambiarla a menudo", "gesto": "Gesto de hoy: escribe una frase breve y déjala donde la veas al despertar."}, {"img": "puzzle-035.jpg", "nombre": "La ventana abierta", "cols": 6, "rows": 9, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La ventana abierta", "aprende": "Ventilar al amanecer, aunque sea diez minutos. Al completar la imagen, quédate con esto: ventilar al amanecer, aunque sea diez minutos.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: un pájaro en el alféizar.", "categoria": "Ley de causa y efecto", "frase": "Ventilar al amanecer, aunque sea diez minutos", "gesto": "Gesto de hoy: da las gracias por una cosa concreta antes de dormir."}, {"img": "puzzle-036.jpg", "nombre": "El rincón de lectura", "cols": 6, "rows": 10, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El rincón de lectura", "aprende": "Un rincón propio para parar sostiene la semana. Al completar la imagen, quédate con esto: un rincón propio para parar sostiene la semana.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: la taza con vapor en forma de latido.", "categoria": "Inteligencia emocional", "frase": "Un rincón propio para parar sostiene la semana", "gesto": "Gesto de hoy: ventila una habitación diez minutos y mira cómo cambia el aire."}, {"img": "puzzle-037.jpg", "nombre": "La despensa ordenada", "cols": 6, "rows": 10, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La despensa ordenada", "aprende": "Lo que se ve, se usa; lo escondido se estropea. Al completar la imagen, quédate con esto: lo que se ve, se usa.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: un tarro de miel brillando.", "categoria": "Ley de correspondencia", "frase": "Lo que se ve, se usa", "gesto": "Gesto de hoy: suelta un objeto, un papel o un rencor pequeño."}, {"img": "puzzle-038.jpg", "nombre": "La escalera de piedra", "cols": 6, "rows": 10, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La escalera de piedra", "aprende": "Subir peldaño a peldaño: en casa y en la vida. Al completar la imagen, quédate con esto: subir peldaño a peldaño.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una huella pequeña en el polvo.", "categoria": "Camino espiritual", "frase": "Subir peldaño a peldaño", "gesto": "Gesto de hoy: enciende una vela un minuto con intención clara y apágala dando las gracias."}, {"img": "puzzle-039.jpg", "nombre": "El patio con plantas", "cols": 6, "rows": 10, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El patio con plantas", "aprende": "Plantas en la entrada: verde que guarda y alegra. Al completar la imagen, quédate con esto: plantas en la entrada.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una abeja sobre la lavanda.", "categoria": "Inteligencia emocional", "frase": "Plantas en la entrada", "gesto": "Gesto de hoy: sal a mirar el cielo un momento, sin móvil."}, {"img": "puzzle-040.jpg", "nombre": "La casa entera latiendo", "cols": 6, "rows": 10, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La casa entera latiendo", "aprende": "Una casa respira cuando cada rincón tiene su sitio. Al completar la imagen, quédate con esto: una casa respira cuando cada rincón tiene su sitio.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: el corazón firma en la ventana central, pequeño.", "categoria": "Ley de polaridad", "frase": "Una casa respira cuando cada rincón tiene su sitio", "gesto": "Gesto de hoy: haz despacio la primera tarea del día, a compás de tu respiración."}, {"img": "puzzle-041.jpg", "nombre": "El banco de trabajo", "cols": 7, "rows": 10, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El banco de trabajo", "aprende": "Herramienta en su sitio, cabeza en su sitio. Al completar la imagen, quédate con esto: herramienta en su sitio, cabeza en su sitio.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: un martillo con mango de corazón.", "categoria": "Camino espiritual", "frase": "Herramienta en su sitio, cabeza en su sitio", "gesto": "Gesto de hoy: respira tres veces y haz una sola cosa pequeña en esa dirección."}, {"img": "puzzle-042.jpg", "nombre": "Las herramientas dormidas", "cols": 7, "rows": 10, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · Las herramientas dormidas", "aprende": "Guardar bien alarga la vida de lo que te da de comer. Al completar la imagen, quédate con esto: guardar bien alarga la vida de lo que te da de comer.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una llave inglesa brillando.", "categoria": "Inteligencia emocional", "frase": "Guardar bien alarga la vida de lo que te da de comer", "gesto": "Gesto de hoy: nombra en una frase qué sientes y qué necesitas."}, {"img": "puzzle-043.jpg", "nombre": "La caja de los días", "cols": 7, "rows": 10, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La caja de los días", "aprende": "Apuntar entradas y salidas: cuentas claras, sueño tranquilo. Al completar la imagen, quédate con esto: apuntar entradas y salidas.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una moneda con corazón grabado.", "categoria": "Ley del ritmo", "frase": "Apuntar entradas y salidas", "gesto": "Gesto de hoy: ordena un rincón durante cinco minutos, sin prisa."}, {"img": "puzzle-044.jpg", "nombre": "El escaparate pequeño", "cols": 7, "rows": 10, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El escaparate pequeño", "aprende": "Mostrar lo que haces sin gritar: que la luz invite. Al completar la imagen, quédate con esto: mostrar lo que haces sin gritar.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: un reflejo del artesano en el cristal.", "categoria": "Camino espiritual", "frase": "Mostrar lo que haces sin gritar", "gesto": "Gesto de hoy: escribe una frase breve y déjala donde la veas al despertar."}, {"img": "puzzle-045.jpg", "nombre": "La agenda abierta", "cols": 7, "rows": 10, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La agenda abierta", "aprende": "Escribir el día antes de que el día te escriba a ti. Al completar la imagen, quédate con esto: escribir el día antes de que el día te escriba a ti.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una página con un corazón dibujado.", "categoria": "Ley de causa y efecto", "frase": "Escribir el día antes de que el día te escriba a ti", "gesto": "Gesto de hoy: da las gracias por una cosa concreta antes de dormir."}, {"img": "puzzle-046.jpg", "nombre": "El taller por la mañana", "cols": 8, "rows": 10, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El taller por la mañana", "aprende": "Empezar con luz y orden cambia el trabajo entero. Al completar la imagen, quédate con esto: empezar con luz y orden cambia el trabajo entero.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: rayos de sol formando un latido.", "categoria": "Inteligencia emocional", "frase": "Empezar con luz y orden cambia el trabajo entero", "gesto": "Gesto de hoy: ventila una habitación diez minutos y mira cómo cambia el aire."}, {"img": "puzzle-047.jpg", "nombre": "La puerta del cliente", "cols": 8, "rows": 10, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La puerta del cliente", "aprende": "Recibir sin prisa: quien llega cargado necesita calma, no venta. Al completar la imagen, quédate con esto: recibir sin prisa.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: la campanilla brillando.", "categoria": "Ley de correspondencia", "frase": "Recibir sin prisa", "gesto": "Gesto de hoy: suelta un objeto, un papel o un rencor pequeño."}, {"img": "puzzle-048.jpg", "nombre": "El almacén en orden", "cols": 8, "rows": 10, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El almacén en orden", "aprende": "Etiquetar y fechar evita comprar dos veces lo mismo. Al completar la imagen, quédate con esto: etiquetar y fechar evita comprar dos veces lo mismo.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una caja pequeña con lazo rojo.", "categoria": "Camino espiritual", "frase": "Etiquetar y fechar evita comprar dos veces lo mismo", "gesto": "Gesto de hoy: enciende una vela un minuto con intención clara y apágala dando las gracias."}, {"img": "puzzle-049.jpg", "nombre": "El cartel sin palabras", "cols": 8, "rows": 10, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El cartel sin palabras", "aprende": "Que te reconozcan por tu obra, no por tu ruido. Al completar la imagen, quédate con esto: que te reconozcan por tu obra, no por tu ruido.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: el corazón firma tallado, gris y rojo.", "categoria": "Inteligencia emocional", "frase": "Que te reconozcan por tu obra, no por tu ruido", "gesto": "Gesto de hoy: sal a mirar el cielo un momento, sin móvil."}, {"img": "puzzle-050.jpg", "nombre": "El oficio respirando", "cols": 8, "rows": 10, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El oficio respirando", "aprende": "Cerrar el día dejando la mesa lista para mañana. Al completar la imagen, quédate con esto: cerrar el día dejando la mesa lista para mañana.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: aslan esperando en la puerta.", "categoria": "Ley de polaridad", "frase": "Cerrar el día dejando la mesa lista para mañana", "gesto": "Gesto de hoy: haz despacio la primera tarea del día, a compás de tu respiración."}, {"img": "puzzle-051.jpg", "nombre": "El libro abierto", "cols": 8, "rows": 11, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El libro abierto", "aprende": "Leer despacio y quedarse con una frase para la semana. Al completar la imagen, quédate con esto: leer despacio y quedarse con una frase para la semana.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una pluma marcando la página.", "categoria": "Camino espiritual", "frase": "Leer despacio y quedarse con una frase para la semana", "gesto": "Gesto de hoy: respira tres veces y haz una sola cosa pequeña en esa dirección."}, {"img": "puzzle-052.jpg", "nombre": "La vela de la heredera", "cols": 8, "rows": 11, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La vela de la heredera", "aprende": "Proteger sin miedo: luz encendida y puerta cerrada a lo que daña. Al completar la imagen, quédate con esto: proteger sin miedo.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: la llama reflejada en sus ojos.", "categoria": "Inteligencia emocional", "frase": "Proteger sin miedo", "gesto": "Gesto de hoy: nombra en una frase qué sientes y qué necesitas."}, {"img": "puzzle-053.jpg", "nombre": "El remedio de protección", "cols": 8, "rows": 11, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El remedio de protección", "aprende": "Sal, romero y luz: remedio sencillo de las de antes. Al completar la imagen, quédate con esto: sal, romero y luz.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: tres granos de sal brillando.", "categoria": "Ley del ritmo", "frase": "Sal, romero y luz", "gesto": "Gesto de hoy: ordena un rincón durante cinco minutos, sin prisa."}, {"img": "puzzle-054.jpg", "nombre": "El agua con sal", "cols": 8, "rows": 12, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El agua con sal", "aprende": "Agua con sal en la entrada y renovarla; truco de abuela. Al completar la imagen, quédate con esto: agua con sal en la entrada y renovarla.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: burbujas pequeñas subiendo.", "categoria": "Camino espiritual", "frase": "Agua con sal en la entrada y renovarla", "gesto": "Gesto de hoy: escribe una frase breve y déjala donde la veas al despertar."}, {"img": "puzzle-055.jpg", "nombre": "La hierba que guarda", "cols": 8, "rows": 12, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La hierba que guarda", "aprende": "Hierbas secas en la ventana: olor, memoria y guarda. Al completar la imagen, quédate con esto: hierbas secas en la ventana.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una flor morada entre lo verde.", "categoria": "Ley de causa y efecto", "frase": "Hierbas secas en la ventana", "gesto": "Gesto de hoy: da las gracias por una cosa concreta antes de dormir."}, {"img": "puzzle-056.jpg", "nombre": "La llave antigua", "cols": 8, "rows": 12, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La llave antigua", "aprende": "Cerrar lo que hay que cerrar y guardar la llave con calma. Al completar la imagen, quédate con esto: cerrar lo que hay que cerrar y guardar la llave con calma.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: la cerradura con forma de corazón.", "categoria": "Inteligencia emocional", "frase": "Cerrar lo que hay que cerrar y guardar la llave con calma", "gesto": "Gesto de hoy: ventila una habitación diez minutos y mira cómo cambia el aire."}, {"img": "puzzle-057.jpg", "nombre": "La carta que llega", "cols": 8, "rows": 12, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La carta que llega", "aprende": "Escribir lo que pesa y guardarlo un día antes de enviarlo. Al completar la imagen, quédate con esto: escribir lo que pesa y guardarlo un día antes de enviarlo.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: el sello con corazón firma.", "categoria": "Ley de correspondencia", "frase": "Escribir lo que pesa y guardarlo un día antes de enviarlo", "gesto": "Gesto de hoy: suelta un objeto, un papel o un rencor pequeño."}, {"img": "puzzle-058.jpg", "nombre": "El manto de lana", "cols": 8, "rows": 13, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El manto de lana", "aprende": "Abrigar el cuerpo también abriga el ánimo. Al completar la imagen, quédate con esto: abrigar el cuerpo también abriga el ánimo.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: un hilo rojo en el borde del manto.", "categoria": "Camino espiritual", "frase": "Abrigar el cuerpo también abriga el ánimo", "gesto": "Gesto de hoy: enciende una vela un minuto con intención clara y apágala dando las gracias."}, {"img": "puzzle-059.jpg", "nombre": "El jardín de las herederas", "cols": 8, "rows": 13, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El jardín de las herederas", "aprende": "Conocer tres plantas de tu tierra vale más que cien de lejos. Al completar la imagen, quédate con esto: conocer tres plantas de tu tierra vale más que cien de lejos.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una mariposa sobre la salvia.", "categoria": "Inteligencia emocional", "frase": "Conocer tres plantas de tu tierra vale más que cien de lejos", "gesto": "Gesto de hoy: sal a mirar el cielo un momento, sin móvil."}, {"img": "puzzle-060.jpg", "nombre": "La antigua luz", "cols": 8, "rows": 13, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La antigua luz", "aprende": "La luz se hereda cuidándola, no guardándola bajo llave. Al completar la imagen, quédate con esto: la luz se hereda cuidándola, no guardándola bajo llave.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: el sol naciendo entre dos pinos.", "categoria": "Ley de polaridad", "frase": "La luz se hereda cuidándola, no guardándola bajo llave", "gesto": "Gesto de hoy: haz despacio la primera tarea del día, a compás de tu respiración."}, {"img": "puzzle-061.jpg", "nombre": "El brote de primavera", "cols": 9, "rows": 13, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El brote de primavera", "aprende": "Empezar pequeño y regar: así nace todo lo vivo. Al completar la imagen, quédate con esto: empezar pequeño y regar.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una gota de rocío con el cielo dentro.", "categoria": "Camino espiritual", "frase": "Empezar pequeño y regar", "gesto": "Gesto de hoy: respira tres veces y haz una sola cosa pequeña en esa dirección."}, {"img": "puzzle-062.jpg", "nombre": "El río de verano", "cols": 9, "rows": 13, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El río de verano", "aprende": "El agua corriente se lleva el ruido de la cabeza. Al completar la imagen, quédate con esto: el agua corriente se lleva el ruido de la cabeza.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: un pez saltando.", "categoria": "Inteligencia emocional", "frase": "El agua corriente se lleva el ruido de la cabeza", "gesto": "Gesto de hoy: nombra en una frase qué sientes y qué necesitas."}, {"img": "puzzle-063.jpg", "nombre": "Las hojas de otoño", "cols": 9, "rows": 13, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · Las hojas de otoño", "aprende": "Soltar hojas viejas para que el árbol descanse. Al completar la imagen, quédate con esto: soltar hojas viejas para que el árbol descanse.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una hoja con forma de corazón.", "categoria": "Ley del ritmo", "frase": "Soltar hojas viejas para que el árbol descanse", "gesto": "Gesto de hoy: ordena un rincón durante cinco minutos, sin prisa."}, {"img": "puzzle-064.jpg", "nombre": "La nieve quieta", "cols": 9, "rows": 13, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La nieve quieta", "aprende": "La quietud también trabaja por dentro. Al completar la imagen, quédate con esto: la quietud también trabaja por dentro.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: huellas de pájaro en la nieve.", "categoria": "Camino espiritual", "frase": "La quietud también trabaja por dentro", "gesto": "Gesto de hoy: escribe una frase breve y déjala donde la veas al despertar."}, {"img": "puzzle-065.jpg", "nombre": "El solsticio de verano", "cols": 9, "rows": 14, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El solsticio de verano", "aprende": "Celebrar la luz y guardar un deseo para el invierno. Al completar la imagen, quédate con esto: celebrar la luz y guardar un deseo para el invierno.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: chispas subiendo como estrellas.", "categoria": "Ley de causa y efecto", "frase": "Celebrar la luz y guardar un deseo para el invierno", "gesto": "Gesto de hoy: da las gracias por una cosa concreta antes de dormir."}, {"img": "puzzle-066.jpg", "nombre": "El equinoccio", "cols": 9, "rows": 14, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El equinoccio", "aprende": "Equilibrio: ni todo dar ni todo guardar. Al completar la imagen, quédate con esto: equilibrio.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una balanza natural de ramas.", "categoria": "Inteligencia emocional", "frase": "Equilibrio", "gesto": "Gesto de hoy: ventila una habitación diez minutos y mira cómo cambia el aire."}, {"img": "puzzle-067.jpg", "nombre": "La lluvia buena", "cols": 9, "rows": 14, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La lluvia buena", "aprende": "La lluvia limpia tejados y ánimos si se la deja. Al completar la imagen, quédate con esto: la lluvia limpia tejados y ánimos si se la deja.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: un charco reflejando la luna.", "categoria": "Ley de correspondencia", "frase": "La lluvia limpia tejados y ánimos si se la deja", "gesto": "Gesto de hoy: suelta un objeto, un papel o un rencor pequeño."}, {"img": "puzzle-068.jpg", "nombre": "La niebla del bosque", "cols": 9, "rows": 14, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La niebla del bosque", "aprende": "Con niebla, paso corto y farol encendido. Al completar la imagen, quédate con esto: con niebla, paso corto y farol encendido.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: el farol con halo de corazón.", "categoria": "Camino espiritual", "frase": "Con niebla, paso corto y farol encendido", "gesto": "Gesto de hoy: enciende una vela un minuto con intención clara y apágala dando las gracias."}, {"img": "puzzle-069.jpg", "nombre": "El amanecer en el claro", "cols": 10, "rows": 14, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El amanecer en el claro", "aprende": "Madrugar un día y ver nacer el sol ordena por dentro. Al completar la imagen, quédate con esto: madrugar un día y ver nacer el sol ordena por dentro.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: un pájaro cruzando el sol.", "categoria": "Inteligencia emocional", "frase": "Madrugar un día y ver nacer el sol ordena por dentro", "gesto": "Gesto de hoy: sal a mirar el cielo un momento, sin móvil."}, {"img": "puzzle-070.jpg", "nombre": "La noche de estrellas", "cols": 10, "rows": 14, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La noche de estrellas", "aprende": "Mirar estrellas pone los problemas en su tamaño. Al completar la imagen, quédate con esto: mirar estrellas pone los problemas en su tamaño.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una estrella fugaz.", "categoria": "Ley de polaridad", "frase": "Mirar estrellas pone los problemas en su tamaño", "gesto": "Gesto de hoy: haz despacio la primera tarea del día, a compás de tu respiración."}, {"img": "puzzle-071.jpg", "nombre": "La mesa del Mago", "cols": 10, "rows": 14, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La mesa del Mago", "aprende": "Tener las herramientas no basta: hay que usarlas con intención. Al completar la imagen, quédate con esto: tener las herramientas no basta.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: la moneda con corazón firma.", "categoria": "Camino espiritual", "frase": "Tener las herramientas no basta", "gesto": "Gesto de hoy: respira tres veces y haz una sola cosa pequeña en esa dirección."}, {"img": "puzzle-072.jpg", "nombre": "El velo de la Sacerdotisa", "cols": 10, "rows": 15, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El velo de la Sacerdotisa", "aprende": "Hay cosas que se saben en silencio antes que en palabras. Al completar la imagen, quédate con esto: hay cosas que se saben en silencio antes que en palabras.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: la luna tras el velo.", "categoria": "Inteligencia emocional", "frase": "Hay cosas que se saben en silencio antes que en palabras", "gesto": "Gesto de hoy: nombra en una frase qué sientes y qué necesitas."}, {"img": "puzzle-073.jpg", "nombre": "El jardín de la Emperatriz", "cols": 10, "rows": 15, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El jardín de la Emperatriz", "aprende": "Crear y cuidar: lo fértil necesita tiempo y agua. Al completar la imagen, quédate con esto: crear y cuidar.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una granada abierta brillando.", "categoria": "Ley del ritmo", "frase": "Crear y cuidar", "gesto": "Gesto de hoy: ordena un rincón durante cinco minutos, sin prisa."}, {"img": "puzzle-074.jpg", "nombre": "El farol del Ermitaño", "cols": 10, "rows": 15, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El farol del Ermitaño", "aprende": "Retirarse un rato para ver claro no es esconderse. Al completar la imagen, quédate con esto: retirarse un rato para ver claro no es esconderse.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: la luz del farol en forma de latido.", "categoria": "Camino espiritual", "frase": "Retirarse un rato para ver claro no es esconderse", "gesto": "Gesto de hoy: escribe una frase breve y déjala donde la veas al despertar."}, {"img": "puzzle-075.jpg", "nombre": "La rueda que gira", "cols": 10, "rows": 16, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La rueda que gira", "aprende": "Lo que sube y baja enseña; agarrarse al centro. Al completar la imagen, quédate con esto: lo que sube y baja enseña.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: un pájaro en lo alto de la rueda.", "categoria": "Ley de causa y efecto", "frase": "Lo que sube y baja enseña", "gesto": "Gesto de hoy: da las gracias por una cosa concreta antes de dormir."}, {"img": "puzzle-076.jpg", "nombre": "La estrella sobre el agua", "cols": 10, "rows": 16, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La estrella sobre el agua", "aprende": "Esperanza práctica: verter, regar y seguir. Al completar la imagen, quédate con esto: esperanza práctica.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una estrella reflejada en el cuenco.", "categoria": "Inteligencia emocional", "frase": "Esperanza práctica", "gesto": "Gesto de hoy: ventila una habitación diez minutos y mira cómo cambia el aire."}, {"img": "puzzle-077.jpg", "nombre": "La luna y los perros", "cols": 12, "rows": 14, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La luna y los perros", "aprende": "De noche la imaginación agranda; esperar a la mañana. Al completar la imagen, quédate con esto: de noche la imaginación agranda.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una gota de luz cayendo de la luna.", "categoria": "Ley de correspondencia", "frase": "De noche la imaginación agranda", "gesto": "Gesto de hoy: suelta un objeto, un papel o un rencor pequeño."}, {"img": "puzzle-078.jpg", "nombre": "El sol del patio", "cols": 12, "rows": 14, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El sol del patio", "aprende": "La alegría sencilla también es medicina. Al completar la imagen, quédate con esto: la alegría sencilla también es medicina.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: un girasol mirando al sol.", "categoria": "Camino espiritual", "frase": "La alegría sencilla también es medicina", "gesto": "Gesto de hoy: enciende una vela un minuto con intención clara y apágala dando las gracias."}, {"img": "puzzle-079.jpg", "nombre": "El agua de la Templanza", "cols": 10, "rows": 18, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El agua de la Templanza", "aprende": "Mezclar con medida: ni prisa ni exceso. Al completar la imagen, quédate con esto: mezclar con medida.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: el chorro de agua formando un arco perfecto.", "categoria": "Inteligencia emocional", "frase": "Mezclar con medida", "gesto": "Gesto de hoy: sal a mirar el cielo un momento, sin móvil."}, {"img": "puzzle-080.jpg", "nombre": "El círculo del Mundo", "cols": 10, "rows": 18, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El círculo del Mundo", "aprende": "Cerrar un ciclo y celebrar antes de abrir el siguiente. Al completar la imagen, quédate con esto: cerrar un ciclo y celebrar antes de abrir el siguiente.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: el corazón firma en el centro, pequeño.", "categoria": "Ley de polaridad", "frase": "Cerrar un ciclo y celebrar antes de abrir el siguiente", "gesto": "Gesto de hoy: haz despacio la primera tarea del día, a compás de tu respiración."}, {"img": "puzzle-081.jpg", "nombre": "El aire cargado", "cols": 10, "rows": 18, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El aire cargado", "aprende": "Si el aire pesa, ventilar primero y hablar después. Al completar la imagen, quédate con esto: si el aire pesa, ventilar primero y hablar después.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una mota de polvo en un rayo débil.", "categoria": "Camino espiritual", "frase": "Si el aire pesa, ventilar primero y hablar después", "gesto": "Gesto de hoy: respira tres veces y haz una sola cosa pequeña en esa dirección."}, {"img": "puzzle-082.jpg", "nombre": "La esquina apagada", "cols": 12, "rows": 16, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La esquina apagada", "aprende": "Las esquinas olvidadas guardan lo que no miramos. Al completar la imagen, quédate con esto: las esquinas olvidadas guardan lo que no miramos.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una araña pequeña tejiendo luz.", "categoria": "Inteligencia emocional", "frase": "Las esquinas olvidadas guardan lo que no miramos", "gesto": "Gesto de hoy: nombra en una frase qué sientes y qué necesitas."}, {"img": "puzzle-083.jpg", "nombre": "La sombra pequeña", "cols": 12, "rows": 16, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La sombra pequeña", "aprende": "Las sombras pequeñas se disuelven con luz y orden, sin pelea. Al completar la imagen, quédate con esto: las sombras pequeñas se disuelven con luz y orden, sin pelea.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: la sombra encogiéndose.", "categoria": "Ley del ritmo", "frase": "Las sombras pequeñas se disuelven con luz y orden, sin pelea", "gesto": "Gesto de hoy: ordena un rincón durante cinco minutos, sin prisa."}, {"img": "puzzle-084.jpg", "nombre": "El nudo deshecho", "cols": 10, "rows": 20, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El nudo deshecho", "aprende": "Deshacer nudos despacio: tirar fuerte aprieta más. Al completar la imagen, quédate con esto: deshacer nudos despacio.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: el cabo libre formando un corazón.", "categoria": "Camino espiritual", "frase": "Deshacer nudos despacio", "gesto": "Gesto de hoy: escribe una frase breve y déjala donde la veas al despertar."}, {"img": "puzzle-085.jpg", "nombre": "El tambor que limpia", "cols": 10, "rows": 20, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El tambor que limpia", "aprende": "El ritmo ordena el cuerpo: respirar a compás calma. Al completar la imagen, quédate con esto: el ritmo ordena el cuerpo.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: ondas con forma de latido.", "categoria": "Ley de causa y efecto", "frase": "El ritmo ordena el cuerpo", "gesto": "Gesto de hoy: da las gracias por una cosa concreta antes de dormir."}, {"img": "puzzle-086.jpg", "nombre": "El incienso de la mañana", "cols": 10, "rows": 21, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El incienso de la mañana", "aprende": "Humo suave y ventana abierta: limpiar sin cargar el aire. Al completar la imagen, quédate con esto: humo suave y ventana abierta.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: el humo dibujando una espiral.", "categoria": "Inteligencia emocional", "frase": "Humo suave y ventana abierta", "gesto": "Gesto de hoy: ventila una habitación diez minutos y mira cómo cambia el aire."}, {"img": "puzzle-087.jpg", "nombre": "El agua que se renueva", "cols": 10, "rows": 21, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El agua que se renueva", "aprende": "Cambiar el agua de la casa y de la cabeza a menudo. Al completar la imagen, quédate con esto: cambiar el agua de la casa y de la cabeza a menudo.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una flor flotando.", "categoria": "Ley de correspondencia", "frase": "Cambiar el agua de la casa y de la cabeza a menudo", "gesto": "Gesto de hoy: suelta un objeto, un papel o un rencor pequeño."}, {"img": "puzzle-088.jpg", "nombre": "La escoba y el umbral", "cols": 11, "rows": 20, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La escoba y el umbral", "aprende": "Umbral guardado: sal, escoba y puerta que cierra bien. Al completar la imagen, quédate con esto: umbral guardado.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: granos de sal en línea perfecta.", "categoria": "Camino espiritual", "frase": "Umbral guardado", "gesto": "Gesto de hoy: enciende una vela un minuto con intención clara y apágala dando las gracias."}, {"img": "puzzle-089.jpg", "nombre": "La ayuda que baja", "cols": 11, "rows": 21, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La ayuda que baja", "aprende": "Pedir ayuda cuando es más grande que tus manos también es oficio. Al completar la imagen, quédate con esto: pedir ayuda cuando es más grande que tus manos también es oficio.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: la pluma brillando.", "categoria": "Inteligencia emocional", "frase": "Pedir ayuda cuando es más grande que tus manos también es oficio", "gesto": "Gesto de hoy: sal a mirar el cielo un momento, sin móvil."}, {"img": "puzzle-090.jpg", "nombre": "El lugar limpio", "cols": 11, "rows": 21, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El lugar limpio", "aprende": "Limpiar por fuera ayuda a limpiar por dentro. Al completar la imagen, quédate con esto: limpiar por fuera ayuda a limpiar por dentro.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: el corazón firma en la piedra del suelo.", "categoria": "Ley de polaridad", "frase": "Limpiar por fuera ayuda a limpiar por dentro", "gesto": "Gesto de hoy: haz despacio la primera tarea del día, a compás de tu respiración."}, {"img": "puzzle-091.jpg", "nombre": "El ángel en la ventana", "cols": 12, "rows": 20, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El ángel en la ventana", "aprende": "Sentirse acompañado sin hacer ruido: presencia, no espectáculo. Al completar la imagen, quédate con esto: sentirse acompañado sin hacer ruido.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una pluma en el alféizar.", "categoria": "Camino espiritual", "frase": "Sentirse acompañado sin hacer ruido", "gesto": "Gesto de hoy: respira tres veces y haz una sola cosa pequeña en esa dirección."}, {"img": "puzzle-092.jpg", "nombre": "El elemental de tierra", "cols": 12, "rows": 20, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El elemental de tierra", "aprende": "La tierra sostiene: pies en el suelo antes de volar. Al completar la imagen, quédate con esto: la tierra sostiene.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: un cristal entre sus manos.", "categoria": "Inteligencia emocional", "frase": "La tierra sostiene", "gesto": "Gesto de hoy: nombra en una frase qué sientes y qué necesitas."}, {"img": "puzzle-093.jpg", "nombre": "El elemental de agua", "cols": 12, "rows": 21, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El elemental de agua", "aprende": "Fluir sin perder el cauce. Al completar la imagen, quédate con esto: fluir sin perder el cauce.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una burbuja con estrella dentro.", "categoria": "Ley del ritmo", "frase": "Fluir sin perder el cauce", "gesto": "Gesto de hoy: ordena un rincón durante cinco minutos, sin prisa."}, {"img": "puzzle-094.jpg", "nombre": "El elemental de fuego", "cols": 13, "rows": 20, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El elemental de fuego", "aprende": "Fuego con medida calienta; sin medida quema. Al completar la imagen, quédate con esto: fuego con medida calienta.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: una chispa con forma de corazón.", "categoria": "Camino espiritual", "frase": "Fuego con medida calienta", "gesto": "Gesto de hoy: escribe una frase breve y déjala donde la veas al despertar."}, {"img": "puzzle-095.jpg", "nombre": "El elemental de aire", "cols": 13, "rows": 20, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El elemental de aire", "aprende": "Respirar hondo y soltar: el aire se lleva lo viejo. Al completar la imagen, quédate con esto: respirar hondo y soltar.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: hojas formando un círculo.", "categoria": "Ley de causa y efecto", "frase": "Respirar hondo y soltar", "gesto": "Gesto de hoy: da las gracias por una cosa concreta antes de dormir."}, {"img": "puzzle-096.jpg", "nombre": "El animal que espera", "cols": 15, "rows": 18, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El animal que espera", "aprende": "Tu animal camina contigo aunque no lo veas cada día. Al completar la imagen, quédate con esto: tu animal camina contigo aunque no lo veas cada día.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: ojos brillando en círculo.", "categoria": "Inteligencia emocional", "frase": "Tu animal camina contigo aunque no lo veas cada día", "gesto": "Gesto de hoy: ventila una habitación diez minutos y mira cómo cambia el aire."}, {"img": "puzzle-097.jpg", "nombre": "La abuela en la cocina", "cols": 14, "rows": 20, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · La abuela en la cocina", "aprende": "Lo aprendido en casa sostiene toda la vida. Al completar la imagen, quédate con esto: lo aprendido en casa sostiene toda la vida.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: el vapor formando un latido.", "categoria": "Ley de correspondencia", "frase": "Lo aprendido en casa sostiene toda la vida", "gesto": "Gesto de hoy: suelta un objeto, un papel o un rencor pequeño."}, {"img": "puzzle-098.jpg", "nombre": "El taller y el bosque", "cols": 14, "rows": 20, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El taller y el bosque", "aprende": "Casa y naturaleza no son dos mundos. Al completar la imagen, quédate con esto: casa y naturaleza no son dos mundos.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: un sendero de luz entre mesa y hoguera.", "categoria": "Camino espiritual", "frase": "Casa y naturaleza no son dos mundos", "gesto": "Gesto de hoy: enciende una vela un minuto con intención clara y apágala dando las gracias."}, {"img": "puzzle-099.jpg", "nombre": "El corazón de piedra y luz", "cols": 14, "rows": 21, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El corazón de piedra y luz", "aprende": "Mitad piedra, mitad fuego: así se repara un corazón. Al completar la imagen, quédate con esto: mitad piedra, mitad fuego.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: grietas reparadas con oro brillando.", "categoria": "Inteligencia emocional", "frase": "Mitad piedra, mitad fuego", "gesto": "Gesto de hoy: sal a mirar el cielo un momento, sin móvil."}, {"img": "puzzle-100.jpg", "nombre": "El taller entero latiendo", "cols": 15, "rows": 20, "remedio": "Imagen exclusiva del juego, creada solo para este nivel.", "aprendeTitulo": "Lo que te enseña · El taller entero latiendo", "aprende": "No estás roto, solo falta un ajuste. Al completar la imagen, quédate con esto: no estás roto, solo falta un ajuste.", "detalleX": 50, "detalleY": 50, "detalle": "Detalle escondido: el corazón firma pequeño en el centro de la escena.", "categoria": "Ley de polaridad", "frase": "No estás roto, solo falta un ajuste", "gesto": "Gesto de hoy: haz despacio la primera tarea del día, a compás de tu respiración."}];
+var CIRCULOS=['La mesa y las esquinas','Los que caminan contigo','Las lunas y el tiempo','La casa que respira','El oficio y el banco de trabajo','Herederas de la antigua luz','El bosque y las estaciones','Los arcanos en la mesa','Limpiar y proteger','Los seres de luz y la cima'];
+var PUERTAS={10:['Tu casa · Gratis','https://apps.latidosdelalma.com/#casa'],20:['Tu animal · Gratis','https://apps.latidosdelalma.com/#animal'],40:['Tu casa · Gratis','https://apps.latidosdelalma.com/#casa'],50:['Tu negocio · Gratis','https://apps.latidosdelalma.com/#negocio'],80:['Tus cartas · Gratis','https://apps.latidosdelalma.com/#cartas'],100:['Tu persona · Gratis','https://apps.latidosdelalma.com/#persona']};
+var BW=520,BH=780,BX=100,BY=176,TRAY={x:40,y:1000,w:640,h:228};
+var $=function(id){return document.getElementById(id);};
+var marco=$('pz-marco'),escena=$('pz-escena'),capa=$('pz-capa-piezas');
+var escala=1;
+function ajustar(){
+  var w=marco.clientWidth||600,h=window.innerHeight||900;
+  var enCompleta=!!document.fullscreenElement;
+  escala=enCompleta?Math.min(w/720,h/1480):w/720;
+  escena.style.transform='scale('+escala+')';
+  marco.style.height=(1480*escala)+'px';
+  if(enCompleta){escena.style.left=((w-720*escala)/2)+'px';}
+  else{escena.style.left='0px';}
+}
+window.addEventListener('resize',ajustar);
+document.addEventListener('fullscreenchange',function(){
+  $('pz-completa').textContent=document.fullscreenElement?'Salir':'Pantalla completa';
+  setTimeout(ajustar,60);
+});
+$('pz-completa').addEventListener('click',function(){
+  if(document.fullscreenElement){document.exitFullscreen();}
+  else if(marco.requestFullscreen){marco.requestFullscreen().catch(function(){mensaje('Tu navegador no deja pantalla completa aquí.');});}
+  else{mensaje('Tu navegador no deja pantalla completa aquí.');}
+});
+function mensaje(t){var m=$('pz-mensaje');m.textContent=t;clearTimeout(mensaje._t);mensaje._t=setTimeout(function(){m.textContent='';},3200);}
+
+/* estado guardado */
+var guardado={desbloqueado:1,estrellas:{},galeria:[],sellos:0,calma:false,sonidos:true,tutorial:false,musica:'silencio',retoFecha:''};
+try{var g=JSON.parse(localStorage.getItem('lda-puzzle')||'null');if(g)for(var k in guardado)if(k in g)guardado[k]=g[k];}catch(e){}
+function guardar(){try{localStorage.setItem('lda-puzzle',JSON.stringify(guardado));}catch(e){}}
+
+/* sonido suave de madera y cristal */
+var audio=null;
+function sonar(tipo){
+  if(!guardado.sonidos)return;
+  try{
+    audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+    if(audio.state==='suspended')audio.resume();
+    var t=audio.currentTime;
+    function tono(f,dur,vol,tipoOsc,cuando){
+      var o=audio.createOscillator(),gn=audio.createGain();
+      o.type=tipoOsc||'sine';o.frequency.value=f;
+      gn.gain.setValueAtTime(0,t+(cuando||0));
+      gn.gain.linearRampToValueAtTime(vol,t+(cuando||0)+0.012);
+      gn.gain.exponentialRampToValueAtTime(0.0001,t+(cuando||0)+dur);
+      o.connect(gn);gn.connect(audio.destination);o.start(t+(cuando||0));o.stop(t+(cuando||0)+dur+0.05);
+    }
+    if(tipo==='coger'){tono(320,0.09,0.05,'triangle');}
+    else if(tipo==='encaja'){tono(523,0.28,0.09,'sine');tono(784,0.34,0.07,'sine',0.05);tono(180,0.1,0.06,'triangle');}
+    else if(tipo==='suelta'){tono(210,0.12,0.05,'triangle');}
+    else if(tipo==='fin'){[392,523,659,784].forEach(function(f,i){tono(f,0.7,0.08,'sine',i*0.14);});}
+  }catch(e){}
+}
+function vibrar(ms){try{if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}}
+
+/* forma clásica de pieza con pestaña redonda */
+function borde(x1,y1,x2,y2,dir,tab){
+  var dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+  var nx=uy,ny=-ux; /* normal hacia fuera recorriendo la pieza en sentido horario (pantalla, y hacia abajo) */
+  if(!dir)return 'L'+x2.toFixed(1)+' '+y2.toFixed(1)+' ';
+  var r=tab/1.714,a=0.7*r,c=0.714*r;
+  var mx=(x1+x2)/2,my=(y1+y2)/2;
+  var sx=mx-ux*a,sy=my-uy*a;
+  var cx=mx+nx*dir*c,cy=my+ny*dir*c;
+  var s='L'+sx.toFixed(1)+' '+sy.toFixed(1)+' ';
+  var a0=Math.atan2(((sx-cx)*nx+(sy-cy)*ny)*dir,(sx-cx)*ux+(sy-cy)*uy);
+  var ex=mx+ux*a,ey=my+uy*a;
+  var a1=Math.atan2(((ex-cx)*nx+(ey-cy)*ny)*dir,(ex-cx)*ux+(ey-cy)*uy);
+  var menor=a1-a0;while(menor<0)menor+=Math.PI*2;
+  var barrido=-(Math.PI*2-menor);
+  var pasos=26;
+  for(var i=1;i<=pasos;i++){
+    var ang=a0+barrido*i/pasos;
+    var pu=Math.cos(ang)*r,pv=Math.sin(ang)*r;
+    var px=cx+ux*pu+nx*dir*pv,py=cy+uy*pu+ny*dir*pv;
+    s+='L'+px.toFixed(1)+' '+py.toFixed(1)+' ';
+  }
+  s+='L'+x2.toFixed(1)+' '+y2.toFixed(1)+' ';
+  return s;
+}
+function formaPieza(col,row,cols,rows,cw,ch,tab,signoH,signoV){
+  var x0=tab,y0=tab,x1=tab+cw,y1=tab+ch;
+  var arriba=row===0?0:-signoH[row][col];
+  var abajo=row===rows-1?0:signoH[row+1][col];
+  var izquierda=col===0?0:-signoV[row][col];
+  var derecha=col===cols-1?0:signoV[row][col+1];
+  /* recorrido horario: arriba izq->der, derecha arr->ab, abajo der->izq, izquierda ab->arr.
+     Con la normal a la izquierda del avance, dir=+1 es pestaña hacia fuera. */
+  var d='M'+x0+' '+y0+' ';
+  d+=borde(x0,y0,x1,y0,arriba,tab);
+  d+=borde(x1,y0,x1,y1,derecha,tab);
+  d+=borde(x1,y1,x0,y1,abajo,tab);
+  d+=borde(x0,y1,x0,y0,izquierda,tab);
+  return d+'Z';
+}
+
+var nivel=1,piezas=[],fallos=0,pagina=0,capacidad=4,escalaBandeja=1,filasBandeja=1,zTop=10,hitos={},racha=0,ultimoEncaje=0;
+cargarNivel._token=0;
+function srcImagen(n){return IMAGENES[n.img]||(BASE+n.img);}
+function barajar(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+function dibujarPieza(img,d,col,row,cw,ch,tab,W,H){
+  var SS=2,canvas=document.createElement('canvas');
+  canvas.width=Math.round(W*SS);canvas.height=Math.round(H*SS);
+  canvas.style.width=W+'px';canvas.style.height=H+'px';
+  canvas.className='pz-pieza';
+  var ctx=canvas.getContext('2d');
+  ctx.scale(SS,SS);
+  var camino=null;
+  try{camino=new Path2D(d);}catch(e){}
+  ctx.save();
+  if(camino)ctx.clip(camino);
+  ctx.drawImage(img,tab-col*cw,tab-row*ch,BW,BH);
+  ctx.restore();
+  if(camino){
+    ctx.lineJoin='round';
+    ctx.strokeStyle='rgba(30,16,6,.9)';ctx.lineWidth=2.2;ctx.stroke(camino);
+    ctx.save();ctx.translate(0,-1);
+    ctx.strokeStyle='rgba(255,240,210,.45)';ctx.lineWidth=0.9;ctx.stroke(camino);
+    ctx.restore();
+  }
+  return canvas;
+}
+function cargarNivel(n){
+  nivel=n;fallos=0;pagina=0;zTop=10;hitos={};racha=0;ultimoEncaje=0;
+  var cfg=NIVELES[n-1],cols=cfg.cols,rows=cfg.rows;
+  var cw=BW/cols,ch=BH/rows,tab=Math.min(cw,ch)*0.24;
+  var signoH=[],signoV=[],r,c;
+  for(r=0;r<=rows;r++){signoH.push([]);for(c=0;c<cols;c++)signoH[r].push(Math.random()<0.5?1:-1);}
+  for(r=0;r<rows;r++){signoV.push([]);for(c=0;c<=cols;c++)signoV[r].push(Math.random()<0.5?1:-1);}
+  capa.innerHTML='';piezas=[];
+  var W=cw+2*tab,H=ch+2*tab;
+  if(cols*rows>60){escalaBandeja=Math.min(72/H,80/W);filasBandeja=2;}
+  else if(cols*rows>18){escalaBandeja=Math.min(72/H,94/W);filasBandeja=2;}
+  else{escalaBandeja=Math.min(1.2,162/H,196/W);filasBandeja=1;}
+  capacidad=filasBandeja*Math.max(2,Math.floor(520/(W*escalaBandeja+12)));
+  var orden=[];
+  for(r=0;r<rows;r++)for(c=0;c<cols;c++)orden.push([c,r]);
+  barajar(orden);
+  pintarInfo();pintarCamino();
+  /* Cada pieza es un canvas con su trozo de imagen dibujado y recortado
+     por la forma clásica: sin depender de <image> ni clipPath de SVG,
+     que en algunos navegadores dejaban la pieza en blanco. */
+  var src=srcImagen(cfg),token=++cargarNivel._token;
+  var img=new Image();
+  img.onload=function(){
+    if(token!==cargarNivel._token)return;
+    orden.forEach(function(par,idx){
+      var col=par[0],row=par[1];
+      var d=formaPieza(col,row,cols,rows,cw,ch,tab,signoH,signoV);
+      var el=dibujarPieza(img,d,col,row,cw,ch,tab,W,H);
+      capa.appendChild(el);
+      var p={el:el,col:col,row:row,cw:cw,ch:ch,tab:tab,W:W,H:H,
+        destinoX:BX+col*cw-tab,destinoY:BY+row*ch-tab,
+        x:0,y:0,escala:escalaBandeja,donde:'bandeja',orden:idx};
+      piezas.push(p);
+      hacerArrastrable(p);
+    });
+    pintarBandeja();pintarInfo();
+  };
+  img.onerror=function(){
+    if(token!==cargarNivel._token)return;
+    /* Respaldo: div con la imagen de fondo y su recorte por posición. */
+    orden.forEach(function(par,idx){
+      var col=par[0],row=par[1];
+      var d=formaPieza(col,row,cols,rows,cw,ch,tab,signoH,signoV);
+      var el=document.createElement('div');
+      el.className='pz-pieza';
+      el.style.width=W+'px';el.style.height=H+'px';
+      el.style.backgroundImage='url("'+src+'")';
+      el.style.backgroundSize=BW+'px '+BH+'px';
+      el.style.backgroundPosition=(tab-col*cw)+'px '+(tab-row*ch)+'px';
+      el.style.backgroundRepeat='no-repeat';
+      try{el.style.clipPath='path("'+d+'")';}catch(e){}
+      capa.appendChild(el);
+      var p={el:el,col:col,row:row,cw:cw,ch:ch,tab:tab,W:W,H:H,
+        destinoX:BX+col*cw-tab,destinoY:BY+row*ch-tab,
+        x:0,y:0,escala:escalaBandeja,donde:'bandeja',orden:idx};
+      piezas.push(p);
+      hacerArrastrable(p);
+    });
+    pintarBandeja();pintarInfo();
+  };
+  img.src=src;
+}
+function pintarInfo(){
+  var cfg=NIVELES[nivel-1];
+  var puestas=piezas.filter(function(p){return p.donde==='colocada';}).length;
+  $('pz-nivel-info').innerHTML='Nivel <b>'+nivel+'</b>/100 · Círculo '+(Math.floor((nivel-1)/10)+1)+' · '+cfg.nombre;
+  $('pz-piezas-info').innerHTML='<b>'+puestas+'</b>/'+piezas.length+' piezas'+(piezas.length?' · '+Math.round(100*puestas/piezas.length)+'%':'');
+  $('pz-pasaporte').innerHTML='Pasaporte <b>'+guardado.sellos+'/10</b>';
+}
+function pintarCamino(){
+  var html='';
+  var _ini=Math.floor((nivel-1)/10)*10+1;for(var i=_ini;i<_ini+10;i++){
+    var clase='pz-nivel-dot';
+    if(i===nivel)clase+=' pz-actual';
+    else if(guardado.estrellas[i])clase+=' pz-hecho';
+    else if(i>guardado.desbloqueado)clase+=' pz-bloqueado';
+    html+='<span class="'+clase+'" data-nivel="'+i+'">'+i+'</span>';
+  }
+  $('pz-camino').innerHTML=html;
+  Array.prototype.forEach.call($('pz-camino').children,function(el){
+    el.addEventListener('click',function(){
+      var n=parseInt(el.getAttribute('data-nivel'),10);
+      if(n<=guardado.desbloqueado&&n!==nivel)cargarNivel(n);
+    });
+  });
+}
+function enBandeja(){
+  var lista=piezas.filter(function(p){return p.donde==='bandeja';}).sort(function(a,b){return a.orden-b.orden;});
+  return lista;
+}
+function pintarBandeja(){
+  var lista=enBandeja();
+  var paginas=Math.max(1,Math.ceil(lista.length/capacidad));
+  if(pagina>=paginas)pagina=paginas-1;
+  if(pagina<0)pagina=0;
+  var visibles=lista.slice(pagina*capacidad,(pagina+1)*capacidad);
+  var porFila=Math.ceil(capacidad/filasBandeja);
+  piezas.forEach(function(p){
+    if(p.donde==='bandeja'&&visibles.indexOf(p)===-1)p.el.style.display='none';
+  });
+  visibles.forEach(function(p,i){
+    var fila=Math.floor(i/porFila),columna=i%porFila;
+    var enFila=Math.min(porFila,visibles.length-fila*porFila);
+    var anchoFila=enFila*p.W*escalaBandeja+(enFila-1)*10;
+    p.el.style.display='block';
+    p.escala=escalaBandeja;
+    p.x=TRAY.x+(TRAY.w-anchoFila)/2+columna*(p.W*escalaBandeja+10);
+    p.y=filasBandeja===1?TRAY.y+40+(150-p.H*escalaBandeja)/2
+                        :TRAY.y+36+fila*80+(74-p.H*escalaBandeja)/2;
+    pintar(p);
+  });
+  $('pz-pagina').textContent=lista.length?('Página '+(pagina+1)+' de '+paginas+' · quedan '+lista.length+' en la bandeja'):'Bandeja vacía';
+  $('pz-anterior').style.opacity=pagina>0?1:0.3;
+  $('pz-siguiente').style.opacity=pagina<paginas-1?1:0.3;
+}
+function pintar(p){
+  p.el.style.transform='translate('+p.x+'px,'+p.y+'px) scale('+p.escala+')';
+  p.el.style.transformOrigin='0 0';
+}
+$('pz-anterior').addEventListener('click',function(){pagina--;pintarBandeja();});
+$('pz-siguiente').addEventListener('click',function(){pagina++;pintarBandeja();});
+
+function aEscena(ev){
+  var r=escena.getBoundingClientRect();
+  return {x:(ev.clientX-r.left)/escala,y:(ev.clientY-r.top)/escala};
+}
+function hacerArrastrable(p){
+  var arrastrando=false,dx=0,dy=0;
+  p.el.addEventListener('pointerdown',function(ev){
+    if(p.donde==='colocada')return;
+    ev.preventDefault();
+    arrastrando=true;
+    var pt=aEscena(ev);
+    dx=(pt.x-p.x)/p.escala;dy=(pt.y-p.y)/p.escala;
+    p.escala=1.14;
+    p.x=pt.x-dx*1.14;p.y=pt.y-dy*1.14;
+    p.el.style.zIndex=++zTop;
+    p.el.style.display='block';
+    pintar(p);sonar('coger');vibrar(6);
+    try{p.el.setPointerCapture(ev.pointerId);}catch(e){}
+  });
+  p.el.addEventListener('pointermove',function(ev){
+    if(!arrastrando)return;
+    ev.preventDefault();
+    var pt=aEscena(ev);
+    p.x=pt.x-dx*p.escala;p.y=pt.y-dy*p.escala;
+    pintar(p);
+  });
+  function soltar(ev){
+    if(!arrastrando)return;
+    arrastrando=false;
+    var dist=Math.hypot((p.x+p.W*p.escala/2)-(p.destinoX+p.W/2),(p.y+p.H*p.escala/2)-(p.destinoY+p.H/2));
+    var umbral=Math.max(30,Math.min(p.cw,p.ch)*0.42);
+    if(dist<umbral){
+      p.x=p.destinoX;p.y=p.destinoY;p.escala=1;p.donde='colocada';
+      p.el.classList.add('pz-colocada','pz-brillo');
+      p.el.style.zIndex=2;
+      setTimeout(function(){p.el.classList.remove('pz-brillo');},750);
+      pintar(p);sonar('encaja');vibrar(18);
+      destello(p.destinoX+p.W/2-BX,p.destinoY+p.H/2-BY);
+      pintarBandeja();pintarInfo();
+      var puestas=piezas.filter(function(q){return q.donde==='colocada';}).length;
+      var ahora=Date.now();
+      racha=(ahora-ultimoEncaje<9000)?racha+1:1;ultimoEncaje=ahora;
+      var pct=Math.round(100*puestas/piezas.length);
+      [25,50,75,90].forEach(function(h){
+        if(pct>=h&&!hitos[h]&&puestas<piezas.length){hitos[h]=1;
+          mensaje(h===25?'Un cuarto de imagen: ya se ve el camino.':h===50?'Media imagen. Respira, vas bien.':h===75?'Tres cuartos: la imagen ya respira.':'Casi entera. Sin prisa, que se disfruta.');}
+      });
+      if(!guardado.calma&&racha>0&&racha%6===0&&puestas<piezas.length)mensaje('Racha de '+racha+' piezas seguidas. Qué mano, artesano.');
+      if(piezas.every(function(q){return q.donde==='colocada';}))completar();
+    }else{
+      fallos++;
+      var pt=aEscena(ev);
+      if(pt.y>TRAY.y-10&&pt.y<TRAY.y+TRAY.h+10){
+        p.donde='bandeja';sonar('suelta');pintarBandeja();
+      }else{
+        p.donde='mesa';
+        p.x=Math.max(-p.W*0.4,Math.min(720-p.W*0.6,p.x));
+        p.y=Math.max(120,Math.min(1160-p.H*0.6,p.y));
+        pintar(p);sonar('suelta');pintarBandeja();
+      }
+    }
+  }
+  p.el.addEventListener('pointerup',soltar);
+  p.el.addEventListener('pointercancel',soltar);
+}
+function destello(cx,cy){
+  var d=$('pz-destello');
+  d.style.background='radial-gradient(180px 180px at '+cx+'px '+cy+'px,rgba(255,226,160,.9),rgba(255,226,160,0) 70%)';
+  d.style.transition='none';d.style.opacity=1;
+  requestAnimationFrame(function(){d.style.transition='opacity .7s';d.style.opacity=0;});
+}
+function completar(){
+  var cfg=NIVELES[nivel-1];
+  sonar('fin');vibrar([30,60,30]);
+  var estrellas=guardado.calma?0:(fallos<=Math.ceil(piezas.length/4)?3:(fallos<=Math.ceil(piezas.length/2)?2:1));
+  if(estrellas>(guardado.estrellas[nivel]||0))guardado.estrellas[nivel]=estrellas;
+  if(guardado.galeria.indexOf(nivel)===-1)guardado.galeria.push(nivel);
+  if(nivel>=guardado.desbloqueado&&nivel<100)guardado.desbloqueado=nivel+1;
+  if(nivel%10===0)guardado.sellos=Math.max(guardado.sellos,nivel/10);
+  guardar();pintarInfo();pintarCamino();
+  $('pz-fin-titulo').textContent=cfg.nombre;
+  $('pz-fin-estrellas').textContent=guardado.calma?'':'★★★'.slice(0,estrellas)+'☆☆☆'.slice(0,3-estrellas);
+  $('pz-fin-img').src=srcImagen(cfg);
+  var det=$('pz-fin-detalle');
+  det.style.left=cfg.detalleX+'%';det.style.top=cfg.detalleY+'%';
+  det.style.animation='none';void det.offsetWidth;det.style.animation='';
+  $('pz-fin-aprende-titulo').textContent=cfg.categoria+' · '+cfg.frase;
+  $('pz-fin-aprende').textContent=cfg.aprende+' '+cfg.gesto;
+  $('pz-fin-detalle-texto').textContent=cfg.detalle;
+  $('pz-fin-remedio').textContent=cfg.remedio;
+  var texto='Enseñanza guardada en tu galería-libro.'; if(esRetoHoy(nivel)&&guardado.retoFecha!==hoy()){guardado.retoFecha=hoy();guardar();texto+=' Reto del día completado.';}
+  if(nivel%10===0)texto='Círculo '+(nivel/10)+' completado: sello '+(nivel/10)+' de 10 para el Pasaporte del taller.'+(nivel===100?' No estás roto, solo falta un ajuste.':'');
+  $('pz-fin-texto').textContent=texto;
+  var botones='';
+  if(nivel<100)botones+='<button class="pz-boton" id="pz-fin-siguiente" type="button">Siguiente imagen: nivel '+(nivel+1)+'</button>';
+  if(PUERTAS[nivel])botones+='<button class="pz-boton" id="pz-fin-puerta" type="button">'+PUERTAS[nivel][0]+'</button>';
+  botones+='<button class="pz-boton pz-suave" id="pz-fin-galeria" type="button">Ver galería-libro</button>';
+  botones+='<button class="pz-boton pz-suave" id="pz-fin-cerrar" type="button">Quedarme mirando</button>';
+  $('pz-fin-botones').innerHTML=botones;
+  setTimeout(function(){$('pz-velo-fin').style.display='flex';},650);
+  var sig=$('pz-fin-siguiente');
+  if(sig)sig.addEventListener('click',function(){$('pz-velo-fin').style.display='none';cargarNivel(nivel+1);});
+  var puerta=$('pz-fin-puerta');
+  if(puerta)puerta.addEventListener('click',function(){window.open(PUERTAS[nivel][1],'_top');});
+  $('pz-fin-galeria').addEventListener('click',function(){$('pz-velo-fin').style.display='none';abrirGaleria();});
+  $('pz-fin-cerrar').addEventListener('click',function(){$('pz-velo-fin').style.display='none';});
+}
+
+/* botones */
+$('pz-ver-cerrar').addEventListener('click',function(){$('pz-velo-ver').style.display='none';});
+function pintarToggles(){
+  $('pz-calma').textContent='Calma: '+(guardado.calma?'sí':'no');
+  $('pz-sonidos').textContent='Sonidos: '+(guardado.sonidos?'sí':'no');
+  var _et='silencio';MUSICAS.forEach(function(m){if(m[0]===guardado.musica)_et=m[1];});$('pz-musica').textContent='Música: '+_et;
+}
+$('pz-calma').addEventListener('click',function(){
+  guardado.calma=!guardado.calma;guardar();pintarToggles();
+  mensaje(guardado.calma?'Modo calma: sin estrellas, solo pieza a pieza.':'Modo con estrellas: cuentan los intentos fallidos.');
+});
+$('pz-sonidos').addEventListener('click',function(){
+  guardado.sonidos=!guardado.sonidos;guardar();pintarToggles();
+  if(guardado.sonidos)sonar('encaja');
+});
+function abrirGaleria(){
+  var html='';
+  NIVELES.forEach(function(cfg,i){
+    var n=i+1;
+    if(guardado.galeria.indexOf(n)!==-1){
+      html+='<div class="pz-mini" data-nivel="'+n+'"><img src="'+srcImagen(cfg)+'" alt=""><div>'+cfg.nombre+'</div><div class="pz-aprendido">'+cfg.categoria+' · '+cfg.frase+'</div></div>';
+    }else{
+      html+='<div class="pz-mini pz-vacia"><div class="pz-hueco">?</div><div>Nivel '+n+'</div></div>';
+    }
+  });
+  $('pz-galeria-rejilla').innerHTML=html;
+  Array.prototype.forEach.call($('pz-galeria-rejilla').children,function(el){
+    el.addEventListener('click',function(){
+      var n=el.getAttribute('data-nivel');if(!n)return;
+      var cfg=NIVELES[n-1];
+      $('pz-ver-titulo').textContent=cfg.nombre;
+      $('pz-ver-img').src=srcImagen(cfg);
+      $('pz-ver-aprende-titulo').textContent=cfg.categoria+' · '+cfg.frase;
+      $('pz-ver-aprende-texto').textContent=cfg.aprende+' '+cfg.gesto+' '+cfg.detalle;
+      $('pz-ver-aprende').style.display='block';
+      $('pz-velo-galeria').style.display='none';
+      $('pz-velo-ver').style.display='flex';
+    });
+  });
+  $('pz-velo-galeria').style.display='flex';
+}
+$('pz-galeria-btn').addEventListener('click',abrirGaleria);
+$('pz-galeria-cerrar').addEventListener('click',function(){$('pz-velo-galeria').style.display='none';});
+
+
+/* música de ambiente y canción */
+var CANCION_SRC='https://latidosdelalma.github.io/saludo/puzzle-cancion.mp3';
+var musicaNodos=[],musicaAudio=null,ruidoBuf=null;
+var MUSICAS=[['silencio','silencio'],['rotando','ambiente rotando'],['taller','ambiente del taller'],['bosque','bosque de noche'],['agua','agua y cuenco'],['lluvia','lluvia suave'],['amanecer','amanecer'],['rio','río claro'],['hoguera','hoguera'],['viento','viento en los pinos'],['campanas','campanas suaves'],['mar','mar tranquilo'],['cancion','tu canción']];
+var ARCHIVOS_MUSICA={taller:'puzzle-musica-taller.mp3',bosque:'puzzle-musica-bosque-noche.mp3',agua:'puzzle-musica-agua-cuenco.mp3',lluvia:'puzzle-musica-lluvia.mp3',amanecer:'puzzle-musica-amanecer.mp3',rio:'puzzle-musica-rio.mp3',hoguera:'puzzle-musica-hoguera.mp3',viento:'puzzle-musica-viento-pinos.mp3',campanas:'puzzle-musica-campanas.mp3',mar:'puzzle-musica-mar.mp3'};
+var ORDEN_ROTACION=['taller','bosque','agua','lluvia','amanecer','rio','hoguera','viento','campanas','mar','cancion'];
+var indiceRotacion=0;
+function hoy(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function nivelReto(){var d=new Date();var semilla=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();return (semilla%100)+1;}
+function esRetoHoy(n){return n===nivelReto();}
+$('pz-reto').addEventListener('click',function(){
+  var n=nivelReto();
+  if(guardado.retoFecha===hoy()){mensaje('Reto de hoy ya completado. Mañana, otra imagen.');return;}
+  mensaje('Reto del día: completa «'+NIVELES[n-1].nombre+'» (nivel '+n+').');
+  cargarNivel(n);
+});
+function pararMusica(){
+  musicaNodos.forEach(function(n){try{n.stop&&n.stop();}catch(e){}try{n.disconnect&&n.disconnect();}catch(e){}});
+  musicaNodos=[];
+  if(musicaAudio){try{musicaAudio.pause();}catch(e){}}
+}
+function ruido(ctx){
+  if(ruidoBuf)return ruidoBuf;
+  ruidoBuf=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);
+  var d=ruidoBuf.getChannelData(0),ultimo=0;
+  for(var i=0;i<d.length;i++){var blanco=Math.random()*2-1;ultimo=(ultimo+0.02*blanco)/1.02;d[i]=ultimo*3.2;}
+  return ruidoBuf;
+}
+function ambiente(tipo){
+  try{
+    audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+    if(audio.state==='suspended')audio.resume();
+    var ctx=audio;
+    function capaRuido(freq,vol,tipoFiltro){
+      var src=ctx.createBufferSource();src.buffer=ruido(ctx);src.loop=true;
+      var f=ctx.createBiquadFilter();f.type=tipoFiltro||'lowpass';f.frequency.value=freq;
+      var g=ctx.createGain();g.gain.value=vol;
+      var lfo=ctx.createOscillator();lfo.frequency.value=0.07+Math.random()*0.05;
+      var lg=ctx.createGain();lg.gain.value=vol*0.45;
+      lfo.connect(lg);lg.connect(g.gain);
+      src.connect(f);f.connect(g);g.connect(ctx.destination);
+      src.start();lfo.start();musicaNodos.push(src,lfo);
+    }
+    function tonoSuave(freq,vol,cada){
+      var o=ctx.createOscillator();o.type='sine';o.frequency.value=freq;
+      var g=ctx.createGain();g.gain.value=0;
+      var lfo=ctx.createOscillator();lfo.frequency.value=1/cada;
+      var lg=ctx.createGain();lg.gain.value=vol;
+      lfo.connect(lg);lg.connect(g.gain);
+      o.connect(g);g.connect(ctx.destination);o.start();lfo.start();
+      musicaNodos.push(o,lfo);
+    }
+    if(tipo==='taller'){capaRuido(420,0.035);tonoSuave(196,0.012,11);}
+    else if(tipo==='bosque'){capaRuido(900,0.02,'bandpass');tonoSuave(4200,0.004,0.9);tonoSuave(3300,0.003,1.3);}
+    else if(tipo==='agua'){capaRuido(700,0.045);tonoSuave(174,0.02,14);tonoSuave(261,0.01,17);}
+  }catch(e){}
+}
+function sonarArchivo(clave,enBucle){
+  var srcMusica=clave==='cancion'?CANCION_SRC:(BASE+ARCHIVOS_MUSICA[clave]);
+  if(!musicaAudio){musicaAudio=new Audio();musicaAudio.volume=0.55;musicaAudio.preload='none';
+    musicaAudio.addEventListener('ended',function(){if(guardado.musica==='rotando'){indiceRotacion=(indiceRotacion+1)%ORDEN_ROTACION.length;sonarArchivo(ORDEN_ROTACION[indiceRotacion],false);}});}
+  musicaAudio.src=srcMusica;musicaAudio.loop=!!enBucle;
+  musicaAudio.play().catch(function(){mensaje('Tu navegador no deja sonar la música aquí.');});
+}
+function aplicarMusica(){
+  pararMusica();
+  var etiqueta='silencio';
+  MUSICAS.forEach(function(m){if(m[0]===guardado.musica)etiqueta=m[1];});
+  $('pz-musica').textContent='Música: '+etiqueta;
+  if(guardado.musica==='silencio')return;
+  if(guardado.musica==='rotando'){sonarArchivo(ORDEN_ROTACION[indiceRotacion],false);mensaje('Ambiente rotando: diez ambientes y tu canción, uno tras otro.');}
+  else{sonarArchivo(guardado.musica,true);mensaje('Música: '+etiqueta+'. Toca Música para cambiar.');}
+}
+$('pz-musica').addEventListener('click',function(){
+  var i=0;MUSICAS.forEach(function(m,j){if(m[0]===guardado.musica)i=j;});
+  guardado.musica=MUSICAS[(i+1)%MUSICAS.length][0];guardar();aplicarMusica();
+});
+
+/* tutorial */
+var tutPaso=0;
+var TUT=[
+ 'Cada pieza lleva su trozo de la imagen. Arrastra cada pieza desde la bandeja hasta su sitio en la imagen. Con el dedo en el móvil, con el ratón en PC. Cuando encaja, brilla y suena suave.',
+ 'Sin guía, sin bordes, sin ver la imagen y sin pistas: solo tu ojo y tu calma. La imagen se descubre al completar, con su detalle iluminado y su enseñanza.',
+ 'Cien imágenes en diez círculos, marca de la casa; diez círculos de diez imágenes, de 24 a 300 piezas, con camino por círculos bajo los botones. Al completar cada una te da su enseñanza —camino espiritual, leyes universales e inteligencia emocional— y queda en tu galería-libro. Con Música eliges silencio, ambiente rotando, diez ambientes en archivo o tu canción, y el Reto del día rota por fecha. Sin temporizador y sin perder.'
+];
+function mostrarTutorial(){
+  tutPaso=0;
+  $('pz-tut-titulo').textContent='¿Te enseño en un minuto?';
+  $('pz-tut-texto').textContent=TUT[0];
+  $('pz-tut-siguiente').textContent='Sí, enséñame';
+  $('pz-tut-saltar').textContent='Saltar';
+  $('pz-velo-tutorial').style.display='flex';
+}
+$('pz-tut-siguiente').addEventListener('click',function(){
+  tutPaso++;
+  if(tutPaso>=TUT.length){cerrarTutorial();return;}
+  $('pz-tut-titulo').textContent='Cómo se juega · '+(tutPaso+1)+' de '+TUT.length;
+  $('pz-tut-texto').textContent=TUT[tutPaso];
+  $('pz-tut-siguiente').textContent=tutPaso===TUT.length-1?'A jugar':'Siguiente';
+  $('pz-tut-saltar').textContent='Saltar tutorial';
+});
+function cerrarTutorial(){
+  $('pz-velo-tutorial').style.display='none';
+  guardado.tutorial=true;guardar();
+}
+$('pz-tut-saltar').addEventListener('click',cerrarTutorial);
+$('pz-como').addEventListener('click',mostrarTutorial);
+
+ajustar();pintarToggles();
+cargarNivel(Math.min(guardado.desbloqueado,100));
+if(!guardado.tutorial)mostrarTutorial();
+setTimeout(ajustar,120);
+})();
+</script>
+</div>
