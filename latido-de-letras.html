@@ -254,6 +254,18 @@ body{background:#1d1009!important}
 .stage{background:#1d1009}
 .wrap{box-shadow:0 24px 70px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,243,214,.12)}
 html:fullscreen,html:fullscreen body,html:fullscreen .stage{background:#1d1009!important}
+
+/* Sin scroll residual: lienzo 430x910 centrado y reducido con margen seguro */
+html,body{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;padding:0!important;overflow:clip!important;overscroll-behavior:none!important;scrollbar-width:none!important}
+html::-webkit-scrollbar,body::-webkit-scrollbar,.stage::-webkit-scrollbar,.wrap::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+body{touch-action:none}
+body::before{inset:0!important;transform:none!important;pointer-events:none}
+.stage{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;max-height:100dvh!important;display:block!important;overflow:clip!important;overscroll-behavior:none!important;contain:layout paint}
+.wrap{position:absolute!important;left:50%!important;top:50%!important;width:430px!important;height:910px!important;margin:0!important;overflow:clip!important;overscroll-behavior:none!important;transform:translate(-50%,-50%) scale(var(--escala,.5))!important;transform-origin:center center!important;will-change:transform}
+#ayerGrupos,.ayer-fichas{overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;touch-action:pan-y!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch}
+#ayerGrupos::-webkit-scrollbar,.ayer-fichas::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+html:fullscreen,html:fullscreen body,html:fullscreen .stage{width:100%!important;height:100dvh!important;max-height:100dvh!important;overflow:clip!important}
+@media(max-width:500px){.wrap{width:430px!important;height:910px!important}}
 </style></head>
 <body><main class="stage"><div class="wrap">
 <button class="mini" id="btnPantalla">Pantalla completa</button>
@@ -385,7 +397,7 @@ function cargarCombo(i,outerOrdenado){const pool=poolNivel();indice=((i%pool.len
  panal();pintarReglas();pintar()}
 function retoDiario(){modo="diario";
 let origenTutorial="inicio";
-function abrirTutorial(origen){origenTutorial=origen;$("inicio").classList.add("oculto");$("juego").classList.add("oculto");$("tutorial").classList.remove("oculto");document.querySelector(".wrap").scrollTop=0;$("btnVolverTutorial").focus()}
+function abrirTutorial(origen){origenTutorial=origen;$("inicio").classList.add("oculto");$("juego").classList.add("oculto");$("tutorial").classList.remove("oculto");document.querySelector(".wrap").scrollTop=0;$("btnVolverTutorial").focus({preventScroll:true})}
 function cerrarTutorial(){$("tutorial").classList.add("oculto");$(origenTutorial).classList.remove("oculto");document.querySelector(".wrap").scrollTop=0}
 $("btnTutorialInicio").onclick=()=>abrirTutorial("inicio");
 $("btnTutorialJuego").onclick=()=>abrirTutorial("juego");
@@ -425,7 +437,7 @@ function abrirAyer(origen){origenAyer=origen;const fechaAyer=fechaAnterior(fecha
  const especiales=palabras.filter(w=>c.special[w]);
  $("ayerFichas").innerHTML=especiales.length?especiales.map(w=>'<div class="ayer-ficha"><b>'+w.charAt(0)+w.slice(1).toLowerCase()+'</b>'+c.special[w]+"</div>").join(""):"";
  $("inicio").classList.add("oculto");$("juego").classList.add("oculto");$("tutorial").classList.add("oculto");$("ayer").classList.remove("oculto");
- document.querySelector(".wrap").scrollTop=0;$("btnVolverAyer").focus()}
+ document.querySelector(".wrap").scrollTop=0;$("btnVolverAyer").focus({preventScroll:true})}
 function cerrarAyer(){$("ayer").classList.add("oculto");$(origenAyer).classList.remove("oculto");document.querySelector(".wrap").scrollTop=0}
 $("btnAyerInicio").onclick=()=>abrirAyer("inicio");
 $("btnAyerJuego").onclick=()=>abrirAyer("juego");
@@ -447,17 +459,33 @@ fechaDia=fechaMadrid();
 $("fechaHoy").innerHTML='<span class="fecha-parte">Hoy, '+new Intl.DateTimeFormat("es-ES",{timeZone:"Europe/Madrid",weekday:"long",day:"numeric",month:"long"}).format(new Date())+' ·</span><span class="fecha-parte">cambia a las 00:00</span>';
 pintarReglas();pintarRacha();pintarTotalHoy();
 
-/* Escala proporcional estándar 430x910: cabe entero, sin scroll, en embed y fullscreen */
+/* Escala proporcional 430x910 con margen seguro: sin scroll en embed ni fullscreen */
 (function(){
  const wrap=document.querySelector('.wrap');
  function ajustar(){
-  const escala=Math.min(window.innerWidth/430,window.innerHeight/910);
-  wrap.style.transform='scale('+escala+')';
+  const vv=window.visualViewport;
+  const ancho=vv?vv.width:window.innerWidth;
+  const alto=vv?vv.height:window.innerHeight;
+  const margen=document.fullscreenElement?16:12;
+  let escala=Math.min((ancho-margen)/430,(alto-margen)/910);
+  escala=Math.max(.1,Math.floor(escala*1000)/1000);
+  wrap.style.setProperty('--escala',escala);
+  window.scrollTo(0,0);
  }
+ function ajustarLuego(){requestAnimationFrame(ajustar);setTimeout(ajustar,60);setTimeout(ajustar,250)}
  window.addEventListener('resize',ajustar,{passive:true});
- window.addEventListener('orientationchange',()=>setTimeout(ajustar,60),{passive:true});
- document.addEventListener('fullscreenchange',()=>setTimeout(ajustar,60));
- if(window.visualViewport)window.visualViewport.addEventListener('resize',ajustar,{passive:true});
- ajustar();
+ window.addEventListener('orientationchange',ajustarLuego,{passive:true});
+ document.addEventListener('fullscreenchange',ajustarLuego);
+ if(window.visualViewport){
+  window.visualViewport.addEventListener('resize',ajustar,{passive:true});
+  window.visualViewport.addEventListener('scroll',ajustar,{passive:true});
+ }
+ document.addEventListener('touchmove',function(e){
+  if(!e.target.closest('#ayerGrupos,.ayer-fichas'))e.preventDefault();
+ },{passive:false});
+ document.addEventListener('wheel',function(e){
+  if(!e.target.closest('#ayerGrupos,.ayer-fichas'))e.preventDefault();
+ },{passive:false});
+ ajustarLuego();
 })();
 </script></body></html>
