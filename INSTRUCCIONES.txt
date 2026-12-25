@@ -1,20 +1,18 @@
-TU INTENCIÓN LUNAR · MATERIAL COMPLETO
+PALABRAS DEL TALLER — PUBLICAR
 
-1. En GitHub, repositorio latidosdelalma/saludo, raíz:
-   Add file > Upload files > choose your files (sin arrastrar)
-   Sube: intencion.js, brote-1.jpg, brote-2.jpg, brote-3.jpg, brote-4.jpg, brote-5.jpg
-   Commit changes.
+1. Sube TODOS los archivos de esta carpeta a la raíz de tu GitHub latidosdelalma/saludo (no a una subcarpeta):
+   - palabras-del-taller.html (el juego)
+   - sopa-escena-principal.jpg, sopa-sendero-niveles.jpg, sopa-cabana-final.jpg (escenas)
+   - corazon-taller.png, corazon-taller-gris.png (tu corazón)
+   - palabras-cuencos.mp3, palabras-bosque.mp3, palabras-mar.mp3, palabras-piano.mp3, palabras-ambiente.mp3 (música)
 
-2. En Carrd apps, apartado Tu intención lunar, Embed:
-   Type Code, Style Inline, Defer script tags MARCADO.
-   Pega entero el contenido de CODIGO-EMBED.txt.
+2. Espera 1-2 minutos y comprueba en el navegador:
+   https://latidosdelalma.github.io/saludo/palabras-del-taller.html
+   Tiene que abrir el juego con imágenes, corazones y música.
 
-3. Botón de acceso en la botonera, después de Doce Lunas:
-   Tu intención lunar · Gratis
+3. En Carrd apps crea la sección del juego y pega en un Embed el código de codigo-carrd-iframe.txt.
+   Defer script tags: MARCADO siempre, como siempre.
 
-Comportamiento:
-- Se puede sembrar cualquier día hasta luna llena.
-- Al sembrar y refrescar, sale Sembrada con tu frase y el brote del día.
-- El brote crece en 5 estados con la luna.
-- En luna llena devuelve tu frase.
-- Cambiar mi intención borra y vuelve el formulario.
+4. Publica Carrd y prueba en tu móvil: jugar, música (cuencos de cuarzo reales, bosque, mar, piano, ambiente), pantalla completa y tutorial.
+
+Nota: la música de cuencos es grabación real de cuencos de cuarzo; bosque/mar/piano/ambiente son pistas de biblioteca libre. Antes de uso comercial, revisar licencias y atribución.
