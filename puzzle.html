@@ -1,8 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Puzzle del taller · Latidos del Alma</title>
+<style>
+html,body{margin:0;padding:0;width:100%;height:100dvh;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#4a2c1c 0%,#2e1a10 55%,#1d1009 100%)}
+body{display:grid;place-items:center}
+</style>
+</head>
+<body>
 <div id="lda-puzzle-contenedor">
 <style>
-#lda-puzzle-contenedor{font-family:Georgia,'Times New Roman',serif;color:#3a2417;max-width:600px;margin:0 auto;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#lda-puzzle-contenedor{font-family:Georgia,'Times New Roman',serif;color:#3a2417;width:min(430px,100vw,calc(100dvh * 720 / 1480));aspect-ratio:720/1480;margin:0 auto;overflow:hidden;border-radius:18px;background:#1d1009;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 #lda-puzzle-contenedor *{box-sizing:border-box}
-#pz-marco{position:relative;width:100%;overflow:hidden;border-radius:18px;background:radial-gradient(120% 90% at 50% 0%,#4a2c1c 0%,#2e1a10 55%,#1d1009 100%);box-shadow:0 18px 50px rgba(40,20,8,.45),inset 0 0 0 1px rgba(212,175,105,.35)}
+#pz-marco{position:relative;width:100%;height:100%;overflow:hidden;border-radius:inherit;background:radial-gradient(120% 90% at 50% 0%,#4a2c1c 0%,#2e1a10 55%,#1d1009 100%);box-shadow:0 18px 50px rgba(40,20,8,.45),inset 0 0 0 1px rgba(212,175,105,.35)}
+#pz-marco:fullscreen,#pz-marco:-webkit-full-screen{width:100dvw;height:100dvh;border-radius:0;background:radial-gradient(120% 90% at 50% 0%,#4a2c1c 0%,#2e1a10 55%,#1d1009 100%)}
 #pz-escena{position:absolute;left:0;top:0;width:720px;height:1480px;transform-origin:0 0}
 #pz-titulo{position:absolute;top:28px;left:40px;width:440px;text-align:left;color:#e8c987;font-size:42px;white-space:nowrap;letter-spacing:.04em;text-shadow:0 2px 14px rgba(0,0,0,.6)}
 #pz-subtitulo{position:absolute;top:86px;left:42px;width:440px;text-align:left;color:#d9c3a3;font-style:italic;font-size:20px;white-space:nowrap}
@@ -133,15 +146,15 @@ var $=function(id){return document.getElementById(id);};
 var marco=$('pz-marco'),escena=$('pz-escena'),capa=$('pz-capa-piezas');
 var escala=1;
 function ajustar(){
-  var w=marco.clientWidth||600,h=window.innerHeight||900;
-  var enCompleta=!!document.fullscreenElement;
-  escala=enCompleta?Math.min(w/720,h/1480):w/720;
+  var w=marco.clientWidth||430,h=marco.clientHeight||884;
+  escala=Math.min(w/720,h/1480);
   escena.style.transform='scale('+escala+')';
-  marco.style.height=(1480*escala)+'px';
-  if(enCompleta){escena.style.left=((w-720*escala)/2)+'px';}
-  else{escena.style.left='0px';}
+  escena.style.left=((w-720*escala)/2)+'px';
+  escena.style.top=((h-1480*escala)/2)+'px';
 }
 window.addEventListener('resize',ajustar);
+window.addEventListener('orientationchange',function(){setTimeout(ajustar,80);});
+if(window.visualViewport)window.visualViewport.addEventListener('resize',ajustar);
 document.addEventListener('fullscreenchange',function(){
   $('pz-completa').textContent=document.fullscreenElement?'Salir':'Pantalla completa';
   setTimeout(ajustar,60);
@@ -640,3 +653,5 @@ setTimeout(ajustar,120);
 })();
 </script>
 </div>
+</body>
+</html>
