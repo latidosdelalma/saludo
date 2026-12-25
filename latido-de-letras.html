@@ -564,6 +564,125 @@ button.acc.principal{font-size:14.5px!important;padding:9px 20px!important}
 #ayerGrupos .ayer-palabra{display:inline-flex!important;visibility:visible!important;opacity:1!important}
 .ayer .volver{align-self:center!important;flex:none!important;margin:10px auto 0!important;text-align:center!important}
 @media(max-height:740px){.ayer .intro{display:none!important}#ayerGrupos{min-height:150px!important}}
+
+/* ===== Más pequeño: todo entero en embed y pantalla completa, sin scroll ===== */
+html,body{height:100%!important;max-height:100%!important;overflow:hidden!important}
+.stage{height:100dvh!important;max-height:100dvh!important}
+.wrap{width:min(430px,100vw)!important;height:min(910px,100dvh)!important;max-height:100dvh!important;padding:36px clamp(16px,5vw,24px) 14px!important;overflow:hidden!important}
+html:fullscreen .stage,html:fullscreen .wrap{height:100%!important;max-height:100%!important}
+#btnPantalla{top:8px!important;right:10px!important;width:28px!important;height:28px!important;padding:5px!important;border-radius:8px!important}
+#btnPantalla svg{width:15px!important;height:15px!important}
+h1{font-size:clamp(23px,6.4vw,28px)!important;line-height:1.1!important}
+.sub{font-size:clamp(12px,3.4vw,13.5px)!important;margin-top:3px!important}
+.linea{width:96px!important;margin-top:7px!important}
+.pastillas{margin-top:8px!important;gap:5px!important}
+.pastilla,.tema,.racha{font-size:11px!important;padding:4px 10px!important;line-height:1.3!important}
+.tema{margin-top:7px!important}.racha{margin-top:6px!important}
+.instruccion,#inicio .instruccion,#juego .instruccion{font-size:clamp(12.5px,3.6vw,14px)!important;line-height:1.38!important;margin:8px 8px 0!important}
+.inicio p{font-size:clamp(12px,3.4vw,13px)!important;line-height:1.4!important;margin:6px 6px!important}
+#fechaHoy{font-size:clamp(12px,3.4vw,13px)!important;margin-top:5px!important;line-height:1.35!important}
+.pasos{max-width:300px!important;gap:6px!important;margin:8px auto 2px!important}
+.paso{min-height:30px!important;padding:5px 4px!important;font-size:10.5px!important;line-height:1.28!important;border-radius:11px!important}
+.paso .ico{font-size:10px!important}
+#inicio>p{margin-top:6px!important}
+.niveles{max-width:308px!important;gap:6px!important;margin:6px auto 2px!important}
+.nivel{padding:6px 3px 5px!important;font-size:11px!important;border-radius:12px!important;line-height:1.3!important}
+.nivel b{font-size:12.5px!important;margin-bottom:1px!important}
+.nivel small{font-size:10px!important;line-height:1.32!important}
+.reglas,#inicio .reglas{font-size:11px!important;line-height:1.4!important;margin:6px 6px 0!important}
+#inicio #totalHoy{font-size:11.5px!important;padding:4px 10px!important;margin-top:7px!important}
+#inicio #totalHoy b{font-size:11.5px!important}
+.jugar{width:min(230px,76%)!important;font-size:13.5px!important;padding:8px 16px!important;margin-top:9px!important}
+.minirow{gap:6px!important;margin-top:8px!important;row-gap:6px!important}
+.mini{font-size:11px!important;padding:5px 10px!important;line-height:1.3!important}
+.pie{font-size:11px!important;padding-top:6px!important;line-height:1.3!important}
+.mesa{margin-top:8px!important;padding:9px 10px 10px!important;border-radius:16px!important}
+.velas{font-size:14px!important;min-height:18px!important;letter-spacing:5px!important;text-indent:5px!important}
+.puntos{font-size:11.5px!important;margin-top:1px!important}
+.barra{margin:4px 12px 0!important}
+#totalJuego{font-size:11.5px!important;margin-top:4px!important}
+#totalJuego b{font-size:11.5px!important}
+.palabra{font-size:21px!important;min-height:26px!important;margin-top:5px!important;letter-spacing:2.5px!important;line-height:1.2!important}
+.palabra .vacia{font-size:12.5px!important}
+.msg{font-size:11.5px!important;min-height:15px!important;line-height:1.3!important;margin-top:1px!important}
+.panal{width:260px!important;height:172px!important;transform:scale(.66)!important;transform-origin:top center!important;margin:2px auto 0!important}
+.hex{font-size:34px!important}
+.hex.centro{font-size:36px!important}
+.hex .cor{font-size:12px!important;bottom:16px!important}
+.acciones{gap:6px!important;margin-top:5px!important}
+button.acc{font-size:12px!important;padding:6px 11px!important}
+button.acc.principal{font-size:12.5px!important;padding:7px 17px!important}
+.mesa .reglas{font-size:11px!important;margin-top:6px!important}
+.encontradas{height:24px!important;min-height:24px!important;max-height:24px!important;margin-top:5px!important;gap:5px!important}
+.chip{font-size:11px!important;padding:3px 8px!important}
+.ficha{font-size:12px!important;line-height:1.4!important;padding:8px 11px!important;left:20px!important;right:20px!important;bottom:82px!important}
+.tutorial h2,.ayer h2{font-size:20px!important;line-height:1.12!important}
+.tutorial .intro,.ayer .intro{font-size:12.5px!important;line-height:1.4!important;margin-top:5px!important}
+.tut-pasos{gap:6px!important;margin-top:9px!important}
+.tut-paso{padding:7px 10px!important;border-radius:12px!important}
+.tut-paso b{font-size:12.5px!important}
+.tut-paso span{font-size:11.5px!important;line-height:1.38!important}
+.tut-ejemplo{margin-top:7px!important;padding:8px 10px!important}
+.tut-ejemplo .letras{font-size:17px!important;letter-spacing:4px!important}
+.tut-ejemplo p,.tut-nota{font-size:11.5px!important;line-height:1.4!important;margin-top:7px!important}
+.tutorial .volver,.ayer .volver{margin-top:8px!important}
+.ayer{margin-top:2px!important}
+.ayer-resumen{font-size:11.5px!important;line-height:1.38!important;padding:7px 10px!important;margin-top:7px!important}
+.ayer-roja{font-size:12.5px!important;margin-top:4px!important}
+.ayer-roja .roja{width:20px!important;height:20px!important}
+.ayer-nota{font-size:10.5px!important}
+#ayerGrupos{margin-top:8px!important;padding:8px 10px 10px!important;min-height:0!important;border-radius:14px!important}
+.ayer-grupo{margin-top:10px!important}
+.ayer-grupo h3{font-size:11.5px!important;margin-bottom:6px!important}
+.ayer-palabra{font-size:11.5px!important;padding:5px 8px!important}
+.ayer-palabra small{font-size:10px!important}
+@media(min-height:840px){
+ .wrap{padding-top:42px!important;padding-bottom:20px!important}
+ h1{font-size:30px!important}.sub{font-size:14px!important}
+ .instruccion,#inicio .instruccion,#juego .instruccion{font-size:14.5px!important}
+ .paso{min-height:33px!important;font-size:11px!important}
+ .nivel{padding:7px 3px 6px!important}.nivel b{font-size:13px!important}
+ .jugar{font-size:14px!important;padding:9px 17px!important}
+ .mini{font-size:11.5px!important;padding:6px 11px!important}
+ .panal{height:185px!important;transform:scale(.71)!important}
+ .palabra{font-size:23px!important;min-height:29px!important}
+}
+@media(max-height:700px){
+ .wrap{padding-top:32px!important;padding-bottom:10px!important}
+ h1{font-size:23px!important}.linea{display:none!important}
+ .pastillas{margin-top:6px!important}.instruccion,#inicio .instruccion,#juego .instruccion{margin-top:6px!important;font-size:12.5px!important}
+ .pasos{margin-top:6px!important}.paso{min-height:27px!important}
+ .niveles{margin-top:5px!important}.nivel{padding:5px 3px!important}
+ .reglas,#inicio .reglas{margin-top:5px!important}
+ #inicio #totalHoy{margin-top:5px!important}.jugar{margin-top:7px!important;padding:7px 15px!important}
+ .minirow{margin-top:6px!important}.mesa{margin-top:6px!important;padding:8px 9px 9px!important}
+ .panal{height:156px!important;transform:scale(.60)!important}
+ .palabra{font-size:19px!important;min-height:23px!important}
+ .pie{padding-top:4px!important}
+ .tutorial .intro{display:none!important}
+}
+@media(max-height:620px){
+ .wrap{padding-top:30px!important}
+ h1{font-size:21px!important}.sub{font-size:11.5px!important}
+ .instruccion,#inicio .instruccion,#juego .instruccion{font-size:11.5px!important;line-height:1.32!important}
+ .inicio p,#fechaHoy{font-size:11.5px!important}
+ .paso{min-height:24px!important;font-size:10px!important;padding:4px 3px!important}
+ .nivel b{font-size:11.5px!important}.nivel small{font-size:9.5px!important}
+ .reglas,#inicio .reglas{font-size:10.5px!important}
+ .panal{height:140px!important;transform:scale(.54)!important}
+ .encontradas{display:none!important}
+ .velas{font-size:12px!important;min-height:15px!important}
+ .msg{min-height:13px!important;font-size:11px!important}
+}
+
+/* Niveles limpios: solo el nombre; condiciones en una línea pequeña */
+#inicio .niveles{margin-top:6px!important}
+#inicio .nivel{min-height:34px!important;padding:7px 3px!important;display:flex!important;align-items:center!important;justify-content:center!important}
+#inicio .nivel b{margin:0!important;line-height:1.15!important}
+#inicio .reglas{font-size:clamp(9px,2.9vw,10.5px)!important;line-height:1.35!important;margin:5px 2px 0!important;white-space:nowrap!important;letter-spacing:0!important}
+@media(max-width:360px){#inicio .reglas{font-size:clamp(8.8px,2.85vw,9.8px)!important}}
+@media(max-height:700px){#inicio .nivel{min-height:30px!important;padding:5px 3px!important}#inicio .reglas{margin-top:4px!important}}
+@media(min-height:840px){#inicio .nivel{min-height:38px!important;padding:8px 3px!important}}
 </style></head>
 <body><main class="stage"><div class="wrap">
 <button class="mini" id="btnPantalla" aria-label="Pantalla completa" title="Pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -583,9 +702,9 @@ button.acc.principal{font-size:14.5px!important;padding:9px 20px!important}
   </div>
   <p style="margin-bottom:2px">Elige tu ritmo</p>
   <div class="niveles" id="niveles">
-    <button class="nivel sel" data-nivel="calma"><b>Calma</b><small>desde 3 letras<br>meta 15 puntos</small></button>
-    <button class="nivel" data-nivel="camino"><b>Camino</b><small>desde 3 letras<br>meta 30 puntos</small></button>
-    <button class="nivel" data-nivel="maestro"><b>Maestro</b><small>desde 3 letras<br>meta 45 puntos</small></button>
+    <button class="nivel sel" data-nivel="calma" aria-label="Calma, meta 15 puntos"><b>Calma</b></button>
+    <button class="nivel" data-nivel="camino" aria-label="Camino, meta 30 puntos"><b>Camino</b></button>
+    <button class="nivel" data-nivel="maestro" aria-label="Maestro, meta 45 puntos"><b>Maestro</b></button>
   </div>
   <div class="reglas" id="reglasInicio"></div>
   <p id="totalHoy" aria-live="polite"></p>
@@ -671,8 +790,8 @@ function claveDia(){return fechaDia+"|"+nivel}
 function guardarProgreso(){if(modo!=="diario")return;const e=leerEstado();e.progreso=e.progreso||{};e.progreso[claveDia()]={encontradas:[...encontradas],puntos:puntos};guardarEstado(e)}
 function pintarRacha(){const e=leerEstado();const r=e.racha||0;$("racha").textContent=r>0?("♥ Racha amable: "+r+(r===1?" día":" días")+" viniendo al taller"):""}
 function marcarDiaJugado(){const e=leerEstado();if(e.ultimoDia===fechaDia)return;const ayer=new Date(fechaDia+"T12:00:00");ayer.setDate(ayer.getDate()-1);const ayerTxt=ayer.toISOString().slice(0,10);e.racha=(e.ultimoDia===ayerTxt?(e.racha||0)+1:1);e.ultimoDia=fechaDia;guardarEstado(e);pintarRacha()}
-function reglasHTML(){const n=NIVELES[nivel];return "mínimo "+n.min+" letras · siempre la roja ♥ · sin nombres propios"}
-function pintarReglas(){$("reglasInicio").innerHTML=reglasHTML();$("reglasJuego").innerHTML=reglasHTML()}
+function reglasHTML(inicio){const n=NIVELES[nivel];return inicio?"Desde 3 letras · Calma 15 · Camino 30 · Maestro 45 puntos":"mínimo "+n.min+" letras · siempre la roja ♥ · sin nombres propios"}
+function pintarReglas(){$("reglasInicio").innerHTML=reglasHTML(true);$("reglasJuego").innerHTML=reglasHTML()}
 function velasEncendidas(){const m=NIVELES[nivel].meta;return puntos>=m?3:puntos>=Math.ceil(m*2/3)?2:puntos>=Math.ceil(m/3)?1:0}
 function pintar(){const v=velasEncendidas(),m=NIVELES[nivel].meta;
  $("velas").textContent="🔥".repeat(v)+"🕯️".repeat(3-v);
