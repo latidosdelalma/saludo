@@ -5,7 +5,7 @@
 <style>html,body{margin:0;padding:0;width:100%;height:100dvh;overflow:clip;background:#1d1009}body{display:flex;align-items:center;justify-content:center}#lda-tambor-app{flex:0 1 auto}</style>
 </head><body>
 <style>
-#lda-tambor-app{box-sizing:border-box;width:100%;width:min(430px,100vw,calc(100dvh * 720 / 1320));max-width:430px;aspect-ratio:720/1320;margin:0 auto;background:#1d1009;border-radius:18px;overflow:hidden;font-family:Georgia,serif;position:relative;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#lda-tambor-app{box-sizing:border-box;width:100%;width:min(430px,100vw,calc(100dvh * 720 / 1320));max-width:430px;aspect-ratio:720/1320;margin:0 auto;background:#1d1009;border:1px solid #d9a94f99;border-radius:28px;box-shadow:none;overflow:hidden;font-family:Georgia,serif;position:relative;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 #lda-tambor-contenedor{width:100%;margin:0 auto;position:relative}
 #lda-tambor-carga{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#fff3d6;background:linear-gradient(180deg,#16224a,#2a1c14);font-size:18px;font-style:italic;z-index:5;pointer-events:none}
 </style>
@@ -288,7 +288,7 @@ var loading=document.getElementById('lda-tambor-carga');
 function setLoading(t){if(loading)loading.textContent=t;}
 var canvas=document.createElement('canvas');
 canvas.width=W;canvas.height=H;
-canvas.style.cssText='display:block;width:100%;height:auto;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:none;border-radius:18px;background:#101a33';
+canvas.style.cssText='display:block;width:100%;height:auto;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:none;border:0;border-radius:27px;background:#101a33';
 canvas.setAttribute('tabindex','0');
 canvas.setAttribute('aria-label','Sigue el tambor. En el teclado: A centro, S medio, D aro, espacio golpe.');
 /* Solo en PC (ratón/teclado) se enseña la línea de teclas; en móvil manda el dedo. */
@@ -305,13 +305,13 @@ try{
  var fsStyle=document.createElement('style');
  fsStyle.textContent=
   '#lda-tambor-app:fullscreen{width:100%;height:100%;max-width:none;'+
-  'border-radius:0;display:flex;align-items:center;justify-content:center;background:#1d1009}'+
+  'border-radius:28px;display:flex;align-items:center;justify-content:center;background:#1d1009}'+
   '#lda-tambor-app:fullscreen #lda-tambor-contenedor{width:min(100dvw,calc(100dvh * 720 / 1320));max-width:100vw}'+
-  '#lda-tambor-app:fullscreen canvas{border-radius:0!important}'+
+  '#lda-tambor-app:fullscreen canvas{border-radius:27px!important}'+
   '#lda-tambor-app:-webkit-full-screen{width:100%;height:100%;max-width:none;'+
-  'border-radius:0;display:flex;align-items:center;justify-content:center;background:#1d1009}'+
+  'border-radius:28px;display:flex;align-items:center;justify-content:center;background:#1d1009}'+
   '#lda-tambor-app:-webkit-full-screen #lda-tambor-contenedor{width:min(100dvw,calc(100dvh * 720 / 1320));max-width:100vw}'+
-  '#lda-tambor-app:-webkit-full-screen canvas{border-radius:0!important}';
+  '#lda-tambor-app:-webkit-full-screen canvas{border-radius:27px!important}';
  (document.head||document.documentElement).appendChild(fsStyle);
 }catch(e){}
 function fullscreenElement(){
@@ -372,7 +372,7 @@ var G={level:state.level||1,attempt:0,lives:3,streak:0,mode:'idle',cfg:null,idx:
  msg:'Primero escucha. Sigue el metrónomo: toca cuando la aguja pase por el centro.',
  mainLabel:'Escucha y sigue',mainAction:null,pathOpen:false,playStart:0,playBeatMs:800,
  listenStart:0,listenBeatMs:800,pulseT:-9999,pulseZone:0,
- deadline:0,rewardAnimal:null,metroBeatKey:'',metroBeatIdx:null,tutorialStep:0,tutorialReturnLevel:1,tutorialTimers:[],tutorialPulseStart:0,tutorialHits:0,tutorialFeedback:'',flashes:[],ripples:[],embers:[],fireflies:[],heroKick:0,heroGlow:0,glowZone:0};
+ deadline:0,rewardAnimal:null,metroBeatKey:'',metroBeatIdx:null,tutorialStep:0,tutorialReturnLevel:1,tutorialTimers:[],tutorialPulseStart:0,tutorialHits:0,tutorialFeedback:'',flashes:[],ripples:[],embers:[],fireflies:[],heroKick:0,heroGlow:0,glowZone:0,runId:0};
 G.mainAction=function(){startLevel();};
 /* Primera vez: se ofrece el tutorial. Quien ya jugó no lo ve otra vez,
    salvo que lo pida desde «Cómo se juega». */
@@ -630,7 +630,8 @@ function startLevel(){if(G.mode==='listening'||G.mode==='playing')return;clearFl
  if(G.mode==='idle'||G.mode==='done'){G.lives=maxLives();
   if(state.extraLife){G.lives++;state.extraLife=false;saveState(state);}}
  beginListen();}
-function beginListen(){clearFlow();setSecondary('');G.rewardAnimal=null;
+function beginListen(){clearFlow();setSecondary('');G.rewardAnimal=null;G.runId++;
+ var runId=G.runId;
  G.mode='listening';G.idx=0;G.casiUsed=false;
  var cfg=G.cfg,beatMs=60000/cfg.bpm*(G.slowReplay?1.28:1);
  G.listenBeatMs=beatMs;
@@ -643,16 +644,17 @@ function beginListen(){clearFlow();setSecondary('');G.rewardAnimal=null;
  cfg.sequence.forEach(function(hit,i){
   var at=hitTime(G.listenStart,beatMs,hit,i);
   setTimeout(function(){
-   if(G.mode!=='listening')return;
+   if(G.mode!=='listening'||G.runId!==runId)return;
    drumHit(hit.zone,.95);markPulse(hit.zone);
    if(!(cfg.event==='cloud'&&i>=Math.floor(cfg.sequence.length/2)))flashZone(hit.zone);
    G.heroKick=Math.min(1,G.heroKick+.25);
   },Math.max(0,at-performance.now()));
  });
- setTimeout(function(){if(G.mode==='listening')beginPlay(beatMs);},
+ setTimeout(function(){if(G.mode==='listening'&&G.runId===runId)beginPlay(beatMs);},
   G.listenStart-performance.now()+cfg.totalBeats*beatMs+650);
 }
 function beginPlay(beatMs){
+ var runId=G.runId;
  G.mode='playing';G.idx=0;G.playBeatMs=beatMs;
  /* Tu turno entra en la misma rejilla de negras de la escucha:
     dos negras de cuenta y a tocar con la aguja. */
@@ -662,11 +664,11 @@ function beginPlay(beatMs){
  say('Tu turno: sigue el metrónomo y toca cuando la aguja pase por el centro.');
  setMain('Tocando…',null);
  for(var i=2;i>=1;i--)(function(i){setTimeout(function(){
-  if(G.mode==='playing')markPulse(0);
+  if(G.mode==='playing'&&G.runId===runId)markPulse(0);
  },Math.max(0,G.playStart-i*beatMs-performance.now()));})(i);
  G.cfg.sequence.forEach(function(hit,i){
   var at=hitTime(G.playStart,beatMs,hit,i);
-  setTimeout(function(){if(G.mode==='playing')markPulse(hit.zone);},
+  setTimeout(function(){if(G.mode==='playing'&&G.runId===runId)markPulse(hit.zone);},
    Math.max(0,at-performance.now()));
  });
  G.deadline=G.playStart+G.cfg.totalBeats*beatMs+G.cfg.windowMs+500;
@@ -846,6 +848,14 @@ function endTutorial(){
  G.level=G.tutorialReturnLevel||1;state.level=G.level;saveState(state);
  G.mode='idle';G.tutorialFeedback='';
  say('Nivel '+G.level+': '+levelConfig(G.level,0).name+'. Primero escucha; después sigue el metrónomo y toca cuando la aguja pase por el centro.');
+ setMain('Escucha y sigue',function(){startLevel();});
+}
+function returnToMenu(){
+ if(G.mode==='tutorial'||G.mode==='tutorial-offer'){endTutorial();return;}
+ clearFlow();clearMetroTicks();G.runId++;
+ G.pathOpen=false;G.mode='idle';G.dailyMode=false;G.rewardAnimal=null;
+ G.slowReplay=false;G.idx=0;G.streak=0;G.lives=maxLives();setSecondary('');
+ say('Nivel '+G.level+': '+levelConfig(G.level,G.attempt).name+'. Escucha y sigue.');
  setMain('Escucha y sigue',function(){startLevel();});
 }
 function tutorialAction(){
@@ -1292,6 +1302,9 @@ function draw(now){
   },12,80,44);
  }
  if(G.pathOpen)drawPath();
+ /* Menú arriba del todo a la izquierda en partida y paneles. */
+ if(G.mode!=='idle'||G.pathOpen)
+  button(62,42,96,36,'Menú',false,function(){returnToMenu();},16,106,64);
  /* Pantalla completa, pequeña y discreta arriba a la derecha. */
  button(672,42,52,36,fullscreenElement()?'✕':'⛶',false,function(){toggleFullscreen();},22,64,64);
 }
