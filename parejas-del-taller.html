@@ -10,8 +10,8 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#1d1009;font-family:Georgia,'Times New Roman',serif;color:#fff8ec}
 button{font:inherit;color:inherit}
-#frame{position:relative;width:min(430px,100vw,calc(100dvh * 430 / 844));height:min(844px,100dvh);margin:0 auto;overflow:hidden;background:#24140d;box-shadow:0 0 0 1px #6b4a2c,0 18px 60px #0009}
-#frame:fullscreen{width:100vw;height:100dvh;max-width:none}
+#frame{position:relative;width:min(430px,100vw,calc(100dvh * 430 / 844));height:min(844px,100dvh);margin:0 auto;overflow:hidden;background:#24140d;border:1px solid #d9a94f99;border-radius:28px}
+#frame:fullscreen{width:100vw;height:100dvh;max-width:none;border-radius:0}
 .bg{position:absolute;inset:0;background:#24140d url('https://latidosdelalma.github.io/saludo/parejas-fondo.jpg?v=4') center/cover no-repeat}
 .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#160b06a6,#160b0626 34%,#160b0699),radial-gradient(circle at 50% 42%,transparent 0 38%,#12080373 84%)}
 .screen{position:absolute;inset:0;display:none;flex-direction:column;padding:18px 18px 14px;z-index:2}
@@ -86,6 +86,8 @@ h1{margin:0;font-size:31px;line-height:1.05;font-weight:600;letter-spacing:.02em
 .controls{display:flex;justify-content:center;gap:8px;margin-top:8px}
 .overlay{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;padding:20px;background:#120803b8;backdrop-filter:blur(2px)}
 .overlay.on{display:flex}
+.overlayMenu{position:absolute;top:12px;left:12px;z-index:6}
+.overlay .panel.hasMenu{padding-top:54px}
 .panel{width:100%;max-height:100%;overflow:auto;scrollbar-width:none;border:1px solid #d9a94f99;background:linear-gradient(180deg,#2b1a12f2,#180d08f5);border-radius:20px;padding:20px 18px;text-align:center;box-shadow:0 18px 50px #000a}
 .panel::-webkit-scrollbar{display:none}
 .panel h3{margin:0 0 8px;font-size:24px;color:#fff3d6}
@@ -183,7 +185,8 @@ h1{margin:0;font-size:31px;line-height:1.05;font-weight:600;letter-spacing:.02em
  <div id="nightVeil" class="nightVeil">Oscuridad un momento…<br>respira, la luz vuelve.</div>
 
  <div id="tutorial" class="overlay" role="dialog" aria-modal="true">
-  <div class="panel">
+  <button class="pillbtn overlayMenu" type="button">Menú</button>
+  <div class="panel hasMenu">
    <h3>Cómo se juega</h3>
    <div class="steps">
     <div><b>Objetivo.</b> Encuentra todas las parejas de la mesa. No hay reloj, no pierdes por fallar y puedes jugar con calma.</div>
@@ -221,7 +224,8 @@ h1{margin:0;font-size:31px;line-height:1.05;font-weight:600;letter-spacing:.02em
  </div>
 
  <div id="levels" class="overlay" role="dialog" aria-modal="true">
-  <div class="panel">
+  <button class="pillbtn overlayMenu" type="button">Menú</button>
+  <div class="panel hasMenu">
    <h3>Camino de 200 niveles</h3>
    <p>Elige un nivel ya abierto. Las cartas se quedan grandes en 4 columnas y la mesa crece de 4 a 10 parejas; en los niveles altos son 4 × 5. También crecen la niebla, el viento, la oscuridad y la memoria. Cada 10 niveles hay un <b>punto guardado</b> dorado: tu progreso queda a salvo y puedes repetir niveles sin perder nada.</p>
    <div id="checkpointJump" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px"></div><div id="levelGrid" class="levelGrid"></div>
@@ -230,7 +234,8 @@ h1{margin:0;font-size:31px;line-height:1.05;font-weight:600;letter-spacing:.02em
  </div>
 
  <div id="grimorio" class="overlay" role="dialog" aria-modal="true">
-  <div class="panel">
+  <button class="pillbtn overlayMenu" type="button">Menú</button>
+  <div class="panel hasMenu">
    <h3>Mi grimorio</h3>
    <p id="grimIntro">Las fichitas que vayas encontrando se guardan aquí.</p>
    <div id="grimList" class="grimList"></div>
@@ -239,7 +244,8 @@ h1{margin:0;font-size:31px;line-height:1.05;font-weight:600;letter-spacing:.02em
  </div>
 
  <div id="saveCode" class="overlay" role="dialog" aria-modal="true">
-  <div class="panel">
+  <button class="pillbtn overlayMenu" type="button">Menú</button>
+  <div class="panel hasMenu">
    <h3>Código guardado</h3>
    <p>Copia este código y guárdalo en tus notas o en tu propio WhatsApp. Si cambias de móvil o se borra el progreso, pégalo aquí y pulsa <b>Restaurar progreso</b>.</p>
    <textarea id="codeText" class="codeBox" aria-label="Código guardado de tu progreso" spellcheck="false"></textarea>
@@ -614,6 +620,7 @@ $('#restoreCodeBtn').addEventListener('click',restoreSaveCode);
 $$('.tutorialOpen').forEach(b=>b.addEventListener('click',()=>openOverlay('tutorial')));
 $$('.closeOverlay').forEach(b=>b.addEventListener('click',closeOverlays));
 $('#backBtn').addEventListener('click',()=>{menuCards();show('menu')});
+$$('.overlayMenu').forEach(b=>b.addEventListener('click',()=>{closeOverlays();menuCards();show('menu')}));
 $('#fichita').addEventListener('click',()=>$('#fichita').classList.remove('on'));
 $('#restartBtn').addEventListener('click',()=>{if(G)startGame(G.mode,G.level)});
 $('#giftLuz').addEventListener('click',()=>useGift('luz'));
