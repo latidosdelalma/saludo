@@ -1,18 +1,25 @@
-PALABRAS DEL TALLER — PUBLICAR
+COSECHA DE LUZ DEL TALLER — paquete para publicar
+Versión final: positivos Gemini + amenazas diferenciadas + abuela estilo
+Fruit Ninja + velas HUD + sonidos serios sin puump + arranque justo.
+Cortas lo malo (sombra, bajo astral, envidia, miedo); lo bueno (lavanda,
+romero, cuarzo, amatista, luciérnagas, corazones) ni tocarlo: cae intacto
+a la cesta de la abuela. Nivel 1 lento y relajado, progresión en todo
+hasta el 200, punto guardado cada 10 y código COSECHA-…
 
-1. Sube TODOS los archivos de esta carpeta a la raíz de tu GitHub latidosdelalma/saludo (no a una subcarpeta):
-   - palabras-del-taller.html (el juego)
-   - sopa-escena-principal.jpg, sopa-sendero-niveles.jpg, sopa-cabana-final.jpg (escenas)
-   - corazon-taller.png, corazon-taller-gris.png (tu corazón)
-   - palabras-cuencos.mp3, palabras-bosque.mp3, palabras-mar.mp3, palabras-piano.mp3, palabras-ambiente.mp3 (música)
+PASO 1 — GitHub
+Sube cosecha-de-luz.html a la raíz del repositorio latidosdelalma/saludo
+(main). Los assets van embebidos en el HTML; los positivo-*.webp de esta
+carpeta son copia de seguridad, no hace falta subirlos.
 
-2. Espera 1-2 minutos y comprueba en el navegador:
-   https://latidosdelalma.github.io/saludo/palabras-del-taller.html
-   Tiene que abrir el juego con imágenes, corazones y música.
+PASO 2 — Carrd
+Pega este embed con «Defer script tags» marcado siempre:
 
-3. En Carrd apps crea la sección del juego y pega en un Embed el código de codigo-carrd-iframe.txt.
-   Defer script tags: MARCADO siempre, como siempre.
+<div style="width:min(430px,100%,calc(100dvh * 430 / 844));margin:0 auto;aspect-ratio:430/844;border-radius:28px;overflow:hidden;background:#1d1009">
+<iframe src="https://latidosdelalma.github.io/saludo/cosecha-de-luz.html?v=16" style="width:100%;height:100%;border:0;display:block" allowfullscreen></iframe>
+</div>
 
-4. Publica Carrd y prueba en tu móvil: jugar, música (cuencos de cuarzo reales, bosque, mar, piano, ambiente), pantalla completa y tutorial.
+Si se ve la versión antigua, sube el número: ?v=17, ?v=18…
 
-Nota: la música de cuencos es grabación real de cuencos de cuarzo; bosque/mar/piano/ambiente son pistas de biblioteca libre. Antes de uso comercial, revisar licencias y atribución.
+TEXTO PARA CARRD
+Subtítulo: *Corta lo malo. Salva lo bueno.*
+Explicación: **Cosecha de luz del taller.** Desliza el dedo como una hoja de luz y **disuelve las sombras**: sombra, bajo astral, envidia y miedo. Lo que **brilla en dorado** —**lavanda, romero, cuarzo, amatista, luciérnagas y corazones**— ni tocarlo: cae intacto a la **cesta de la abuela**. Elige **fondo, hoja, modo y sonido** antes de jugar y recorre el **Camino de 200 niveles** con punto guardado cada 10. *Desconecta, relájate y aprende.*
