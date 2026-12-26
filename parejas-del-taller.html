@@ -142,7 +142,7 @@ h1{margin:0;font-size:31px;line-height:1.05;font-weight:600;letter-spacing:.02em
   <div id="menuCards" class="menuCards" aria-hidden="true"></div>
   <p class="menuText">No busques gemelas: une las cartas que se pertenecen y aprende algo bonito en cada pareja.</p>
   <div class="menuBtns">
-   <button id="continueBtn" class="btn main" type="button">Camino · seguir en el nivel 1</button>
+   <button id="continueBtn" class="btn main" type="button">Jugar · que se encuentren</button>
    <button id="dailyBtn" class="btn" type="button">Reto del día</button>
    <button id="calmaBtn" class="btn" type="button">Calma</button>
    <button id="grandeBtn" class="btn" type="button">Mesa intensa</button>
@@ -435,8 +435,8 @@ function menuCards(){
  const picks=[PAIRS[0].a,PAIRS[1].a,PAIRS[3].a,PAIRS[5].b];
  $('#menuCards').innerHTML=picks.map((c,i)=>cardHTML(c)).join('');
  $$('#menuCards .card').forEach((el,i)=>el.style.setProperty('--r',[-6,-2,2,6][i]+'deg'));
- $('#continueBtn').textContent='Camino · seguir en el nivel '+Math.min(save.unlocked,200);
- $('#menuProgress').textContent=save.done.length+' de 200 niveles · punto guardado '+(save.checkpoint||0)+' · '+save.grimorio.length+' fichitas';
+ $('#continueBtn').textContent='Jugar · que se encuentren';
+ $('#menuProgress').textContent='Nivel '+Math.min(save.unlocked,200)+' · '+save.done.length+' de 200 niveles · punto guardado '+(save.checkpoint||0)+' · '+save.grimorio.length+' fichitas';
 }
 function pairCount(level){return level<=50?4:level<=100?6:level<=150?8:10}
 function difficultyFor(mode,level){if(mode==='calma')return 0;if(mode==='grande')return 5;if(mode==='daily')return 3;return Math.min(5,1+Math.floor((level-1)/40))}
