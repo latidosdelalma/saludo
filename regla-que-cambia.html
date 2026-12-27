@@ -1,0 +1,576 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>La regla que cambia · Latidos del Alma</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(120% 90% at 50% 0%,#3a2113,#170d08 70%);color:#fff3d6;font-family:Georgia,serif;display:flex;justify-content:center;min-height:100dvh}
+button{font-family:inherit;cursor:pointer;color:#fff3d6;background:rgba(44,28,14,.88);border:1px solid rgba(232,201,135,.65);border-radius:999px;padding:7px 12px;font-size:12.5px;transition:transform .15s,filter .15s}button:hover{filter:brightness(1.12)}button:disabled{opacity:.38;cursor:default}button.sel{outline:1.5px solid #e8c987;background:#5a3418}
+#g{position:relative;width:min(430px,100vw);height:min(844px,100dvh);overflow:hidden;background:linear-gradient(180deg,#241407,#170d08 40%);border:1px solid #a9823f;border-radius:24px;display:flex;flex-direction:column}
+.top{position:absolute;top:8px;z-index:30;padding:7px 11px;font-size:12px;min-height:34px}button:focus-visible{outline:2px solid #ffe27a;outline-offset:2px}#menu{left:10px;z-index:45;pointer-events:auto}#full{right:10px;width:34px;padding:5px 0}
+#soundbtn{right:50px;width:34px;height:28px;padding:4px 0;display:none;place-items:center;color:#e8c987}#soundbtn svg{width:17px;height:17px;display:block}#soundbtn .waves{transition:opacity .2s}#soundbtn.off{color:#8a6f4d}#soundbtn.off .waves{opacity:0}#soundbtn .slash{opacity:0}#soundbtn.off .slash{opacity:1}
+header{text-align:center;padding:44px 14px 0}header h1{font-size:20px;margin:0;line-height:1.1}header .sub{font-style:italic;font-size:11.5px;color:#e8d3a5;margin:2px 0 5px;line-height:1.25;white-space:normal}
+.pills{display:flex;gap:5px;justify-content:center;flex-wrap:nowrap}.pill{border:1px solid #a9823f;border-radius:999px;padding:1px 9px;font-size:11.5px;background:rgba(36,18,7,.8);white-space:nowrap}
+.hearts{color:#f04a3c;font-size:15px;letter-spacing:2px;text-shadow:0 0 6px #f04a3c88,0 1px 2px #000}.hearts .off{color:#6b4a3a;text-shadow:none}
+/* Mesa larga de sobremesa del taller (no póker): manteles en flujo, sin absolutos */
+#table{position:relative;flex:1 1 auto;min-height:0;margin:6px 8px 0;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:20px;border:6px solid #4a2c1c;outline:1px solid #a9823f;box-shadow:inset 0 0 46px #0009,0 10px 24px #000a;background:linear-gradient(90deg,transparent 27%,rgba(255,243,214,.05) 27% 73%,transparent 73%),repeating-linear-gradient(180deg,transparent 0 46px,rgba(0,0,0,.16) 46px 48px),radial-gradient(95% 75% at 50% 40%,#6b4226,#3a2113 58%,#241407)}
+#table:before{content:"";position:absolute;inset:0;border-radius:14px;background-image:url(regla-fondo.jpg);background-size:cover;background-position:center;opacity:.12;pointer-events:none}
+#rivals{flex:1 1 auto;min-height:0;display:grid;gap:5px;grid-auto-rows:minmax(34px,1fr);align-content:stretch;position:relative;z-index:1}.seat{align-content:center}.minis{align-items:center;height:100%}.mini{height:min(76px,92%)}
+.seat{position:relative;text-align:left;min-height:0;display:grid;grid-template-columns:34px 96px 1fr;column-gap:7px;align-items:center;grid-template-areas:"ava name minis" "ava st minis";padding:4px 8px;border-radius:14px;border:1px solid rgba(232,201,135,.45);background:linear-gradient(180deg,rgba(90,52,24,.78),rgba(58,33,19,.85));transition:opacity .4s,filter .4s}
+.seat:before{content:"";position:absolute;inset:4px;border-radius:10px;border:1px dashed rgba(232,201,135,.32);pointer-events:none}
+.seat .ava{grid-area:ava;width:30px;height:30px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-weight:bold;font-size:15px;color:#5a3418;background:radial-gradient(circle at 35% 30%,#fff7e8,#e8d3a5);border:1.5px solid #e8c987;box-shadow:0 4px 10px #000a;position:relative}
+.seat.lead{border-color:#e8c987;box-shadow:0 0 0 1px #e8c98766}
+.seat.lead .ava:after{content:"♥";position:absolute;top:-8px;right:-8px;font-size:12px;color:#f04a3c;text-shadow:0 0 6px #f04a3c88}
+.seat.turn{border-color:#ffe27a}.seat.turn .ava{animation:pulse 1.1s ease-in-out infinite}
+.seat.out{opacity:.45;filter:grayscale(.8)}.seat.out .ava:before{content:"✕";position:absolute;inset:0;display:grid;place-items:center;color:#f04a3c;font-size:19px}
+.seat b{grid-area:name;align-self:end;font-size:13px;line-height:1.1;text-shadow:0 1px 3px #000;white-space:nowrap}
+.seat .st{grid-area:st;align-self:start;font-size:10px;color:#e8d3a5;white-space:nowrap}
+.backs{display:none}
+.minis{grid-area:minis;display:flex;flex-wrap:nowrap;justify-content:center;gap:2px;min-height:0;min-width:0}
+.mini{flex:0 1 28px;width:auto;min-width:0;height:30px;border-radius:5px;border:1px solid #e8c987;display:grid;place-items:center start;padding-left:3px;font-size:11px;font-weight:bold;color:#fff;text-shadow:0 1px 2px #000;background-size:cover;background-position:center;box-shadow:0 3px 7px #0009;overflow:hidden;white-space:nowrap}
+.mini.fx{animation:deal .45s ease}.mini.win{outline:1.5px solid #ffe27a;transform:translateY(-2px)}
+#center{position:relative;z-index:1;display:grid;grid-template-columns:46px 1fr 46px;gap:6px;align-items:center}
+#piles{display:contents}#piles>div{text-align:center;font-size:9.5px;color:#ffe9b8;text-shadow:0 1px 3px #000;line-height:1.15}
+#piles>div:first-child{order:1}#rule{order:2}#piles>div:last-child{order:3}
+#rule{position:relative;border:1.5px solid #e8c987;border-radius:12px;background:linear-gradient(180deg,#fff7e8,#f3dfae);color:#3a2113;padding:6px 10px;box-shadow:0 8px 18px #0009,inset 0 0 0 3px #fff7e8;text-align:center}
+#rule.fx{animation:flip .5s ease}
+#rule .lab{font-size:9.5px;letter-spacing:.24em;color:#7e2a20;text-transform:uppercase}
+#rule .txt{font-size:15.5px;font-weight:bold;margin:2px 0;line-height:1.2}
+#rule .who{font-size:11.5px;color:#5a3418;line-height:1.3}
+.pile{width:34px;height:46px;margin:0 auto 2px;border-radius:5px;border:1px solid #e8c987;box-shadow:2px 2px 0 #0008}
+.pile.deck{background:repeating-linear-gradient(45deg,#7e2a20 0 4px,#5a1f16 4px 8px)}
+.pile.disc{background-size:cover;background-position:center;background-color:#3a2113}
+#mine{position:relative;z-index:1;text-align:left;display:grid;grid-template-columns:96px 1fr;grid-template-areas:"lab minis" "st minis";column-gap:7px;align-items:center;padding:6px 8px;border-radius:16px;background:rgba(255,243,214,.10);border:1.5px solid #e8c987}
+#mine:before{content:"";position:absolute;inset:4px;border-radius:12px;border:1px dashed rgba(232,201,135,.35);pointer-events:none}
+#mine b{grid-area:lab;align-self:end;font-size:13px;text-shadow:0 1px 3px #000}
+#mine .st{grid-area:st;align-self:start;font-size:10.5px;color:#ffe9b8;white-space:nowrap}
+#mine .mini{flex-basis:36px;height:44px;font-size:13px}
+#mine.lead{box-shadow:0 0 0 1px #ffe27a66,0 0 16px #ffe27a44}#mine.lead b{color:#ffe27a}
+.dropchip{display:none;position:absolute;left:50%;top:-11px;transform:translateX(-50%);z-index:6;background:#3a2113;color:#ffe27a;border:1px solid #e8c987;border-radius:999px;padding:2px 10px;font-size:10.5px;white-space:nowrap;box-shadow:0 4px 10px #000a}
+body.dragging .dropchip{display:block}
+body.dragging #mine.drop-ok,body.dragging #rule.drop-ok{outline:1.5px solid #ffe27a;box-shadow:0 0 0 2px #ffe27a55,0 0 20px #ffe27a66}
+body.dragging #mine.drop-hot{background:rgba(255,226,122,.28)}
+body.dragging #rule.drop-hot{background:linear-gradient(180deg,#fffbe8,#ffe9a8)}
+body.dragging #mine.drop-no,body.dragging #rule.drop-no{opacity:.55}
+body.dragging #mine.drop-no .dropchip,body.dragging #rule.drop-no .dropchip{color:#e8d3a5;border-color:#a9823f}
+#msgwrap{display:flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:2px 12px 0;flex:none}
+#msg{flex:1 1 auto;text-align:center;font-size:12.5px;color:#ffe9b8;line-height:1.25}
+#hintbtn{display:none;flex:none;align-items:center;gap:4px;background:linear-gradient(180deg,#ffe9a8,#e8c987);border:1.5px solid #fff3d6;color:#3a2113;font-weight:bold;font-size:12px;padding:5px 12px;box-shadow:0 4px 12px #000a;animation:hintpulse 1.6s ease-in-out infinite}
+#hintbtn.on{display:inline-flex}
+@keyframes hintpulse{0%,100%{box-shadow:0 4px 12px #000a}50%{box-shadow:0 4px 16px #ffe27a88}}
+.card.hinted{outline:2px solid #ffe27a;transform:translateY(-11px) scale(1.04);z-index:6}
+#mine.hint-dest,#rule.hint-dest{outline:2px solid #ffe27a;box-shadow:0 0 0 2px #ffe27a55,0 0 20px #ffe27a77}
+#heartpill.hint-dest{outline:1.5px solid #f04a3c}
+#hand{display:flex;justify-content:center;align-items:flex-end;gap:3px;padding:8px 8px 0;height:98px;min-height:98px;flex:none}
+.card{width:58px;height:90px;border-radius:10px;border:1.5px solid #e8c987;position:relative;overflow:hidden;background-size:cover;background-position:center;padding:0;flex:1 1 0;min-width:0;max-width:62px;margin:0;box-shadow:0 7px 15px #000a;transform-origin:50% 100%;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.card.draggable{touch-action:none;cursor:grab}
+.card:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 32%,rgba(10,5,2,.9))}
+.card .num{position:absolute;top:3px;left:7px;font-size:21px;font-weight:bold;text-shadow:0 1px 3px #000}
+.card .el{position:absolute;left:4px;right:2px;bottom:5px;font-size:10px;text-align:left;white-space:nowrap;overflow:hidden;text-shadow:0 1px 3px #000}
+.card.sel{outline:1.5px solid #ffe27a;transform:translateY(-11px) scale(1.04);z-index:5;box-shadow:0 14px 24px #000c}
+.card.drag-src{opacity:.3}
+#hand.n5 .card,#hand.n4 .card{max-width:68px}
+.ghost{position:absolute;z-index:35;pointer-events:none;margin:0;will-change:transform;box-shadow:0 18px 30px #000d}
+#actions{display:grid;grid-template-columns:1fr 1.15fr 1.15fr;gap:6px;padding:5px 12px max(10px,env(safe-area-inset-bottom));flex:none}
+#actions button{min-height:42px;font-size:13.5px;border-radius:14px}
+#endturn{background:linear-gradient(180deg,#a63d2e,#7e2a20)!important;border:1.5px solid #e8c987!important;color:#fff7e8!important;font-weight:bold}
+.foot{text-align:center;font-size:11.5px;color:#d9c49a;padding:1px 0 max(7px,env(safe-area-inset-bottom));flex:none}
+@media(min-height:760px){
+ #table{gap:8px;padding:10px}
+ #rivals{grid-auto-rows:minmax(44px,1fr)}
+ .seat{grid-template-columns:40px 108px 1fr}.seat .ava{width:36px;height:36px}
+ .mini{flex-basis:32px;font-size:12px}#rivals.n1 .mini{flex-basis:44px}#rivals.n2 .mini{flex-basis:40px}
+ #mine{grid-template-columns:108px 1fr}#mine .mini{height:52px;flex-basis:40px}
+ #rule .txt{font-size:17px}.pile{width:38px;height:52px}
+ #hand{height:116px;min-height:116px}.card{height:104px}
+}
+@media(max-height:700px){
+ header h1{font-size:17px}#msgwrap{min-height:32px}#msg{font-size:12px}
+ #hand{height:90px;min-height:90px;padding-top:6px}.card{height:82px}
+ #rivals{gap:4px}.seat{padding:3px 7px}.mini{height:27px}
+ #mine .mini{height:38px}#rule .txt{font-size:14px}#rule .who{font-size:11px}
+ .pile{height:40px}#actions button{min-height:38px}
+}
+@media(max-width:380px){.seat{grid-template-columns:30px 86px 1fr;column-gap:5px}#mine{grid-template-columns:86px 1fr}.card .el{font-size:9.5px}}
+#home{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;text-align:center;padding:46px 24px max(14px,env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(23,13,8,.55),rgba(23,13,8,.88)),url(regla-inicio.jpg),radial-gradient(120% 90% at 50% 0%,#4a2c1c,#2e1a10 55%,#170d08);background-size:cover;background-position:center;overflow-y:auto;scrollbar-width:none}
+#home.off{display:none}
+#home h1{font-size:40px;line-height:1.04;margin:10px 0 6px;text-shadow:0 2px 10px #000}#home .sub{font-style:italic;font-size:15px;margin:0 0 6px}#home .note{font-size:12.5px;color:#e8d3a5}#exitnote{display:none;max-width:330px;margin:8px 0 0;padding:8px 12px;border:1px solid rgba(232,201,135,.75);border-radius:14px;background:rgba(36,18,7,.82);color:#fff3d6;font-size:13px;line-height:1.35;box-shadow:0 6px 16px #0008}#exitnote.on{display:block}
+#home .menu{margin-top:auto;width:min(318px,100%);display:grid;gap:8px}#home .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#home .menu button{padding:9px 10px;font-size:12.5px;min-height:40px}
+#home .menu button.main{background:linear-gradient(180deg,#a63d2e,#7e2a20)!important;border:1.5px solid #e8c987!important;color:#fff7e8!important;font-size:16px;padding:11px 16px;box-shadow:inset 0 1px #ffffff33,0 9px 20px #000a}
+#home #free{margin-bottom:16px}#home .foot{margin-top:16px}
+.overlay{position:absolute;inset:0;background:rgba(15,8,4,.93);display:none;align-items:center;justify-content:center;padding:18px;z-index:40}.overlay.on{display:flex}
+.panel{background:#2a180c;border:1.5px solid #a9823f;border-radius:20px;padding:18px;width:min(380px,100%);max-height:92%;display:flex;flex-direction:column;text-align:center}
+.panel h2{margin:0 0 8px;font-size:22px}.panel p{font-size:14px;line-height:1.5}
+#panelbody{overflow-y:auto;text-align:left;font-size:13.5px;line-height:1.55;padding-right:4px;scrollbar-width:thin}
+#panelbody h3{color:#e8c987;margin:14px 0 4px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.seg{display:flex;flex-wrap:wrap;gap:5px}.seg button{padding:8px 12px;font-size:12.5px;min-height:40px}
+.mapgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.mapgrid button{padding:9px 0;border-radius:10px;min-height:40px}
+.galgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.gal{border:1px solid #a9823f66;border-radius:10px;padding:6px 2px;text-align:center;font-size:11px}
+textarea{width:100%;min-height:90px;background:#170d08;color:#fff3d6;border:1px solid #a9823f;border-radius:12px;padding:8px;font-family:inherit}
+#panelclose,#nextbtn,#overhome{align-self:center;min-width:150px;margin-top:10px;padding:10px 18px;min-height:42px}#panelaction{display:none;margin-top:10px}#panelaction.on{display:block}#panelaction button{background:linear-gradient(180deg,#a63d2e,#7e2a20);border:1.5px solid #e8c987;color:#fff7e8;font-weight:bold;padding:11px 22px;font-size:15px;min-height:44px}
+#nextbtn{background:linear-gradient(180deg,#a63d2e,#7e2a20);border:1.5px solid #e8c987;color:#fff7e8;font-weight:bold}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes deal{from{transform:translateY(-16px) scale(.7);opacity:0}to{transform:none;opacity:1}}
+@keyframes flip{from{transform:rotateY(90deg) scale(.92)}to{transform:none}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.shake{animation:shake .35s ease}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div id="g">
+<button class="top" id="menu" style="display:none">← Menú</button><button class="top" id="soundbtn" aria-label="Activar sonido" aria-pressed="false" title="Sonido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="waves" d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/><line class="slash" x1="4" y1="4" x2="20" y2="20"/></svg></button><button class="top" id="full" aria-label="Pantalla completa">⛶</button>
+<header><h1>La regla que cambia</h1><p class="sub" id="where">Camino</p>
+<div class="pills"><span class="pill" id="lvlpill">Nivel 1 de 200</span><span class="pill hearts" id="heartpill"></span><span class="pill" id="scorepill">0 puntos</span></div></header>
+<div id="table">
+<div id="rivals"></div>
+<div id="center"><div id="rule"><span class="dropchip" id="rulechip">Suelta aquí · Cambiar regla</span><div class="lab">Regla de ahora</div><div class="txt" id="ruletxt"></div><div class="who" id="rulewho"></div></div>
+<div id="piles"><div><div class="pile deck"></div>Mazo · <span id="deckn">0</span></div><div><div class="pile disc" id="disc"></div>Reglas usadas</div></div></div>
+<div id="mine"><span class="dropchip" id="minechip">Suelta aquí · Tu zona</span><b>Tu zona</b> <span class="st" id="minest"></span><div class="minis" id="minis"></div></div>
+</div>
+<div id="msgwrap"><div id="msg" aria-live="polite">Toca una carta de tu mano.</div><button id="hintbtn" aria-label="Pedir una pista para mandar tú">💡 Pista</button></div>
+<div id="hand"></div>
+<div id="actions"><button id="tozone">A mi zona</button><button id="torule">Cambiar regla</button><button id="endturn">Terminar turno</button></div>
+
+<div id="home"><h1>La regla<br>que cambia</h1>
+<p class="sub">Cambia la regla. Sigue en pie.</p><p class="note" id="progress"></p><p id="exitnote" role="status" aria-live="polite"></p>
+<div class="menu">
+<button class="main" id="play">Jugar</button>
+<div class="row"><button id="calma" class="sel">Calma · sin reloj</button><button id="intenso">Intenso · con tiempo</button></div>
+<div class="row"><button id="daily">Reto del día</button><button id="mapbtn">Camino · 200</button></div>
+<button id="free">Partida libre · fuera del Camino</button>
+<div class="row"><button id="galbtn">Galería</button><button id="howbtn">Cómo se juega</button></div>
+<div class="row"><button id="music2">Sonido: no</button><button id="backupbtn">Copia de seguridad</button></div>
+</div></div>
+
+<div class="overlay" id="over"><div class="panel"><h2 id="overtitle"></h2><p id="overtext"></p>
+<button id="nextbtn">Seguir</button><button id="overhome">← Volver al menú</button></div></div>
+<div class="overlay" id="panel"><div class="panel"><h2 id="paneltitle"></h2><div id="panelbody"></div>
+<div id="panelaction"></div><button id="panelclose">← Volver</button></div></div>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const ELS=[
+{id:'fuego',name:'Fuego',icon:'🔥',color:'#a63d2e',img:'regla-fuego.jpg',fb:'escondido-003.jpg',rule:'Gana la carta más alta',desc:'Tu carta mayor manda.'},
+{id:'agua',name:'Agua',icon:'💧',color:'#2e5f7e',img:'regla-agua.jpg',fb:'escondido-002.jpg',rule:'Ganan más cartas del mismo número',desc:'Repite número en tu zona.'},
+{id:'tierra',name:'Tierra',icon:'🌿',color:'#4a6b2e',img:'regla-tierra.jpg',fb:'escondido-010.jpg',rule:'Gana la escalera más larga',desc:'Números seguidos: 3, 4, 5…'},
+{id:'aire',name:'Aire',icon:'🕊',color:'#5b6b8c',img:'regla-aire.jpg',fb:'escondido-011.jpg',rule:'Ganan más elementos distintos',desc:'Variedad en tu zona.'},
+{id:'luz',name:'Luz',icon:'☀',color:'#a9823f',img:'regla-luz.jpg',fb:'escondido-001.jpg',rule:'Gana la suma más alta',desc:'Suma todas tus cartas.'},
+{id:'sombra',name:'Sombra',icon:'☾',color:'#3a2e5c',img:'regla-sombra.jpg',fb:'escondido-200.jpg',rule:'Gana la carta más baja',desc:'Lo pequeño también manda.'},
+{id:'corazon',name:'Corazón',icon:'♥',color:'#8c2e4a',img:'regla-corazon.jpg',fb:'escondido-006.jpg',rule:'Ganan más cartas del mismo elemento',desc:'Repite elemento en tu zona.'}];
+const RIVALS=['La Vecina','El Nieto','La Comadre','La Prima','El Compadre'];
+const CIRCLES=['La puerta se abre','El niño interior despierta','Mundos que se mezclan','Oficios y sabores','La mesa se llena','Reglas que bailan','La sobremesa larga','Ojo de artesano','La última carta','El taller entero'];
+const TEACH=['Mirar despacio es la primera llave.','No toda carta alta es carta buena.','La regla de ahora manda, no la costumbre.','Guarda una salida antes de necesitarla.','A veces cambiar la regla es cuidarte.','Lo pequeño también tiene su momento.','La variedad también es fuerza.','Repetir con intención crea camino.','Escucha qué pide la mesa.','Sigue en pie, sin prisa.'];
+function normalizeSave(v){
+ const d={unlocked:1,points:0,stars:{},daily:{},music:false,mode:'calma',free:{rivals:3,hand:7,target:2,ai:2,time:45,rules:7,hearts:3}};
+ if(!v||typeof v!=='object'||Array.isArray(v))return d;
+ const num=(x,lo,hi,def)=>{x=Math.floor(+x);return Number.isFinite(x)?Math.max(lo,Math.min(hi,x)):def};
+ d.unlocked=num(v.unlocked,1,200,1);d.points=num(v.points,0,1000000,0);
+ if(v.stars&&typeof v.stars==='object')for(const k in v.stars){const n=num(k,1,200,0),s=num(v.stars[k],0,3,0);if(n&&s)d.stars[n]=s}
+ if(v.daily&&typeof v.daily==='object')for(const k in v.daily)if(v.daily[k]==='ganado'||v.daily[k]==='jugado')d.daily[k]=v.daily[k];
+ d.music=!!v.music;d.mode=v.mode==='intenso'?'intenso':'calma';
+ if(v.free&&typeof v.free==='object'){d.free.rivals=num(v.free.rivals,1,5,3);d.free.hand=num(v.free.hand,4,8,7);d.free.target=num(v.free.target,1,5,2);d.free.ai=num(v.free.ai,1,5,2);d.free.time=num(v.free.time,10,300,45);d.free.rules=num(v.free.rules,3,7,7);d.free.hearts=num(v.free.hearts,1,5,3)}
+ return d;
+}
+let save;try{save=normalizeSave(JSON.parse(localStorage.getItem('regla-cambia')||'{}'))}catch(e){save=normalizeSave(null)}
+function persist(){try{localStorage.setItem('regla-cambia',JSON.stringify(save));return localStorage.getItem('regla-cambia')===JSON.stringify(save)}catch(e){return false}}
+function backupCode(){return btoa(unescape(encodeURIComponent(JSON.stringify(save))))}
+function decodeBackup(text){
+ let t=String(text||'').trim();if(!t)throw 0;
+ if(t[0]==='{')return normalizeSave(JSON.parse(t));
+ t=t.replace(/\s+/g,'').replace(/-/g,'+').replace(/_/g,'/');
+ const m=t.match(/[A-Za-z0-9+/=]{20,}/);if(m)t=m[0];
+ while(t.length%4)t+='=';
+ return normalizeSave(JSON.parse(decodeURIComponent(escape(atob(t)))));
+}
+function levelCfg(n){const c=Math.ceil(n/20);return{level:n,circle:c,rivals:1+(n>=51)+(n>=101)+(n>=141)+(n>=181),hand:n<91?7:(n<171?6:5),target:n<61?1:(n<161?2:3),ai:1+Math.floor((n-1)/50),err:Math.max(.05,.45-(n-1)*.002),rules:3+(n>=21)+(n>=41)+(n>=81)+(n>=121),time:Math.round(60-(n-1)*.15),hearts:3}}
+let G=null,timer=null,audio=null;
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function shuffle(a,r){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function deck(rules,need){const d=[];while(d.length<(need||0))for(let e=0;e<rules;e++)for(let n=1;n<=7;n++)d.push({e,n});return d}
+function score(zone,rule){
+ if(!zone.length)return[-1];
+ const nums=zone.map(c=>c.n),els=zone.map(c=>c.e),mx=Math.max(...nums),mn=Math.min(...nums);
+ const count=a=>{const m={};a.forEach(x=>m[x]=(m[x]||0)+1);return m};
+ let main;
+ if(rule===0)main=[mx];
+ else if(rule===1){const m=count(nums),best=Math.max(...Object.values(m));main=[best,Math.max(...Object.keys(m).filter(k=>m[k]===best).map(Number))]}
+ else if(rule===2){const s=[...new Set(nums)].sort((a,b)=>a-b);let best=1,cur=1,top=s[0];for(let i=1;i<s.length;i++){cur=s[i]===s[i-1]+1?cur+1:1;if(cur>=best){best=cur;top=s[i]}}main=[best,top]}
+ else if(rule===3)main=[new Set(els).size,mx];
+ else if(rule===4)main=[nums.reduce((a,b)=>a+b,0),mx];
+ else if(rule===5)main=[-mn,mx];
+ else{const m=count(els),best=Math.max(...Object.values(m));main=[best,mx]}
+ return main.concat([mx,zone.length]);
+}
+function cmp(a,b){for(let i=0;i<Math.max(a.length,b.length);i++){const d=(a[i]||0)-(b[i]||0);if(d)return d}return 0}
+function leader(players,rule){let best=null,bs=null;players.forEach((p,i)=>{if(p.out)return;const s=score(p.zone,rule);if(best===null||cmp(s,bs)>0){best=i;bs=s}});return best}
+
+function explain(zone,rule){
+ if(!zone.length)return'sin cartas';
+ const nums=zone.map(c=>c.n),els=zone.map(c=>c.e),mx=Math.max(...nums),mn=Math.min(...nums);
+ const cnt=a=>{const m={};a.forEach(x=>m[x]=(m[x]||0)+1);return m};
+ if(rule===0)return'su '+mx+' es la carta más alta';
+ if(rule===1){const m=cnt(nums),b=Math.max(...Object.values(m)),k=Math.max(...Object.keys(m).filter(x=>m[x]===b).map(Number));return b>1?b+' cartas del '+k:'una carta del '+k}
+ if(rule===2){const u=[...new Set(nums)].sort((a,b)=>a-b);let best=[u[0]],cur=[u[0]];for(let i=1;i<u.length;i++){cur=u[i]===u[i-1]+1?cur.concat(u[i]):[u[i]];if(cur.length>=best.length)best=cur}return'escalera '+best.join('-')}
+ if(rule===3)return new Set(els).size+' elementos distintos';
+ if(rule===4)return'suma '+nums.reduce((a,b)=>a+b,0);
+ if(rule===5)return'su '+mn+' es la carta más baja';
+ const m=cnt(els),b=Math.max(...Object.values(m));let k=null,km=-1;Object.keys(m).forEach(x=>{if(m[x]!==b)return;const top=Math.max(...zone.filter(c=>c.e==x).map(c=>c.n));if(top>km){km=top;k=+x}});return b+' cartas de '+ELS[k].name;
+}
+function winIdx(zone,rule){
+ const nums=zone.map(c=>c.n),mx=Math.max(...nums),mn=Math.min(...nums),cnt=a=>{const m={};a.forEach(x=>m[x]=(m[x]||0)+1);return m};
+ if(rule===0)return zone.map((c,i)=>c.n===mx?i:-1).filter(i=>i>=0);
+ if(rule===5)return zone.map((c,i)=>c.n===mn?i:-1).filter(i=>i>=0);
+ if(rule===1){const m=cnt(nums),b=Math.max(...Object.values(m)),k=Math.max(...Object.keys(m).filter(x=>m[x]===b).map(Number));return zone.map((c,i)=>c.n===k?i:-1).filter(i=>i>=0)}
+ if(rule===4)return zone.map((c,i)=>i);
+ if(rule===6){const m=cnt(zone.map(c=>c.e)),b=Math.max(...Object.values(m));let k=null,km=-1;Object.keys(m).forEach(x=>{if(m[x]!==b)return;const top=Math.max(...zone.filter(c=>c.e==x).map(c=>c.n));if(top>km){km=top;k=+x}});return zone.map((c,i)=>c.e===k?i:-1).filter(i=>i>=0)}
+ if(rule===3){const seen=new Set(),out=[];zone.forEach((c,i)=>{if(!seen.has(c.e)){seen.add(c.e);out.push(i)}});return out}
+ if(rule===2){const u=[...new Set(nums)].sort((a,b)=>a-b);let best=[u[0]],cur=[u[0]];for(let i=1;i<u.length;i++){cur=u[i]===u[i-1]+1?cur.concat(u[i]):[u[i]];if(cur.length>=best.length)best=cur}return zone.map((c,i)=>best.includes(c.n)?i:-1).filter(i=>i>=0)}
+ return[];
+}
+const NOTES=[392,440,349,523,587,294,494];
+function tone(f,d,type,g){if(!save.music)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();
+ const o=audio.createOscillator(),gn=audio.createGain(),t=audio.currentTime;o.type=type||'triangle';o.frequency.value=f;
+ gn.gain.setValueAtTime(g||.04,t);gn.gain.exponentialRampToValueAtTime(.0001,t+(d||.18));o.connect(gn);gn.connect(audio.destination);o.start(t);o.stop(t+(d||.18))}catch(e){}}
+function later(fn,ms){const tok=G&&G.token;setTimeout(()=>{if(G&&G.token===tok)fn()},ms)}
+function newGame(cfg,seed,label){
+ const r=rng(seed||Date.now()%2147483647);
+ G={cfg,label,r,rule:0,round:1,wins:[],players:[],deck:[],discard:[],turn:0,sel:-1,usedZone:false,usedRule:false,over:false,lock:false,confirm:false,fx:{},token:Date.now()+Math.random(),hearts:cfg.hearts,timeLeft:cfg.time,free:!!cfg.free,daily:!!cfg.daily};
+ for(let i=0;i<=cfg.rivals;i++){G.players.push({name:i===0?'Tú':RIVALS[i-1],hand:[],zone:[],out:false});G.wins.push(0)}
+ startRound();showGame();
+}
+function startRound(){
+ const d=shuffle(deck(G.cfg.rules,(G.cfg.rivals+1)*(G.cfg.hand+1)),G.r);G.deck=d;G.discard=[];G.rule=Math.floor(G.r()*G.cfg.rules);G.over=false;
+ G.players.forEach(p=>{p.hand=[];p.zone=[];p.out=false;for(let i=0;i<G.cfg.hand;i++)p.hand.push(G.deck.pop());p.zone.push(G.deck.pop())});
+ G.turn=0;G.sel=-1;G.usedZone=false;G.usedRule=false;G.timeLeft=G.cfg.time;G.hint=null;
+ if(G.cfg.level&&G.cfg.level<=3&&G.round===1){G.rule=0;G.players[0].zone=[{e:0,n:6}];G.players.slice(1).forEach(p=>p.zone=[{e:1,n:3}]);if(!G.players[0].hand.some(c=>c.n===7))G.players[0].hand[0]={e:0,n:7}}
+ G.lock=false;G.confirm=false;
+ msg(G.cfg.level===1&&G.round===1?'Tutorial: vas ganando con tu 6. Arrastra una carta a tu zona o a la regla, o termina turno y sigue en pie.':'Ronda '+G.round+'. Regla: '+ELS[G.rule].rule+'. Te toca a ti.');render();startTimer();
+}
+function showGame(){$('home').classList.add('off');$('menu').style.display='';$('menu').textContent='← Menú';$('soundbtn').style.display='grid';$('over').classList.remove('on');$('exitnote').classList.remove('on');$('exitnote').textContent=''}
+function goHome(notice){cancelDrag();clearInterval(timer);if(G)G.token++;G=null;$('home').classList.remove('off');$('menu').style.display='none';$('menu').textContent='← Menú';$('soundbtn').style.display='none';$('hintbtn').classList.remove('on');homeInfo();const n=$('exitnote');n.textContent=notice||'';n.classList.toggle('on',!!notice)}
+function homeInfo(){const _t=new Date(),_k=_t.getFullYear()+'-'+(_t.getMonth()+1)+'-'+_t.getDate();$('progress').textContent='Camino: nivel '+save.unlocked+' de 200 · '+save.points+' puntos.'+(save.daily[_k]==='ganado'?' · Reto de hoy ganado ♥':save.daily[_k]==='jugado'?' · Reto de hoy jugado':'');
+ $('play').textContent=save.unlocked>1?'Seguir · nivel '+save.unlocked:'Jugar';
+ $('calma').classList.toggle('sel',save.mode==='calma');$('intenso').classList.toggle('sel',save.mode==='intenso');
+ $('music2').textContent='Sonido: '+(save.music?'sí':'no');const sb=$('soundbtn');sb.classList.toggle('off',!save.music);sb.setAttribute('aria-pressed',save.music);sb.setAttribute('aria-label',(save.music?'Silenciar':'Activar')+' sonido');}
+function msg(t){$('msg').textContent=t}
+function heartsHTML(n,max){let s='';for(let i=0;i<max;i++)s+='<span class="'+(i<n?'':'off')+'">♥</span>';return s}
+function mini(c,win,fx){const e=ELS[c.e];return '<span class="mini'+(win?' win':'')+(fx?' fx':'')+'" role="img" aria-label="'+e.name+' '+c.n+'" title="'+e.name+' '+c.n+'" style="background-color:'+e.color+';background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.45)),url('+e.img+'),url('+e.fb+')">'+e.icon+c.n+'</span>'}
+function render(){
+ if(!G)return;const cfg=G.cfg;
+ $('where').textContent=G.label+' · Ronda '+G.round+' · gana quien llegue a '+cfg.target+(cfg.target===1?' ronda':' rondas');
+ $('lvlpill').textContent=G.free?'Partida libre':(G.daily?'Reto del día':'Nivel '+cfg.level+' de 200');
+ $('heartpill').innerHTML=heartsHTML(G.hearts,cfg.hearts);$('heartpill').setAttribute('aria-label',G.hearts+' de '+cfg.hearts+' corazones');
+ $('scorepill').textContent=save.points+' puntos';
+ const lead=leader(G.players,G.rule);
+ $('ruletxt').textContent=ELS[G.rule].icon+' '+ELS[G.rule].rule;
+ $('rulewho').textContent='Va ganando: '+G.players[lead].name+' · '+explain(G.players[lead].zone,G.rule)+(lead!==0?' · Tú: '+explain(G.players[0].zone,G.rule):' ♥');
+ $('rule').className=(G.fx.rule?'fx':'')+((G.hint&&G.hint.dests.includes('rule'))?' hint-dest':'');$('mine').classList.toggle('hint-dest',!!(G.hint&&G.hint.dests.includes('zone')));$('heartpill').classList.toggle('hint-dest',!!(G.hint&&G.hint.dests.includes('hearts')));$('deckn').textContent=G.deck.length;const dc=G.discard[G.discard.length-1];$('disc').style.backgroundImage=dc?'url('+ELS[dc.e].img+'),url('+ELS[dc.e].fb+')':'none';
+ $('rivals').className='n'+G.cfg.rivals;
+ $('rivals').innerHTML=G.players.slice(1).map((p,i)=>{const wi=lead===i+1?winIdx(p.zone,G.rule):[];
+ return '<div class="seat'+(G.turn===i+1?' turn':'')+(p.out?' out':'')+(lead===i+1?' lead':'')+'"><div class="ava">'+p.name.replace('La ','').replace('El ','')[0]+'</div><b>'+p.name+'</b><span class="st">'+(p.out?'fuera':p.hand.length+' en mano')+' · '+G.wins[i+1]+(G.wins[i+1]===1?' ronda':' rondas')+'</span><div class="minis">'+p.zone.map((c,ci)=>mini(c,wi.includes(ci),G.fx.player===i+1&&ci===p.zone.length-1)).join('')+'</div></div>'}).join('');
+ const me=G.players[0];
+ $('minest').textContent=(me.out?'fuera · ':'')+G.wins[0]+(G.wins[0]===1?' ronda':' rondas')+(save.mode==='intenso'?' · ⏱ '+G.timeLeft+'s':'');
+ $('mine').classList.toggle('lead',lead===0);const mwi=lead===0?winIdx(me.zone,G.rule):[];$('minis').innerHTML=me.zone.map((c,ci)=>mini(c,mwi.includes(ci),G.fx.player===0&&ci===me.zone.length-1)).join('');
+ const my=G.turn===0&&!G.over&&!me.out&&!G.lock;
+ $('hand').className='n'+me.hand.length;
+ $('hand').innerHTML=me.hand.map((c,i)=>{const e=ELS[c.e],drag=my&&(canPlay(i,'zone')||canPlay(i,'rule'));
+ return '<button class="card'+(G.sel===i?' sel':'')+((G.hint&&G.hint.cards.includes(i))?' hinted':'')+(drag?' draggable':'')+'" data-i="'+i+'" aria-label="'+e.name+' '+c.n+'" aria-pressed="'+(G.sel===i)+'" style="background-color:'+e.color+';background-image:url('+e.img+'),url('+e.fb+')"><span class="num">'+c.n+'</span><span class="el">'+e.icon+' '+e.name+'</span></button>'}).join('');
+ document.querySelectorAll('.card').forEach(b=>{const i=+b.dataset.i;
+  b.onclick=()=>{if(suppressClick())return;selectCard(i)};
+  b.oncontextmenu=e=>e.preventDefault();
+  if(window.PointerEvent)b.onpointerdown=e=>onCardPointerDown(e,b,i)});
+ syncActions();G.fx={};
+}
+function syncActions(){
+ if(!G)return;const me=G.players[0],lead=leader(G.players,G.rule);
+ const my=G.turn===0&&!G.over&&!me.out&&!G.lock;
+ $('tozone').disabled=!my||G.sel<0||G.usedZone;$('torule').disabled=!my||G.sel<0||G.usedRule;$('endturn').disabled=!my;
+ $('tozone').textContent=G.usedZone?'Zona ✓':'A mi zona';$('torule').textContent=G.usedRule?'Regla ✓':'Cambiar regla';
+ $('endturn').textContent=lead!==0?(G.confirm?'¿Seguro? Quedar fuera':'Terminar y quedar fuera'):'Terminar turno';
+ $('hintbtn').classList.toggle('on',my&&lead!==0);
+}
+function canPlay(idx,dest){
+ if(!G||G.turn!==0||G.over||G.lock||G.players[0].out||idx<0||idx>=G.players[0].hand.length)return false;
+ return dest==='zone'?!G.usedZone:(!G.usedRule&&G.players[0].hand[idx].e!==G.rule);
+}
+function noPlayReason(idx,dest){
+ if(dest==='zone')return G.usedZone?'Zona ya usada ✓':'Ahora no';
+ if(G.usedRule)return 'Regla ya cambiada ✓';
+ if(G.players[0].hand[idx]&&G.players[0].hand[idx].e===G.rule)return 'Ya es la regla';
+ return 'Ahora no';
+}
+function previewText(idx){
+ const me=G.players[0],lead=leader(G.players,G.rule),c=me.hand[idx];
+ const trial=G.players.map((q,qi)=>qi===0?{zone:q.zone.concat(c),out:false}:q);
+ const zWin=leader(trial,G.rule)===0,rWin=leader(G.players,c.e)===0;
+ const zTxt=G.usedZone?'zona ya usada':('a tu zona '+(zWin?'mandarías tú':'seguiría '+(lead===0?'mandando tú':G.players[lead].name)));
+ const rTxt=G.usedRule?'regla ya cambiada':(c.e===G.rule?'ya es la regla de ahora':('como regla '+(rWin?'mandarías tú':'no mandarías')));
+ return ELS[c.e].name+' '+c.n+': '+zTxt+'; '+rTxt+'. Arrastra o usa los botones.';
+}
+function selectCard(i){
+ if(!G||G.turn!==0||G.over||G.lock||G.players[0].out)return;
+ G.sel=G.sel===i?-1:i;G.confirm=false;G.hint=null;
+ if(G.sel<0){msg('Elige una carta o termina turno.');render();return}
+ const c=G.players[0].hand[G.sel];tone(NOTES[c.e]+c.n*8,.12,'triangle',.03);
+ msg(previewText(G.sel));render();
+}
+function doZone(idx){
+ if(!canPlay(idx,'zone'))return false;
+ const _h=G.hint;const c=playCard(G.players[0],idx,false);G.usedZone=true;G.sel=-1;G.confirm=false;G.hint=(_h&&_h.dests.includes('rule'))?{cards:_h.cards.filter(x=>x!==idx).map(x=>x>idx?x-1:x),dests:['rule']}:null;G.fx={player:0};
+ tone(NOTES[c.e],.16,'triangle',.04);msg(c.n+' de '+ELS[c.e].name+' a tu zona.'+(G.hint?' Ahora cambia la regla con la carta señalada.':' Puedes cambiar la regla o terminar.'));render();return true;
+}
+function doRule(idx){
+ if(!G||idx<0||G.lock||G.turn!==0)return false;
+ const c0=G.players[0].hand[idx];if(!c0)return false;
+ if(c0.e===G.rule){msg('Esa ya es la regla de ahora; no gastes la carta.');return false}
+ if(!canPlay(idx,'rule'))return false;
+ const _h=G.hint;const c=playCard(G.players[0],idx,true);G.usedRule=true;G.sel=-1;G.confirm=false;G.hint=(_h&&_h.dests.includes('zone'))?{cards:_h.cards.filter(x=>x!==idx).map(x=>x>idx?x-1:x),dests:['zone']}:null;G.fx={rule:true};
+ tone(NOTES[c.e],.22,'triangle',.045);setTimeout(()=>tone(NOTES[c.e]*1.5,.22,'triangle',.03),110);
+ msg('Nueva regla: '+ELS[c.e].rule+'.'+(G.hint?' Ahora juega la carta señalada a tu zona.':''));render();return true;
+}
+/* Arrastre de cartas: dedo o ratón, a tu zona o a la regla. Tap sigue funcionando. */
+let D=null,lastDragEnd=0;
+function suppressClick(){return Date.now()-lastDragEnd<350}
+function onCardPointerDown(e,el,idx){
+ if(D||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;
+ if(!G||G.turn!==0||G.over||G.lock||G.players[0].out)return;
+ if(!canPlay(idx,'zone')&&!canPlay(idx,'rule'))return;
+ const r=el.getBoundingClientRect();
+ D={pointerId:e.pointerId,idx,el,phase:'pressed',startX:e.clientX,startY:e.clientY,
+    grabDX:e.clientX-r.left,grabDY:e.clientY-r.top,rect:r,ghost:null,hover:null,raf:0,lastX:e.clientX,prevMsg:$('msg').textContent};
+ el.setPointerCapture&&el.setPointerCapture(e.pointerId);
+ el.onpointermove=onCardPointerMove;el.onpointerup=onCardPointerUp;el.onpointercancel=()=>cancelDrag();
+}
+function startDrag(e){
+ const idx=D.idx;
+ if(G.sel!==idx){G.sel=idx;G.confirm=false;
+  document.querySelectorAll('.card').forEach(b=>{b.classList.toggle('sel',+b.dataset.i===idx);b.setAttribute('aria-pressed',+b.dataset.i===idx)});
+  msg(previewText(idx));syncActions()}
+ D.prevMsg=$('msg').textContent;
+ const g=D.el.cloneNode(true);g.className='card ghost sel';g.removeAttribute('id');
+ const gr=$('g').getBoundingClientRect();
+ g.style.left=(D.rect.left-gr.left)+'px';g.style.top=(D.rect.top-gr.top)+'px';
+ g.style.width=D.rect.width+'px';g.style.height=D.rect.height+'px';g.style.flex='none';
+ $('g').appendChild(g);D.ghost=g;D.gr=gr;D.phase='dragging';
+ D.el.classList.add('drag-src');
+ const z=$('mine').getBoundingClientRect(),ru=$('rule').getBoundingClientRect();
+ D.rects={zone:expand(z,12),rule:expand(ru,10)};
+ D.valid={zone:canPlay(idx,'zone'),rule:canPlay(idx,'rule')};
+ $('minechip').textContent=D.valid.zone?'Suelta aquí · Tu zona':noPlayReason(idx,'zone');
+ $('rulechip').textContent=D.valid.rule?'Suelta aquí · Cambiar regla':noPlayReason(idx,'rule');
+ $('mine').classList.toggle('drop-ok',D.valid.zone);$('mine').classList.toggle('drop-no',!D.valid.zone);
+ $('rule').classList.toggle('drop-ok',D.valid.rule);$('rule').classList.toggle('drop-no',!D.valid.rule);
+ document.body.classList.add('dragging');
+ tone(NOTES[G.players[0].hand[idx].e],.08,'triangle',.02);
+ updateDrag(e);
+}
+function expand(r,pad){return{left:r.left-pad,right:r.right+pad,top:r.top-pad,bottom:r.bottom+pad,
+ cx:(r.left+r.right)/2,cy:(r.top+r.bottom)/2}}
+function hitDest(x,y){
+ const inR=r=>x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;
+ const z=inR(D.rects.zone),ru=inR(D.rects.rule);
+ if(z&&ru){const dz=(x-D.rects.zone.cx)**2+(y-D.rects.zone.cy)**2,dr=(x-D.rects.rule.cx)**2+(y-D.rects.rule.cy)**2;return dz<=dr?'zone':'rule'}
+ return z?'zone':(ru?'rule':null);
+}
+function onCardPointerMove(e){
+ if(!D||e.pointerId!==D.pointerId)return;
+ if(D.phase==='pressed'){
+  if(Math.hypot(e.clientX-D.startX,e.clientY-D.startY)<10)return;
+  startDrag(e);return;
+ }
+ if(D.phase!=='dragging')return;
+ e.preventDefault();updateDrag(e);
+}
+function updateDrag(e){
+ const x=e.clientX,y=e.clientY;
+ if(!D.raf)D.raf=requestAnimationFrame(()=>{D.raf=0;if(!D||!D.ghost)return;
+  const lift=e.pointerType==='touch'?18:0;
+  const dx=x-D.gr.left-D.grabDX-(D.rect.left-D.gr.left),dy=y-lift-D.gr.top-D.grabDY-(D.rect.top-D.gr.top);
+  const tilt=matchMedia('(prefers-reduced-motion: reduce)').matches?0:Math.max(-4,Math.min(4,(x-D.lastX)*.35));
+  D.lastX=x;
+  D.ghost.style.transform='translate3d('+dx+'px,'+dy+'px,0) rotate('+tilt+'deg) scale(1.06)'});
+ const dest=hitDest(x,y);
+ if(dest!==D.hover){D.hover=dest;
+  $('mine').classList.toggle('drop-hot',dest==='zone'&&D.valid.zone);
+  $('rule').classList.toggle('drop-hot',dest==='rule'&&D.valid.rule);
+  if(dest==='zone')msg(D.valid.zone?'Suelta para ponerla en tu zona.':noPlayReason(D.idx,'zone')+'.');
+  else if(dest==='rule')msg(D.valid.rule?'Suelta para cambiar la regla a '+ELS[G.players[0].hand[D.idx].e].name+'.':noPlayReason(D.idx,'rule')+'.');
+  else msg(D.prevMsg);
+ }
+}
+function cleanupDrag(){
+ if(!D)return;
+ if(D.raf)cancelAnimationFrame(D.raf);
+ if(D.ghost)D.ghost.remove();
+ if(D.el){D.el.classList.remove('drag-src');D.el.onpointermove=D.el.onpointerup=D.el.onpointercancel=null}
+ document.body.classList.remove('dragging');
+ ['mine','rule'].forEach(id=>$(id).classList.remove('drop-ok','drop-no','drop-hot'));
+ D=null;
+}
+function returnGhost(reasonMsg){
+ const d=D;if(!d||!d.ghost){cleanupDrag();return}
+ d.phase='returning';
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){cleanupDrag();if(reasonMsg)msg(reasonMsg);return}
+ d.ghost.style.transition='transform .22s cubic-bezier(.2,.8,.25,1)';
+ d.ghost.style.transform='translate3d(0,0,0)';
+ setTimeout(()=>{if(D===d)cleanupDrag();if(reasonMsg)msg(reasonMsg)},240);
+}
+function onCardPointerUp(e){
+ if(!D||e.pointerId!==D.pointerId)return;
+ if(D.phase==='pressed'){cleanupDrag();return} /* tap: el click selecciona */
+ if(D.phase!=='dragging')return;
+ lastDragEnd=Date.now();
+ const dest=hitDest(e.clientX,e.clientY),idx=D.idx;
+ if(dest&&D.valid[dest]){cleanupDrag();if(dest==='zone')doZone(idx);else doRule(idx);
+  const et=$('endturn');if(et&&!et.disabled)et.focus&&et.focus({preventScroll:true});return}
+ const reason=dest?noPlayReason(idx,dest)+'. La carta vuelve a tu mano.':null;
+ returnGhost(reason);
+}
+function cancelDrag(){if(D&&D.phase==='dragging')lastDragEnd=Date.now();cleanupDrag()}
+addEventListener('blur',cancelDrag);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelDrag()});
+addEventListener('resize',cancelDrag);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&D)cancelDrag()});
+function playCard(player,idx,toRule){
+ const c=player.hand.splice(idx,1)[0];
+ if(toRule){G.discard.push(c);G.rule=c.e}else player.zone.push(c);
+ return c;
+}
+function checkOut(idx){
+ const lead=leader(G.players,G.rule);
+ if(lead!==idx){G.players[idx].out=true;return true}return false;
+}
+function alive(){return G.players.filter(p=>!p.out)}
+function afterTurn(idx){
+ if(alive().length===1){endRound(alive()[0]);return}
+ let n=idx;do{n=(n+1)%G.players.length}while(G.players[n].out);
+ G.turn=n;G.sel=-1;G.usedZone=false;G.usedRule=false;G.timeLeft=G.cfg.time;G.hint=null;render();
+ if(n!==0)later(()=>aiTurn(n),G.players[0].out?220:450);else{msg('Te toca a ti. Regla: '+ELS[G.rule].rule+'.');render()}
+}
+function endPlayerTurn(){
+ if(D||!G||G.turn!==0||G.over||G.lock)return;
+ const lead=leader(G.players,G.rule);
+ if(lead!==0&&!G.confirm){G.confirm=true;msg('No vas ganando: manda '+G.players[lead].name+' ('+explain(G.players[lead].zone,G.rule)+'). Toca otra vez para terminar.');render();return}
+ G.lock=true;clearInterval(timer);
+ const out=checkOut(0);
+ if(out&&G.hearts>0){G.hearts--;G.players[0].out=false;tone(311,.3,'triangle',.04);
+  msg('Un corazón te mantiene en la ronda. Mandaba '+G.players[lead].name+'.');render();later(()=>afterTurn(0),800);return}
+ if(out){tone(262,.4,'triangle',.04);msg('Quedas fuera: mandaba '+G.players[lead].name+' ('+explain(G.players[lead].zone,G.rule)+').');render();
+  if(alive().length===1){later(()=>endRound(alive()[0]),700);return}
+  later(()=>afterTurn(0),800);return}
+ tone(523,.15,'triangle',.03);msg('Sigues en pie.');render();later(()=>afterTurn(0),450);
+}
+function aiMoves(p){
+ const moves=[{zone:-1,rule:-1}];
+ p.hand.forEach((c,i)=>{moves.push({zone:i,rule:-1});if(c.e<G.cfg.rules&&c.e!==G.rule)moves.push({zone:-1,rule:i});
+  p.hand.forEach((c2,j)=>{if(j!==i&&c2.e<G.cfg.rules&&c2.e!==G.rule)moves.push({zone:i,rule:j})})});
+ return moves;
+}
+function aiTurn(idx){
+ if(!G||G.over||G.players[idx].out){if(G&&!G.over)afterTurn(idx);return}
+ const p=G.players[idx],skill=G.cfg.ai;
+ const scored=aiMoves(p).map(m=>{
+  const hand=p.hand.slice(),zone=p.zone.slice();let rule=G.rule;
+  const idxs=[m.zone,m.rule].filter(x=>x>=0).sort((a,b)=>b-a);
+  idxs.forEach(i=>{const c=hand.splice(i,1)[0];if(i===m.rule)rule=c.e;else zone.push(c)});
+  const trial=G.players.map((q,qi)=>qi===idx?{zone,out:false}:q);
+  const lead=leader(trial,rule),s=score(zone,rule);
+  return{m,lead:lead===idx,s,spend:(m.zone>=0)+(m.rule>=0)};
+ }).sort((a,b)=>(b.lead-a.lead)||(a.spend-b.spend)||cmp(b.s,a.s));
+ let pick=scored[0];
+ if(G.r()<(G.cfg.err!==undefined?G.cfg.err:(5-skill)*0.09)&&scored.length>2)pick=scored[Math.min(scored.length-1,1+Math.floor(G.r()*3))];
+ const acts=[];if(pick.m.zone>=0)acts.push([pick.m.zone,false]);if(pick.m.rule>=0)acts.push([pick.m.rule,true]);
+ const said=[];acts.sort((a,b)=>b[0]-a[0]).forEach(a=>{const c=playCard(p,a[0],a[1]);said.push(a[1]?'cambia la regla a '+ELS[c.e].name+' («'+ELS[c.e].rule+'»)':'pone '+c.n+' de '+ELS[c.e].name+' en su zona');G.fx=a[1]?{rule:true}:{player:idx}});if(acts.length)tone(330,.14,'triangle',.025);
+ const out=checkOut(idx);
+ msg(p.name+' '+(said.length?said.join(' y '):'pasa')+'.'+(out?' No iba ganando: queda fuera.':' Sigue en pie.'));
+ render();later(()=>afterTurn(idx),G.players[0].out?300:650);
+}
+function endRound(winner){
+ G.over=true;G.lock=true;clearInterval(timer);tone(659,.25,'triangle',.04);const wi=G.players.indexOf(winner);G.wins[wi]++;
+ const teach=TEACH[(G.cfg.level||G.round)%TEACH.length];
+ if(G.wins[wi]>=G.cfg.target){endGame(wi===0,teach,wi);return}
+ $('overtitle').textContent=wi===0?'¡Ronda tuya!':'Ronda para '+winner.name;
+ $('overtext').textContent='Último en pie: '+winner.name+'. Marcador: tú '+G.wins[0]+' · rivales '+Math.max(...G.wins.slice(1))+'. '+teach;
+ $('nextbtn').textContent='Siguiente ronda';$('over').classList.add('on');render();
+ $('nextbtn').onclick=()=>{$('over').classList.remove('on');G.round++;startRound()};
+}
+function endGame(won,teach,wi){
+ let extra='';
+ if(won&&!G.free&&!G.daily){
+  const lvl=G.cfg.level,stars=G.hearts>=3?3:(G.hearts===2?2:1);
+  if(!save.stars[lvl]||save.stars[lvl]<stars){save.points+=(stars-(save.stars[lvl]||0))*50;save.stars[lvl]=stars}
+  if(lvl>=save.unlocked&&save.unlocked<200){save.unlocked=lvl+1;extra=' Nivel '+(lvl+1)+' desbloqueado.'}if(lvl%10===0)extra+=' Buen momento para renovar tu copia de seguridad.';persist();
+ }
+ if(G.daily){const t=new Date(),today=t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate();if(save.daily[today]!=='ganado')save.daily[today]=won?'ganado':'jugado';persist()}
+ $('overtitle').textContent=won?'¡Sigues en pie!':'Esta vez no';
+ $('overtext').textContent=(won?'Has ganado la serie. ':'La serie se la lleva '+G.players[wi].name+'. ')+teach+extra+(won&&G.cfg.level===200?' ¡Camino completado, artesano! Los 200 niveles son tuyos.':'');if(won){tone(523,.2);setTimeout(()=>tone(659,.2),110);setTimeout(()=>tone(784,.3),220)}
+ $('nextbtn').textContent=won&&!G.free&&!G.daily&&G.cfg.level<200?'Siguiente nivel':'Otra partida';
+ $('over').classList.add('on');render();
+ $('nextbtn').onclick=()=>{$('over').classList.remove('on');
+  if(won&&!G.free&&!G.daily&&G.cfg.level<200)newGame(levelCfg(G.cfg.level+1),Date.now()%2147483647,'Camino · '+CIRCLES[levelCfg(G.cfg.level+1).circle-1]);
+  else newGame(G.cfg,Date.now()%2147483647,G.label)};
+}
+function startTimer(){clearInterval(timer);if(save.mode!=='intenso')return;
+ timer=setInterval(()=>{if(!G||G.over||G.turn!==0||G.lock)return;G.timeLeft--;if(G.timeLeft<=0){cancelDrag();G.confirm=true;msg('Se acabó el tiempo: se comprueba tu turno.');endPlayerTurn()}else $('minest').textContent=G.wins[0]+(G.wins[0]===1?' ronda':' rondas')+' · ⏱ '+G.timeLeft+'s'},1000)}
+function panel(title,html,action){$('paneltitle').textContent=title;$('panelbody').innerHTML=html;const pa=$('panelaction');pa.innerHTML=action||'';pa.classList.toggle('on',!!action);$('panel').classList.add('on')}
+$('panelclose').onclick=()=>$('panel').classList.remove('on');
+$('overhome').onclick=()=>{$('over').classList.remove('on');goHome()};
+$('menu').onclick=()=>{persist();goHome()};
+$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+$('play').onclick=()=>{const c=levelCfg(save.unlocked);newGame(c,Date.now()%2147483647,'Camino · '+CIRCLES[c.circle-1])};
+$('calma').onclick=()=>{save.mode='calma';persist();homeInfo()};
+$('intenso').onclick=()=>{save.mode='intenso';persist();homeInfo()};
+$('daily').onclick=()=>{const t=new Date(),seed=t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate();
+ const c=levelCfg(30);c.daily=true;newGame(c,seed,'Reto del día')};
+$('tozone').onclick=()=>{if(!D)doZone(G.sel)};
+$('torule').onclick=()=>{if(!D)doRule(G.sel)};
+$('endturn').onclick=endPlayerTurn;
+$('hintbtn').onclick=()=>{if(D||!G||G.turn!==0||G.lock)return;const me=G.players[0],lead=leader(G.players,G.rule);
+ if(lead===0){msg('Pista: ya mandas tú ('+explain(me.zone,G.rule)+'). Termina turno y guarda cartas.');return}
+ let best=null;const tryMove=(zi,ri)=>{const zone=me.zone.slice();let rule=G.rule;if(zi>=0)zone.push(me.hand[zi]);if(ri>=0)rule=me.hand[ri].e;
+  const trial=G.players.map((q,qi)=>qi===0?{zone,out:false}:q);if(leader(trial,rule)===0){const spend=(zi>=0)+(ri>=0);if(!best||spend<best.spend)best={zi,ri,spend}}};
+ me.hand.forEach((c,i)=>{if(!G.usedZone)tryMove(i,-1);if(!G.usedRule&&c.e!==G.rule)tryMove(-1,i);
+  me.hand.forEach((c2,j)=>{if(j!==i&&!G.usedZone&&!G.usedRule&&c2.e!==G.rule)tryMove(i,j)})});
+ if(!best){G.hint={cards:[],dests:['hearts']};msg('Ninguna jugada te pone al mando ahora. Guarda cartas: un corazón te mantendrá en la ronda.');render();return}
+ G.sel=best.zi>=0?best.zi:best.ri;const parts=[];
+ if(best.zi>=0)parts.push('juega '+me.hand[best.zi].n+' de '+ELS[me.hand[best.zi].e].name+' a tu zona');
+ if(best.ri>=0)parts.push('cambia la regla con '+ELS[me.hand[best.ri].e].name);
+ G.hint={cards:[best.zi,best.ri].filter(x=>x>=0),dests:[best.zi>=0?'zone':null,best.ri>=0?'rule':null].filter(Boolean)};
+ msg(parts.join(' y ')+' y mandarás tú.');render()};
+function musicToggle(){save.music=!save.music;persist();homeInfo();if(save.music)tone(523,.18,'triangle',.04)}
+$('soundbtn').onclick=musicToggle;$('music2').onclick=musicToggle;
+$('mapbtn').onclick=()=>{let h='';CIRCLES.forEach((name,ci)=>{h+='<h3>'+(ci+1)+' · '+name+'</h3><div class="mapgrid">';
+ for(let n=ci*20+1;n<=ci*20+20;n++)h+='<button data-lvl="'+n+'" '+(n>save.unlocked?'disabled':'')+'>'+n+(save.stars[n]?' ★'+save.stars[n]:'')+'</button>';
+ h+='</div>'});panel('Camino · 200 niveles',h);
+ document.querySelectorAll('[data-lvl]').forEach(b=>b.onclick=()=>{$('panel').classList.remove('on');const c=levelCfg(+b.dataset.lvl);newGame(c,Date.now()%2147483647,'Camino · '+CIRCLES[c.circle-1])})};
+$('howbtn').onclick=()=>panel('Cómo se juega',
+ '<p><b>Para burros:</b> en tu zona hay cartas. La regla de ahora dice quién va ganando. Si terminas tu turno y no vas ganando tú, quedas fuera. Gana la ronda el último en pie.</p>'+
+ '<p><b>Ejemplo:</b> regla «Gana la carta más alta» y un rival tiene un 6. Tú tienes un 5 en zona y un 7 en mano: juega el 7 a tu zona y ya mandas tú. O juega una carta de Sombra para cambiar la regla a «Gana la carta más baja».</p>'+
+ '<p>En tu turno puedes hacer <b>una, las dos o ninguna</b>: una carta a tu zona y una carta para cambiar la regla. También puedes <b>arrastrar</b> la carta con el dedo o el ratón hasta tu zona o hasta el tarjetón de la regla. Luego toca <b>Terminar turno</b>.</p>'+
+ ELS.map(e=>'<p>'+e.icon+' <b>'+e.name+':</b> '+e.rule+'. '+e.desc+'</p>').join('')+
+ '<p>En empate mandas tú. Si terminas sin mandar, un corazón te mantiene en la ronda; sin corazones, quedas fuera. Los corazones son para toda la serie: terminar con los 3 da ★★★, con 2 da ★★ y con menos, ★. No se roba: cuida tu mano.</p><p>En Calma no hay reloj. En Intenso, si se acaba tu tiempo, tu turno se comprueba tal cual.</p>');
+$('galbtn').onclick=()=>{const won=Object.keys(save.stars).length;
+ panel('Galería','<p>'+won+' de 200 niveles con estrella.</p><div class="galgrid">'+CIRCLES.map((n,i)=>{
+  let s=0;for(let l=i*20+1;l<=i*20+20;l++)s+=save.stars[l]||0;
+  return '<div class="gal">'+(i+1)+'<br>'+n+'<br>★ '+s+'/60</div>'}).join('')+'</div><p>'+TEACH.join(' ')+'</p>')};
+$('backupbtn').onclick=()=>{panel('Copia de seguridad','<p>Tu progreso se guarda en este móvil. Guarda este código fuera para no perderlo; conviene renovarlo cada 10 niveles.</p><textarea id="bkout" readonly aria-label="Tu código de copia">'+backupCode()+'</textarea><p><button id="bkcopy">Copiar código</button></p><h3>Restaurar</h3><p>Pega aquí tu código guardado y pulsa Restaurar copia. Se sustituirá tu progreso actual.</p><textarea id="bkin" placeholder="Pega aquí tu código" aria-label="Código a restaurar"></textarea><p id="bkmsg" aria-live="polite"></p><p><button id="restore">Restaurar copia</button></p>');
+ $('bkcopy').onclick=async()=>{const ta=$('bkout');ta.focus();ta.select();let ok=false;
+  try{await navigator.clipboard.writeText(ta.value);ok=true}catch(e){try{ok=document.execCommand('copy')}catch(_){}}
+  $('bkmsg').textContent=ok?'Código copiado. Guárdalo fuera del juego.':'Toca el código, selecciónalo todo y cópialo.'};
+ $('restore').onclick=()=>{try{const v=decodeBackup($('bkin').value);
+   if(!confirm('¿Restaurar esta copia? Se sustituirá tu progreso actual por el nivel '+v.unlocked+'.'))return;
+   save=v;const ok=persist();homeInfo();
+   panel('Copia restaurada','<p>Tu Camino ha vuelto a su sitio: nivel '+save.unlocked+' de 200 · '+save.points+' puntos.</p>'+(ok?'':'<p>Este navegador no deja guardar en el móvil; el progreso vale para esta visita.</p>'));
+  }catch(e){$('bkmsg').textContent='Ese código no se entiende. Revisa que esté completo, sin mezclarlo con otro.'}}};
+function seg(name,vals,cur){return '<div class="seg" data-seg="'+name+'">'+vals.map(v=>'<button data-v="'+v+'" class="'+(String(v)===String(cur)?'sel':'')+'">'+v+'</button>').join('')+'</div>'}
+$('free').onclick=()=>{const f=save.free;
+ panel('Partida libre','<p>A tu manera, fuera del Camino: no desbloquea niveles ni suma puntos. El tiempo solo corre en Intenso (ahora: '+(save.mode==='intenso'?'Intenso':'Calma')+'). Con muchos rivales y pocas reglas el mazo se repite para que alcance.</p>'+
+ '<h3>Rivales</h3>'+seg('rivals',[1,2,3,4,5],f.rivals)+
+ '<h3>Cartas en mano</h3>'+seg('hand',[4,5,6,7,8],f.hand)+
+ '<h3>Rondas para ganar</h3>'+seg('target',[1,2,3,5],f.target)+
+ '<h3>Inteligencia rival</h3>'+seg('ai',[1,2,3,4,5],f.ai)+
+ '<h3>Reglas disponibles</h3>'+seg('rules',[3,4,5,6,7],f.rules)+
+ '<h3>Corazones</h3>'+seg('hearts',[1,2,3,5],f.hearts)+
+ '<h3>Tiempo en Intenso (segundos)</h3>'+seg('time',[25,35,45,60,90],f.time)+
+ '','<button id="freeplay">Jugar partida libre</button>');
+ document.querySelectorAll('[data-seg]').forEach(s=>s.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  save.free[s.dataset.seg]=+b.dataset.v;persist();s.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b))}));
+ $('freeplay').onclick=()=>{$('panel').classList.remove('on');const c=Object.assign({},save.free,{free:true,level:0});newGame(c,Date.now()%2147483647,'Partida libre')}};
+homeInfo();
+</script></body></html>
