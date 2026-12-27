@@ -829,6 +829,49 @@ textarea{min-height:82px;padding:9px;font-size:12.5px;border-radius:11px}
  #game.tutorial #hand{min-height:98px}
  #game.tutorial #hand .card{height:94px}
 }
+
+/* partida-libre-config: panel con scroll interno suave, cabecera y pie fijos,
+   botones pequenos y seleccionado con borde fino dorado. Solo #free y la
+   mano/mesa cuando la libre cambia su tamano; Camino y animaciones intactos. */
+#free{padding:0;overflow:hidden;align-items:stretch;text-align:left}
+.freeHead{flex:none;padding:42px 20px 8px;text-align:center}
+.freeHead h2{margin:0 0 4px;font-size:24px}
+.freeHead p{margin:0;font-size:12px;line-height:1.4;color:#e8cf9f}
+.freeScroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;overscroll-behavior:contain;padding:2px 20px 16px;scrollbar-width:thin;scrollbar-color:#c9a24b #241207}
+.freeScroll::-webkit-scrollbar{width:5px}
+.freeScroll::-webkit-scrollbar-thumb{background:#c9a24b88;border-radius:99px}
+.freeScroll::-webkit-scrollbar-track{background:#241207}
+.freeSec{margin:15px 0 2px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#ffd76a;display:flex;align-items:center;gap:9px}
+.freeSec:before,.freeSec:after{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,#c9a24b66)}
+.freeSec:after{background:linear-gradient(90deg,#c9a24b66,transparent)}
+#free .pick{margin:9px 0 0}
+#free .row{gap:5px}
+#free .chip{min-height:36px;padding:6px 10px;font-size:12.5px;border:1px solid #c9a24b55}
+#free .chip.on{background:#8a2f2b;border:1px solid #ffd76a;color:#fff;box-shadow:0 0 0 1px #ffd76a33}
+.freeDesc{font-size:11.5px;color:#e8cf9f;line-height:1.4;margin:5px 0 0;text-align:left}
+.freeFoot{flex:none;padding:9px 20px max(12px,env(safe-area-inset-bottom));background:linear-gradient(#2a160bf2,#1d1009);border-top:1px solid #c9a24b66;box-shadow:0 -10px 24px #0009}
+#freeConfigSummary{font-size:11px;line-height:1.4;color:#e8cf9f;text-align:center;margin:0 0 7px}
+.freeFoot .big{margin:0 0 7px;padding:12px 18px;font-size:16px}
+.freeFootRow{display:flex;gap:7px}
+.freeFootRow .chip{flex:1;min-height:38px;padding:6px 8px;font-size:12.5px}
+@media(max-height:760px){.freeHead{padding-top:32px}.freeHead h2{font-size:21px}.freeScroll{padding-left:16px;padding-right:16px}.freeFoot{padding-left:16px;padding-right:16px}}
+/* mano libre de 4 o 5 cartas: separadas y enteras, sin solape */
+#hand.n4{gap:min(7px,1.8cqw)}
+#hand.n4 .card{width:min(92px,21.8cqw)!important;max-width:min(92px,21.8cqw)!important;height:min(128px,31cqw)}
+#hand.n4 .card .artWrap{width:min(68px,17cqw);height:min(52px,13cqw)}
+#hand.n4 .card .nm{font-size:11.5px}
+#hand.n5{gap:min(5px,1.4cqw)}
+#hand.n5 .card{width:min(74px,17.2cqw)!important;max-width:min(74px,17.2cqw)!important;height:min(122px,30cqw);padding:6px 4px}
+#hand.n5 .card .artWrap{width:min(54px,14cqw);height:min(44px,11.5cqw)}
+#hand.n5 .card .nm{font-size:10px;line-height:1.1}
+#hand.n5 .card .tp:last-child{display:none}
+#hand.n5 .card .tp{font-size:8px}
+#hand.n5 .card .act{font-size:8.5px;padding:2px 4px}
+@media(max-height:760px){#hand.n4,#hand.n5{min-height:112px}#hand.n4 .card{height:104px}#hand.n5 .card{height:110px}#hand.n4 .card .artWrap{height:38px}#hand.n5 .card .artWrap{height:34px}}
+/* manos rivales visibles en libre */
+.seat .openCards{display:flex;gap:3px;flex-wrap:wrap;margin-top:5px;min-height:22px}
+.openCard{width:16px;height:20px;border-radius:4px;border:1px solid #c9a24b;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;flex:none}
+#actions.manyBtns button{font-size:12px;padding:8px 2px}
 </style></head><body>
 <div id="frame">
 <button class="topbtn hidden" id="menuBtn">Menú</button>
@@ -862,14 +905,39 @@ textarea{min-height:82px;padding:9px;font-size:12.5px;border-radius:11px}
 </section>
 
 <section class="overlay hidden" id="free" role="dialog" aria-modal="true" aria-labelledby="freeTitle">
-<h2 id="freeTitle">Partida libre</h2>
-<p class="small" style="text-align:center">Personaliza tu mesa. <b>No toca tu Camino</b>: ni desbloquea niveles ni cambia tu punto guardado.</p>
+<div class="freeHead"><h2 id="freeTitle">Partida libre</h2>
+<p>Personaliza tu mesa a tu gusto. <b>No toca tu Camino</b>: ni desbloquea niveles ni cambia tu punto guardado. Tu configuración se guarda en este móvil.</p></div>
+<div class="freeScroll" id="freeScroll">
+<div class="freeSec">La mesa</div>
 <div class="pick"><label>Mesa · tú + IA</label><div class="row" id="pickFreePlayers"></div></div>
-<div class="pick"><label>Dificultad</label><div class="row" id="pickFreeDifficulty"></div><p class="small" id="freeDiffDesc" style="margin:4px 0 0"></p></div>
-<div class="pick"><label>Expansión</label><div class="row" id="pickFreeExpansion"></div><p class="small" id="freeExpDesc" style="margin:4px 0 0"></p></div>
+<div class="pick"><label>Dificultad de la IA</label><div class="row" id="pickFreeDifficulty"></div><p class="freeDesc" id="freeDiffDesc"></p></div>
+<div class="pick"><label>Estilo de los rivales</label><div class="row" id="pickFreeStyle"></div></div>
+<div class="pick"><label>Quién empieza</label><div class="row" id="pickFreeStart"></div></div>
+<div class="freeSec">La partida</div>
+<div class="pick"><label>Cuerpos sanos para ganar</label><div class="row" id="pickFreeGoal"></div></div>
+<div class="pick"><label>Cartas en mano</label><div class="row" id="pickFreeHand"></div></div>
+<div class="pick"><label>Jugadas por turno</label><div class="row" id="pickFreePlays"></div></div>
+<div class="pick"><label>Cuerpos sanos al empezar · para todos</label><div class="row" id="pickFreeInitHealthy"></div></div>
+<div class="pick"><label>Cuerpos cargados al empezar · para todos</label><div class="row" id="pickFreeInitLoaded"></div></div>
+<div class="pick"><label>Rondas límite</label><div class="row" id="pickFreeRounds"></div><p class="freeDesc">Si nadie completa sus cuerpos, al llegar al límite gana quien tenga más puntos: cuerpo sano 3, cargado 1, protegido +1 e intocable +2.</p></div>
+<div class="pick"><label>Tiempo por turno · solo el tuyo</label><div class="row" id="pickFreeTurnTime"></div><p class="freeDesc">Si se acaba tu tiempo, descartas la carta elegida o, si no hay ninguna elegida, la primera de tu mano.</p></div>
+<div class="pick"><label>Serie</label><div class="row" id="pickFreeSeries"></div></div>
+<div class="freeSec">El mazo</div>
+<div class="pick"><label>Expansión · sombras evolucionadas</label><div class="row" id="pickFreeExpansion"></div><p class="freeDesc" id="freeExpDesc"></p></div>
+<div class="pick"><label>Sombras en el mazo</label><div class="row" id="pickFreeShadows"></div></div>
+<div class="pick"><label>Ayudas en el mazo · hierbas, arcángeles y tratamientos</label><div class="row" id="pickFreeAids"></div></div>
+<div class="pick"><label>Comodines · cuerpo de luz, sombra mayor e hierba de la abuela</label><div class="row" id="pickFreeSpecials"></div></div>
+<div class="freeSec">Ayudas y sentidos</div>
+<div class="pick"><label>Ayudas y enseñanza</label><div class="row" id="pickFreeHelp"></div><p class="freeDesc">Con pistas se marca qué cartas entran, cada carta dice qué hace y tienes botón «Pista». Con enseñanza, además, te recuerdo el objetivo al empezar.</p></div>
+<div class="pick"><label>Manos de los rivales</label><div class="row" id="pickFreeShowHands"></div></div>
+<div class="pick"><label>Cambiar tu mano inicial una vez</label><div class="row" id="pickFreeMulligan"></div></div>
 <div class="pick"><label>Sonido</label><div class="row" id="pickFreeSound"></div></div>
+<div class="pick"><label>Movimiento</label><div class="row" id="pickFreeMotion"></div></div>
+<div class="pick"><label>Vibración al jugar</label><div class="row" id="pickFreeVibrate"></div></div>
+</div>
+<div class="freeFoot"><p id="freeConfigSummary"></p>
 <button class="big" id="freePlayBtn">Jugar partida libre</button>
-<button class="chip" data-close="free">Volver al inicio</button>
+<div class="freeFootRow"><button class="chip" data-close="free">Volver al inicio</button><button class="chip" id="freeResetBtn">Valores de siempre</button></div></div>
 </section>
 
 <section class="overlay hidden" id="levels" role="dialog" aria-modal="true" aria-labelledby="levelsTitle">
@@ -892,6 +960,8 @@ textarea{min-height:82px;padding:9px;font-size:12.5px;border-radius:11px}
 <div id="actions">
 <button id="discardBtn">Descartar</button>
 <button id="playSelfBtn">Jugar aquí</button>
+<button id="hintBtn" class="hidden">Pista</button>
+<button id="mulliganBtn" class="hidden">Nueva mano</button>
 </div>
 </section>
 
@@ -907,7 +977,7 @@ textarea{min-height:82px;padding:9px;font-size:12.5px;border-radius:11px}
 <p><b>Mesa:</b> como una mesa de póker, de 2 a 6 en total: <b>solo tú</b> abajo en tu móvil, con tu mano separada, y el resto IA a saco sentada alrededor, con <b>nombres de persona en castellano que cambian en cada partida y en cada nivel</b> y su estilo debajo del nombre —amable, cargante, ladrona o ladrón, constante y jefa o jefe—. En el <b>centro del tapete</b> ves el mazo y las cartas tiradas; cada rival muestra su cara, sus cuerpos sanos y sus cartas boca abajo. <b>Toca un rival</b> para ampliar sus cuerpos.</p>
 <p><b>Dificultad:</b> en <b>Calma</b> la IA va despistada, apenas te ataca y casi no salen sombras evolucionadas. En <b>Camino</b> juega equilibrada. En <b>Mesa intensa</b> la IA es lista: bloquea a quien va a ganar, destruye cuerpos cargados, roba lo que le falta, guarda los arcángeles para las evolucionadas.</p>
 <p><b>Camino:</b> 200 niveles reales y separados, con punto guardado cada 10 y código para recuperar tu progreso. Cada nivel trae su mesa, su dificultad y su expansión: empiezas tú contra 1 IA en Calma y sin evolucionadas, y la mesa crece hasta tú + 5 IA en Mesa intensa con sombras evolucionadas.</p>
-<p><b>Partida libre:</b> personalizas mesa —tú + 1 a 5 IA—, dificultad, expansión —con o sin sombras evolucionadas— y sonido. Ganar o perder en libre <b>no toca tu Camino</b>.</p>
+<p><b>Partida libre:</b> personalizas la mesa —tú + 1 a 5 IA—, dificultad y estilo de los rivales, quién empieza, cuerpos sanos para ganar, cartas en mano, jugadas por turno, cuerpos iniciales sanos o cargados, rondas límite con puntos, tiempo por turno, serie, el mazo —expansión, sombras, ayudas y comodines—, ayudas y enseñanza, manos rivales visibles, cambiar tu mano inicial, sonido, movimiento y vibración. Ganar o perder en libre <b>no toca tu Camino</b>.</p>
 <button class="big closeBtn" data-close="how">Volver</button>
 </section>
 
@@ -998,13 +1068,29 @@ const DIFFS={
  calma:{name:'Calma',desc:'IA despistada y amable: apenas te ataca y casi no salen sombras evolucionadas.',smart:.42,human:-50,leader:0},
  camino:{name:'Camino',desc:'IA equilibrada: ataca, se cura y roba como en una mesa de verdad.',smart:.8,human:10,leader:6},
  intensa:{name:'Mesa intensa',desc:'IA lista a saco: bloquea a quien va a ganar, destruye, roba lo que le falta y salen más evolucionadas.',smart:1,human:24,leader:14}};
-let save={unlocked:1,selected:1,players:3,difficulty:'camino',freePlayers:3,freeDifficulty:'camino',freeExpansion:false,sound:false,motion:'suave',tutorialDone:false,tutorialOffered:false,grim:{},wins:0,games:0,caminoWins:0,caminoGames:0,freeWins:0,freeGames:0};
+let save={unlocked:1,selected:1,players:3,difficulty:'camino',freePlayers:3,freeDifficulty:'camino',freeExpansion:false,freeStyle:'mezclada',freeStart:'tu',freeGoal:4,freeHand:3,freePlays:1,freeInitHealthy:0,freeInitLoaded:0,freeRounds:0,freeTurnSeconds:0,freeSeries:1,freeExpansionMode:'sin',freeShadows:'normal',freeAids:'normal',freeSpecials:'clasicos',freeHelp:'pistas',freeShowHands:false,freeMulligan:false,freeVibrate:false,sound:false,motion:'suave',tutorialDone:false,tutorialOffered:false,grim:{},wins:0,games:0,caminoWins:0,caminoGames:0,freeWins:0,freeGames:0};
 try{Object.assign(save,JSON.parse(localStorage.getItem('latidos_cuerpo_v1')||'{}'))}catch(e){}
 function normalizeSave(){
  if(!DIFFS[save.difficulty])save.difficulty='camino';
  if(!DIFFS[save.freeDifficulty])save.freeDifficulty=save.difficulty;
  save.freePlayers=Math.max(2,Math.min(6,save.freePlayers||save.players||3));
- save.freeExpansion=!!save.freeExpansion;
+ if(!['sin','pocas','normal','muchas'].includes(save.freeExpansionMode))save.freeExpansionMode=save.freeExpansion?'normal':'sin';
+ save.freeExpansion=save.freeExpansionMode!=='sin';
+ if(!['mezclada','amable','mala','ladrona','constante','jefe'].includes(save.freeStyle))save.freeStyle='mezclada';
+ if(!['tu','azar','rival'].includes(save.freeStart))save.freeStart='tu';
+ save.freeGoal=[3,4].includes(save.freeGoal)?save.freeGoal:4;
+ save.freeHand=Math.max(2,Math.min(5,save.freeHand||3));
+ save.freePlays=[1,2].includes(save.freePlays)?save.freePlays:1;
+ save.freeInitHealthy=Math.max(0,Math.min(2,save.freeInitHealthy||0));
+ save.freeInitLoaded=[0,1].includes(save.freeInitLoaded)?save.freeInitLoaded:0;
+ save.freeRounds=[0,10,20,30].includes(save.freeRounds)?save.freeRounds:0;
+ save.freeTurnSeconds=[0,30,60,90].includes(save.freeTurnSeconds)?save.freeTurnSeconds:0;
+ save.freeSeries=[1,3,5].includes(save.freeSeries)?save.freeSeries:1;
+ if(!['pocas','normal','muchas'].includes(save.freeShadows))save.freeShadows='normal';
+ if(!['pocas','normal','muchas'].includes(save.freeAids))save.freeAids='normal';
+ if(!['sin','clasicos','mas'].includes(save.freeSpecials))save.freeSpecials='clasicos';
+ if(!['sin','pistas','ensenanza'].includes(save.freeHelp))save.freeHelp='pistas';
+ save.freeShowHands=!!save.freeShowHands;save.freeMulligan=!!save.freeMulligan;save.freeVibrate=!!save.freeVibrate;
  save.unlocked=Math.max(1,Math.min(200,save.unlocked||1));
  save.selected=Math.max(1,Math.min(save.unlocked,save.selected||1));
  delete save.humans;if(save.tutorialDone)save.tutorialOffered=true;
@@ -1022,11 +1108,15 @@ function caminoConfig(level){
 }
 function freeConfig(){
  const difficulty=save.freeDifficulty;
- const evolved=save.freeExpansion?(difficulty==='calma'?2:difficulty==='intensa'?6:4):0;
- return {mode:'libre',level:0,players:save.freePlayers,difficulty,evolved,expansion:save.freeExpansion};
+ const evolved=save.freeExpansionMode==='pocas'?2:save.freeExpansionMode==='muchas'?10:save.freeExpansionMode==='normal'?(difficulty==='calma'?2:difficulty==='intensa'?6:4):0;
+ return {mode:'libre',level:0,players:save.freePlayers,difficulty,evolved,expansion:evolved>0,style:save.freeStyle,start:save.freeStart,goal:save.freeGoal,handSize:save.freeHand,playsPerTurn:save.freePlays,initHealthy:save.freeInitHealthy,initLoaded:save.freeInitLoaded,roundLimit:save.freeRounds,turnSeconds:save.freeTurnSeconds,seriesTarget:save.freeSeries,shadows:save.freeShadows,aids:save.freeAids,specials:save.freeSpecials,help:save.freeHelp,showHands:save.freeShowHands,mulligan:save.freeMulligan};
+}
+function freeSummaryText(){
+ const c=freeConfig();
+ return 'Tú + '+(c.players-1)+' IA · '+DIFFS[c.difficulty].name+' · '+c.goal+' sanos para ganar · mano de '+c.handSize+(c.playsPerTurn>1?' · 2 jugadas por turno':'')+(c.roundLimit?' · '+c.roundLimit+' rondas':'')+(c.turnSeconds?' · '+c.turnSeconds+' s por turno':'')+(c.seriesTarget>1?' · serie al mejor de '+c.seriesTarget:'')+' · '+(c.expansion?c.evolved+' evolucionadas':'sin expansión');
 }
 function configText(cfg){
- return 'Tú + '+(cfg.players-1)+' IA · '+DIFFS[cfg.difficulty].name+' · '+(cfg.expansion?('con expansión ('+cfg.evolved+' evolucionadas)'):'sin expansión');
+ return 'Tú + '+(cfg.players-1)+' IA · '+DIFFS[cfg.difficulty].name+' · '+(cfg.expansion?('con expansión ('+cfg.evolved+' evolucionadas)'):'sin expansión')+(cfg.mode==='libre'?' · mano de '+cfg.handSize+' · '+cfg.goal+' sanos':'');
 }
 function persist(){try{localStorage.setItem('latidos_cuerpo_v1',JSON.stringify(save))}catch(e){}}
 function checkpointOf(n){return Math.floor((Math.min(200,Math.max(1,n))-1)/10)*10+1}
@@ -1045,9 +1135,28 @@ function renderFree(){
  chips($('pickFreePlayers'),[2,3,4,5,6],()=>save.freePlayers,v=>save.freePlayers=v,v=>'Tú + '+(v-1)+' IA');
  chips($('pickFreeDifficulty'),['calma','camino','intensa'],()=>save.freeDifficulty,v=>save.freeDifficulty=v,v=>DIFFS[v].name);
  $('freeDiffDesc').textContent=diff().desc;
- chips($('pickFreeExpansion'),[false,true],()=>save.freeExpansion,v=>save.freeExpansion=v,v=>v?'Con expansión':'Sin expansión');
- $('freeExpDesc').textContent=save.freeExpansion?'Entran las sombras evolucionadas —egregor, larva astral y pensamiento forma—: solo las limpia un arcángel.':'Sin sombras evolucionadas: la mesa clásica, más tranquila.';
+ chips($('pickFreeStyle'),['mezclada','amable','mala','ladrona','constante','jefe'],()=>save.freeStyle,v=>save.freeStyle=v,v=>({mezclada:'Mezclada',amable:'Amables',mala:'Cargantes',ladrona:'Que roban',constante:'Constantes',jefe:'Jefes de mesa'})[v]);
+ chips($('pickFreeStart'),['tu','azar','rival'],()=>save.freeStart,v=>save.freeStart=v,v=>({tu:'Tú',azar:'Al azar',rival:'Un rival'})[v]);
+ chips($('pickFreeGoal'),[3,4],()=>save.freeGoal,v=>save.freeGoal=v,v=>v+' cuerpos sanos');
+ chips($('pickFreeHand'),[2,3,4,5],()=>save.freeHand,v=>save.freeHand=v,v=>v+' cartas');
+ chips($('pickFreePlays'),[1,2],()=>save.freePlays,v=>save.freePlays=v,v=>v===1?'1 jugada':'2 jugadas');
+ chips($('pickFreeInitHealthy'),[0,1,2],()=>save.freeInitHealthy,v=>save.freeInitHealthy=v,v=>v===0?'Ninguno':v===1?'1 sano':'2 sanos');
+ chips($('pickFreeInitLoaded'),[0,1],()=>save.freeInitLoaded,v=>save.freeInitLoaded=v,v=>v===0?'Ninguno':'1 cargado');
+ chips($('pickFreeRounds'),[0,10,20,30],()=>save.freeRounds,v=>save.freeRounds=v,v=>v===0?'Sin límite':v+' rondas');
+ chips($('pickFreeTurnTime'),[0,30,60,90],()=>save.freeTurnSeconds,v=>save.freeTurnSeconds=v,v=>v===0?'Sin tiempo':v+' segundos');
+ chips($('pickFreeSeries'),[1,3,5],()=>save.freeSeries,v=>save.freeSeries=v,v=>v===1?'Partida suelta':'Al mejor de '+v);
+ chips($('pickFreeExpansion'),['sin','pocas','normal','muchas'],()=>save.freeExpansionMode,v=>{save.freeExpansionMode=v;save.freeExpansion=v!=='sin'},v=>({sin:'Sin expansión',pocas:'Pocas · 2',normal:'Normal',muchas:'Muchas · 10'})[v]);
+ $('freeExpDesc').textContent=save.freeExpansionMode==='sin'?'Sin sombras evolucionadas: la mesa clásica, más tranquila.':'Entran '+freeConfig().evolved+' sombras evolucionadas —egregor, larva astral y pensamiento forma—: solo las limpia un arcángel.';
+ chips($('pickFreeShadows'),['pocas','normal','muchas'],()=>save.freeShadows,v=>save.freeShadows=v,v=>({pocas:'Pocas',normal:'Las de siempre',muchas:'Muchas'})[v]);
+ chips($('pickFreeAids'),['pocas','normal','muchas'],()=>save.freeAids,v=>save.freeAids=v,v=>({pocas:'Pocas',normal:'Las de siempre',muchas:'Muchas'})[v]);
+ chips($('pickFreeSpecials'),['sin','clasicos','mas'],()=>save.freeSpecials,v=>save.freeSpecials=v,v=>({sin:'Sin comodines',clasicos:'Los clásicos',mas:'Más comodines'})[v]);
+ chips($('pickFreeHelp'),['sin','pistas','ensenanza'],()=>save.freeHelp,v=>save.freeHelp=v,v=>({sin:'Sin ayudas',pistas:'Con pistas',ensenanza:'Pistas y enseñanza'})[v]);
+ chips($('pickFreeShowHands'),[false,true],()=>save.freeShowHands,v=>save.freeShowHands=v,v=>v?'Visibles':'Ocultas');
+ chips($('pickFreeMulligan'),[false,true],()=>save.freeMulligan,v=>save.freeMulligan=v,v=>v?'Sí, una vez':'No');
  soundChips($('pickFreeSound'));
+ chips($('pickFreeMotion'),['suave','reducido'],()=>save.motion,v=>{save.motion=v;applyMotion()},v=>v==='suave'?'Suave':'Reducido');
+ chips($('pickFreeVibrate'),[false,true],()=>save.freeVibrate,v=>save.freeVibrate=v,v=>v?'Con vibración':'Sin vibración');
+ $('freeConfigSummary').textContent=freeSummaryText();
 }
 function renderCover(){
  const lv=[...new Set([checkpointOf(save.unlocked),save.unlocked,save.selected])].sort((a,b)=>a-b);
@@ -1067,13 +1176,20 @@ applyArtVars();renderCover();
 let uid=0;
 function buildDeck(cfg){
  const d=[];const push=(type,suit,name,icon,extra={})=>d.push({uid:uid++,type,suit,name,icon,...extra});
+ const shadowN=cfg&&cfg.shadows==='pocas'?3:cfg&&cfg.shadows==='muchas'?5:4;
+ const herbN=cfg&&cfg.aids==='pocas'?2:cfg&&cfg.aids==='muchas'?4:3;
+ const angelN=cfg&&cfg.aids==='pocas'?1:cfg&&cfg.aids==='muchas'?3:2;
+ const luzN=cfg&&cfg.specials==='sin'?0:cfg&&cfg.specials==='mas'?2:1;
+ const mayorN=cfg&&cfg.specials==='sin'?0:cfg&&cfg.specials==='mas'?2:1;
+ const abuelaN=cfg&&cfg.specials==='sin'?0:cfg&&cfg.specials==='mas'?3:2;
  SUITS.forEach((s,i)=>{for(let k=0;k<5;k++)push('body',i,'Cuerpo '+s.name.toLowerCase(),s.icon);
-  for(let k=0;k<4;k++)push('shadow',i,s.shadow,'🌑');
-  for(let k=0;k<3;k++)push('herb',i,s.herb,'🌿')});
- push('body',4,'Cuerpo de luz','🌟');push('shadow',4,'Sombra mayor','🌑');
- for(let k=0;k<2;k++)push('herb',4,'Hierba de la abuela','🌸');
- for(let k=0;k<2;k++)push('angel',4,'Arcángel','🪽');
- TREATS.forEach(t=>{const n=(t.id==='limpieza'||t.id==='aslan')?1:2;for(let k=0;k<n;k++)push('treat',4,t.name,t.icon,{treat:t.id})});
+  for(let k=0;k<shadowN;k++)push('shadow',i,s.shadow,'🌑');
+  for(let k=0;k<herbN;k++)push('herb',i,s.herb,'🌿')});
+ for(let k=0;k<luzN;k++)push('body',4,'Cuerpo de luz','🌟');
+ for(let k=0;k<mayorN;k++)push('shadow',4,'Sombra mayor','🌑');
+ for(let k=0;k<abuelaN;k++)push('herb',4,'Hierba de la abuela','🌸');
+ for(let k=0;k<angelN;k++)push('angel',4,'Arcángel','🪽');
+ TREATS.forEach(t=>{const base=(t.id==='limpieza'||t.id==='aslan');const n=cfg&&cfg.aids==='pocas'?1:cfg&&cfg.aids==='muchas'?(base?2:3):(base?1:2);for(let k=0;k<n;k++)push('treat',4,t.name,t.icon,{treat:t.id})});
  const evo=cfg&&cfg.expansion?(cfg.evolved||0):0;
  for(let k=0;k<evo;k++){const e=EVOLVED[k%3];push('evolved',k%4,e.name,e.icon)}
  return shuffle(d);
@@ -1082,20 +1198,71 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 
 /* partida */
 let G=null,aiTimer=null,expandedRival=null;
+let freeTimerInt=null,freeTimerTO=null;
+let freeSeries={target:1,human:0,rival:0,decided:false},freeSeriesContinue=false;
+function stopFreeTimer(){clearInterval(freeTimerInt);clearTimeout(freeTimerTO);freeTimerInt=null;freeTimerTO=null;if(G)G.timerEndsAt=null}
+function freeVibrate(pat){if(G&&G.mode==='libre'&&save.freeVibrate&&navigator.vibrate)try{navigator.vibrate(pat)}catch(e){}}
+function startFreeTimer(){
+ stopFreeTimer();
+ if(!G||G.mode!=='libre'||G.over||!cur().human||!G.turnSeconds)return;
+ G.timerEndsAt=Date.now()+G.turnSeconds*1000;
+ const tick=()=>{if(!G||G.over||!cur().human||!G.timerEndsAt)return;const left=Math.max(0,Math.ceil((G.timerEndsAt-Date.now())/1000));$('turnBar').textContent='Tu turno · partida libre'+(G.roundLimit?' · ronda '+(Math.floor((G.turnsDone||0)/G.players.length)+1)+'/'+G.roundLimit:'')+(G.playsLeft>1?' · te quedan '+G.playsLeft+' jugadas':'')+' · ⏳ '+left+' s'};
+ tick();freeTimerInt=setInterval(tick,250);
+ const expire=()=>{
+  if(!G||G.mode!=='libre'||G.over||!cur().human)return;
+  if(document.querySelector('.dragGhost')){G.timerEndsAt=Date.now()+5000;freeTimerTO=setTimeout(expire,5000);return}
+  const me=cur();if(!me.hand.length)return;
+  const i=G.sel!==null&&me.hand[G.sel]?G.sel:0;const c=removeCard(me,i);G.sel=null;
+  log('⏳ Se acabó tu tiempo: descartas '+c.name+'.');freeVibrate(60);afterPlay(me);
+ };
+ freeTimerTO=setTimeout(expire,G.turnSeconds*1000);
+}
+function freePoints(p){return p.bodies.reduce((sum,b)=>sum+(b.shadow?1:3)+(b.shield>=2?2:b.shield===1?1:0),0)}
+function registerFreeResult(humanWin,tie){
+ if(!G||G.mode!=='libre')return '';
+ const t=G.seriesTarget||1;
+ if(t<=1){$('againBtn').textContent='Otra partida libre';return ''}
+ if(humanWin)freeSeries.human++;else if(!tie)freeSeries.rival++;
+ const need=Math.ceil(t/2);freeSeries.decided=freeSeries.human>=need||freeSeries.rival>=need;
+ $('againBtn').textContent=freeSeries.decided?'Otra serie':'Siguiente de la serie';
+ return ' Serie al mejor de '+t+': tú '+freeSeries.human+' · mesa '+freeSeries.rival+(freeSeries.decided?(freeSeries.human>freeSeries.rival?' · ¡serie para ti!':' · serie para la mesa'):'')+'.';
+}
+function finishFreeByLimit(){
+ stopFreeTimer();G.over=true;$('hint').textContent='';
+ const ranked=[...G.players].map(p=>({p,pts:freePoints(p),sanos:healthy(p),cargados:p.bodies.filter(b=>b.shadow).length})).sort((a,b)=>b.pts-a.pts||b.sanos-a.sanos||a.cargados-b.cargados);
+ const top=ranked[0],tie=ranked.length>1&&ranked[1].pts===top.pts&&ranked[1].sanos===top.sanos&&ranked[1].cargados===top.cargados;
+ const humanWin=!tie&&top.p.human;
+ if(humanWin){save.wins++;save.freeWins=(save.freeWins||0)+1;sfx.win()}else sfx.lose();
+ freeVibrate(humanWin?[30,40,30]:60);
+ const serie=registerFreeResult(humanWin,tie);persist();render();
+ $('endIcon').textContent=humanWin?'🌅':tie?'🤝':'🌑';
+ $('endTitle').textContent=tie?'Empate a puntos':humanWin?'¡Ganas por puntos!':top.p.name+' gana por puntos';
+ $('endText').textContent='Límite de '+G.roundLimit+' rondas alcanzado. Puntos: '+ranked.map(r=>r.p.name+' '+r.pts+' ('+r.sanos+'/'+(G.goal||4)+' sanos)').join(' · ')+'. Tu Camino no se ha tocado.'+serie;
+ setTimeout(()=>{$('end').classList.remove('hidden');if(humanWin)for(let k=0;k<10;k++){const h=document.createElement('span');h.className='winHeart';h.textContent='♥';h.style.left=(6+Math.random()*88)+'%';h.style.fontSize=(14+Math.random()*18)+'px';h.style.animationDelay=(Math.random()*.9)+'s';$('end').appendChild(h);setTimeout(()=>h.remove(),3800)}},600);
+}
 function tramoName(n){return n<11?'El sendero':n<31?'Hierbas y sombras':n<51?'Sombras evolucionadas':n<101?'La mesa grande':n<151?'La noche honda':'El amanecer'}
 function newGame(mode='camino'){clearTimeout(aiTimer);
+ /* animaciones iguales en Camino y Partida libre: estado de animación limpio en cada partida */
+ seenCards.clear();for(const k in prevState)delete prevState[k];lastDiscardUid=null;lastDeckLen=null;
+ document.querySelectorAll('.flyCard,.dragGhost').forEach(e=>e.remove());applyMotion();stopFreeTimer();
  const cfg=mode==='libre'?freeConfig():caminoConfig(save.selected);
  const level=cfg.level,total=cfg.players;
  const players=[{name:'Tú',icon:'🫀',human:true,bodies:[],hand:[]}];
  const people=npcPeople(total-1);
- const styles=mode==='libre'?shuffle([...RIVALS]):Array.from({length:total-1},(_,k)=>RIVALS[(level-1+k)%RIVALS.length]);
+ const styles=mode==='libre'?(cfg.style&&cfg.style!=='mezclada'?Array.from({length:total-1},()=>RIVALS.find(r=>r.style===cfg.style)||RIVALS[0]):shuffle([...RIVALS])):Array.from({length:total-1},(_,k)=>RIVALS[(level-1+k)%RIVALS.length]);
  styles.slice(0,total-1).forEach((r,k)=>{players.push(makeRival(r,people[k]));save.grim['rival:'+r.style]=1});
- G={mode:cfg.mode,level,config:cfg,difficulty:cfg.difficulty,expansion:cfg.expansion,players,deck:buildDeck(cfg),discard:[],turn:0,sel:null,over:false,extra:false,started:false};
- players.forEach(p=>{for(let k=0;k<3;k++)p.hand.push(draw())});
+ const startTurn=cfg.mode==='libre'?(cfg.start==='rival'?1+Math.floor(Math.random()*(total-1)):cfg.start==='azar'?Math.floor(Math.random()*total):0):0;
+ if(cfg.mode==='libre'&&(!freeSeriesContinue||freeSeries.decided||freeSeries.target!==(cfg.seriesTarget||1)))freeSeries={target:cfg.seriesTarget||1,human:0,rival:0,decided:false};
+ freeSeriesContinue=false;
+ G={mode:cfg.mode,level,config:cfg,difficulty:cfg.difficulty,expansion:cfg.expansion,players,deck:buildDeck(cfg),discard:[],turn:startTurn,sel:null,over:false,extra:false,started:false,goal:cfg.goal||4,handSize:cfg.handSize||3,playsPerTurn:cfg.playsPerTurn||1,playsLeft:cfg.playsPerTurn||1,roundLimit:cfg.roundLimit||0,turnSeconds:cfg.turnSeconds||0,seriesTarget:cfg.seriesTarget||1,help:cfg.help||'pistas',showHands:!!cfg.showHands,mulligan:!!cfg.mulligan,mulliganUsed:false,humanPlayed:false,turnsDone:0};
+ if(cfg.mode==='libre'&&(cfg.initHealthy||cfg.initLoaded))players.forEach(p=>{const suits=shuffle([0,1,2,3]);for(let k=0;k<(cfg.initHealthy||0);k++)p.bodies.push({suit:suits[k],shadow:false,evolved:false,shield:0});for(let k=0;k<(cfg.initLoaded||0);k++)p.bodies.push({suit:suits[(cfg.initHealthy||0)+k],shadow:true,evolved:false,shield:0})});
+ players.forEach(p=>{for(let k=0;k<G.handSize;k++)p.hand.push(draw())});
  save.games++;if(cfg.mode==='libre')save.freeGames=(save.freeGames||0)+1;else save.caminoGames=(save.caminoGames||0)+1;persist();
  $('cover').classList.add('hidden');$('free').classList.add('hidden');$('game').classList.remove('hidden');$('game').classList.toggle('many',total>=5);$('menuBtn').classList.remove('hidden');
- expandedRival=null;hideCoach();$('hint').textContent='';log(cfg.mode==='libre'?'Partida libre. Tu turno.':'Nivel '+level+'. Tu turno.');
+ expandedRival=null;hideCoach();$('hint').textContent='';log(cfg.mode==='libre'?('Partida libre. '+(startTurn===0?'Tu turno.':players[startTurn].name+' empieza.')):'Nivel '+level+'. Tu turno.');
  render();G.started=true;
+ if(cfg.mode==='libre'&&cfg.help==='ensenanza')$('hint').textContent='Objetivo: '+G.goal+' cuerpos sanos antes que la mesa. Arrastra una carta o tócala y luego toca su destino.';
+ if(!cur().human)aiTimer=setTimeout(aiTurn,total>=5?1600:1850);else startFreeTimer();
 }
 function draw(){if(!G.deck.length){G.deck=shuffle(G.discard);G.discard=[]}return G.deck.pop()}
 function cur(){return G.players[G.turn]}
@@ -1129,7 +1296,7 @@ function bodiesEl(p){
  const luz=p.bodies.find(b=>b.suit===4);if(luz)bs.appendChild(slotEl(p,luz,0));
  return bs;
 }
-function missing(p){const have=new Set(p.bodies.filter(b=>!b.shadow).map(b=>b.suit));if(have.has(4))return 'con el cuerpo de luz te basta completar los sanos';const m=SUITS.filter((x,i)=>!have.has(i)).map(x=>x.name.toLowerCase());return m.length?'te falta sano: '+m.join(', '):'¡completo!'}
+function missing(p){if(G&&healthy(p)>=(G.goal||4))return '¡completo!';const have=new Set(p.bodies.filter(b=>!b.shadow).map(b=>b.suit));if(have.has(4))return 'con el cuerpo de luz te basta completar los sanos';const m=SUITS.filter((x,i)=>!have.has(i)).map(x=>x.name.toLowerCase());return m.length?'te falta sano: '+m.join(', '):'¡completo!'}
 
 function cardBg(c){return c.suit===4?'linear-gradient(#8a6d1f,#5c470f)':`linear-gradient(${SUITS[c.suit].color},#1d1009)`}
 let lastDiscardUid=null,lastDeckLen=null;
@@ -1150,16 +1317,16 @@ function renderRivalPanel(){
  const p=expandedRival!==null?G.players[expandedRival]:null;
  if(!p||p.human){panel.classList.add('hidden');panel.innerHTML='';return}
  panel.classList.remove('hidden');
- panel.innerHTML=`<div class="rpHead"><span><span class="rpTitle">${p.name}</span><br><span class="rpSub">${p.styleLabel||''} · ${healthy(p)}/4 cuerpos sanos · ${p.hand.length} cartas boca abajo</span></span><button id="closeRival" aria-label="Cerrar">✕</button></div>`;
+ panel.innerHTML=`<div class="rpHead"><span><span class="rpTitle">${p.name}</span><br><span class="rpSub">${p.styleLabel||''} · ${healthy(p)}/${G.goal||4} cuerpos sanos · ${p.hand.length} cartas ${G.showHands?'en la mano':'boca abajo'}</span></span><button id="closeRival" aria-label="Cerrar">✕</button></div>`;
  panel.appendChild(bodiesEl(p));
  const note=document.createElement('div');note.className='rpSub';note.style.marginTop='6px';
- note.textContent=cur().human&&G.sel!==null?'Toca un cuerpo resaltado para jugar ahí.':'Su mano no se ve: solo los reversos.';
+ note.textContent=cur().human&&G.sel!==null?'Toca un cuerpo resaltado para jugar ahí.':G.showHands?('Su mano: '+p.hand.map(c=>c.name).join(', ')+'.'):'Su mano no se ve: solo los reversos.';
  panel.appendChild(note);
  $('closeRival').onclick=()=>{expandedRival=null;render()};
 }
 function render(){
  const me=cur();
- $('turnBar').textContent=G.over?'':(me.human?'Tu turno · '+(G.tutorial?'tutorial':G.mode==='libre'?'partida libre':'nivel '+G.level+' · '+tramoName(G.level)):me.name+' está jugando…');
+ $('turnBar').textContent=G.over?'':(me.human?'Tu turno · '+(G.tutorial?'tutorial':G.mode==='libre'?'partida libre':'nivel '+G.level+' · '+tramoName(G.level)):me.name+' está jugando…')+(G.mode==='libre'&&G.roundLimit?' · ronda '+(Math.floor((G.turnsDone||0)/G.players.length)+1)+'/'+G.roundLimit:'')+(G.mode==='libre'&&me.human&&G.playsLeft>1?' · te quedan '+G.playsLeft+' jugadas':'');
  const rivals=$('rivals');rivals.innerHTML='';
  const ia=G.players.filter(p=>!p.human),pos=SEATS[ia.length]||SEATS[5];
  const wrap=$('tableWrap');wrap.className=ia.length<=2?'few':ia.length===3?'mid':'';
@@ -1168,9 +1335,9 @@ function render(){
   div.style.left=pos[k][0]+'%';div.style.top=pos[k][1]+'%';
   div.style.width=ia.length>=5?'112px':ia.length>=3?'118px':'132px';
   div.tabIndex=0;div.setAttribute('role','button');div.setAttribute('aria-label','Ampliar cuerpos de '+p.name+', '+(p.styleLabel||'')+'. '+healthy(p)+' de 4 sanos, '+p.hand.length+' cartas boca abajo');
-  const reverses=Array.from({length:p.hand.length},()=>'<span class="reverse" aria-hidden="true"></span>').join('');
+  const reverses=G.showHands?'<span class="openCards">'+p.hand.map(c=>'<span class="openCard" title="'+c.name+'" style="background:'+cardBg(c)+'">'+c.icon+'</span>').join('')+'</span>':Array.from({length:p.hand.length},()=>'<span class="reverse" aria-hidden="true"></span>').join('');
   const minis=[0,1,2,3].map(suit=>{const b=p.bodies.find(x=>x.suit===suit);const bi=b?p.bodies.indexOf(b):-1;const tgt=b&&isTarget(i,bi);return `<span class="miniBody${b?' filled':''}${b&&b.shadow?' loaded':''}${tgt?' target-mini':''}" style="${b?('background:'+SUITS[suit].color):''}" title="${SUITS[suit].name}">${artImg(b&&b.shadow?(b.evolved?({'Egregor':'evo-egregor','Larva astral':'evo-larva','Pensamiento forma':'evo-pensamiento'}[b.evoName]||'evo-egregor'):shadowArtKey(suit)):bodyArtKey(suit))}</span>`}).join('')+(p.bodies.some(x=>x.suit===4)?`<span class="miniBody filled" style="background:#8a6d1f" title="Cuerpo de luz">${artImg('corazon')}</span>`:'');
-  div.innerHTML=`<div class="presence"><span class="avatar">${p.icon}</span><span><span class="pname">${p.name}</span><span class="pstyle">${p.styleLabel||''} <span class="turnTag">jugando</span></span><span class="pmeta">${healthy(p)}/4 sanos<span class="sanoDots" aria-hidden="true">${[0,1,2,3].map(k=>'<i class="'+(k<healthy(p)?'on':'')+'"></i>').join('')}</span></span></span></div><div class="reverses" aria-hidden="true">${reverses}</div><div class="miniBodies">${minis}</div><div class="tapHint">Toca para ampliar</div>`;
+  div.innerHTML=`<div class="presence"><span class="avatar">${p.icon}</span><span><span class="pname">${p.name}</span><span class="pstyle">${p.styleLabel||''} <span class="turnTag">jugando</span></span><span class="pmeta">${healthy(p)}/${G.goal||4} sanos<span class="sanoDots" aria-hidden="true">${[0,1,2,3].map(k=>'<i class="'+(k<healthy(p)?'on':'')+'"></i>').join('')}</span></span></span></div>${G.showHands?reverses:'<div class="reverses" aria-hidden="true">'+reverses+'</div>'}<div class="miniBodies">${minis}</div><div class="tapHint">Toca para ampliar</div>`;
   div.onclick=()=>{expandedRival=expandedRival===i?null:i;render()};
   div.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();expandedRival=expandedRival===i?null:i;render()}};
   rivals.appendChild(div)});
@@ -1178,23 +1345,30 @@ function render(){
  const last=G.discard[G.discard.length-1];$('deckInfo').textContent=(G.tutorial?'Tutorial':G.mode==='libre'?'Partida libre':'Nivel '+G.level)+(last?' · Última: '+last.name:'');
  const meDiv=$('me'),viewP=G.players[0];
  meDiv.className=me.human&&!G.over?'turn':'';
- meDiv.innerHTML=`<div class="name" style="font-size:15px;color:#ffe9bd;display:flex;align-items:center;gap:8px"><span class="meAvatar" style="width:34px;height:34px;flex:none;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid #e8b34b"></span><span><span class="zoneTag">Tu mesa</span> <b>Tú</b> · ${healthy(viewP)}/4 cuerpos sanos<span class="sanoDots" aria-hidden="true">${[0,1,2,3].map(k=>'<i class="'+(k<healthy(viewP)?'on':'')+'"></i>').join('')}</span><br><span style="font-size:12px;color:#e8cf9f">${missing(viewP)}</span></span></div>`;
+ meDiv.innerHTML=`<div class="name" style="font-size:15px;color:#ffe9bd;display:flex;align-items:center;gap:8px"><span class="meAvatar" style="width:34px;height:34px;flex:none;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid #e8b34b"></span><span><span class="zoneTag">Tu mesa</span> <b>Tú</b> · ${healthy(viewP)}/${G.goal||4} cuerpos sanos<span class="sanoDots" aria-hidden="true">${[0,1,2,3].map(k=>'<i class="'+(k<healthy(viewP)?'on':'')+'"></i>').join('')}</span><br><span style="font-size:12px;color:#e8cf9f">${missing(viewP)}</span></span></div>`;
  meDiv.appendChild(bodiesEl(viewP));
- const hand=$('hand');hand.innerHTML='';
- if(me.human&&!G.over)me.hand.forEach((c,i)=>{
-  const d=document.createElement('div');d.className='card'+(G.sel===i?' sel':'')+(seenCards.has(c.uid)?'':' deal');d.style.animationDelay=(i*90)+'ms';seenCards.add(c.uid);d.tabIndex=0;d.setAttribute('role','button');
+ const hand=$('hand');hand.innerHTML='';hand.className='n'+G.players[0].hand.length;
+ /* tu mano siempre visible, también en turnos rivales; solo se puede tocar en tu turno */
+ if(!G.over)viewP.hand.forEach((c,i)=>{
+  const d=document.createElement('div');d.className='card'+(me.human&&G.sel===i?' sel':'')+(seenCards.has(c.uid)?'':' deal');d.style.animationDelay=(i*90)+'ms';seenCards.add(c.uid);d.tabIndex=me.human?0:-1;if(me.human)d.setAttribute('role','button');
   d.setAttribute('aria-label',typeName(c)+' '+c.name+'. '+cardInfo(c));
   d.style.background=c.suit===4?'linear-gradient(#8a6d1f,#5c470f)':`linear-gradient(${SUITS[c.suit].color},#1d1009)`;
-  const playable=c.type==='body'?me.bodies.length<4&&!me.bodies.some(b=>b.suit===c.suit):(c.type==='treat'&&['limpieza','aslan','carga'].includes(c.treat))?true:G.players.some((pp,pi)=>pp.bodies.some((bb,bi)=>{const old=G.sel;G.sel=i;const r=isTarget(pi,bi);G.sel=old;return r}));
-  d.innerHTML=`<span class="tp">${playable?'● ':''}${typeName(c)}</span>${cardIconHtml(c)}<span class="nm">${c.name}</span><span class="act">${cardAction(c)}</span><span class="tp">${c.suit===4?'comodín':SUITS[c.suit].name}</span>`;
+  const playable=me.human&&(c.type==='body'?viewP.bodies.length<4&&!viewP.bodies.some(b=>b.suit===c.suit):(c.type==='treat'&&['limpieza','aslan','carga'].includes(c.treat))?true:G.players.some((pp,pi)=>pp.bodies.some((bb,bi)=>{const old=G.sel;G.sel=i;const r=isTarget(pi,bi);G.sel=old;return r})));
+  const sinAyudas=G.mode==='libre'&&G.help==='sin';
+  d.innerHTML=`<span class="tp">${playable&&!sinAyudas?'● ':''}${typeName(c)}</span>${cardIconHtml(c)}<span class="nm">${c.name}</span><span class="act"${sinAyudas?' style="visibility:hidden"':''}>${cardAction(c)}</span><span class="tp">${c.suit===4?'comodín':SUITS[c.suit].name}</span>`;
   if(G.tutorial&&i===0)d.classList.add('coach-card');
-  d.onclick=()=>{if(suppressClick())return;selectCard(i)};d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectCard(i)}};
+  d.onclick=()=>{if(!cur().human||suppressClick())return;selectCard(i)};d.onkeydown=e=>{if(cur().human&&(e.key==='Enter'||e.key===' ')){e.preventDefault();selectCard(i)}};
   attachDrag(d,i);hand.appendChild(d)});
  const selCard=me.human&&G.sel!==null?me.hand[G.sel]:null;
  $('discardBtn').disabled=!selCard||!!G.tutorial;
  const selfBtn=$('playSelfBtn');
  selfBtn.disabled=!(selCard&&(selCard.type==='body'||(selCard.type==='treat'&&['limpieza','aslan','carga'].includes(selCard.treat))));
  selfBtn.textContent=selCard&&selCard.type==='body'?'Colocar cuerpo':selCard&&selCard.type==='treat'?'Usar tratamiento':'Jugar en mi zona';
+ const showHint=G.mode==='libre'&&G.help!=='sin'&&me.human&&!G.over;
+ const showMulligan=G.mode==='libre'&&G.mulligan&&!G.mulliganUsed&&!G.humanPlayed&&me.human&&!G.over;
+ $('hintBtn').classList.toggle('hidden',!showHint);
+ $('mulliganBtn').classList.toggle('hidden',!showMulligan);
+ $('actions').classList.toggle('manyBtns',showHint||showMulligan);
 }
 function typeName(c){return{body:'Cuerpo',shadow:'Sombra',evolved:'Evolucionada',herb:'Hierba',angel:'Arcángel',treat:'Tratamiento'}[c.type]}
 function cardAction(c){
@@ -1214,6 +1388,7 @@ function cardInfo(c){
  return TREATS.find(t=>t.id===c.treat).ficha;
 }
 function selectCard(i){G.sel=G.sel===i?null:i;const c=cur().hand[i];
+ if(G.sel!==null&&G.mode==='libre'&&G.help==='sin'){$('hint').textContent=c.name;render();return}
  if(G.sel!==null){const guide=c.type==='body'?'Va a TU MESA, abajo: pulsa «Colocar cuerpo» o arrástrala a tu mesa.':(c.type==='treat'&&['limpieza','aslan','carga'].includes(c.treat))?'Se usa en TU ZONA: pulsa «Usar tratamiento».':(c.type==='herb'||c.type==='angel'||(c.type==='treat'&&c.treat==='abuela'))?'Va sobre uno de TUS cuerpos, en tu mesa de abajo.':'Va contra un RIVAL: toca su presencia y luego su cuerpo resaltado.';$('hint').textContent=c.name+' · '+guide;}else $('hint').textContent='';
  render()}
 function matches(card,body){return card.suit===4||body.suit===4||card.suit===body.suit}
@@ -1280,7 +1455,7 @@ function playSelf(){
  if(c.type==='treat'){
   removeCard(me,G.sel);G.sel=null;markGrim('treat:'+c.name);
   if(c.treat==='limpieza'){me.bodies.forEach(b=>{b.shadow=false;b.evolved=false});log('🔔 Limpieza energética: tus cuerpos quedan limpios.');sfx.herb()}
-  else if(c.treat==='aslan'){G.discard.push(...me.hand);me.hand=[];for(let k=0;k<3;k++)me.hand.push(draw());log('🐕 Aslan olfatea: mano nueva para tu próximo turno.');sfx.aslan();afterPlay(me);return}
+  else if(c.treat==='aslan'){G.discard.push(...me.hand);me.hand=[];for(let k=0;k<(G.handSize||3);k++)me.hand.push(draw());log('🐕 Aslan olfatea: mano nueva para tu próximo turno.');sfx.aslan();afterPlay(me);return}
   else if(c.treat==='carga'){let n=0;me.bodies.filter(b=>b.shadow).forEach(b=>{const t=G.players.find((p,i)=>i!==G.turn&&p.bodies.some(x=>!x.shadow&&x.shield<2&&matches({suit:b.suit},x)));
     if(t){const tb=t.bodies.find(x=>!x.shadow&&x.shield<2&&matches({suit:b.suit},x));if(tb.shield===1)tb.shield=0;else{tb.shadow=true;tb.evolved=b.evolved}b.shadow=false;b.evolved=false;n++}});
    log(n?'🌬️ Pasas '+n+' carga(s) a la mesa.':'🌬️ No había dónde pasar la carga.');if(n)sfx.carga()}
@@ -1290,18 +1465,34 @@ function playSelf(){
  $('hint').textContent='Toca un cuerpo resaltado para jugarla ahí.';
 }
 $('playSelfBtn').onclick=()=>{if(G&&G.sel!==null&&cur().human)playSelf()};
+$('hintBtn').onclick=()=>{if(!G||G.mode!=='libre'||!cur().human||G.over)return;const me=cur();
+ const playable=me.hand.map((c,i)=>{if(c.type==='body')return me.bodies.length<4&&!me.bodies.some(b=>b.suit===c.suit);if(c.type==='treat'&&['limpieza','aslan','carga'].includes(c.treat))return true;return G.players.some((pp,pi)=>pp.bodies.some((bb,bi)=>{const old=G.sel;G.sel=i;const r=isTarget(pi,bi);G.sel=old;return r}))});
+ const i=playable.findIndex(Boolean);
+ if(i<0){$('hint').textContent='Pista: ninguna carta entra ahora; descarta la que menos te sirva.';return}
+ G.sel=null;selectCard(i);$('hint').textContent='Pista: '+$('hint').textContent;};
+$('mulliganBtn').onclick=()=>{if(!G||G.mode!=='libre'||!cur().human||G.mulliganUsed||G.humanPlayed)return;const me=cur();G.mulliganUsed=true;G.discard.push(...me.hand);me.hand=[];for(let k=0;k<(G.handSize||3);k++)me.hand.push(draw());G.sel=null;log('Mano nueva. Tu turno sigue.');render();};
 $('discardBtn').onclick=()=>{const me=cur();if(G.sel===null)return;flyTo(document.querySelectorAll('#hand .card')[G.sel],$('centerCards'),cardArtKey(me.hand[G.sel])||me.hand[G.sel].icon,cardBg(me.hand[G.sel]));const c=removeCard(me,G.sel);G.sel=null;log('Descartas '+c.name+'.');afterPlay(me)};
 function afterPlay(me){expandedRival=null;
  if(G.tutorial){tutorialAfterPlay(me);return}
- if(checkWin(me))return;
- while(me.hand.length<3)me.hand.push(draw());
- G.turn=(G.turn+1)%G.players.length;G.sel=null;$('hint').textContent='';
+ if(me.human){G.humanPlayed=true;freeVibrate(12)}
+ if(checkWin(me)){stopFreeTimer();return}
+ while(me.hand.length<(G.handSize||3))me.hand.push(draw());
+ if(G.mode==='libre'&&G.playsLeft>1){
+  G.playsLeft--;G.sel=null;render();
+  if(me.human)$('hint').textContent='Te queda otra jugada en este turno.';
+  else aiTimer=setTimeout(aiTurn,G.players.length>=5?1600:1850);
+  return;
+ }
+ stopFreeTimer();
+ G.turnsDone=(G.turnsDone||0)+1;
+ if(G.mode==='libre'&&G.roundLimit&&G.turnsDone>=G.roundLimit*G.players.length){finishFreeByLimit();return}
+ G.turn=(G.turn+1)%G.players.length;G.sel=null;$('hint').textContent='';G.playsLeft=G.playsPerTurn||1;
  render();
  const next=cur();
- if(!next.human)aiTimer=setTimeout(aiTurn,G.players.length>=5?1600:1850);
+ if(!next.human)aiTimer=setTimeout(aiTurn,G.players.length>=5?1600:1850);else startFreeTimer();
 }
 function checkWin(p){
- if(healthy(p)>=4){G.over=true;$('hint').textContent='';render();
+ if(healthy(p)>=(G.goal||4)){G.over=true;stopFreeTimer();$('hint').textContent='';render();freeVibrate(p.human?[30,40,30]:60);
   const humanWin=p.human;
   if(humanWin&&!G.tutorial){save.wins++;
    if(G.mode==='libre')save.freeWins=(save.freeWins||0)+1;
@@ -1312,8 +1503,9 @@ function checkWin(p){
   $('endTitle').textContent=humanWin?'¡Cuerpo de luz completo!':p.name+' completa su cuerpo';
   const cositas=Object.keys(save.grim);const cosita=cositas.length?' Cosita del taller: repasa en el grimorio «'+cositas[cositas.length-1].split(':')[1]+'».':'';
   $('againBtn').textContent=G.mode==='libre'?'Otra partida libre':humanWin?(G.level>=200?'Revancha · nivel 200':'Siguiente nivel · '+(G.level+1)):'Repetir nivel '+G.level;
+  const serie=G.mode==='libre'?registerFreeResult(humanWin,false):'';
   $('endText').textContent=(G.mode==='libre'
-   ?(humanWin?'Físico, mental, emocional y espiritual sanos. Partida libre ganada; tu Camino sigue en el nivel '+save.unlocked+'.':'La mesa libre te ha ganado esta vez. Tu Camino no se ha tocado.')
+   ?(humanWin?'Tus '+(G.goal||4)+' cuerpos sanos. Partida libre ganada; tu Camino sigue en el nivel '+save.unlocked+'.':'La mesa libre te ha ganado esta vez. Tu Camino no se ha tocado.')+serie
    :(humanWin?'Físico, mental, emocional y espiritual sanos. Nivel '+(G.level)+' superado. Punto guardado: '+checkpointOf(save.unlocked)+'.':'La mesa te ha ganado esta vez. Repite el nivel '+G.level+', sin perder tu punto guardado.'))+cosita;
   if(G.tutorial&&humanWin){save.tutorialDone=true;save.tutorialOffered=true;persist();$('endTitle').textContent='¡Tutorial completado!';$('endText').textContent='Has colocado un cuerpo, cargado con una sombra, limpiado y protegido con hierbas, usado un tratamiento y completado tus cuatro cuerpos sanos. Ya sabes jugar: ahora la mesa de verdad.';$('againBtn').textContent='Jugar partida de verdad'}
   setTimeout(()=>{$('end').classList.remove('hidden');if(humanWin)for(let k=0;k<10;k++){const h=document.createElement('span');h.className='winHeart';h.textContent='♥';h.style.left=(6+Math.random()*88)+'%';h.style.fontSize=(14+Math.random()*18)+'px';h.style.animationDelay=(Math.random()*.9)+'s';$('end').appendChild(h);setTimeout(()=>h.remove(),3800)}},600);return true}
@@ -1328,30 +1520,30 @@ function aiTurn(){
  const myHealthy=healthy(me);
  const plays=[];
  me.hand.forEach((c,i)=>{
-  if(c.type==='body'&&me.bodies.length<4&&!me.bodies.some(b=>b.suit===c.suit))plays.push({score:myHealthy>=3?320:50+myHealthy*12,i,act:()=>{removeCard(me,i);me.bodies.push({suit:c.suit,shadow:false,evolved:false,shield:0});log(me.icon+' '+me.name+' coloca su '+c.name.toLowerCase()+'.');sfx.play()}});
+  if(c.type==='body'&&me.bodies.length<4&&!me.bodies.some(b=>b.suit===c.suit))plays.push({score:myHealthy>=(G.goal||4)-1?320:50+myHealthy*12,i,act:()=>{removeCard(me,i);me.bodies.push({suit:c.suit,shadow:false,evolved:false,shield:0});log(me.icon+' '+me.name+' coloca su '+c.name.toLowerCase()+'.');sfx.play()}});
   if(c.type==='shadow'||c.type==='evolved')G.players.forEach((p,pi)=>{if(pi===G.turn)return;p.bodies.forEach(b=>{
    if(matches(c,b)&&b.shield<2&&!(G.difficulty==='calma'&&p.human&&b.shadow)){let sc=b.shadow?88+healthy(p)*6:55+healthy(p)*8;
-    if(!b.shadow&&healthy(p)>=3)sc=150; /* bloquear, pero ganar vale más */
+    if(!b.shadow&&healthy(p)>=(G.goal||4)-1)sc=150; /* bloquear, pero ganar vale más */
     if(me.style==='mala')sc+=15; if(me.style==='constante'&&!b.shadow)sc+=12; if(me.style==='constante'&&b.shadow)sc-=18;
     if(b.shield===1)sc-=28; if(c.type==='evolved')sc+=14;
     if(me.style==='amable')sc-=35; if(p.human)sc+=D.human-10*Math.max(0,G.players.length-3); sc+=healthy(p)*D.leader/Math.max(1,G.players.length-1);
     plays.push({score:sc,i,act:()=>{removeCard(me,i);applyShadow(me,p,b,c)}})}})});
   if(c.type==='herb'||c.type==='angel')me.bodies.forEach(b=>{
    if(matches(c,b)&&!(b.shadow&&b.evolved&&c.type==='herb')&&(b.shadow||b.shield<2))
-    plays.push({score:b.shadow?(myHealthy>=3?315:(b.evolved&&c.type==='angel'?115:c.type==='angel'?52:78)):(myHealthy>=3?(c.type==='angel'?105:88):c.type==='angel'?34:30),i,act:()=>{removeCard(me,i);applyHerb(me,b,c)}})});
+    plays.push({score:b.shadow?(myHealthy>=(G.goal||4)-1?315:(b.evolved&&c.type==='angel'?115:c.type==='angel'?52:78)):(myHealthy>=(G.goal||4)-1?(c.type==='angel'?105:88):c.type==='angel'?34:30),i,act:()=>{removeCard(me,i);applyHerb(me,b,c)}})});
   if(c.type==='treat'){
-   if(c.treat==='limpieza'&&me.bodies.some(b=>b.shadow))plays.push({score:(myHealthy>=3?325:58+me.bodies.filter(b=>b.shadow).length*26),i,act:()=>{removeCard(me,i);me.bodies.forEach(b=>{b.shadow=false;b.evolved=false});log('🔔 '+me.name+' se hace una limpieza energética.');sfx.herb()}});
+   if(c.treat==='limpieza'&&me.bodies.some(b=>b.shadow))plays.push({score:(myHealthy>=(G.goal||4)-1?325:58+me.bodies.filter(b=>b.shadow).length*26),i,act:()=>{removeCard(me,i);me.bodies.forEach(b=>{b.shadow=false;b.evolved=false});log('🔔 '+me.name+' se hace una limpieza energética.');sfx.herb()}});
    if(c.treat==='testigo')G.players.forEach((p,pi)=>{if(pi===G.turn)return;p.bodies.forEach((b,bi)=>{
-    if(b.shield<1&&me.bodies.length<4&&!me.bodies.some(x=>x.suit===b.suit))plays.push({score:(myHealthy>=3&&!b.shadow?320:62+(me.style==='ladrona'?25:0)+(b.shadow?-30:0)+healthy(p)*D.leader/Math.max(1,G.players.length-1)+(p.human?D.human-10*Math.max(0,G.players.length-3):0)),i,act:()=>{removeCard(me,i);p.bodies.splice(bi,1);me.bodies.push(b);log('🪔 '+me.name+' se trae un cuerpo de '+p.name+'.');sfx.herb()}})});});
-   if(c.treat==='carga'&&me.bodies.some(b=>b.shadow))plays.push({score:(myHealthy>=3?310:62+me.bodies.filter(b=>b.shadow).length*16),i,act:()=>{removeCard(me,i);let n=0;
+    if(b.shield<1&&me.bodies.length<4&&!me.bodies.some(x=>x.suit===b.suit))plays.push({score:(myHealthy>=(G.goal||4)-1&&!b.shadow?320:62+(me.style==='ladrona'?25:0)+(b.shadow?-30:0)+healthy(p)*D.leader/Math.max(1,G.players.length-1)+(p.human?D.human-10*Math.max(0,G.players.length-3):0)),i,act:()=>{removeCard(me,i);p.bodies.splice(bi,1);me.bodies.push(b);log('🪔 '+me.name+' se trae un cuerpo de '+p.name+'.');sfx.herb()}})});});
+   if(c.treat==='carga'&&me.bodies.some(b=>b.shadow))plays.push({score:(myHealthy>=(G.goal||4)-1?310:62+me.bodies.filter(b=>b.shadow).length*16),i,act:()=>{removeCard(me,i);let n=0;
     me.bodies.filter(b=>b.shadow).forEach(b=>{const t=G.players.find((p,pi)=>pi!==G.turn&&p.bodies.some(x=>!x.shadow&&x.shield<2&&matches({suit:b.suit},x)));
      if(t){const tb=t.bodies.find(x=>!x.shadow&&x.shield<2&&matches({suit:b.suit},x));if(tb.shield===1)tb.shield=0;else{tb.shadow=true;tb.evolved=b.evolved}b.shadow=false;b.evolved=false;n++}});
     log('🌬️ '+me.name+' pasa su carga a la mesa.');sfx.shadow()}});
-   if(c.treat==='abuela'&&me.bodies.length)plays.push({score:(me.bodies.some(b=>b.shadow)?(myHealthy>=3?315:82):40),i,act:()=>{removeCard(me,i);const b=me.bodies.find(x=>x.shadow)||me.bodies[0];b.shadow=false;b.evolved=false;b.shield=Math.max(b.shield,1);log('🧶 La abuela ayuda a '+me.name+'.');sfx.herb()}});
-   if(c.treat==='aslan')plays.push({score:G.difficulty==='intensa'?4:15,i,act:()=>{removeCard(me,i);G.discard.push(...me.hand);me.hand=[];for(let k=0;k<3;k++)me.hand.push(draw());log('🐕 Aslan olfatea para '+me.name+'.')}});
+   if(c.treat==='abuela'&&me.bodies.length)plays.push({score:(me.bodies.some(b=>b.shadow)?(myHealthy>=(G.goal||4)-1?315:82):40),i,act:()=>{removeCard(me,i);const b=me.bodies.find(x=>x.shadow)||me.bodies[0];b.shadow=false;b.evolved=false;b.shield=Math.max(b.shield,1);log('🧶 La abuela ayuda a '+me.name+'.');sfx.herb()}});
+   if(c.treat==='aslan')plays.push({score:G.difficulty==='intensa'?4:15,i,act:()=>{removeCard(me,i);G.discard.push(...me.hand);me.hand=[];for(let k=0;k<(G.handSize||3);k++)me.hand.push(draw());log('🐕 Aslan olfatea para '+me.name+'.')}});
    if(c.treat==='portal')G.players.forEach((p,pi)=>{if(pi===G.turn)return;p.bodies.forEach((b,bi)=>{
     if(!b.shadow&&b.shield<1&&me.bodies.some(x=>x.shadow&&x.suit!==b.suit&&!p.bodies.some(y=>y.suit===x.suit))&&!me.bodies.some(x=>x.suit===b.suit))
-     plays.push({score:(myHealthy>=3?305:66+healthy(p)*D.leader),i,act:()=>{removeCard(me,i);const mine=me.bodies.find(x=>x.shadow&&x.suit!==b.suit&&!p.bodies.some(y=>y.suit===x.suit));const mi=me.bodies.indexOf(mine);me.bodies[mi]=b;p.bodies[bi]=mine;log('🚪 '+me.name+' abre un portal con '+p.name+'.')}})});});
+     plays.push({score:(myHealthy>=(G.goal||4)-1?305:66+healthy(p)*D.leader),i,act:()=>{removeCard(me,i);const mine=me.bodies.find(x=>x.shadow&&x.suit!==b.suit&&!p.bodies.some(y=>y.suit===x.suit));const mi=me.bodies.indexOf(mine);me.bodies[mi]=b;p.bodies[bi]=mine;log('🚪 '+me.name+' abre un portal con '+p.name+'.')}})});});
   }
  });
  plays.forEach(pl=>pl.score+=Math.random()*5);plays.sort((a,b)=>b.score-a.score);
@@ -1470,7 +1662,7 @@ function showCoach(step){
 }
 function tutCard(type,suit,name,icon,extra={}){return{uid:uid++,type,suit,name,icon,...extra}}
 function startTutorial(){
- clearTimeout(aiTimer);save.tutorialOffered=true;persist();$('tutorialOffer').classList.add('hidden');
+ clearTimeout(aiTimer);stopFreeTimer();save.tutorialOffered=true;persist();$('tutorialOffer').classList.add('hidden');
  const body=(suit,shadow=false,shield=0)=>({suit,shadow,evolved:false,shield});
  const people=npcPeople(5);
  const players=[
@@ -1512,13 +1704,14 @@ function requestPlay(){
 }
 $('playBtn').onclick=requestPlay;
 $('freeBtn').onclick=()=>{renderFree();$('free').classList.remove('hidden')};
-$('freePlayBtn').onclick=()=>newGame('libre');
+$('freePlayBtn').onclick=()=>{freeSeriesContinue=false;newGame('libre')};
+$('freeResetBtn').onclick=()=>{Object.assign(save,{freePlayers:3,freeDifficulty:'camino',freeStyle:'mezclada',freeStart:'tu',freeGoal:4,freeHand:3,freePlays:1,freeInitHealthy:0,freeInitLoaded:0,freeRounds:0,freeTurnSeconds:0,freeSeries:1,freeExpansionMode:'sin',freeExpansion:false,freeShadows:'normal',freeAids:'normal',freeSpecials:'clasicos',freeHelp:'pistas',freeShowHands:false,freeMulligan:false,freeVibrate:false});persist();renderCover();$('freeScroll').scrollTop=0};
 $('offerTutorialBtn').onclick=()=>{save.tutorialOffered=true;persist();$('tutorialOffer').classList.add('hidden');startTutorial()};
 $('offerSkipBtn').onclick=()=>{save.tutorialOffered=true;persist();$('tutorialOffer').classList.add('hidden');newGame('camino')};
 $('offerBackBtn').onclick=()=>$('tutorialOffer').classList.add('hidden');
 $('tutorialBtn').onclick=startTutorial;
-$('againBtn').onclick=()=>{$('end').classList.add('hidden');const mode=G&&G.mode==='libre'?'libre':'camino';if(mode==='camino'&&G&&!G.tutorial)save.selected=G.over&&healthy(G.players[0])>=4?Math.min(200,G.level+1):G.level;persist();$('againBtn').textContent='Otra partida';newGame(mode)};
-$('menuBtn').onclick=()=>{clearTimeout(aiTimer);hideCoach();$('againBtn').textContent='Otra partida';if(G)G.over=true;$('game').classList.add('hidden');$('cover').classList.remove('hidden');$('menuBtn').classList.add('hidden');renderCover()};
+$('againBtn').onclick=()=>{$('end').classList.add('hidden');const mode=G&&G.mode==='libre'?'libre':'camino';if(mode==='libre')freeSeriesContinue=true;if(mode==='camino'&&G&&!G.tutorial)save.selected=G.over&&healthy(G.players[0])>=4?Math.min(200,G.level+1):G.level;persist();$('againBtn').textContent='Otra partida';newGame(mode)};
+$('menuBtn').onclick=()=>{clearTimeout(aiTimer);stopFreeTimer();hideCoach();$('againBtn').textContent='Otra partida';if(G)G.over=true;$('game').classList.add('hidden');$('cover').classList.remove('hidden');$('menuBtn').classList.add('hidden');renderCover()};
 $('fsBtn').onclick=()=>{const f=$('frame');if(document.fullscreenElement)document.exitFullscreen();else if(f.requestFullscreen)f.requestFullscreen()};
 $('howBtn').onclick=()=>$('how').classList.remove('hidden');
 $('grimBtn').onclick=()=>{renderGrim();$('grim').classList.remove('hidden')};
@@ -1591,5 +1784,5 @@ function renderLevels(){
  }
 }
 $('levelsBtn').onclick=()=>{levelTab=save.selected>100?101:1;renderLevels();$('levels').classList.remove('hidden')};
-window.__cuerpo={ART,cardArtKey,bodyArtKey,shadowArtKey,applyArtVars,renderLevels,newGame,requestPlay,escenario5pj,startTutorial,npcPeople,makeRival,RIVALS,NPC_F,NPC_M,caminoConfig,freeConfig,configText,normalizeSave,renderFree,checkWin,cardAction,tutorialStep,validTargetsFor,attachDrag,reducedMotion,render,renderCenter,renderRivalPanel,get expandedRival(){return expandedRival},set expandedRival(v){expandedRival=v},checkpointOf,makeCode,DIFFS,aiTurn,buildDeck,get G(){return G},get save(){return save}};
+window.__cuerpo={ART,cardArtKey,bodyArtKey,shadowArtKey,applyArtVars,renderLevels,newGame,requestPlay,escenario5pj,startTutorial,npcPeople,makeRival,RIVALS,NPC_F,NPC_M,caminoConfig,freeConfig,freeSummaryText,freePoints,finishFreeByLimit,startFreeTimer,stopFreeTimer,configText,normalizeSave,renderFree,checkWin,cardAction,tutorialStep,validTargetsFor,attachDrag,reducedMotion,render,renderCenter,renderRivalPanel,get expandedRival(){return expandedRival},set expandedRival(v){expandedRival=v},checkpointOf,makeCode,DIFFS,aiTurn,buildDeck,get G(){return G},get save(){return save}};
 </script></body></html>
