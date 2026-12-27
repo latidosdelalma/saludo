@@ -1103,6 +1103,51 @@ td.n,th.n{text-align:right}
  #play #hand .card.bestia .disc{aspect-ratio:1/.52}
  #play #hand .card.bestia .tp{font-size:9px;margin-top:2px}
 }
+
+/* ===== responsive movil (solo CSS, sin tocar mecanica ni diseno) =====
+   El marco deja de forzar la proporcion 430/844 en pantallas de movil:
+   ocupa todo el ancho y alto reales (360-430 x 640-932). En PC
+   (ancho mayor de 430) no se aplica nada y queda como estaba. */
+@media (max-width:430px){
+ html,body{overflow-x:hidden}
+ #game{width:100vw;height:100dvh;max-height:100dvh;aspect-ratio:auto}
+ /* portada: el hueco sobre los botones se adapta al alto, nunca empuja
+    los botones fuera del marco en pantallas altas y estrechas */
+ #cover{padding-top:calc(52px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+ #cover .sub+.modeLabel{margin-top:min(267px,32dvh)}
+ /* botones superiores y barra de menu bajo la muesca, sin solaparse */
+ .topbtn{top:calc(10px + env(safe-area-inset-top,0px))}
+ #menuBar{margin-top:calc(62px + env(safe-area-inset-top,0px))}
+ #play{padding-bottom:calc(11px + env(safe-area-inset-bottom,0px))}
+ .panel{padding-top:calc(52px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+ .panel .scroll{min-height:0}
+ /* la imagen de la carta se encoge antes que recortar nombre o pastilla */
+ #play #hand .card .disc{min-height:0;flex-shrink:1}
+ #play #hand .card .nm,#play #hand .card .pts{flex:none}
+}
+@media (max-width:390px){
+ /* los tres botones de la portada en una sola fila */
+ .pillrow{gap:6px}
+ .pillrow button{padding:8px 11px;font-size:13px}
+}
+@media (max-width:430px) and (max-height:760px){
+ #cover{padding-top:calc(34px + env(safe-area-inset-top,0px));padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+ #cover .sub+.modeLabel{margin-top:min(158px,24dvh)}
+ #menuBar{margin-top:calc(60px + env(safe-area-inset-top,0px))}
+ #play{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+ /* mesa maxima (5 rivales) en alto corto: filas compactas para que
+    ninguna fila se pise con la siguiente ni con TU MESA */
+ #scene{flex:none}
+ #play:has(.rival:nth-child(5)){gap:5px}
+ #play:has(.rival:nth-child(5)) #menuBar{margin-top:calc(56px + env(safe-area-inset-top,0px));min-height:28px}
+ #play #scene:has(.rival:nth-child(5)) .rival{min-height:36px;max-height:36px;padding-top:3px;padding-bottom:3px}
+ #play:has(.rival:nth-child(5)) .rwho .avatar{width:24px;height:24px}
+ #play:has(.rival:nth-child(5)) .rival .plates{min-height:24px!important}
+ #play:has(.rival:nth-child(5)) .rival .plate{width:24px!important;height:24px!important}
+ #play:has(.rival:nth-child(5)) #mymesa{min-height:0;padding-top:5px;padding-bottom:5px}
+ #play:has(.rival:nth-child(5)) #mine{min-height:26px!important}
+ #play:has(.rival:nth-child(5)) #actionBar{height:46px;min-height:46px}
+}
 </style></head><body>
 <div id="wrap"><div id="game">
 <button class="topbtn" id="btnMenu" style="display:none">Menú</button>

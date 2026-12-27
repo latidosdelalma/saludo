@@ -91,6 +91,27 @@ h1{font-size:28px;line-height:1.05;font-weight:500;color:#fff3d6;text-shadow:0 2
 .panel .botones{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}
 @media(max-height:720px){.pantalla{padding-top:19px}h1{font-size:25px}.modos{gap:6px;margin-top:9px}.modo{padding:6px 10px}.mini{height:43px;transform:scale(.82)}#juego{padding-top:10px}.cabecera h2{font-size:18px}}
 @media(max-height:620px){h1{font-size:22px}.pregunta{display:none}.modos{gap:5px}.modo{padding:5px 9px}.mini{height:38px;transform:scale(.74)}.btn{padding:6px 10px}.mensaje{display:none}}
+
+/* Responsive móvil (360-430px): el marco llena la pantalla en vez de
+   encogerse con la proporción 430/844; en PC (>430px) no cambia nada. */
+@media(max-width:430px){
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{width:100%;height:100dvh}
+.marco{width:100vw;width:100dvw;height:100vh;height:100dvh;max-height:none}
+.pantalla{padding:calc(24px + env(safe-area-inset-top,0px)) calc(18px + env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) calc(18px + env(safe-area-inset-left,0px))}
+#juego{padding:calc(14px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px))}
+.menu-top{top:calc(10px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px))}
+.full{top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px))}
+.modo,.modo>span,.cabecera,.tablero{min-width:0}
+.progreso,.mensaje{overflow-wrap:break-word}
+.controles .btn,.menu-top{white-space:nowrap}
+.modal{padding:calc(24px + env(safe-area-inset-top,0px)) calc(24px + env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) calc(24px + env(safe-area-inset-left,0px))}
+.panel{max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch}
+}
+@media(max-width:430px) and (max-height:720px){
+.pantalla{padding-top:calc(19px + env(safe-area-inset-top,0px))}
+#juego{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+}
 </style></head><body>
 <main class="marco" id="marco">
 <div class="fondo"></div><div class="velo"></div>
