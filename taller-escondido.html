@@ -652,6 +652,89 @@ header{height:126px;padding:40px 54px 3px;gap:6px}
 @media(max-width:380px){#te-scene{width:min(272px,calc(100% - 28px))}#te-progress,#te-timerbar{width:min(272px,calc(100% - 28px))}#te-game.many-items #te-scene{width:min(254px,calc(100% - 34px))}.te-controls #te-bar{column-gap:6px}}
 @media(max-height:760px){.te-controls{margin-top:9px}.te-controls #te-bar{padding-top:7px;row-gap:8px}#te-game>.foot{margin-top:9px;padding-bottom:max(8px,env(safe-area-inset-bottom))}}
 @media(max-height:700px){.te-controls{margin-top:8px}.te-controls #te-bar{padding-top:6px;row-gap:7px}#te-game>.foot{margin-top:8px;padding-bottom:max(7px,env(safe-area-inset-bottom))}}
+
+/* Cabecera jugar sin solapes (2026-12-27): filas propias con aire */
+header{height:148px;padding:40px 54px 6px;gap:5px;overflow:visible}
+.te-title h1{font-size:21px;line-height:1.1}
+.te-title p{font-size:11.5px;line-height:1.2;margin-top:2px}
+.te-status{display:flex;gap:6px;justify-content:center}
+.te-status .pill{min-height:25px;padding:3px 10px}
+#te-scene{width:min(272px,calc(100% - 30px))}
+#te-game.many-items header{height:142px;padding-top:38px}
+#te-game.many-items #te-scene{width:min(252px,calc(100% - 38px))}
+@media(max-width:380px){header{height:142px;padding:39px 46px 5px}#te-scene{width:min(258px,calc(100% - 26px))}}
+@media(max-height:760px){header{height:132px;padding-top:36px;gap:4px}#te-scene{width:min(238px,calc(100% - 36px))}}
+@media(max-height:700px){header{height:124px;padding-top:34px}#te-scene{width:min(216px,calc(100% - 44px))}}
+
+/* Botones y chips más pequeños: que las palabras no salten a tercera fila (2026-12-27) */
+.chip{font-size:11.5px;padding:4px 8px;line-height:1.15}
+#te-list{gap:5px;padding:6px 10px 2px}
+#te-bar{gap:6px;padding:5px 10px 6px}
+#te-bar button{font-size:11.5px;padding:6px 3px;min-height:30px}
+.topbtn{height:30px;min-height:30px;font-size:12px;padding:0 11px}
+.te-status .pill{font-size:11.5px;min-height:24px}
+
+/* 12 objetos: escena algo menor y palabras compactas en 3 filas máximo (2026-12-27) */
+#te-game.many-items header{height:138px;padding-top:38px}
+#te-game.many-items #te-scene{width:min(236px,calc(100% - 40px))}
+#te-game.many-items .chip{font-size:10.5px;padding:3px 7px}
+#te-game.many-items #te-list{gap:4px;padding:5px 8px 1px}
+#te-game.many-items #te-bar button{min-height:28px;font-size:11px}
+@media(max-width:380px){#te-game.many-items #te-scene{width:min(226px,calc(100% - 36px))}}
+
+/* Jugar: solo botones de partida, más espacio para la imagen (2026-12-27) */
+#te-map,#te-gallery,#te-tut{display:none}
+#te-bar{grid-template-columns:repeat(4,1fr)}
+#te-scene{width:min(286px,calc(100% - 28px))}
+#te-game.many-items #te-scene{width:min(254px,calc(100% - 36px))}
+@media(max-width:380px){#te-scene{width:min(270px,calc(100% - 24px))}#te-game.many-items #te-scene{width:min(242px,calc(100% - 32px))}}
+
+/* Controles en una sola fila y escena mayor (2026-12-27) */
+#te-bar{grid-template-columns:repeat(4,1fr);gap:6px}
+#te-bar button{grid-column:span 1;height:32px;min-height:32px}
+#te-bar button:nth-child(n+5){grid-column:span 1}
+#te-scene{width:min(300px,calc(100% - 24px))}
+#te-game.many-items #te-scene{width:min(272px,calc(100% - 30px))}
+@media(max-width:380px){#te-scene{width:min(284px,calc(100% - 22px))}#te-game.many-items #te-scene{width:min(258px,calc(100% - 28px))}}
+
+/* Solo Pista, Modo y Música en una fila; imagen mayor (2026-12-27) */
+#te-zoom{display:none}
+#te-bar{grid-template-columns:repeat(3,1fr)}
+#te-scene{width:min(314px,calc(100% - 22px))}
+#te-game.many-items #te-scene{width:min(288px,calc(100% - 26px))}
+@media(max-width:380px){#te-scene{width:min(296px,calc(100% - 20px))}#te-game.many-items #te-scene{width:min(272px,calc(100% - 24px))}}
+
+#te-bar #te-zoom,#te-bar #te-map,#te-bar #te-gallery,#te-bar #te-tut{display:none!important}
+
+/* Palabras más compactas (2026-12-27) */
+.chip{font-size:10.5px;padding:3px 7px;line-height:1.1}
+#te-list{gap:4px;padding:5px 8px 1px}
+#te-game.many-items .chip{font-size:10px;padding:2px 6px}
+
+/* Chips sin círculo y más bajos, en Camino y Partida libre (2026-12-27) */
+#te-objects .chip{min-height:22px;padding:1px 8px 2px;line-height:1.05}
+#te-objects .chip:before{content:none}
+#te-objects .chip.done:before{content:"✓";margin-right:4px}
+#te-objects.many .chip{min-height:20px;padding:1px 7px 2px}
+
+/* Cabecera compacta e imagen mayor (2026-12-27) */
+header{height:128px;padding-top:36px;gap:3px}
+.te-status .pill{min-height:22px;padding:2px 9px}
+#te-scene{width:min(328px,calc(100% - 20px))}
+#te-game.many-items header{height:124px;padding-top:35px}
+#te-game.many-items #te-scene{width:min(304px,calc(100% - 24px))}
+@media(max-width:380px){header{height:124px;padding-top:35px}#te-scene{width:min(310px,calc(100% - 18px))}#te-game.many-items #te-scene{width:min(288px,calc(100% - 22px))}}
+
+/* Imagen grande de verdad y chips compactos en todo el juego (2026-12-27) */
+header{height:116px!important;padding-top:34px!important;gap:2px!important}
+#te-scene{width:min(336px,calc(100% - 16px))!important}
+#te-game.many-items header{height:112px!important;padding-top:33px!important}
+#te-game.many-items #te-scene{width:min(318px,calc(100% - 20px))!important}
+.chip,#te-objects .chip{font-size:10.5px!important;min-height:21px!important;padding:1px 8px 2px!important;line-height:1.05!important}
+.chip:before,#te-objects .chip:before{content:none!important}
+.chip.done:before,#te-objects .chip.done:before{content:"✓"!important;margin-right:4px}
+#te-objects.many .chip{font-size:10px!important;min-height:20px!important;padding:1px 7px 2px!important}
+@media(max-width:380px){#te-scene{width:min(320px,calc(100% - 14px))!important}#te-game.many-items #te-scene{width:min(302px,calc(100% - 18px))!important}}
 </style></head><body>
 <div id="te-game">
 <button class="topbtn" id="te-menu">Menú</button><button class="topbtn" id="te-fulltop" aria-label="Pantalla completa">⛶</button>
