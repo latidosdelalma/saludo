@@ -71,7 +71,7 @@ h1{font-size:36px;margin:6px 0 2px;text-align:center;color:#ffe9bd}h2{color:#ffe
 .slot.anim-load{animation:loadPulse .55s ease}
 .slot.anim-clean{animation:cleanGlow .8s ease}
 .slot.anim-protect{animation:protectRing .8s ease}
-.flyCard{position:fixed;z-index:60;pointer-events:none;border-radius:10px;border:2px solid #e8b34b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 12px 26px #000b;transition:all .48s cubic-bezier(.3,.7,.3,1)}
+.flyCard{position:absolute;z-index:60;pointer-events:none;border-radius:10px;border:2px solid #e8b34b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 12px 26px #000b;transition:all .48s cubic-bezier(.3,.7,.3,1)}
 @keyframes heartFall{from{transform:translateY(-30px) rotate(-8deg);opacity:0}25%{opacity:1}to{transform:translateY(560px) rotate(10deg);opacity:0}}
 .winHeart{position:absolute;top:0;color:#e8b34b;animation:heartFall 2.6s ease-in backwards;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.card.deal,.slot.anim-load,.slot.anim-clean,.slot.anim-protect,.winHeart{animation:none}.flyCard{transition:none}}
@@ -204,7 +204,7 @@ textarea{width:100%;min-height:90px;background:#1c0f08;color:#ffe9bd;border:1px 
 #hand .card.drag-src{opacity:.28}
 #hand .card.coach-card{outline:3px solid #ffd76a;box-shadow:0 0 0 4px #ffd76a44,0 0 26px #e8b34baa,0 12px 24px #000b;animation:coachCard 1.6s ease-in-out infinite}
 @keyframes coachCard{0%,100%{filter:brightness(1)}50%{filter:brightness(1.16)}}
-.dragGhost{position:fixed;z-index:90;pointer-events:none;border-radius:12px;border:2px solid #ffd76a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7px 5px;text-align:center;box-shadow:0 22px 38px #000d,inset 0 0 22px #0009;transform-origin:50% 60%;will-change:left,top,transform}
+.dragGhost{position:absolute;z-index:90;pointer-events:none;border-radius:12px;border:2px solid #ffd76a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7px 5px;text-align:center;box-shadow:0 22px 38px #000d,inset 0 0 22px #0009;transform-origin:50% 60%;will-change:left,top,transform}
 .dragGhost .ic{font-size:34px}.dragGhost .nm{font-size:13px;line-height:1.15}.dragGhost .tp{font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.9}.dragGhost .act{font-size:9.5px;color:#ffe9bd;background:#0007;border-radius:99px;padding:2px 6px;white-space:nowrap}
 .drop-ok{outline:3px solid #ffd76a!important;outline-offset:2px;box-shadow:0 0 0 4px #ffd76a33,0 0 24px #e8b34b99!important;animation:dropPulse 1.1s ease-in-out infinite}
 .drop-hot{outline:3px solid #fff2c4!important;box-shadow:0 0 0 6px #ffd76a66,0 0 34px #ffd76acc!important;filter:brightness(1.14)}
@@ -431,6 +431,11 @@ textarea{min-height:82px;padding:9px;font-size:12.5px;border-radius:11px}
 .deckBack:after{content:''}
 .reverse{background-image:var(--reverso);background-size:cover;background-position:center;color:transparent}
 .flyCard .art{width:88%;height:88%}
+/* reparto: la carta sale del mazo central y el destino espera oculto hasta que llega */
+.flyCard.dealFly{background-image:var(--reverso);background-size:cover;background-position:center;background-color:#5c1f1c}
+.deal-wait{visibility:hidden!important}
+@keyframes dealLand{from{transform:rotate(var(--fan,0deg)) translateY(var(--fany,0px)) rotateY(72deg) scale(.96)}to{transform:rotate(var(--fan,0deg)) translateY(var(--fany,0px)) rotateY(0) scale(1)}}
+.deal-land{animation:dealLand .28s cubic-bezier(.2,.85,.3,1.1)}
 .ficha .art{width:44px;height:44px;float:left;margin-right:9px}
 .artBanner{display:block;width:min(190px,58%);max-height:190px;object-fit:contain;border-radius:16px;border:1px solid #c9a24b;margin:0 auto 10px;box-shadow:0 12px 28px #000b}
 #end .artBanner{width:min(220px,64%)}
@@ -1244,7 +1249,7 @@ function tramoName(n){return n<11?'El sendero':n<31?'Hierbas y sombras':n<51?'So
 function newGame(mode='camino'){clearTimeout(aiTimer);
  /* animaciones iguales en Camino y Partida libre: estado de animación limpio en cada partida */
  seenCards.clear();for(const k in prevState)delete prevState[k];lastDiscardUid=null;lastDeckLen=null;
- document.querySelectorAll('.flyCard,.dragGhost').forEach(e=>e.remove());applyMotion();stopFreeTimer();
+ document.querySelectorAll('.flyCard,.dragGhost').forEach(e=>e.remove());clearDeal();applyMotion();stopFreeTimer();
  const cfg=mode==='libre'?freeConfig():caminoConfig(save.selected);
  const level=cfg.level,total=cfg.players;
  const players=[{name:'Tú',icon:'🫀',human:true,bodies:[],hand:[]}];
@@ -1260,9 +1265,10 @@ function newGame(mode='camino'){clearTimeout(aiTimer);
  save.games++;if(cfg.mode==='libre')save.freeGames=(save.freeGames||0)+1;else save.caminoGames=(save.caminoGames||0)+1;persist();
  $('cover').classList.add('hidden');$('free').classList.add('hidden');$('game').classList.remove('hidden');$('game').classList.toggle('many',total>=5);$('menuBtn').classList.remove('hidden');
  expandedRival=null;hideCoach();$('hint').textContent='';log(cfg.mode==='libre'?('Partida libre. '+(startTurn===0?'Tu turno.':players[startTurn].name+' empieza.')):'Nivel '+level+'. Tu turno.');
+ const dealMs=queueDealHands();
  render();G.started=true;
  if(cfg.mode==='libre'&&cfg.help==='ensenanza')$('hint').textContent='Objetivo: '+G.goal+' cuerpos sanos antes que la mesa. Arrastra una carta o tócala y luego toca su destino.';
- if(!cur().human)aiTimer=setTimeout(aiTurn,total>=5?1600:1850);else startFreeTimer();
+ if(!cur().human)aiTimer=setTimeout(aiTurn,Math.max(total>=5?1600:1850,dealMs+250));else startFreeTimer();
 }
 function draw(){if(!G.deck.length){G.deck=shuffle(G.discard);G.discard=[]}return G.deck.pop()}
 function cur(){return G.players[G.turn]}
@@ -1290,6 +1296,7 @@ function slotEl(p,body,ghostSuit){
 }
 const SEATS={1:[[50,0]],2:[[24,14],[76,14]],3:[[15,21],[50,0],[85,21]],4:[[23,11],[77,11],[13,66],[87,66]],5:[[15,20],[50,0],[85,20],[13,66],[87,66]]};
 const seenCards=new Set(),prevState={};
+let dealQueue=[],dealPending=new Set(),dealBusy=false,dealTimer=null,dealGen=0;
 function bodiesEl(p){
  const bs=document.createElement('div');bs.className='bodies'+(p.bodies.length>4?' five':'');
  for(let suit=0;suit<4;suit++)bs.appendChild(slotEl(p,p.bodies.find(b=>b.suit===suit),suit));
@@ -1335,7 +1342,7 @@ function render(){
   div.style.left=pos[k][0]+'%';div.style.top=pos[k][1]+'%';
   div.style.width=ia.length>=5?'112px':ia.length>=3?'118px':'132px';
   div.tabIndex=0;div.setAttribute('role','button');div.setAttribute('aria-label','Ampliar cuerpos de '+p.name+', '+(p.styleLabel||'')+'. '+healthy(p)+' de 4 sanos, '+p.hand.length+' cartas boca abajo');
-  const reverses=G.showHands?'<span class="openCards">'+p.hand.map(c=>'<span class="openCard" title="'+c.name+'" style="background:'+cardBg(c)+'">'+c.icon+'</span>').join('')+'</span>':Array.from({length:p.hand.length},()=>'<span class="reverse" aria-hidden="true"></span>').join('');
+  const reverses=G.showHands?'<span class="openCards">'+p.hand.map(c=>'<span class="openCard'+(dealPending.has(c.uid)?' deal-wait':'')+'" data-deal-uid="'+c.uid+'" title="'+c.name+'" style="background:'+cardBg(c)+'">'+c.icon+'</span>').join('')+'</span>':p.hand.map(c=>'<span class="reverse'+(dealPending.has(c.uid)?' deal-wait':'')+'" data-deal-uid="'+c.uid+'" aria-hidden="true"></span>').join('');
   const minis=[0,1,2,3].map(suit=>{const b=p.bodies.find(x=>x.suit===suit);const bi=b?p.bodies.indexOf(b):-1;const tgt=b&&isTarget(i,bi);return `<span class="miniBody${b?' filled':''}${b&&b.shadow?' loaded':''}${tgt?' target-mini':''}" style="${b?('background:'+SUITS[suit].color):''}" title="${SUITS[suit].name}">${artImg(b&&b.shadow?(b.evolved?({'Egregor':'evo-egregor','Larva astral':'evo-larva','Pensamiento forma':'evo-pensamiento'}[b.evoName]||'evo-egregor'):shadowArtKey(suit)):bodyArtKey(suit))}</span>`}).join('')+(p.bodies.some(x=>x.suit===4)?`<span class="miniBody filled" style="background:#8a6d1f" title="Cuerpo de luz">${artImg('corazon')}</span>`:'');
   div.innerHTML=`<div class="presence"><span class="avatar">${p.icon}</span><span><span class="pname">${p.name}</span><span class="pstyle">${p.styleLabel||''} <span class="turnTag">jugando</span></span><span class="pmeta">${healthy(p)}/${G.goal||4} sanos<span class="sanoDots" aria-hidden="true">${[0,1,2,3].map(k=>'<i class="'+(k<healthy(p)?'on':'')+'"></i>').join('')}</span></span></span></div>${G.showHands?reverses:'<div class="reverses" aria-hidden="true">'+reverses+'</div>'}<div class="miniBodies">${minis}</div><div class="tapHint">Toca para ampliar</div>`;
   div.onclick=()=>{expandedRival=expandedRival===i?null:i;render()};
@@ -1350,7 +1357,7 @@ function render(){
  const hand=$('hand');hand.innerHTML='';hand.className='n'+G.players[0].hand.length;
  /* tu mano siempre visible, también en turnos rivales; solo se puede tocar en tu turno */
  if(!G.over)viewP.hand.forEach((c,i)=>{
-  const d=document.createElement('div');d.className='card'+(me.human&&G.sel===i?' sel':'')+(seenCards.has(c.uid)?'':' deal');d.style.animationDelay=(i*90)+'ms';seenCards.add(c.uid);d.tabIndex=me.human?0:-1;if(me.human)d.setAttribute('role','button');
+  const d=document.createElement('div');d.className='card'+(me.human&&G.sel===i?' sel':'')+(dealPending.has(c.uid)?' deal-wait':seenCards.has(c.uid)?'':' deal');d.dataset.dealUid=c.uid;d.style.animationDelay=(i*90)+'ms';seenCards.add(c.uid);d.tabIndex=me.human&&!dealPending.has(c.uid)?0:-1;if(me.human)d.setAttribute('role','button');
   d.setAttribute('aria-label',typeName(c)+' '+c.name+'. '+cardInfo(c));
   d.style.background=c.suit===4?'linear-gradient(#8a6d1f,#5c470f)':`linear-gradient(${SUITS[c.suit].color},#1d1009)`;
   const playable=me.human&&(c.type==='body'?viewP.bodies.length<4&&!viewP.bodies.some(b=>b.suit===c.suit):(c.type==='treat'&&['limpieza','aslan','carga'].includes(c.treat))?true:G.players.some((pp,pi)=>pp.bodies.some((bb,bi)=>{const old=G.sel;G.sel=i;const r=isTarget(pi,bi);G.sel=old;return r})));
@@ -1369,6 +1376,7 @@ function render(){
  $('hintBtn').classList.toggle('hidden',!showHint);
  $('mulliganBtn').classList.toggle('hidden',!showMulligan);
  $('actions').classList.toggle('manyBtns',showHint||showMulligan);
+ scheduleDeal();
 }
 function typeName(c){return{body:'Cuerpo',shadow:'Sombra',evolved:'Evolucionada',herb:'Hierba',angel:'Arcángel',treat:'Tratamiento'}[c.type]}
 function cardAction(c){
@@ -1407,11 +1415,12 @@ function isTarget(pi,slot){
 }
 function removeCard(p,i){const[c]=p.hand.splice(i,1);G.discard.push(c);return c}
 function flyTo(fromEl,toEl,icon,bg){try{if(!fromEl||!toEl||reducedMotion())return;
- const a=fromEl.getBoundingClientRect(),b=toEl.getBoundingClientRect(),f=document.createElement('div');
+ const frame=$('frame'),fr=frame.getBoundingClientRect(),a=fromEl.getBoundingClientRect(),b=toEl.getBoundingClientRect(),f=document.createElement('div');
  f.className='flyCard';if(ART[icon])f.innerHTML=artImg(icon);else f.textContent=icon;f.style.background=bg||'#5c470f';
  const w=Math.min(a.width,86),h=w*1.4;
- f.style.left=(a.left+a.width/2-w/2)+'px';f.style.top=(a.top+a.height/2-h/2)+'px';f.style.width=w+'px';f.style.height=h+'px';
- document.body.appendChild(f);
+ /* dentro de #frame: si la carta viviera en body, en pantalla completa de #frame no se vería */
+ f.style.left=(a.left-fr.left-frame.clientLeft+a.width/2-w/2)+'px';f.style.top=(a.top-fr.top-frame.clientTop+a.height/2-h/2)+'px';f.style.width=w+'px';f.style.height=h+'px';
+ frame.appendChild(f);
  const dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height/2)-(a.top+a.height/2);
  const lift=Math.min(90,Math.max(34,Math.abs(dx)*.22));
  f.animate([
@@ -1420,6 +1429,41 @@ function flyTo(fromEl,toEl,icon,bg){try{if(!fromEl||!toEl||reducedMotion())retur
   {transform:`translate(${dx}px,${dy}px) rotate(0deg) rotateY(0deg) scale(.58)`,opacity:.94}
  ],{duration:1050,easing:'cubic-bezier(.25,.8,.3,1)',fill:'forwards'});
  setTimeout(()=>f.remove(),1120)}catch(e){}}
+
+/* reparto visible: cada carta sale del mazo central, una a una, hasta su mano */
+function queueDeal(cards){if(reducedMotion()||!cards||!cards.length)return 0;
+ const fresh=cards.filter(c=>c&&!dealPending.has(c.uid));
+ fresh.forEach(c=>{dealPending.add(c.uid);dealQueue.push(c)});
+ return fresh.length?(fresh.length-1)*140+540:0}
+function queueDealHands(){const out=[],max=Math.max(0,...G.players.map(p=>p.hand.length));
+ for(let k=0;k<max;k++)G.players.forEach(p=>{if(p.hand[k])out.push(p.hand[k])});
+ return queueDeal(out)}
+function clearDeal(){dealGen++;dealQueue=[];dealPending.clear();dealBusy=false;clearTimeout(dealTimer);
+ document.querySelectorAll('.dealFly').forEach(e=>e.remove());
+ document.querySelectorAll('.deal-wait').forEach(e=>e.classList.remove('deal-wait'))}
+function scheduleDeal(){if(dealBusy||!dealQueue.length||reducedMotion())return;dealBusy=true;
+ requestAnimationFrame(()=>setTimeout(dealNext,0))}
+function dealNext(){const card=dealQueue.shift();
+ if(!card){dealBusy=false;return}
+ const gen=dealGen,deck=document.querySelector('#centerCards .deckBack'),dest=document.querySelector('[data-deal-uid="'+card.uid+'"]');
+ const land=()=>{if(gen!==dealGen)return;dealPending.delete(card.uid);
+  const d=document.querySelector('[data-deal-uid="'+card.uid+'"]');if(d){d.classList.remove('deal-wait');d.classList.add('deal-land')}};
+ if(!deck||!dest){land();dealTimer=setTimeout(dealNext,0);return}
+ deck.classList.remove('pop');void deck.offsetWidth;deck.classList.add('pop');
+ const frame=$('frame'),fr=frame.getBoundingClientRect(),a=deck.getBoundingClientRect(),b=dest.getBoundingClientRect(),f=document.createElement('div');
+ f.className='flyCard dealFly';f.setAttribute('aria-hidden','true');
+ const w=a.width,h=a.height;
+ f.style.left=(a.left-fr.left-frame.clientLeft)+'px';f.style.top=(a.top-fr.top-frame.clientTop)+'px';f.style.width=w+'px';f.style.height=h+'px';
+ frame.appendChild(f);
+ const dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height/2)-(a.top+a.height/2);
+ const lift=Math.min(56,Math.max(18,Math.abs(dx)*.16)),endScale=Math.max(.22,Math.min(1.9,b.width/w));
+ f.animate([
+  {transform:'translate(0,0) rotate(0deg) scale(1)',opacity:1},
+  {transform:`translate(${dx*.5}px,${dy*.5-lift}px) rotate(${dx>=0?6:-6}deg) scale(${Math.max(.55,Math.min(1.12,endScale*.82))})`,opacity:1,offset:.55},
+  {transform:`translate(${dx}px,${dy}px) rotate(0deg) scale(${endScale})`,opacity:1}
+ ],{duration:540,easing:'cubic-bezier(.25,.8,.3,1)',fill:'forwards'});
+ setTimeout(()=>{if(gen===dealGen){f.remove();land()}},555);
+ dealTimer=setTimeout(dealNext,140)}
 function playOn(pi,slot){
  flyTo(document.querySelectorAll('#hand .card')[G.sel],document.querySelector(`#game .slot[data-pi="${pi}"][data-bi="${slot}"]`)||$('seat-'+pi)||$('tableCenter'),cardArtKey(cur().hand[G.sel])||cur().hand[G.sel].icon,cardBg(cur().hand[G.sel]));
  const me=cur(),c=me.hand[G.sel],p=G.players[pi],b=p.bodies[slot];
@@ -1455,7 +1499,7 @@ function playSelf(){
  if(c.type==='treat'){
   removeCard(me,G.sel);G.sel=null;markGrim('treat:'+c.name);
   if(c.treat==='limpieza'){me.bodies.forEach(b=>{b.shadow=false;b.evolved=false});log('🔔 Limpieza energética: tus cuerpos quedan limpios.');sfx.herb()}
-  else if(c.treat==='aslan'){G.discard.push(...me.hand);me.hand=[];for(let k=0;k<(G.handSize||3);k++)me.hand.push(draw());log('🐕 Aslan olfatea: mano nueva para tu próximo turno.');sfx.aslan();afterPlay(me);return}
+  else if(c.treat==='aslan'){G.discard.push(...me.hand);me.hand=[];for(let k=0;k<(G.handSize||3);k++)me.hand.push(draw());queueDeal([...me.hand]);log('🐕 Aslan olfatea: mano nueva para tu próximo turno.');sfx.aslan();afterPlay(me);return}
   else if(c.treat==='carga'){let n=0;me.bodies.filter(b=>b.shadow).forEach(b=>{const t=G.players.find((p,i)=>i!==G.turn&&p.bodies.some(x=>!x.shadow&&x.shield<2&&matches({suit:b.suit},x)));
     if(t){const tb=t.bodies.find(x=>!x.shadow&&x.shield<2&&matches({suit:b.suit},x));if(tb.shield===1)tb.shield=0;else{tb.shadow=true;tb.evolved=b.evolved}b.shadow=false;b.evolved=false;n++}});
    log(n?'🌬️ Pasas '+n+' carga(s) a la mesa.':'🌬️ No había dónde pasar la carga.');if(n)sfx.carga()}
@@ -1470,13 +1514,13 @@ $('hintBtn').onclick=()=>{if(!G||G.mode!=='libre'||!cur().human||G.over)return;c
  const i=playable.findIndex(Boolean);
  if(i<0){$('hint').textContent='Pista: ninguna carta entra ahora; descarta la que menos te sirva.';return}
  G.sel=null;selectCard(i);$('hint').textContent='Pista: '+$('hint').textContent;};
-$('mulliganBtn').onclick=()=>{if(!G||G.mode!=='libre'||!cur().human||G.mulliganUsed||G.humanPlayed)return;const me=cur();G.mulliganUsed=true;G.discard.push(...me.hand);me.hand=[];for(let k=0;k<(G.handSize||3);k++)me.hand.push(draw());G.sel=null;log('Mano nueva. Tu turno sigue.');render();};
+$('mulliganBtn').onclick=()=>{if(!G||G.mode!=='libre'||!cur().human||G.mulliganUsed||G.humanPlayed)return;const me=cur();G.mulliganUsed=true;G.discard.push(...me.hand);me.hand=[];for(let k=0;k<(G.handSize||3);k++)me.hand.push(draw());queueDeal([...me.hand]);G.sel=null;log('Mano nueva. Tu turno sigue.');render();};
 $('discardBtn').onclick=()=>{const me=cur();if(G.sel===null)return;flyTo(document.querySelectorAll('#hand .card')[G.sel],$('centerCards'),cardArtKey(me.hand[G.sel])||me.hand[G.sel].icon,cardBg(me.hand[G.sel]));const c=removeCard(me,G.sel);G.sel=null;log('Descartas '+c.name+'.');afterPlay(me)};
 function afterPlay(me){expandedRival=null;
  if(G.tutorial){tutorialAfterPlay(me);return}
  if(me.human){G.humanPlayed=true;freeVibrate(12)}
  if(checkWin(me)){stopFreeTimer();return}
- while(me.hand.length<(G.handSize||3))me.hand.push(draw());
+ const drawn=[];while(me.hand.length<(G.handSize||3)){const c=draw();me.hand.push(c);drawn.push(c)}queueDeal(drawn);
  if(G.mode==='libre'&&G.playsLeft>1){
   G.playsLeft--;G.sel=null;render();
   if(me.human)$('hint').textContent='Te queda otra jugada en este turno.';
@@ -1540,7 +1584,7 @@ function aiTurn(){
      if(t){const tb=t.bodies.find(x=>!x.shadow&&x.shield<2&&matches({suit:b.suit},x));if(tb.shield===1)tb.shield=0;else{tb.shadow=true;tb.evolved=b.evolved}b.shadow=false;b.evolved=false;n++}});
     log('🌬️ '+me.name+' pasa su carga a la mesa.');sfx.shadow()}});
    if(c.treat==='abuela'&&me.bodies.length)plays.push({score:(me.bodies.some(b=>b.shadow)?(myHealthy>=(G.goal||4)-1?315:82):40),i,act:()=>{removeCard(me,i);const b=me.bodies.find(x=>x.shadow)||me.bodies[0];b.shadow=false;b.evolved=false;b.shield=Math.max(b.shield,1);log('🧶 La abuela ayuda a '+me.name+'.');sfx.herb()}});
-   if(c.treat==='aslan')plays.push({score:G.difficulty==='intensa'?4:15,i,act:()=>{removeCard(me,i);G.discard.push(...me.hand);me.hand=[];for(let k=0;k<(G.handSize||3);k++)me.hand.push(draw());log('🐕 Aslan olfatea para '+me.name+'.')}});
+   if(c.treat==='aslan')plays.push({score:G.difficulty==='intensa'?4:15,i,act:()=>{removeCard(me,i);G.discard.push(...me.hand);me.hand=[];for(let k=0;k<(G.handSize||3);k++)me.hand.push(draw());queueDeal([...me.hand]);log('🐕 Aslan olfatea para '+me.name+'.')}});
    if(c.treat==='portal')G.players.forEach((p,pi)=>{if(pi===G.turn)return;p.bodies.forEach((b,bi)=>{
     if(!b.shadow&&b.shield<1&&me.bodies.some(x=>x.shadow&&x.suit!==b.suit&&!p.bodies.some(y=>y.suit===x.suit))&&!me.bodies.some(x=>x.suit===b.suit))
      plays.push({score:(myHealthy>=(G.goal||4)-1?305:66+healthy(p)*D.leader),i,act:()=>{removeCard(me,i);const mine=me.bodies.find(x=>x.shadow&&x.suit!==b.suit&&!p.bodies.some(y=>y.suit===x.suit));const mi=me.bodies.indexOf(mine);me.bodies[mi]=b;p.bodies[bi]=mine;log('🚪 '+me.name+' abre un portal con '+p.name+'.')}})});});
@@ -1597,12 +1641,14 @@ function attachDrag(el,i){
     const c=cur().hand[i];ghost=document.createElement('div');ghost.className='dragGhost';
     ghost.style.background=cardBg(c);ghost.style.width=rect.width+'px';ghost.style.height=rect.height+'px';
     ghost.innerHTML=`<span class="tp">${typeName(c)}</span>${cardIconHtml(c)}<span class="nm">${c.name}</span><span class="act">${cardAction(c)}</span><span class="tp">${c.suit===4?'comodín':SUITS[c.suit].name}</span>`;
-    ghost.style.left=(ev.clientX-rect.width/2)+'px';ghost.style.top=(ev.clientY-rect.height*.62)+'px';
-    document.body.appendChild(ghost);
+    const fr0=$('frame').getBoundingClientRect();
+    ghost.style.left=(ev.clientX-fr0.left-$('frame').clientLeft-rect.width/2)+'px';ghost.style.top=(ev.clientY-fr0.top-$('frame').clientTop-rect.height*.62)+'px';
+    $('frame').appendChild(ghost);
     $('hint').textContent='Suelta sobre lo que brilla en dorado. Fuera de ahí, la carta vuelve.';
    }
    ev.preventDefault();
-   ghost.style.left=(ev.clientX-rect.width/2)+'px';ghost.style.top=(ev.clientY-rect.height*.62)+'px';
+   const fr=$('frame').getBoundingClientRect();
+   ghost.style.left=(ev.clientX-fr.left-$('frame').clientLeft-rect.width/2)+'px';ghost.style.top=(ev.clientY-fr.top-$('frame').clientTop-rect.height*.62)+'px';
    ghost.style.transform=`rotate(${Math.max(-9,Math.min(9,dx*.045))}deg) scale(1.05)`;
    hot=null;
    document.querySelectorAll('.drop-hot').forEach(x=>x.classList.remove('drop-hot'));
@@ -1622,7 +1668,8 @@ function attachDrag(el,i){
     const g=ghost;ghost=null;
     g.animate([{transform:g.style.transform,opacity:1},{transform:'rotate(0deg) scale(1)',opacity:.96}],{duration:260,easing:'cubic-bezier(.2,.9,.3,1.12)'});
     g.style.transition='left .26s cubic-bezier(.2,.9,.3,1.12),top .26s cubic-bezier(.2,.9,.3,1.12)';
-    g.style.left=rect.left+'px';g.style.top=rect.top+'px';
+    const fr=$('frame').getBoundingClientRect();
+    g.style.left=(rect.left-fr.left-$('frame').clientLeft)+'px';g.style.top=(rect.top-fr.top-$('frame').clientTop)+'px';
     setTimeout(()=>g.remove(),290);
    };
    if(!hot){back();coachNudge('Ahí no va. Suelta sobre lo que brilla en dorado, o toca la carta y luego el destino.');render();return}
@@ -1662,7 +1709,7 @@ function showCoach(step){
 }
 function tutCard(type,suit,name,icon,extra={}){return{uid:uid++,type,suit,name,icon,...extra}}
 function startTutorial(){
- clearTimeout(aiTimer);stopFreeTimer();save.tutorialOffered=true;persist();$('tutorialOffer').classList.add('hidden');
+ clearTimeout(aiTimer);clearDeal();stopFreeTimer();save.tutorialOffered=true;persist();$('tutorialOffer').classList.add('hidden');
  const body=(suit,shadow=false,shield=0)=>({suit,shadow,evolved:false,shield});
  const people=npcPeople(5);
  const players=[
@@ -1678,6 +1725,7 @@ function startTutorial(){
  $('cover').classList.add('hidden');$('end').classList.add('hidden');$('game').classList.remove('hidden');
  $('game').classList.add('many');$('game').classList.add('tutorial');$('menuBtn').classList.remove('hidden');
  log('Tutorial. Nadie te ataca.');
+ queueDealHands();
  tutorialStep(0);
 }
 function tutorialStep(step){
@@ -1688,6 +1736,7 @@ function tutorialStep(step){
  if(step===3)me.hand=[tutCard('herb',2,'Lavanda','🌿')];
  if(step===4)me.hand=[tutCard('herb',0,'Romero','🌿')];
  if(step===5)me.hand=[tutCard('treat',4,'Testigo','🪔',{treat:'testigo'})];
+ if(step>0)queueDeal([...me.hand]);
  showCoach(step);render();
 }
 function tutorialAfterPlay(me){
@@ -1711,7 +1760,7 @@ $('offerSkipBtn').onclick=()=>{save.tutorialOffered=true;persist();$('tutorialOf
 $('offerBackBtn').onclick=()=>$('tutorialOffer').classList.add('hidden');
 $('tutorialBtn').onclick=startTutorial;
 $('againBtn').onclick=()=>{$('end').classList.add('hidden');const mode=G&&G.mode==='libre'?'libre':'camino';if(mode==='libre')freeSeriesContinue=true;if(mode==='camino'&&G&&!G.tutorial)save.selected=G.over&&healthy(G.players[0])>=4?Math.min(200,G.level+1):G.level;persist();$('againBtn').textContent='Otra partida';newGame(mode)};
-$('menuBtn').onclick=()=>{clearTimeout(aiTimer);stopFreeTimer();hideCoach();$('againBtn').textContent='Otra partida';if(G)G.over=true;$('game').classList.add('hidden');$('cover').classList.remove('hidden');$('menuBtn').classList.add('hidden');renderCover()};
+$('menuBtn').onclick=()=>{clearTimeout(aiTimer);clearDeal();stopFreeTimer();hideCoach();$('againBtn').textContent='Otra partida';if(G)G.over=true;$('game').classList.add('hidden');$('cover').classList.remove('hidden');$('menuBtn').classList.add('hidden');renderCover()};
 $('fsBtn').onclick=()=>{const f=$('frame');if(document.fullscreenElement)document.exitFullscreen();else if(f.requestFullscreen)f.requestFullscreen()};
 $('howBtn').onclick=()=>$('how').classList.remove('hidden');
 $('grimBtn').onclick=()=>{renderGrim();$('grim').classList.remove('hidden')};
@@ -1762,6 +1811,7 @@ function escenario5pj(){
  $('cover').classList.add('hidden');$('game').classList.remove('hidden');
  $('game').classList.add('many');$('menuBtn').classList.remove('hidden');
  log('Escenario: tú + 5 IA con nombres nuevos. Tu cuerpo emocional viene cargado. Arrastra una carta o tócala.');
+ clearDeal();queueDealHands();
  render();G.started=true;
 }
 /* inicio-tutorial: siempre pantalla de inicio, como el resto de juegos */
