@@ -1985,7 +1985,7 @@ function openStatProfile(name){
  const p=ALL_PROFILES.find(x=>x.name===name);if(!p)return;
  closeStatProfile();
  const d=document.createElement('div');d.className='statModal';d.id='statModal';
- d.innerHTML='<div class="statModalBox"><div class="row"><button type="button" class="btn small" onclick="closeStatProfile()">← Volver a estadísticas</button></div>'+profileFullCard(p)+'</div>';
+ d.innerHTML='<div class="statModalBox"><button type="button" class="btn small modalClose" onclick="closeStatProfile()" aria-label="Cerrar ficha">✕</button>'+profileFullCard(p)+'</div>';
  d.addEventListener('click',e=>{if(e.target===d)closeStatProfile()});
  document.body.appendChild(d);
 }
@@ -2043,7 +2043,7 @@ function openObjFicha(tipo,name){
  const o=(tipo==='arma'?OBJ_WEAPONS:OBJ_FIELD).find(x=>x[0]===name);if(!o)return;
  closeStatProfile();
  const d=document.createElement('div');d.className='statModal';d.id='statModal';
- d.innerHTML='<div class="statModalBox"><div class="row"><button type="button" class="btn small" onclick="closeStatProfile()">← Volver</button></div>'
+ d.innerHTML='<div class="statModalBox"><button type="button" class="btn small modalClose" onclick="closeStatProfile()" aria-label="Cerrar ficha">✕</button>'
  +'<div class="objVisual" style="height:240px">'+objIcon(o[1])+'</div>'
  +'<h3 style="color:#ffd98a">'+o[0]+'</h3><span class="objFam">'+(tipo==='arma'?'Arma del campo':'Objeto del campo')+'</span>'
  +'<p>'+o[2]+'</p>'+(o[3]?'<p><small>Se frena: '+o[3]+'</small></p>':'')+'</div>';
@@ -2063,4 +2063,4 @@ function closeFicha(){
 #app:fullscreen .screen{height:100%;overflow:hidden}
 #app:fullscreen .panel{height:100%;overflow-y:auto!important}
 .statModal{z-index:9998}
-</style></body></html>
+</style><style>.profileBack{display:none!important}.statModalBox{position:relative}.modalClose{position:absolute;top:10px;right:10px;z-index:5;width:38px;height:38px;padding:0;font-size:18px;line-height:1}</style></body></html>
