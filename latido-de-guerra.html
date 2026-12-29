@@ -478,7 +478,7 @@ function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.re
 function homeInfo(){let c=save.campaign,valid=c&&typeof NODEMAP!=='undefined'&&NODEMAP[c.node];let done=valid?Object.keys(c.completed||{}).length:0;let _p=$('prog');if(_p)_p.textContent=valid?('Guardado: '+done+'/36 batallas · 🧾 Deudas '+(c.flags.olvido||0)+(c.ending?' · Final: '+c.ending:'')):'Sin partida guardada · empezar de cero abre la introducción';let cb=$('continueBtn');if(cb){cb.style.display=valid?'block':'none';cb.disabled=!valid;cb.textContent='Continuar';document.querySelector('.homeMainRow').classList.toggle('noSave',!valid)}let eb=$('expansionBtn');if(eb){let open=typeof expansionUnlocked==='function'&&expansionUnlocked();eb.classList.toggle('locked',!open);eb.innerHTML=open?'Expansión<small>Los nombres antiguos</small>':'🔒 Expansión<small>Los nombres antiguos</small>'}let mb=$('modeBtn');if(mb)mb.textContent=save.mode==='calma'?'Calma':'Intenso';let _sb=$('soundBtn');if(_sb)_sb.textContent=save.sound?'🔊 Sonido':'🔇 Sonido';let rb=$('reducedBtn');if(rb)rb.textContent=save.reduced?'Suave':'Movimiento';let ib=$('introSoundBtn');if(ib)ib.textContent=save.sound?'🔊':'🔇';let tb=$('trailerSoundBtn');if(tb)tb.textContent=save.sound?'🔊':'🔇'}
 function toggleMode(){save.mode=save.mode==='calma'?'intenso':'calma';persist();homeInfo()}
 function toggleSound(){save.sound=!save.sound;persist();homeInfo();if(save.sound)beep(587,.25,'triangle',.06)}function toggleReduced(){save.reduced=!save.reduced;document.body.classList.toggle('reduced',save.reduced);persist();homeInfo()}
-function full(){if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});return}let e=$('app');if(!e.requestFullscreen){let p=$('prog');if(p)p.textContent='Este navegador no deja pantalla completa aquí. Gira el móvil y a combatir.';return}e.requestFullscreen().then(()=>{if(screen.orientation&&screen.orientation.lock)return screen.orientation.lock('landscape')}).catch(()=>{let p=$('prog');if(p)p.textContent='Pantalla completa no permitida aquí. Gira el móvil y a combatir.'})}
+function full(){if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});return}let e=document.documentElement;if(!e.requestFullscreen){let p=$('prog');if(p)p.textContent='Este navegador no deja pantalla completa aquí. Gira el móvil y a combatir.';return}e.requestFullscreen().then(()=>{if(screen.orientation&&screen.orientation.lock)return screen.orientation.lock('landscape')}).catch(()=>{let p=$('prog');if(p)p.textContent='Pantalla completa no permitida aquí. Gira el móvil y a combatir.'})}
 const circles=['Umbral Nocturno','Feria de Deudas','Ceniza y Memoria','Juicio de la Brecha','Último Umbral','Umbral Nocturno','Feria de Deudas','Ceniza y Memoria','Juicio de la Brecha','Último Umbral'];
 const teachBase=['Cerrar no es olvidar. Es dejar de alimentar.','Un pacto rápido siempre trae recibo.','Escuchar a un muerto no es usarlo.','La red sostiene; la pirámide cobra.','Sin recibo, no hay visita.','Cerrar no es olvidar. Es dejar de alimentar.','Un pacto rápido siempre trae recibo.','Escuchar a un muerto no es usarlo.','La red sostiene; la pirámide cobra.','Sin recibo, no hay visita.'];
 const teachExtra=['No mires quién. Mira por dónde come.','La media verdad también firma.','En menguante se suelta mejor.','La compañía también es un anclaje.','No firmes temiendo.','El silencio que pesa tiene nombre.','Quien no cede al miedo pone límite.','La vela no vence a la noche: guarda la puerta.','Perder con dignidad enseña más que ganar con trampa.','Así se guarda una puerta.'];
@@ -1987,7 +1987,7 @@ function openStatProfile(name){
  const d=document.createElement('div');d.className='statModal';d.id='statModal';
  d.innerHTML='<div class="statModalBox"><div class="row"><button type="button" class="btn small" onclick="closeStatProfile()">← Volver a estadísticas</button></div>'+profileFullCard(p)+'</div>';
  d.addEventListener('click',e=>{if(e.target===d)closeStatProfile()});
- document.getElementById('app').appendChild(d);
+ document.body.appendChild(d);
 }
 function closeStatProfile(){const d=document.getElementById('statModal');if(d)d.remove()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeStatProfile()});
@@ -2035,7 +2035,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeStatProfile()})
  b.type='button';b.className='btn small';b.id='homeFullBtn';b.textContent='⛶';
  b.title='Pantalla completa';b.setAttribute('aria-label','Pantalla completa');
  b.onclick=function(){full()};
- document.getElementById('app').appendChild(b);
+ document.body.appendChild(b);
  b.style.display='';
 })();
 </script><style>.hud{padding-right:56px!important}.panel{padding-right:60px!important}.homeCenter{padding-right:60px!important}</style><script>
@@ -2048,7 +2048,7 @@ function openObjFicha(tipo,name){
  +'<h3 style="color:#ffd98a">'+o[0]+'</h3><span class="objFam">'+(tipo==='arma'?'Arma del campo':'Objeto del campo')+'</span>'
  +'<p>'+o[2]+'</p>'+(o[3]?'<p><small>Se frena: '+o[3]+'</small></p>':'')+'</div>';
  d.addEventListener('click',e=>{if(e.target===d)closeStatProfile()});
- document.getElementById('app').appendChild(d);
+ document.body.appendChild(d);
 }
 </script><script>
 function closeFicha(){
