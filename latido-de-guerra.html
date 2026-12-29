@@ -342,7 +342,7 @@ body.reduced .trailerScene,body.reduced .trailerParts i{animation:none!important
 .trailerCharImg{height:100%;max-width:100%;object-fit:contain;display:block;filter:drop-shadow(0 18px 28px rgba(0,0,0,.62))}.profileArt{position:relative;background:#24162e}.profileArt.loading{background:linear-gradient(110deg,#24162e 40%,#3a2340 50%,#24162e 60%);background-size:200% 100%;animation:imgLoad 1.2s infinite}@keyframes imgLoad{to{background-position:-200% 0}}.trailerGate{background:rgba(20,12,28,.96)!important;z-index:50!important}.btn{min-height:44px}h1{font-size:clamp(28px,7vw,56px)}.profileArt.loading:before{content:"Cargando…";position:absolute;inset:0;display:grid;place-items:center;color:#ffd98a;font-size:13px;letter-spacing:.08em;animation:imgLoad 1s infinite alternate;z-index:0}.profileArt img{position:relative;z-index:1}@keyframes imgLoad{from{opacity:.35}to{opacity:1}}</style></head><body><div id="app">
 <div id="rotate"><div>↻<br><b>Gira el móvil.</b><br>Aquí se viene a combatir.</div></div>
 
-<section id="home" class="screen on">
+<section id="home" class="screen on"><button type="button" class="btn small homeFullBtn" onclick="full()" title="Pantalla completa" aria-label="Pantalla completa">⛶ Pantalla completa</button>
 <div class="homeFigure" aria-hidden="true"><svg viewBox="0 0 200 340"><path d="M100 108 Q2 18 12 178 Q52 128 76 196 L100 212Z" fill="#fff6e3"/><path d="M100 108 Q198 18 188 178 Q148 128 124 196 L100 212Z" fill="#fff6e3"/><ellipse cx="100" cy="46" rx="34" ry="9" fill="none" stroke="#ffd60a" stroke-width="7"/><path d="M78 122 L122 122 L132 268 L68 268Z" fill="#f3e2c2"/><rect x="70" y="196" width="60" height="13" fill="#8a5a2b"/><path d="M78 130 L48 206 M122 130 L152 206" stroke="#f3e2c2" stroke-width="17" stroke-linecap="round"/><circle cx="48" cy="210" r="9" fill="#f2c49b"/><circle cx="152" cy="210" r="9" fill="#f2c49b"/><path d="M84 268 L80 320 M116 268 L120 320" stroke="#3a2a2e" stroke-width="15" stroke-linecap="round"/><path d="M66 326 H94 M106 326 H134" stroke="#241631" stroke-width="10" stroke-linecap="round"/><circle cx="100" cy="92" r="29" fill="#f2c49b"/><path d="M71 90 Q74 58 100 60 Q126 58 129 90 Q116 72 100 74 Q84 72 71 90Z" fill="#5a3a22"/><circle cx="90" cy="94" r="3.4" fill="#241631"/><circle cx="110" cy="94" r="3.4" fill="#241631"/><path d="M62 142 L112 126 L112 238 Q87 262 62 238Z" fill="#eef3f7" stroke="#c9a45c" stroke-width="7"/><circle cx="87" cy="182" r="13" fill="#ffd98a"/></svg><span class="figName">THALON · ángel de la guarda</span></div>
 <div class="homeCenter"><svg class="homeCrack" viewBox="0 0 90 220" aria-hidden="true"><path d="M45 0 L38 42 L56 74 L40 112 L58 148 L44 190 L50 220" fill="none" stroke="#17101f" stroke-width="7"/><path d="M45 0 L38 42 L56 74 L40 112 L58 148 L44 190 L50 220" fill="none" stroke="#c77dff" stroke-width="2.5"/></svg>
 <h1>Latido de guerra</h1><p class="sub" id="homeSub">La oscuridad no invade: entra por las grietas.</p>
@@ -1991,4 +1991,41 @@ function openStatProfile(name){
 }
 function closeStatProfile(){const d=document.getElementById('statModal');if(d)d.remove()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeStatProfile()});
-</script></body></html>
+</script><script>
+(function(){
+ const ADMIN_FIELDS=['objectsFound','cromos','cromoLuz','lastCromo','lastObject','codesFound','endingsSeen','expansionEndingsSeen','unlocked','expansionMarcUnlocked','campaign','expansion','stars','level'];
+ const clone=x=>x===undefined?undefined:JSON.parse(JSON.stringify(x));
+ function adminOn(){
+  if(!save.adminAll){
+   save._adminBackup={};
+   ADMIN_FIELDS.forEach(f=>save._adminBackup[f]=clone(save[f]));
+  }
+  save.adminAll=true;
+  save.objectsFound=BIB_OBJ.flatMap(o=>o[1].split(' · '));
+  save.lastObject=save.objectsFound[save.objectsFound.length-1];
+  if(!save.cromos)save.cromos={};
+  cromoNames().forEach(n=>{if(!save.cromos[n])save.cromos[n]=1});
+  save.codesFound=CODE_BOOK.map(c=>c.code);
+  save.endingsSeen=['Equilibrio','Cierre en Falso','Caída lúcida'];
+  save.expansionEndingsSeen=['Final de expansión I','Final de expansión II','Final de expansión III'];
+  save.unlocked=200;save.expansionMarcUnlocked=true;
+  try{if(save.campaign&&typeof NODEMAP!=='undefined'){save.campaign.completed=save.campaign.completed||{};Object.keys(NODEMAP).forEach(k=>save.campaign.completed[k]=true)}}catch(e){}
+  try{if(!save.expansion&&typeof freshExpansion==='function')save.expansion=freshExpansion();if(save.expansion&&typeof EXP_NODEMAP!=='undefined'){save.expansion.completed=save.expansion.completed||{};Object.keys(EXP_NODEMAP).forEach(k=>save.expansion.completed[k]=true)}}catch(e){}
+  persist();
+ }
+ function adminOff(){
+  const b=save._adminBackup;
+  if(b){ADMIN_FIELDS.forEach(f=>{if(b[f]===undefined)delete save[f];else save[f]=clone(b[f])});delete save._adminBackup}
+  else{save.expansionMarcUnlocked=false}
+  save.adminAll=false;persist();
+ }
+ const _apply=window.applyBibCode;
+ window.applyBibCode=function(){
+  const v=(document.getElementById('bibCode').value||'').trim().toUpperCase().replace(/\s+/g,'');
+  const m=document.getElementById('bibCodeMsg');
+  if(v==='MARC86'){adminOn();if(typeof homeInfo==='function')homeInfo();renderBiblioteca(window._bibTab||'trucos');const m2=document.getElementById('bibCodeMsg');if(m2)m2.textContent='Modo admin: todo desbloqueado y visible.';return}
+  if(v==='MARC86-'){adminOff();if(typeof homeInfo==='function')homeInfo();renderBiblioteca(window._bibTab||'trucos');const m2=document.getElementById('bibCodeMsg');if(m2)m2.textContent='Modo admin quitado: usuario normal, tu progreso de antes.';return}
+  if(_apply)_apply();
+ };
+})();
+</script><style>#home{position:relative}.homeFullBtn{position:absolute;top:12px;right:12px;z-index:20}</style></body></html>
