@@ -1161,7 +1161,7 @@ td.n,th.n{text-align:right}
  <div class="modeLabel">Jugar a tu manera</div>
  <button class="bigbtn alt" id="btnPlay">Partida libre<small id="playSub"></small></button>
  <button class="bigbtn alt" id="btnTutorial">Tutorial guiado<small>Aprende jugando</small></button>
- <div class="pillrow"><button id="btnHow">Cómo se juega</button><button id="btnLevels">Niveles y código</button><button id="btnBook">Recetario</button></div>
+ <div class="pillrow"><button id="btnLevels">Niveles y código</button><button id="btnBook">Recetario</button></div>
  <div class="foot" id="record"></div>
 </section>
 
@@ -1766,7 +1766,7 @@ function showEnd(practice){
   dulceNote='Al final cuentan los dulces: quien más tenía suma 6 y quien menos tenía resta 3.';
  }
  const sorted=[...G.players].sort((a,b)=>b.score-a.score);
- const win=G.players[0].score>=sorted[0].score;
+ const win=G.players[0].score===sorted[0].score&&sorted.filter(p=>p.score===sorted[0].score).length===1;
  let caminoNote='';
  if(!practice&&G.camino&&!G.progressDone){
   G.progressDone=true;
@@ -1868,7 +1868,7 @@ $('#btnLevels').onclick=()=>{paintLevels();$('#panelLevels').classList.add('on')
 $('#levelsPlay').onclick=()=>{closePanels();newGame(false,'camino')};
 $('#btnCopyCode').onclick=async()=>{const box=$('#codeBox');box.value=makeCode();try{await navigator.clipboard.writeText(box.value);$('#codeMsg').textContent='Código copiado. Guárdalo donde no se pierda.'}catch(e){box.select();$('#codeMsg').textContent='Código seleccionado: cópialo y guárdalo.'}};
 $('#btnRestoreCode').onclick=()=>{$('#codeMsg').textContent=restoreCode($('#codeBox').value)?'Avance restaurado. Ya puedes jugar tu nivel.':'Ese código no es válido. Revisa que esté completo.'};
-$('#btnTutorial').onclick=()=>newGame(true);
+$('#btnTutorial').onclick=()=>{if(window.abrirTutorialPaso)abrirTutorialPaso();else newGame(true)};
 $('#btnBook').onclick=()=>{paintBook();$('#panelBook').classList.add('on')};
 $('#btnHow').onclick=()=>{paintSegs();$('#panelHow').classList.add('on')};
 $('#cuisinePlay').onclick=()=>{closePanels();newGame(false,'libre')};
@@ -1898,4 +1898,244 @@ document.querySelectorAll('.cuisineField').forEach(field=>{
  });
 });
 paintRecord();paintPlaySub();paintCamino();
+</script><div id="tutorialPaso" style="position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(23,16,31,.88);padding:18px">
+<div style="max-width:560px;width:100%;background:#241631;border:1px solid #c9a45c;border-radius:16px;padding:22px;color:#f3e2c2;font-family:Georgia,serif">
+<h2 id="tutTitulo" style="color:#ffd98a;margin:0 0 10px">Cómo se juega</h2>
+<p id="tutTexto" style="line-height:1.55;font-size:17px"></p>
+<div style="display:flex;gap:10px;justify-content:space-between;margin-top:18px">
+<button id="tutAtras" style="padding:10px 16px;border-radius:10px">Atrás</button>
+<span id="tutNum"></span>
+<button id="tutSig" style="padding:10px 16px;border-radius:10px;background:#b54434;color:#fff">Siguiente</button>
+</div></div></div>
+<script>
+(function(){
+var pasos=[
+["Empiezas de cero, sin problema","Nunca has jugado a esto y no pasa nada. Te lo enseño como si estuviéramos sentados a la mesa: primero te explico qué es, luego los detalles y al final juegas una práctica conmigo guiándote. No tienes que saber nada de cartas."],
+["Qué vas a hacer","Vas a juntar cartas de platos de cocina. Cada carta es un plato, como gazpacho o puchero. Si juntas platos iguales, sumas puntos. Al final, quien más puntos tenga, gana. Eso es todo el juego."],
+["Contra quién juegas","Juegas contra la familia, que está en la parte de arriba de la pantalla. No son personas de verdad: los controla el juego. Tú eres el protagonista y juegas desde tu móvil."],
+["Cómo es una partida","Una partida tiene 3 rondas, como tres comidas: comida, merienda y cena. En cada ronda te dan cartas nuevas. Cuando se acaban las cartas, termina la ronda y empieza la siguiente."],
+["Tu mano y tu mesa","Abajo están tus cartas: eso es tu mano, las que puedes elegir. Arriba está tu mesa: ahí van las cartas que ya te has quedado. Las de tu mesa ya son tuyas y cuentan para tus puntos."],
+["Elegir una carta","En cada turno solo haces una cosa: elegir 1 carta de tu mano para quedártela. La tocas, miras si te conviene y pulsas el botón «Quedarme esta carta». Nada más."],
+["En secreto","Tu carta elegida queda boca abajo, sin que se vea. La familia también elige la suya en secreto. Así nadie sabe qué ha cogido el otro hasta que se revela."],
+["Se revela todo","Cuando todos han elegido, las cartas se dan la vuelta a la vez. Tu carta pasa a tu mesa. Ahí ves también qué ha cogido cada uno de la familia."],
+["Las demás cartas pasan","Las cartas que no elegiste no se tiran: pasan al jugador siguiente, y a ti te llegan cartas de otro. Por eso cada turno tienes cartas nuevas para elegir. La dirección cambia en cada ronda."],
+["Cómo sumas puntos","Al final de cada ronda se cuentan tus cartas de la mesa. Dos cartas iguales de algunos platos valen 5 puntos. Tres iguales de otros valen 10. Algunos platos dan puntos por cada carta, y la propia carta lo dice."],
+["Un ejemplo con calma","Imagina que en tu mesa tienes dos gazpachos: eso es una pareja y vale 5 puntos. Si luego juntas tres pucheros, eso es un trío y vale 10. Si tienes platos sueltos, todos distintos, sumas muy poco. La idea es repetir plato."],
+["La marca verde","Si una carta de tu mano lleva una marca verde, el juego te está ayudando: esa carta te conviene ahora, porque completa algo de tu mesa o te da puntos. Si dudas, empieza por una verde."],
+["El cucharón","El cucharón es un comodín, como un joker. Vale como la carta que te falte para completar una pareja o un trío. Si tienes dos pucheros y te falta el tercero, el cucharón hace de tercer puchero."],
+["Las historias","Algunas cartas son historias de la abuela, recuerdos de la familia. Quien más historias junte en la ronda suma 6 puntos extra, y el segundo suma 3."],
+["Los dulces y la nevera","Los dulces no dan puntos en la ronda: se guardan en la nevera. Al final de las 3 rondas, quien más dulces tenga suma 6 puntos y quien menos tenga resta 3. Un dulce a tiempo puede decidir la partida."],
+["Si te equivocas","No pasa nada. Antes de que se revele tu carta, puedes pulsar «Deshacer» y volver a elegir. En la práctica no hay castigo y en el Camino tampoco: si pierdes, repites el nivel."],
+["Camino y partida libre","Cuando ya sepas jugar, tienes dos caminos: el Camino de la abuela, con 200 niveles para avanzar poco a poco, y la partida libre, donde eliges cocina de España o Latinoamérica y juegas a tu manera."],
+["Ahora juegas tú","Ya sabes lo necesario. Pulsa «Hacer la práctica» y jugarás una partida de verdad, conmigo guiándote paso a paso en la parte de arriba de la pantalla. Toca solo lo que te diga la guía y no tengas miedo de equivocarte."]];
+var i=0,box=document.getElementById('tutorialPaso');
+function ver(){document.getElementById('tutTitulo').textContent=pasos[i][0];document.getElementById('tutTexto').textContent=pasos[i][1];document.getElementById('tutNum').textContent=(i+1)+' de '+pasos.length;document.getElementById('tutSig').textContent=i===pasos.length-1?'Hacer la práctica':'Siguiente';document.getElementById('tutAtras').style.visibility=i?'visible':'hidden'}
+document.getElementById('tutSig').onclick=function(){if(i<pasos.length-1){i++;ver()}else{box.style.display='none';if(typeof newGame==='function')newGame(true);if(window.iniciarPracticaGuiada)setTimeout(iniciarPracticaGuiada,600)}};
+document.getElementById('tutAtras').onclick=function(){if(i>0){i--;ver()}};
+window.abrirTutorialPaso=function(){i=0;box.style.display='flex';ver()};
+})();
+</script><style>
+button{min-height:44px;touch-action:manipulation}
+button:focus-visible{outline:2px solid #ffe2a8;outline-offset:2px}
+.cuisineField{position:relative}
+.cuisineField.paused::after{content:"";position:absolute;inset:0;cursor:not-allowed}
+</style><style>
+#tutorialPaso{box-sizing:border-box!important;width:100%!important;max-width:100vw!important;overflow-x:hidden!important}
+#tutorialPaso>div{box-sizing:border-box!important;width:100%!important;max-width:min(560px,calc(100vw - 36px))!important;max-height:calc(100dvh - 36px);overflow-y:auto}
+#tutorialPaso p{overflow-wrap:break-word}
+</style><style>
+#tutorialPaso>div{left:12px;right:12px;margin:auto}
+#tutorialPaso button{min-height:52px;font-size:17px}
+</style><style>
+#tutorialPaso>div{max-width:min(406px,calc(100vw - 24px))!important}
+</style><div id="guiaPractica" style="position:fixed;top:10px;left:50%;transform:translateX(-50%);width:min(406px,calc(100vw - 24px));box-sizing:border-box;z-index:9998;display:none;background:#241631;border:1px solid #c9a45c;border-radius:14px;padding:12px 14px;color:#f3e2c2;font-family:Georgia,serif;font-size:16px;line-height:1.45"></div>
+<script>
+(function(){
+var g=document.getElementById('guiaPractica'),paso=0;
+var textos=[
+"Práctica · Abajo está tu mano. Toca 1 carta, la que quieras. Si lleva marca verde, esa te ayuda ahora. No pasa nada si te equivocas.",
+"Práctica · Muy bien, has tocado una carta. Ahora pulsa el botón «Quedarme esta carta». Quedará boca abajo, en secreto, como las de la familia.",
+"Práctica · Se ha revelado todo a la vez. Tu carta ya está en tu mesa, arriba, y las demás han pasado. Toca a alguien de la familia, arriba, para ver qué ha cogido.",
+"Práctica · Ya sabes jugar: eliges 1 carta, se revela, las demás pasan y repites. Sigue así hasta terminar las 3 rondas y al final verás tus puntos. Junta platos iguales para sumar. <button id='guiaFin' style='margin-left:8px;padding:8px 12px;border-radius:9px'>Entendido</button>"];
+function ver(){g.innerHTML=textos[paso];g.style.display='block';var b=document.getElementById('guiaFin');if(b)b.onclick=function(){g.style.display='none'}}
+window.iniciarPracticaGuiada=function(){paso=0;ver()};
+document.addEventListener('click',function(e){
+ if(g.style.display==='none')return;
+ var t=e.target;
+ if(paso===0&&t.closest&&t.closest('#hand')){paso=1;ver()}
+ else if(paso===1&&(t.id==='btnServe'||(t.closest&&t.closest('#btnServe')))){paso=2;setTimeout(ver,900)}
+ else if(paso===2&&t.closest&&t.closest('#rivals,.rival')){paso=3;ver()}
+},true);
+var old=window.abrirTutorialPaso;
+})();
+</script><style>
+.botonCancelarTut{position:absolute;top:10px;right:10px;width:28px;height:28px;min-height:28px;padding:0;font-size:14px;line-height:1;border-radius:999px;border:1px solid #c9a45c;background:rgba(23,16,31,.85);color:#f3e2c2;font-family:Georgia,serif;font-size:15px;cursor:pointer}
+.botonCancelarTut:hover{background:#3a2340}
+</style>
+<script>
+(function(){
+function ponerCancelar(){
+ var box=document.getElementById('tutorialPaso');
+ if(box&&!document.getElementById('tutCancelar')){
+  var b=document.createElement('button');b.id='tutCancelar';b.className='botonCancelarTut';b.textContent='✕';b.title='Cancelar tutorial';b.setAttribute('aria-label','Cancelar tutorial');
+  b.onclick=function(){box.style.display='none'};
+  box.firstElementChild.style.position='relative';box.firstElementChild.appendChild(b);
+ }
+ var g=document.getElementById('guiaPractica');
+ if(g&&!document.getElementById('guiaCancelar')){
+  var c=document.createElement('button');c.id='guiaCancelar';c.className='botonCancelarTut';c.textContent='✕';c.title='Cancelar práctica';c.setAttribute('aria-label','Cancelar práctica');
+  c.onclick=function(){g.style.display='none'};
+  g.appendChild(c);
+ }
+}
+setInterval(ponerCancelar,500);ponerCancelar();
+})();
+</script><script>
+window.paintBook=function(){
+ try{
+  var u=(typeof store!=='undefined'&&store.get)?store.get('recetario',[]):[];
+  var total=0,known=0,html='';
+  Object.keys(CUISINES).forEach(function(ck){
+   var c=CUISINES[ck]; if(!c.menu)return;
+   html+='<h3 style="color:#ffd98a;margin:16px 0 8px">'+c.nm+'</h3>';
+   c.menu.forEach(function(nombre,i){
+    total++; var slot=SLOTKEYS[i]; var open=u.indexOf(ck+':'+slot)>=0; if(open)known++;
+    var d=DISH[slot]||{};
+    html+='<div class="dish'+(open?'':' locked')+'"><div><b>'+(open?nombre:'Plato por descubrir')+'</b><span>'+c.nm+(open&&d.pts?' — '+d.pts:' — Cógelo en una partida y la abuela te contará su historia.')+'</span></div></div>';
+   });
+  });
+  var sub=document.getElementById('bookSub'); if(sub)sub.textContent='Herederas de la antigua luz · '+known+' de '+total+' platos conocidos';
+  var list=document.getElementById('bookList'); if(list)list.innerHTML=html;
+ }catch(e){}
+};
+</script><style>
+.pillrow{display:flex;gap:10px}
+.pillrow button{flex:1}
+</style><style>
+.recTabs{display:flex;gap:8px;margin:10px 0}
+.recTabs button{flex:1;padding:12px;border-radius:999px;border:1px solid #c9a45c;background:transparent;color:#f3e2c2;font-family:Georgia,serif;font-size:16px}
+.recTabs button.sel{background:#b54434;color:#fff;border-color:#b54434}
+.recBuscar{width:100%;box-sizing:border-box;padding:13px 16px;border-radius:999px;border:1px solid #c9a45c;background:rgba(23,16,31,.7);color:#f3e2c2;font-family:Georgia,serif;font-size:16px;margin-bottom:12px}
+.recGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.recCard{border:1px solid rgba(201,164,92,.55);border-radius:16px;padding:14px;background:linear-gradient(160deg,rgba(58,35,64,.85),rgba(23,16,31,.9));color:#f3e2c2;cursor:pointer}
+.recCard.locked{opacity:.55}
+.recCard b{display:block;font-size:17px;color:#ffd98a;margin-bottom:4px}
+.recCard span{font-size:14px;line-height:1.4}
+.recCocina{color:#e8c987;margin:18px 0 8px;font-size:18px}
+</style>
+<script>
+var recZona='espana';
+window.paintBook=function(){
+ try{
+  var u=(typeof store!=='undefined'&&store.get)?store.get('recetario',[]):[];
+  var list=document.getElementById('bookList'); if(!list)return;
+  var q=(document.getElementById('recQ')||{}).value||''; q=q.toLowerCase();
+  var total=0,known=0,html='';
+  html+='<div class="recTabs"><button class="'+(recZona==='espana'?'sel':'')+'" onclick="recZona=\'espana\';paintBook()">España · 19</button><button class="'+(recZona==='latam'?'sel':'')+'" onclick="recZona=\'latam\';paintBook()">Latinoamérica · 19</button></div>';
+  html+='<input id="recQ" class="recBuscar" type="search" placeholder="Busca cocina o plato…" value="'+q.replace(/"/g,'')+'" oninput="paintBook()">';
+  Object.keys(CUISINES).forEach(function(ck){
+   var c=CUISINES[ck]; if(!c.menu)return;
+   var zona=(c.zona==='espana')?'espana':'latam';
+   var cards='';
+   c.menu.forEach(function(nombre,i){
+    total++; var slot=SLOTKEYS[i]; var open=u.indexOf(ck+':'+slot)>=0; if(open)known++;
+    if(zona!==recZona)return;
+    if(q&&nombre.toLowerCase().indexOf(q)<0&&c.nm.toLowerCase().indexOf(q)<0)return;
+    var d=DISH[slot]||{};
+    cards+='<div class="recCard'+(open?'':' locked')+'"><b>'+(open?nombre:'Plato por descubrir')+'</b><span>'+c.nm+(open&&d.pts?'<br>'+d.pts:'<br>Cógelo en una partida')+'</span></div>';
+   });
+   if(cards)html+='<h3 class="recCocina">'+c.nm+'</h3><div class="recGrid">'+cards+'</div>';
+  });
+  var sub=document.getElementById('bookSub'); if(sub)sub.textContent='Herederas de la antigua luz · '+known+' de '+total+' platos conocidos';
+  var pos=list.scrollTop; list.innerHTML=html; list.scrollTop=pos;
+  var inp=document.getElementById('recQ'); if(inp&&q){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length)}
+ }catch(e){}
+};
+</script><div id="bookDetail" style="position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(406px,calc(100vw - 24px));box-sizing:border-box;z-index:9999;display:none;background:#241207;border:1.5px solid #e8c987;border-radius:20px;padding:18px;color:#f7ead0;font-family:Georgia,serif;box-shadow:0 18px 36px rgba(0,0,0,.6)"></div>
+<script>
+var recFiltro='todos';
+function recDetalle(nombre,cocina,pts,fic,open){
+ var d=document.getElementById('bookDetail');
+ d.innerHTML='<button onclick="document.getElementById(\'bookDetail\').style.display=\'none\'" style="float:right;width:28px;height:28px;border-radius:999px;border:1px solid #c9a45c;background:transparent;color:#f7ead0">✕</button>'
+ +'<h3 style="color:#ffd98a;margin:0 0 6px">'+(open?nombre:'Plato por descubrir')+'</h3>'
+ +'<div style="color:#e8c987;margin-bottom:8px">'+cocina+'</div>'
+ +'<p style="line-height:1.5">'+(open?((pts?pts+'<br>':'')+(fic||'')):('Sale en la cocina de '+cocina+'. Consíguelo en una ronda para leer su historia.'))+'</p>';
+ d.style.display='block';
+}
+var _paintBookV16=window.paintBook;
+window.paintBook=function(){
+ _paintBookV16();
+ var list=document.getElementById('bookList'); if(!list)return;
+ var tabs=list.querySelector('.recTabs');
+ if(tabs&&!document.getElementById('recFiltros')){
+  var f=document.createElement('div');f.id='recFiltros';f.className='recTabs';
+  f.innerHTML=['todos','conocidos','descubrir'].map(function(v){return '<button class="'+(recFiltro===v?'sel':'')+'" onclick="recFiltro=\''+v+'\';paintBook()">'+(v==='todos'?'Todos':v==='conocidos'?'Conocidos':'Por descubrir')+'</button>'}).join('');
+  tabs.after(f);
+ }
+ list.querySelectorAll('.recCard').forEach(function(card){
+  var locked=card.classList.contains('locked');
+  if(recFiltro==='conocidos'&&locked)card.style.display='none';
+  if(recFiltro==='descubrir'&&!locked)card.style.display='none';
+  card.onclick=function(){
+   var b=card.querySelector('b'),sp=card.querySelector('span');
+   recDetalle(b?b.textContent:'',sp?sp.textContent.split('\n')[0]:'','',sp?sp.textContent:'',!locked);
+  };
+ });
+};
+</script><style>
+.recCocinas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.recCocinaCard{border:1px solid rgba(201,164,92,.55);border-radius:16px;padding:16px 14px;background:linear-gradient(160deg,rgba(58,35,64,.9),rgba(23,16,31,.95));color:#ffd98a;font-family:Georgia,serif;font-size:17px;text-align:left;cursor:pointer}
+.recCocinaCard small{display:block;color:#e8c987;font-size:13px;margin-top:4px}
+</style>
+<script>
+var recCocinaSel=null;
+var _paintBookV17=window.paintBook;
+window.paintBook=function(){
+ var list=document.getElementById('bookList');
+ var q=((document.getElementById('recQ')||{}).value||'').toLowerCase();
+ if(!q&&!recCocinaSel){
+  _paintBookV17();
+  if(!list)return;
+  list.querySelectorAll('.recCocina,.recGrid').forEach(function(e){e.style.display='none'});
+  var old=document.getElementById('recCocinas'); if(old)old.remove();
+  var u=(typeof store!=='undefined'&&store.get)?store.get('recetario',[]):[];
+  var div=document.createElement('div');div.id='recCocinas';div.className='recCocinas';
+  Object.keys(CUISINES).forEach(function(ck){
+   var c=CUISINES[ck]; if(!c.menu)return;
+   var zona=(c.zona==='espana')?'espana':'latam'; if(zona!==recZona)return;
+   var known=c.menu.filter(function(n,i){return u.indexOf(ck+':'+SLOTKEYS[i])>=0}).length;
+   var b=document.createElement('button');b.className='recCocinaCard';
+   b.innerHTML=c.nm+'<small>'+known+' de 15 conocidos</small>';
+   b.onclick=function(){recCocinaSel=ck;paintBook()};
+   div.appendChild(b);
+  });
+  list.appendChild(div);
+  return;
+ }
+ _paintBookV17();
+ if(!list)return;
+ if(recCocinaSel&&!q){
+  var nombre=CUISINES[recCocinaSel].nm;
+  list.querySelectorAll('.recCocina').forEach(function(h){
+   var show=h.textContent===nombre;
+   h.style.display=show?'':'none';
+   if(h.nextElementSibling)h.nextElementSibling.style.display=show?'':'none';
+   if(show)h.innerHTML='<button onclick="recCocinaSel=null;paintBook()" style="background:none;border:none;color:#ffd98a;font:inherit;cursor:pointer;padding:0">‹ '+nombre+'</button>';
+  });
+ }
+};
+</script><style>
+.recTabs button{padding:8px 10px!important;font-size:14px!important;border-radius:999px!important}
+.recCocinaCard{padding:11px 12px!important;font-size:15px!important;border-radius:14px!important}
+.recCocinaCard small{font-size:12px!important}
+.recBuscar{padding:10px 14px!important;font-size:15px!important}
+.recCard{padding:11px!important;border-radius:14px!important}
+.recCard b{font-size:15px!important}
+</style><script>
+document.addEventListener('click',function(e){
+ var b=e.target.closest?e.target.closest('[data-close]'):null;
+ if(!b)return;
+ document.querySelectorAll('.panel.on').forEach(function(p){p.classList.remove('on')});
+ var d=document.getElementById('bookDetail'); if(d)d.style.display='none';
+},true);
 </script></body></html>

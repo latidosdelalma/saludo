@@ -884,7 +884,7 @@ textarea{min-height:82px;padding:9px;font-size:12.5px;border-radius:11px}
 
 <section class="screen" id="cover">
 <h1>Cuerpo de luz</h1>
-<p class="sub">del taller · Sana tus cuatro cuerpos</p>
+<p class="sub">Sana tus cuatro cuerpos</p>
 <p class="small intro">Sana tus <b>cuatro cuerpos</b> antes que la mesa.</p>
 <button class="big" id="playBtn">Jugar Camino · nivel 1</button>
 <button id="freeBtn">Partida libre<small id="freeSummary"></small></button>
@@ -892,7 +892,7 @@ textarea{min-height:82px;padding:9px;font-size:12.5px;border-radius:11px}
 <details id="ajustes"><summary>Ajustes</summary><div class="pick"><label>Nivel</label><div class="row" id="pickLevel"></div><p id="caminoSummary"></p><button class="chip" id="levelsBtn" style="margin-top:4px">Elegir nivel</button></div>
 <div class="pick"><label>Sonido · movimiento</label><div class="row"><span id="pickSound" style="display:contents"></span><span id="pickMotion" style="display:contents"></span></div></div>
 </details><div class="row menuRow">
-<button class="chip" id="howBtn">Cómo se juega</button>
+
 <button class="chip" id="grimBtn">Grimorio</button>
 <button class="chip" id="codeBtn">Código</button>
 </div>
@@ -1703,7 +1703,7 @@ function showCoach(step){
  const c=$('coach'),st=TUT_STEPS[step];
  c.classList.remove('hidden');
  const txt=st.text.replace('{amable}',G.players[1].name).replace('{cargante}',G.players[2].name);
- c.innerHTML=`<div class="coachStep">Tutorial guiado · paso ${step+1} de ${TUT_STEPS.length}</div><div class="coachText"><b>${st.title}.</b> ${txt}</div><div class="coachRow"><button id="coachSkip">Saltar tutorial</button>${st.next?`<button id="coachNext">${st.next}</button>`:'<span class="coachStep">Arrastra o toca</span>'}</div>`;
+ c.innerHTML=`<div class="coachStep">Tutorial guiado · paso ${step+1} de ${TUT_STEPS.length}</div><div class="coachText"><b>${st.title}.</b> ${txt}</div><div class="coachRow"><button id="coachSkip" aria-label="Cancelar tutorial" style="width:28px;height:28px;border-radius:999px;padding:0;font-size:14px;line-height:1">✕</button>${st.next?`<button id="coachNext">${st.next}</button>`:'<span class="coachStep">Arrastra o toca</span>'}</div>`;
  $('coachSkip').onclick=()=>{save.tutorialDone=true;save.tutorialOffered=true;persist();hideCoach();$('menuBtn').click()};
  const nx=$('coachNext');if(nx)nx.onclick=()=>tutorialStep(1);
 }
@@ -1748,7 +1748,7 @@ function tutorialAfterPlay(me){
 
 /* botones */
 function requestPlay(){
- if(!save.tutorialDone&&!save.tutorialOffered&&save.selected===1){$('tutorialOffer').classList.remove('hidden');return}
+ 
  newGame('camino');
 }
 $('playBtn').onclick=requestPlay;
@@ -1835,4 +1835,56 @@ function renderLevels(){
 }
 $('levelsBtn').onclick=()=>{levelTab=save.selected>100?101:1;renderLevels();$('levels').classList.remove('hidden')};
 window.__cuerpo={ART,cardArtKey,bodyArtKey,shadowArtKey,applyArtVars,renderLevels,newGame,requestPlay,escenario5pj,startTutorial,npcPeople,makeRival,RIVALS,NPC_F,NPC_M,caminoConfig,freeConfig,freeSummaryText,freePoints,finishFreeByLimit,startFreeTimer,stopFreeTimer,configText,normalizeSave,renderFree,checkWin,cardAction,tutorialStep,validTargetsFor,attachDrag,reducedMotion,render,renderCenter,renderRivalPanel,get expandedRival(){return expandedRival},set expandedRival(v){expandedRival=v},checkpointOf,makeCode,DIFFS,aiTurn,buildDeck,get G(){return G},get save(){return save}};
-</script></body></html>
+</script><style>
+h1{margin-top:72px!important}
+.sub{margin-bottom:56px!important}
+.intro{margin-top:0!important}
+#coach{max-width:min(406px,calc(100vw - 24px))!important;box-sizing:border-box}
+button{min-height:44px;touch-action:manipulation}
+button:focus-visible{outline:2px solid #ffe2a8;outline-offset:2px}
+</style>
+<div id="tutIntro" style="position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(20,12,28,.88);padding:12px;box-sizing:border-box">
+<div style="position:relative;width:100%;max-width:min(406px,calc(100vw - 24px));box-sizing:border-box;background:#241631;border:1px solid #c9a45c;border-radius:16px;padding:22px;color:#f3e2c2;font-family:Georgia,serif">
+<button id="tutIntroX" aria-label="Cancelar tutorial" style="position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:999px;border:1px solid #c9a45c;background:rgba(23,16,31,.85);color:#f3e2c2;font-size:14px;line-height:1;cursor:pointer">✕</button>
+<h2 id="tutIntroTitulo" style="color:#ffd98a;margin:0 34px 10px 0"></h2>
+<p id="tutIntroTexto" style="line-height:1.55;font-size:17px"></p>
+<div style="display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:18px">
+<button id="tutIntroAtras" style="padding:10px 16px;border-radius:10px;min-height:44px">Atrás</button>
+<span id="tutIntroNum"></span>
+<button id="tutIntroSig" style="padding:10px 16px;border-radius:10px;background:#b54434;color:#fff;min-height:44px">Siguiente</button>
+</div></div></div>
+<script>
+(function(){
+var pasos=[
+["Empiezas de cero, sin problema","Nunca has jugado a esto y no pasa nada. Te lo enseño con calma: primero qué es el juego, luego los detalles y al final juegas una práctica guiada. No tienes que saber nada de cartas."],
+["Qué vas a hacer","Tienes cuatro cuerpos que sanar: físico, mental, emocional y espiritual. Gana quien tenga sus cuatro cuerpos sanos antes que nadie en la mesa. Eso es todo el juego."],
+["Contra quién juegas","Juegas contra rivales que controla el juego, sentados alrededor de la mesa. No son personas de verdad. Tú eres el protagonista y juegas desde tu móvil."],
+["La pantalla, sin lío","Abajo está tu mesa con tus cuatro cuerpos y debajo tus cartas, siempre 3 en la mano. Alrededor están los rivales. En el centro, el mazo y las cartas tiradas."],
+["Tu turno","En tu turno juegas 1 carta. Puedes arrastrarla con el dedo hasta donde brilla en dorado, o tocarla y luego tocar el cuerpo resaltado. Si sueltas fuera, la carta vuelve a tu mano. Al final robas hasta tener 3 otra vez."],
+["Cartas de cuerpo","Las cartas de cuerpo se ponen en tu mesa: cada una sana uno de tus cuatro cuerpos. Necesitas los cuatro distintos: físico, mental, emocional y espiritual."],
+["Sombras","Las sombras cargan un cuerpo y lo dejan sin sanar. Puedes poner una sombra en el cuerpo de un rival para frenarle, y la familia puede ponértelas a ti."],
+["Hierbas y tratamientos","Las hierbas limpian una sombra de tu cuerpo y, si lo usas sobre un cuerpo sano, lo protegen. Los tratamientos hacen cosas especiales: la propia carta dice qué hace."],
+["Descartar","Si ninguna carta te sirve, arrastra una al centro de la mesa para descartarla y robar otra. Descartar también es jugar: a veces es la mejor jugada."],
+["Camino y partida libre","Cuando ya sepas jugar, tienes el Camino de 200 niveles para avanzar poco a poco y la partida libre para jugar a tu manera. Sin castigo: si pierdes, repites."],
+["Ahora juegas tú","Ya sabes lo necesario. Pulsa «Hacer la práctica» y jugarás una partida guiada paso a paso: colocar un cuerpo, cargar con una sombra, limpiar y proteger, usar un tratamiento y completar tus cuatro cuerpos. Puedes cancelar cuando quieras con la ✕."]];
+var i=0,box=document.getElementById('tutIntro');
+function ver(){document.getElementById('tutIntroTitulo').textContent=pasos[i][0];document.getElementById('tutIntroTexto').textContent=pasos[i][1];document.getElementById('tutIntroNum').textContent=(i+1)+' de '+pasos.length;document.getElementById('tutIntroSig').textContent=i===pasos.length-1?'Hacer la práctica':'Siguiente';document.getElementById('tutIntroAtras').style.visibility=i?'visible':'hidden'}
+document.getElementById('tutIntroSig').onclick=function(){if(i<pasos.length-1){i++;ver()}else{box.style.display='none';if(typeof startTutorial==='function')startTutorial()}};
+document.getElementById('tutIntroAtras').onclick=function(){if(i>0){i--;ver()}};
+document.getElementById('tutIntroX').onclick=function(){box.style.display='none'};
+window.abrirIntroCuerpo=function(){i=0;box.style.display='flex';ver()};
+var b=document.getElementById('tutorialBtn'); if(b)b.onclick=function(){abrirIntroCuerpo()};
+var o=document.getElementById('offerTutorialBtn'); if(o)o.onclick=function(){var t=document.getElementById('tutorialOffer');if(t)t.classList.add('hidden');abrirIntroCuerpo()};
+})();
+</script><style>
+.chip{flex:1}
+</style><style>#coverStats{display:none!important}</style><style>
+#tutorialBtn{position:relative;transform:none!important}
+button{box-sizing:border-box}
+</style>
+<script>
+(function(){
+ var b=document.getElementById('tutorialBtn');
+ if(b){var r=b.getBoundingClientRect();b.style.minHeight=r.height+'px'}
+})();
+</script><style>#tutorialOffer{display:none!important}</style></body></html>
