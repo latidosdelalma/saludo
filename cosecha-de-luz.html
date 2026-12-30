@@ -394,8 +394,8 @@ function progresion(n){n=Math.max(1,Math.min(200,n||night));const k=(n-1)/199,M=
  const _anch=(pts)=>{for(let i=1;i<pts.length;i++){if(n<=pts[i][0]){const[a,va]=pts[i-1],[b,vb]=pts[i];return va+(vb-va)*(n-a)/(b-a)}}return pts[pts.length-1][1]};
  const gravity=Math.round(_anch([[1,205],[10,208],[40,212],[80,218],[120,224],[160,228],[200,232]])+M.grav*(.55+.45*k)*.3);
  const pauseBase=_anch([[1,4.6],[10,3.5],[40,2.9],[80,2.5],[120,2.2],[160,2.0],[180,1.9],[199,1.8],[200,2.0]]);
- const waveMax=n===1?1:n<=5?2:n<=20?3:n<=60?4:n<=130?5:6;
- const badP=Math.min(.55,_anch([[1,.34],[10,.36],[40,.40],[80,.45],[120,.50],[160,.53],[200,.55]])+(M.shadow-1)*.03);
+ const waveMax=n===1?2:n<=5?3:n<=20?4:n<=60?5:6;
+ const badP=Math.min(.62,_anch([[1,.42],[10,.46],[40,.52],[80,.56],[120,.59],[160,.61],[200,.62]])+(M.shadow-1)*.03);
  const ramp=(from,span)=>n<from?0:Math.min(1,(n-from)/span);
  const threatW={sombra:1,bajoastral:.10+.20*ramp(11,49),envidia:n<31?0:.09+.16*ramp(31,49),miedo:n<51?0:.09+.15*ramp(51,49)};
  if(n<11)threatW.bajoastral=0;
@@ -405,7 +405,7 @@ function progresion(n){n=Math.max(1,Math.min(200,n||night));const k=(n-1)/199,M=
   pause:_fc?({larga:3.4,normal:2.2,seguida:1.2}[_fc.respiro]):Math.max(1.8,pauseBase*M.pause),
   waveMax:_fc?({tranquila:2,normal:4,movida:6}[_fc.cantidad]):waveMax,badP,threatW,
   specials:_fc?_fc.spec.slice():specials,
-  specialEvery:24-9*k,objetivo:Math.round(_anch([[1,90],[10,110],[40,180],[80,280],[120,380],[160,470],[199,560],[200,675]])*M.target),
+  specialEvery:24-9*k,objetivo:Math.round(_anch([[1,280],[10,520],[11,550],[40,920],[41,960],[100,1550],[101,1600],[199,2400],[200,2700]])*([10,25,50,100,150].includes(n)?1.12:1)*M.target),
   oleadaEvery:n<41?0:n<=80?8:n<=140?7:6,oleadaCount:n>=101?6:5,
   stagger:_fc?({separadas:.42,cercanas:.24,mezcladas:.09}[_fc.mezcla]):.26-.12*k,maxItems:_fc?({tranquila:4,normal:7,movida:10}[_fc.cantidad]):4+Math.floor(k*3),checkpoint:checkpointOf(n)}}
 function objetivo(n){return progresion(n).objetivo}
@@ -533,8 +533,8 @@ function spawn(type,x,oleada){type=type||goodType();x=(x==null?70+Math.random()*
  const good=TYPES[type].good,g=gravity(),launchY=H+52;
  const apexY=good?150+Math.random()*170:175+Math.random()*165;
  const vy=-Math.sqrt(2*g*(launchY-apexY)),air=2*Math.abs(vy)/g;
- const targetX=Math.max(58,Math.min(W-58,x+(W/2-x)*(.25+Math.random()*.3)+(Math.random()-.5)*70));
- const vx=Math.max(-95,Math.min(95,(targetX-x)/air));
+ const targetX=Math.max(58,Math.min(W-58,x+(W/2-x)*(.08+Math.random()*.14)+(Math.random()-.5)*32));
+ const vx=Math.max(-65,Math.min(65,(targetX-x)/air));
  const r=type==='corazon'?36:type==='bajoastral'?44:!good?40:TYPES[type].special?38:34;
  items.push({type,x,y:launchY,vx,vy,r,hp:(type==='rencor'||type==='velo')?2:1,age:0,rot:(Math.random()-.5)*.55,vr:(Math.random()-.5)*1.7,ph:Math.random()*9,apexY,air,oleada:!!oleada})}
 function isOleadaWave(w){const p=progresion(night);return p.oleadaEvery>0&&w>3&&w%p.oleadaEvery===0}
@@ -592,18 +592,22 @@ function spawnWave(){if(window.__tut)return;const p=progresion(night),next=waveC
   const pat=pats.length?pats[Math.floor(Math.random()*pats.length)]:null;
   const B=()=>badType(),G=()=>goodType();
   if(pat==='fila'){types.length=0;types.push(B(),G(),B(),G());patternStagger=.05}
-  else if(pat==='duelo'){types.length=0;types.push(B(),G());const c=110+Math.random()*(W-220);patternLanes=[c-52,c+52];patternStagger=.08}
+  else if(pat==='duelo'){types.length=0;types.push(B(),G());const c=110+Math.random()*(W-220);patternLanes=[72,287];patternStagger=.08}
   else if(pat==='rafaga'){types.length=0;types.push(B(),B(),B());const c=90+Math.random()*(W-180);patternLanes=[c,c+14,c-14];patternStagger=.17;patternPause=.9}
-  else if(pat==='circulo'){types.length=0;types.push(B(),B(),G(),B());patternLanes=[70,150,W/2,W-70];patternStagger=.12}
+  else if(pat==='circulo'){types.length=0;types.push(B(),B(),G(),B());patternLanes=[72,143,287,358];patternStagger=.12}
   else if(pat==='tijera'){types.length=0;types.push(B(),G());patternLanes=[62,W-62];patternStagger=.05}
-  else if(pat==='lluvia'){types.length=0;types.push(G(),G(),B(),G(),G(),G());patternStagger=.2}
+  else if(pat==='lluvia'){types.length=0;types.push(G(),G(),B(),G());patternStagger=.3}
   else if(pat==='danza'){types.length=0;types.push(B(),G(),B(),G());patternLanes=[78,168,W-168,W-78];patternStagger=.1}
  }
  let lanes;
- if(patternLanes){lanes=Math.random()<.5?patternLanes:patternLanes.map(x=>W-x)}
- else{const slots=[62,128,215,302,368].sort(()=>Math.random()-.5);lanes=types.map((_,i)=>slots[i%slots.length]+(Math.random()-.5)*22)}
+ if(patternLanes){window.__mir=!window.__mir;lanes=window.__mir?patternLanes:patternLanes.map(x=>W-x)}
+ else{const slots=[72,143,215,287,358];for(let i=slots.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[slots[i],slots[j]]=[slots[j],slots[i]]}
+  // Equilibrio de lados: las amenazas se reparten izquierda/derecha sin repetir lado dos veces si hay varias.
+  const left=slots.filter(x=>x<W/2),right=slots.filter(x=>x>=W/2);window.__bal=window.__bal||0;let side=window.__bal>=2?1:window.__bal<=-2?0:(Math.random()<.5?0:1);lanes=[];
+  types.forEach(t=>{if(!TYPES[t].good){const pool=side?right:left;const _x=pool.length?pool.shift():slots[0];slots.splice(slots.indexOf(_x),1);lanes.push(_x+(Math.random()-.5)*10);window.__bal+=_x<200?1:_x>230?-1:0;side=1-side}
+   else lanes.push((slots.length?slots.shift():72+Math.random()*(W-144))+(Math.random()-.5)*10)})}
  types.forEach((type,i)=>spawnQueue.push({t:i*(oleada?.27:(patternStagger!=null?patternStagger:p.stagger)),type,x:lanes[i],oleada}));
- spawnT=p.pause*(.92+Math.random()*.16)+(oleada?1.5:0)+patternPause;
+ const _pr=Math.random();spawnT=(_pr<.25?.45+Math.random()*.25:_pr<.4?2.2+Math.random()*.4:p.pause*(.85+Math.random()*.3))+(oleada?1.5:0)+patternPause;
  if(night===1&&waveCount===1)setTimeout(()=>{if(state==='play')toast('Oscura con etiqueta roja = ¡a cortar!')},700);
  if(waveCount===1&&[10,25,50,100,150,200].includes(night))setTimeout(()=>{if(state==='play')toast('✦ Noche especial · '+({10:'Primera Vela',25:'Noche de Brisa',50:'Taller Encendido',100:'Centenario de Luz',150:'Noche de Solsticio',200:'Cosecha Mayor'})[night])},900);
  if(night===1&&waveCount===2)setTimeout(()=>{if(state==='play')toast('Etiqueta dorada = ¡salvar! Que caiga a la cesta')},700);
