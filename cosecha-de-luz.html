@@ -405,7 +405,7 @@ function progresion(n){n=Math.max(1,Math.min(200,n||night));const k=(n-1)/199,M=
   pause:_fc?({larga:3.4,normal:2.2,seguida:1.2}[_fc.respiro]):Math.max(1.8,pauseBase*M.pause),
   waveMax:_fc?({tranquila:2,normal:4,movida:6}[_fc.cantidad]):waveMax,badP,threatW,
   specials:_fc?_fc.spec.slice():specials,
-  specialEvery:24-9*k,objetivo:Math.round(_anch([[1,280],[10,520],[11,550],[40,920],[41,960],[100,1550],[101,1600],[199,2400],[200,2700]])*([10,25,50,100,150].includes(n)?1.12:1)*M.target),
+  specialEvery:24-9*k,objetivo:Math.round(_anch([[1,380],[10,700],[11,740],[40,1240],[41,1300],[100,2100],[101,2160],[199,3240],[200,3650]])*([10,25,50,100,150].includes(n)?1.12:1)*M.target),
   oleadaEvery:n<41?0:n<=80?8:n<=140?7:6,oleadaCount:n>=101?6:5,
   stagger:_fc?({separadas:.42,cercanas:.24,mezcladas:.09}[_fc.mezcla]):.26-.12*k,maxItems:_fc?({tranquila:4,normal:7,movida:10}[_fc.cantidad]):4+Math.floor(k*3),checkpoint:checkpointOf(n)}}
 function objetivo(n){return progresion(n).objetivo}
