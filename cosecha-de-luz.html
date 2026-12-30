@@ -569,9 +569,10 @@ function spawnWave(){if(window.__tut)return;const p=progresion(night),next=waveC
   else bad=Math.max(1,Math.min(count-1,Math.round(count*p.badP+(Math.random()-.5))));
   for(let i=0;i<bad;i++)types.push(badType());
   while(types.length<count)types.push(goodType());
-  // Arranque justo: lo malo y lo bueno alternados, nunca pegados en la misma salida.
-   const _b=types.filter(t=>!TYPES[t].good),_g=types.filter(t=>TYPES[t].good);types.length=0;
-   while(_b.length||_g.length){if(_b.length)types.push(_b.shift());if(_g.length)types.push(_g.shift())}
+  // Salida aleatoria justa: barajar tipos, sin patrón malo-bueno.
+   for(let i=types.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[types[i],types[j]]=[types[j],types[i]]}
+   // Ritmo en ola: cada 5 tandas, respiro de solo buenas.
+   if(waveCount%5===0&&waveCount>3){types.length=0;const n2=Math.min(4,Math.max(2,count));for(let i=0;i<n2;i++)types.push(goodType())}
   if(!oleada&&p.specials.length&&specialT<=0&&waveCount>3&&count>=2){
    const gi=types.findIndex(t=>!TYPES[t].good);
    if(gi>=0){types[gi]=p.specials[Math.floor(Math.random()*p.specials.length)];
@@ -598,7 +599,9 @@ function spawnWave(){if(window.__tut)return;const p=progresion(night),next=waveC
   else if(pat==='lluvia'){types.length=0;types.push(G(),G(),B(),G(),G(),G());patternStagger=.2}
   else if(pat==='danza'){types.length=0;types.push(B(),G(),B(),G());patternLanes=[78,168,W-168,W-78];patternStagger=.1}
  }
- const lanes=patternLanes||types.map((_,i)=>types.length===1?W/2+(Math.random()-.5)*90:58+i*(W-116)/(types.length-1)+(Math.random()-.5)*10);
+ let lanes;
+ if(patternLanes){lanes=Math.random()<.5?patternLanes:patternLanes.map(x=>W-x)}
+ else{const slots=[62,128,215,302,368].sort(()=>Math.random()-.5);lanes=types.map((_,i)=>slots[i%slots.length]+(Math.random()-.5)*22)}
  types.forEach((type,i)=>spawnQueue.push({t:i*(oleada?.27:(patternStagger!=null?patternStagger:p.stagger)),type,x:lanes[i],oleada}));
  spawnT=p.pause*(.92+Math.random()*.16)+(oleada?1.5:0)+patternPause;
  if(night===1&&waveCount===1)setTimeout(()=>{if(state==='play')toast('Oscura con etiqueta roja = ¡a cortar!')},700);
